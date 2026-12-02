@@ -121,6 +121,27 @@ details.ocr pre { white-space: pre-wrap; word-break: break-word; font: 13px/1.55
 .status.proofread { color: var(--proofread); }
 .missing { display: grid; place-items: center; aspect-ratio: 3 / 4; color: var(--dim); font: 13px var(--mono); }
 
+/* ---- articles */
+ul.articles { list-style: none; padding: 0; margin: 0 0 18px; }
+ul.articles li { padding: 7px 0; border-bottom: 1px solid var(--panel-2); }
+ul.articles li .meta { display: block; margin-top: 2px; }
+ul.articles li.hot a { color: var(--head); }
+.article { max-width: 40em; }
+.headline { font-size: 34px; line-height: 1.15; margin: 6px 0 10px; text-transform: none; letter-spacing: .01em; }
+.byline { font: 13px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--dim); margin: 0 0 8px; }
+.article-body { font-size: 18px; line-height: 1.7; margin-top: 22px; }
+.article-body p { margin: 0 0 1em; }
+.article-body blockquote { margin: 0 0 1em; padding-left: 16px; border-left: 2px solid var(--rule); color: var(--text); }
+.article-body .table { overflow-x: auto; margin: 0 0 1.2em; }
+.article-body table { border-collapse: collapse; font: 14px/1.5 var(--mono); }
+.article-body th, .article-body td { padding: 4px 12px; border-bottom: 1px solid var(--panel-2); }
+.article-body th { color: var(--head); border-bottom-color: var(--rule); text-align: left; }
+.side .thumb { max-width: 220px; }
+
+/* boxes drawn on the scan */
+.scan .box { position: absolute; border: 1px solid transparent; }
+.scan .box:hover, .scan .box.hot { border-color: var(--accent); background: rgba(139, 201, 235, .12); }
+
 /* ---- zoom overlay (JS) */
 .zoom { position: fixed; inset: 0; background: rgba(11, 18, 22, .97); overflow: auto; z-index: 10; cursor: grab; }
 .zoom.drag { cursor: grabbing; }

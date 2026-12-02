@@ -1,5 +1,6 @@
 package archive
 
+import "core:strings"
 import "core:testing"
 
 @(test)
@@ -125,4 +126,40 @@ Line "two"é"""
 
 	_, bad := toml_parse("a = 1\na = 2\n")
 	testing.expect(t, bad != nil)
+}
+
+@(test)
+test_markdown :: proc(t: ^testing.T) {
+	context.allocator = context.temp_allocator
+	html := markdown_to_html("# Head\n\nOne *em* and **strong** <b>x</b>\nsecond line\n\n- a\n- b\n\n| Stock | Close |\n|---|--:|\n| U.S. Steel | 204 |\n\n> quoted\n\n[link](https://x.org) [bad](javascript:alert(1))")
+	testing.expect(t, strings.contains(html, "<h1>Head</h1>"))
+	testing.expect(t, strings.contains(html, "<p>One <em>em</em> and <strong>strong</strong> &lt;b&gt;x&lt;/b&gt;\nsecond line</p>"))
+	testing.expect(t, strings.contains(html, "<ul>\n<li>a</li>\n<li>b</li>\n</ul>"))
+	testing.expect(t, strings.contains(html, `<th style="text-align:right">Close</th>`))
+	testing.expect(t, strings.contains(html, `<td>U.S. Steel</td><td style="text-align:right">204</td>`))
+	testing.expect(t, strings.contains(html, "<blockquote>\n<p>quoted</p>\n</blockquote>"))
+	testing.expect(t, strings.contains(html, `<a href="https://x.org">link</a>`))
+	testing.expect(t, !strings.contains(html, "javascript"))
+	testing.expect(t, strings.contains(markdown_to_html("snake_case_word"), "snake_case_word"))
+}
+
+@(test)
+test_article :: proc(t: ^testing.T) {
+	context.allocator = context.temp_allocator
+	src := "+++\ntitle = \"President Is Killed\"\nbyline = \"AP\"\npage = 1\nstatus = \"corrected\"\nboxes = [{page = 1, x = 0.1, y = 0.2, w = 0.3, h = 0.4}, {page = 12, x = 0, y = 0, w = 0.5, h = 0.5}]\n+++\n\nDALLAS, Nov. 22 (AP).\n"
+	a, err := parse_article("1963/11/22/star/president-killed.md", src)
+	testing.expect_value(t, err, "")
+	testing.expect_value(t, a.code, "star")
+	testing.expect_value(t, a.slug, "president-killed")
+	testing.expect_value(t, a.date.day, 22)
+	testing.expect_value(t, len(a.boxes), 2)
+	testing.expect_value(t, a.boxes[1].page, 12)
+	testing.expect_value(t, a.body, "DALLAS, Nov. 22 (AP).")
+
+	_, err = parse_article("1963/11/31/star/x.md", src)
+	testing.expect(t, err != "")
+	_, err = parse_article("1963/11/22/star/Bad_Slug.md", src)
+	testing.expect(t, err != "")
+	_, err = parse_article("1963/11/22/star/x.md", "+++\ntitle = \"x\"\nstatus = \"done\"\npage = 1\n+++\n")
+	testing.expect(t, err != "")
 }

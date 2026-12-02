@@ -29,6 +29,7 @@ Issue :: struct {
 	code:      string,
 	pages:     [dynamic]archive.Scan_Page,
 	issue_pdf: string, // base name in scans/issues, or ""
+	articles:  [dynamic]^archive.Article,
 }
 
 Day :: struct {
@@ -55,6 +56,7 @@ build_site :: proc(cfg: archive.Config) -> bool {
 	}
 	load_papers(&s) or_return
 	load_scans(&s) or_return
+	load_articles(&s) or_return
 
 	os.remove_all(cfg.out)
 	ensure_dir(cfg.out) or_return
@@ -67,6 +69,7 @@ build_site :: proc(cfg: archive.Config) -> bool {
 		for iss in d.issues {
 			write_issue(&s, iss) or_return
 			for p, i in iss.pages do write_page(&s, iss, i) or_return
+			for a in iss.articles do write_article(&s, iss, a) or_return
 		}
 	}
 	write_papers(&s) or_return
@@ -164,6 +167,93 @@ load_scans :: proc(s: ^Site) -> bool {
 		slice.sort_by(p.issues[:], proc(a, b: ^Issue) -> bool {return a.date.raw < b.date.raw})
 	}
 	return true
+}
+
+load_articles :: proc(s: ^Site) -> bool {
+	root := join_path(s.cfg.root, "articles")
+	files := make([dynamic]string)
+	walk_md(root, "", &files)
+	issues := make(map[string]^Issue)
+	for d in s.days do for iss in d.issues do issues[fmt.aprintf("%s|%s", iss.date.raw, iss.code)] = iss
+	errors := 0
+	for rel in files {
+		data, err := os.read_entire_file(join_path(root, rel), context.allocator)
+		if err != nil {
+			fmt.eprintfln("articles/%s: cannot read: %v", rel, err)
+			errors += 1
+			continue
+		}
+		a := new(archive.Article)
+		perr: string
+		a^, perr = archive.parse_article(rel, string(data))
+		if perr != "" {
+			fmt.eprintfln("articles/%s: %s", rel, perr)
+			errors += 1
+			continue
+		}
+		iss, ok := issues[fmt.aprintf("%s|%s", a.date.raw, a.code)]
+		if !ok {
+			fmt.eprintfln("articles/%s: there are no scans for %s %s", rel, a.code, a.date.raw)
+			errors += 1
+			continue
+		}
+		append(&iss.articles, a)
+	}
+	for d in s.days do for iss in d.issues {
+		slice.sort_by(iss.articles[:], proc(x, y: ^archive.Article) -> bool {
+			if x.page != y.page do return x.page < y.page
+			return x.slug < y.slug
+		})
+	}
+	if errors > 0 {
+		fmt.eprintfln("%d article problem(s); fix them and build again", errors)
+		return false
+	}
+	return true
+}
+
+walk_md :: proc(root, rel: string, out: ^[dynamic]string) {
+	dir := join_path(root, rel) if rel != "" else root
+	infos, err := os.read_all_directory_by_path(dir, context.allocator)
+	if err != nil do return
+	for fi in infos {
+		r := join_path(rel, fi.name) if rel != "" else fi.name
+		if fi.type == .Directory {
+			walk_md(root, r, out)
+		} else if fi.type == .Regular && strings.has_suffix(fi.name, ".md") {
+			append(out, r)
+		}
+	}
+}
+
+article_url :: proc(iss: ^Issue, a: ^archive.Article) -> string {return fmt.aprintf("%s%s/", issue_url(iss), a.slug)}
+
+article_on_page :: proc(a: ^archive.Article, page: int) -> bool {
+	if len(a.boxes) == 0 do return a.page == page
+	for bx in a.boxes do if bx.page == page do return true
+	return false
+}
+
+status_label :: proc(a: ^archive.Article) -> string {
+	switch a.status {
+	case "proofread":
+		return "Proofread by a person"
+	case "corrected":
+		return "Corrected by a person"
+	}
+	if strings.has_prefix(a.transcribed_by, "claude") do return "AI transcription, unverified"
+	return "Machine transcription, unverified"
+}
+
+article_list :: proc(s: ^Site, b: ^strings.Builder, iss: ^Issue, only_page := 0) {
+	fmt.sbprintln(b, `<ul class="articles">`)
+	for a in iss.articles {
+		if only_page > 0 && !article_on_page(a, only_page) do continue
+		fmt.sbprintf(b, `<li data-article="%s"><a href="%s">%s</a>`, a.slug, article_url(iss, a), esc(a.title))
+		fmt.sbprintf(b, `<span class="meta">page %d · <span class="status %s">%s</span></span>`, a.page, a.status, a.status)
+		fmt.sbprintln(b, `</li>`)
+	}
+	fmt.sbprintln(b, `</ul>`)
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -416,6 +506,7 @@ write_day :: proc(s: ^Site, d: ^Day) -> bool {
 	for iss in d.issues {
 		fmt.sbprintln(&b, `<section class="issue-block">`)
 		fmt.sbprintfln(&b, `<h2><a href="%s">%s</a></h2>`, issue_url(iss), esc(paper_name(s, iss.code)))
+		if len(iss.articles) > 0 do article_list(s, &b, iss)
 		fmt.sbprintln(&b, `<div class="thumbs">`)
 		for p in iss.pages {
 			thumb(s, &b, page_url(iss, p.page), p.stem, fmt.aprintf("Page %d", p.page), fmt.aprintf("%s, %s, page %d", paper_name(s, iss.code), short_date(iss.date), p.page))
@@ -457,6 +548,11 @@ write_issue :: proc(s: ^Site, iss: ^Issue) -> bool {
 		fmt.sbprintf(&b, ` · <a href="%s">whole issue (PDF)</a>`, publish_pdf(s, "issues", iss.issue_pdf))
 	}
 	fmt.sbprintln(&b, `</p>`)
+	if len(iss.articles) > 0 {
+		fmt.sbprintln(&b, `<h2>Transcribed articles</h2>`)
+		article_list(s, &b, iss)
+		fmt.sbprintln(&b, `<h2>Pages</h2>`)
+	}
 	fmt.sbprintln(&b, `<div class="thumbs">`)
 	for p in iss.pages {
 		thumb(s, &b, page_url(iss, p.page), p.stem, fmt.aprintf("Page %d", p.page), fmt.aprintf("%s, %s, page %d", name, short_date(iss.date), p.page))
@@ -513,6 +609,12 @@ write_page :: proc(s: ^Site, iss: ^Issue, idx: int) -> bool {
 	if reading != "" {
 		zoom := full if full != "" else reading
 		fmt.sbprintfln(&b, `<a href="%s" data-zoom="%s"><img src="%s" alt="%s" width="1600" height="2000"></a>`, zoom, zoom, reading, esc(alt))
+		for a in iss.articles {
+			for bx in a.boxes {
+				if bx.page != p.page do continue
+				fmt.sbprintfln(&b, `<a class="box" data-article="%s" href="%s" title="%s" style="left:%.3f%%;top:%.3f%%;width:%.3f%%;height:%.3f%%"></a>`, a.slug, article_url(iss, a), esc(a.title), bx.x * 100, bx.y * 100, bx.w * 100, bx.h * 100)
+			}
+		}
 	} else {
 		fmt.sbprintfln(&b, `<a class="missing" href="%s">Image is being prepared — open the PDF</a>`, pdf)
 	}
@@ -527,7 +629,15 @@ write_page :: proc(s: ^Site, iss: ^Issue, idx: int) -> bool {
 	fmt.sbprintln(&b, `<div class="tools"><button class="btn js-only" type="button" data-film>Original paper / microfilm</button></div>`)
 	fmt.sbprintln(&b, `</div>`)
 
-	fmt.sbprintln(&b, `<div class="panel"><h2>Articles</h2><p class="note">No articles on this page have been transcribed yet.</p></div>`)
+	on_page := 0
+	for a in iss.articles do if article_on_page(a, p.page) do on_page += 1
+	fmt.sbprintln(&b, `<div class="panel"><h2>Articles</h2>`)
+	if on_page > 0 {
+		article_list(s, &b, iss, p.page)
+	} else {
+		fmt.sbprintln(&b, `<p class="note">No articles on this page have been transcribed yet.</p>`)
+	}
+	fmt.sbprintln(&b, `</div>`)
 
 	fmt.sbprintln(&b, `<div class="panel"><h2>Download</h2><ul class="downloads">`)
 	if full != "" do fmt.sbprintfln(&b, `<li><a href="%s">Full-resolution scan (JPEG)</a></li>`, full)
@@ -544,6 +654,84 @@ write_page :: proc(s: ^Site, iss: ^Issue, idx: int) -> bool {
 	fmt.sbprintln(&b, `</div>`)
 	close_page(s, &b)
 	return emit(s, url, &b)
+}
+
+write_article :: proc(s: ^Site, iss: ^Issue, a: ^archive.Article) -> bool {
+	b := strings.builder_make()
+	url := article_url(iss, a)
+	name := paper_name(s, iss.code)
+	stem := ""
+	for p in iss.pages do if p.page == a.page do stem = p.stem
+	og := publish_image(s, stem, "t300.webp") if stem != "" else ""
+	desc := a.summary if a.summary != "" else fmt.aprintf("%s, %s, page %d.", name, long_date(iss.date), a.page)
+	open_page(s, &b, {title = a.title, url = url, image = og, description = desc, crumbs = {{"Home", "/"}, {fmt.aprintf("%d", iss.date.year), fmt.aprintf("/%d/", iss.date.year)}, {short_date(iss.date), day_url(iss.date)}, {name, issue_url(iss)}, {fmt.aprintf("Page %d", a.page), page_url(iss, a.page)}}})
+
+	// schema.org data for search engines
+	fmt.sbprintf(&b, `<script type="application/ld+json">{{"@context":"https://schema.org","@type":"NewsArticle","headline":%s,"datePublished":"%s","isPartOf":{{"@type":"PublicationIssue","datePublished":"%s","isPartOf":{{"@type":"Periodical","name":%s}}}}`, json_str(a.title), iss.date.raw, iss.date.raw, json_str(name))
+	if a.byline != "" do fmt.sbprintf(&b, `,"author":{{"@type":"Organization","name":%s}}`, json_str(strings.trim_prefix(strings.trim_prefix(a.byline, "By "), "by ")))
+	if og != "" do fmt.sbprintf(&b, `,"image":"%s%s"`, s.cfg.base_url, og)
+	fmt.sbprintln(&b, `}</script>`)
+
+	fmt.sbprintln(&b, `<div class="page-view">`)
+	fmt.sbprintln(&b, `<article class="article">`)
+	fmt.sbprintfln(&b, `<p class="meta">%s · %s · page %d</p>`, esc(name), esc(long_date(iss.date)), a.page)
+	fmt.sbprintfln(&b, `<h1 class="headline">%s</h1>`, esc(a.title))
+	if a.byline != "" do fmt.sbprintfln(&b, `<p class="byline">%s</p>`, esc(a.byline))
+	fmt.sbprintfln(&b, `<p><span class="status %s">%s</span></p>`, a.status, status_label(a))
+	fmt.sbprintln(&b, `<div class="article-body">`)
+	fmt.sbprint(&b, archive.markdown_to_html(a.body))
+	fmt.sbprintln(&b, `</div>`)
+	if len(a.tags) > 0 {
+		fmt.sbprintf(&b, `<p class="meta">Tags: %s</p>`, esc(strings.join(a.tags, ", ")))
+	}
+	fmt.sbprintln(&b, `</article>`)
+
+	fmt.sbprintln(&b, `<aside class="side">`)
+	fmt.sbprintln(&b, `<div class="panel"><h2>On the page</h2>`)
+	if stem != "" do thumb(s, &b, page_url(iss, a.page), stem, fmt.aprintf("Page %d", a.page), fmt.aprintf("%s, %s, page %d", name, short_date(iss.date), a.page))
+	pages_seen := make(map[int]bool)
+	for bx in a.boxes {
+		if bx.page == a.page || pages_seen[bx.page] do continue
+		pages_seen[bx.page] = true
+		fmt.sbprintfln(&b, `<p class="note">Continued on <a href="%s">page %d</a>.</p>`, page_url(iss, bx.page), bx.page)
+	}
+	fmt.sbprintln(&b, `</div>`)
+	others := 0
+	for o in iss.articles do if o != a do others += 1
+	if others > 0 {
+		fmt.sbprintln(&b, `<div class="panel"><h2>More from this issue</h2><ul class="articles">`)
+		for o in iss.articles {
+			if o == a do continue
+			fmt.sbprintfln(&b, `<li><a href="%s">%s</a><span class="meta">page %d</span></li>`, article_url(iss, o), esc(o.title), o.page)
+		}
+		fmt.sbprintln(&b, `</ul></div>`)
+	}
+	fmt.sbprintln(&b, `</aside>`)
+	fmt.sbprintln(&b, `</div>`)
+	close_page(s, &b)
+	return emit(s, url, &b)
+}
+
+json_str :: proc(text: string) -> string {
+	b := strings.builder_make()
+	strings.write_byte(&b, '"')
+	for r in text {
+		switch r {
+		case '"':
+			strings.write_string(&b, `\"`)
+		case '\\':
+			strings.write_string(&b, `\\`)
+		case '<':
+			strings.write_string(&b, `\u003c`)
+		case '\n':
+			strings.write_string(&b, `\n`)
+		case:
+			if r < 0x20 do continue
+			strings.write_rune(&b, r)
+		}
+	}
+	strings.write_byte(&b, '"')
+	return strings.to_string(b)
 }
 
 write_papers :: proc(s: ^Site) -> bool {

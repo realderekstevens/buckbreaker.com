@@ -21,6 +21,16 @@
 		if (a) location.href = a.href;
 	});
 
+	// Hovering an article in the list highlights its box on the scan, and the other way round.
+	document.querySelectorAll("[data-article]").forEach(function (el) {
+		var slug = el.getAttribute("data-article");
+		function set(on) {
+			document.querySelectorAll('[data-article="' + slug + '"]').forEach(function (x) { x.classList.toggle("hot", on); });
+		}
+		el.addEventListener("mouseenter", function () { set(true); });
+		el.addEventListener("mouseleave", function () { set(false); });
+	});
+
 	// Zoom: load the full-resolution scan on demand, drag to pan.
 	var zoomEl = null;
 	function closeZoom() { if (zoomEl) { zoomEl.remove(); zoomEl = null; } }
