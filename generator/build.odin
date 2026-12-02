@@ -500,7 +500,7 @@ write_page :: proc(s: ^Site, iss: ^Issue, idx: int) -> bool {
 	} else {
 		fmt.sbprintln(&b, `<span class="off">← Prev</span>`)
 	}
-	fmt.sbprintfln(&b, `<span class="num">Page %d · %d of %d in this archive</span>`, p.page, idx + 1, len(iss.pages))
+	fmt.sbprintfln(&b, `<span class="num">Page %d · %d of %d</span>`, p.page, idx + 1, len(iss.pages))
 	if idx + 1 < len(iss.pages) {
 		fmt.sbprintfln(&b, `<a rel="next" href="%s">Page %d →</a>`, page_url(iss, iss.pages[idx + 1].page), iss.pages[idx + 1].page)
 	} else {

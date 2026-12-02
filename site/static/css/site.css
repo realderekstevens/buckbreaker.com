@@ -99,7 +99,7 @@ html.mf .scan img, html.mf .thumb img, html.mf .zoom img { filter: url(#microfil
 .page-view .scan img { width: 100%; cursor: zoom-in; }
 .pager { display: flex; justify-content: space-between; align-items: center; gap: 12px; font: 13px var(--mono); margin: 0 0 14px; }
 .pager .num { color: var(--dim); }
-.pager a, .pager .off { padding: 5px 12px; border: 1px solid var(--rule); background: var(--panel); }
+.pager a, .pager .off { white-space: nowrap; padding: 5px 12px; border: 1px solid var(--rule); background: var(--panel); }
 .pager .off { color: var(--rule); }
 .pager a:hover { border-color: var(--accent); text-decoration: none; }
 .side { position: sticky; top: 16px; }
