@@ -2,7 +2,7 @@
 # Written by `generator survey`. Review it, then set approved = true.
 # Until then, `generator import` skips untagged and odd files and imports only tagged ones.
 
-approved = false
+approved = true
 
 # Untagged scans, one line per date: date = paper code.
 # Proposed from the mastheads (OCR of the top of each date's first page): almost all are
