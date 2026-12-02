@@ -1,0 +1,201 @@
+# papers.toml — one entry per publication code.
+# kind: newspaper | magazine | journal.  ocr_lang: Tesseract language (default eng).
+# Blank fields are unknown — fill them in when you know them.
+
+[papers.american-dyestuff-reporter]
+name = "American Dyestuff Reporter"
+kind = "journal"
+place = "New York"
+ocr_lang = "eng"
+
+[papers.atlanta-constitution]
+name = "The Atlanta Constitution"
+kind = "newspaper"
+place = "Atlanta"
+ocr_lang = "eng"
+
+[papers.chemical-business]
+name = "Chemical Business"
+kind = "journal"
+place = ""
+ocr_lang = "eng"
+
+[papers.chicago-daily-tribune]
+name = "Chicago Daily Tribune"
+kind = "newspaper"
+place = "Chicago"
+ocr_lang = "eng"
+
+[papers.china-mail]
+name = "The China Mail"
+kind = "newspaper"
+place = "Hong Kong"
+ocr_lang = "eng"
+
+[papers.christian-science-monitor]
+name = "The Christian Science Monitor"
+kind = "newspaper"
+place = "Boston"
+ocr_lang = "eng"
+
+[papers.classical-world]
+name = "The Classical Weekly"
+kind = "journal"
+place = ""
+ocr_lang = "eng"
+
+[papers.daily-worker]
+name = "The Daily Worker"
+kind = "newspaper"
+place = "New York"
+ocr_lang = "eng"
+
+[papers.east-liverpool-review]
+name = "East Liverpool Review"
+kind = "newspaper"
+place = "East Liverpool, Ohio"
+ocr_lang = "eng"
+
+[papers.edmonton-bulletin]
+name = "Edmonton Bulletin"
+kind = "newspaper"
+place = "Edmonton, Alberta"
+ocr_lang = "eng"
+
+[papers.far-eastern-review]
+name = "The Far Eastern Review"
+kind = "magazine"
+place = ""
+ocr_lang = "eng"
+
+[papers.federal-reserve-bank-of-minneapolis-monthly-review]
+name = "Federal Reserve Bank of Minneapolis Monthly Review"
+kind = "journal"
+place = "Minneapolis"
+ocr_lang = "eng"
+
+[papers.gettysburg-times]
+name = "Gettysburg Times"
+kind = "newspaper"
+place = "Gettysburg, Pennsylvania"
+ocr_lang = "eng"
+
+[papers.hong-kong-telegraph]
+name = "The Hong Kong Telegraph"
+kind = "newspaper"
+place = "Hong Kong"
+ocr_lang = "eng"
+
+[papers.hope-star]
+name = "Hope Star"
+kind = "newspaper"
+place = "Hope, Arkansas"
+ocr_lang = "eng"
+
+[papers.irish-times]
+name = "The Irish Times"
+kind = "newspaper"
+place = "Dublin"
+ocr_lang = "eng"
+
+[papers.journal-of-education]
+name = "Journal of Education"
+kind = "journal"
+place = "Boston"
+ocr_lang = "eng"
+
+[papers.kingston-daily-freeman]
+name = "Kingston Daily Freeman"
+kind = "newspaper"
+place = "Kingston, New York"
+ocr_lang = "eng"
+
+[papers.lincoln-star]
+name = "The Lincoln Star"
+kind = "newspaper"
+place = "Lincoln, Nebraska"
+ocr_lang = "eng"
+
+[papers.linns-stamp-news]
+name = "Linn's Stamp News"
+kind = "newspaper"
+place = ""
+ocr_lang = "eng"
+
+[papers.los-angeles-times]
+name = "Los Angeles Times"
+kind = "newspaper"
+place = "Los Angeles"
+ocr_lang = "eng"
+
+[papers.mcgill-daily]
+name = "The McGill Daily"
+kind = "newspaper"
+place = "Montreal"
+ocr_lang = "eng"
+
+[papers.national-geographic]
+name = "National Geographic"
+kind = "magazine"
+place = "Washington, D.C."
+ocr_lang = "eng"
+
+[papers.new-castle-news]
+name = "New Castle News"
+kind = "newspaper"
+place = "New Castle, Pennsylvania"
+ocr_lang = "eng"
+
+[papers.nyt]
+name = "The New York Times"
+kind = "newspaper"
+place = "New York"
+ocr_lang = "eng"
+
+[papers.printers-ink]
+name = "Printers' Ink"
+kind = "magazine"
+place = "New York"
+ocr_lang = "eng"
+
+[papers.rock-products]
+name = "Rock Products"
+kind = "journal"
+place = "Chicago"
+ocr_lang = "eng"
+
+[papers.santa-ana-daily-evening-register]
+name = "Santa Ana Daily Evening Register"
+kind = "newspaper"
+place = "Santa Ana, California"
+ocr_lang = "eng"
+
+[papers.st-louis-post-dispatch]
+name = "St. Louis Post-Dispatch"
+kind = "newspaper"
+place = "St. Louis"
+ocr_lang = "eng"
+
+[papers.star]
+name = "The Evening Star"
+kind = "newspaper"
+place = "Washington, D.C."
+ocr_lang = "eng"
+
+[papers.time]
+name = "Time"
+kind = "magazine"
+place = "New York"
+ocr_lang = "eng"
+
+[papers.washington-post]
+name = "The Washington Post"
+kind = "newspaper"
+place = "Washington, D.C."
+ocr_lang = "eng"
+
+[papers.wsj]
+name = "The Wall Street Journal"
+kind = "newspaper"
+place = "New York"
+ocr_lang = "eng"

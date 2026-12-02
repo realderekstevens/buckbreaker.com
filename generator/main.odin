@@ -1,0 +1,84 @@
+package generator
+
+import "core:fmt"
+import "core:mem/virtual"
+import "core:os"
+
+import "../archive"
+
+USAGE :: `newsarchive generator
+
+usage:
+  generator survey                 read the originals, write paper-map.toml / papers.toml proposals, report
+  generator import [--dry-run]     link/split originals into canonical scans (originals are never changed)
+  generator derive [options]       make full.jpg, WebP sizes and OCR text for every scan page (cached)
+      --no-ocr                     skip OCR
+      --only <text>                only pages whose name contains <text>
+      --limit <n>                  stop after <n> pages that need work
+`
+
+main :: proc() {
+	arena: virtual.Arena
+	if err := virtual.arena_init_growing(&arena); err != nil {
+		fmt.eprintln("out of memory")
+		os.exit(1)
+	}
+	context.allocator = virtual.arena_allocator(&arena)
+
+	args := os.args[1:]
+	if len(args) == 0 {
+		fmt.print(USAGE)
+		os.exit(2)
+	}
+
+	cfg, ok := archive.config_load()
+	if !ok do os.exit(1)
+
+	switch args[0] {
+	case "survey":
+		ok = survey(cfg)
+	case "import":
+		ok = import_scans(cfg, has_flag(args[1:], "--dry-run"))
+	case "derive":
+		opts := Derive_Options {
+			no_ocr = has_flag(args[1:], "--no-ocr"),
+			only   = flag_value(args[1:], "--only"),
+		}
+		if l := flag_value(args[1:], "--limit"); l != "" {
+			n, nok := parse_int(l)
+			if !nok {
+				fmt.eprintln("--limit needs a number")
+				os.exit(2)
+			}
+			opts.limit = n
+		}
+		ok = derive(cfg, opts)
+	case "-h", "--help", "help":
+		fmt.print(USAGE)
+	case:
+		fmt.eprintf("unknown command %q\n\n%s", args[0], USAGE)
+		os.exit(2)
+	}
+	if !ok do os.exit(1)
+}
+
+has_flag :: proc(args: []string, flag: string) -> bool {
+	for a in args do if a == flag do return true
+	return false
+}
+
+flag_value :: proc(args: []string, flag: string) -> string {
+	for a, i in args {
+		if a == flag && i + 1 < len(args) do return args[i + 1]
+	}
+	return ""
+}
+
+parse_int :: proc(s: string) -> (n: int, ok: bool) {
+	if len(s) == 0 do return 0, false
+	for c in transmute([]u8)s {
+		if c < '0' || c > '9' do return 0, false
+		n = n * 10 + int(c - '0')
+	}
+	return n, true
+}

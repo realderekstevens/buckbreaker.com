@@ -1,0 +1,66 @@
+package archive
+
+// newsarchive.toml: machine-local paths and settings (in git; contains no secrets).
+
+import "core:fmt"
+import "core:os"
+import "core:path/filepath"
+import "core:strings"
+
+Config :: struct {
+	root:      string, // repo root (folder holding newsarchive.toml)
+	originals: string, // old Hugo-era PDFs, never modified
+	scans:     string, // canonical single-page PDFs (+ issues/)
+	cache:     string, // derived images and OCR text
+	jobs:      int,
+}
+
+// Finds newsarchive.toml in the current folder or a parent and loads it.
+config_load :: proc(allocator := context.allocator) -> (cfg: Config, ok: bool) {
+	context.allocator = allocator
+	dir, err := os.get_working_directory(allocator)
+	if err != nil {
+		fmt.eprintln("cannot read working directory:", err)
+		return {}, false
+	}
+	for {
+		candidate, _ := filepath.join({dir, "newsarchive.toml"}, allocator)
+		if os.exists(candidate) {
+			cfg.root = dir
+			data, rerr := os.read_entire_file(candidate, allocator)
+			if rerr != nil {
+				fmt.eprintln("cannot read", candidate, rerr)
+				return {}, false
+			}
+			t, perr := toml_parse(string(data))
+			if e, has := perr.?; has {
+				fmt.eprintfln("%s:%d: %s", candidate, e.line, e.message)
+				return {}, false
+			}
+			cfg.originals = expand_home(toml_string(t, "paths.originals"))
+			cfg.scans = expand_home(toml_string(t, "paths.scans"))
+			cfg.cache = expand_home(toml_string(t, "paths.cache"))
+			cfg.jobs = int(toml_int(t, "jobs", 0))
+			if cfg.jobs <= 0 do cfg.jobs = os.get_processor_core_count()
+			if cfg.originals == "" || cfg.scans == "" || cfg.cache == "" {
+				fmt.eprintln("newsarchive.toml needs paths.originals, paths.scans and paths.cache")
+				return {}, false
+			}
+			return cfg, true
+		}
+		parent := filepath.dir(dir)
+		if parent == dir {
+			fmt.eprintln("newsarchive.toml not found in this folder or any parent")
+			return {}, false
+		}
+		dir = parent
+	}
+}
+
+expand_home :: proc(p: string, allocator := context.allocator) -> string {
+	if strings.has_prefix(p, "~/") {
+		home := os.get_env("HOME", allocator)
+		return strings.concatenate({home, p[1:]}, allocator)
+	}
+	return p
+}

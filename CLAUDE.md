@@ -1,0 +1,34 @@
+# newsarchive — notes for Claude Code
+
+The full design is in `DESIGN.md`. Read it before changing behaviour.
+
+## Layout
+
+- `archive/` shared Odin package: TOML-subset parser (`toml.odin`), scan file names (`names.odin`),
+  config (`config.odin`). Tests in `archive_test.odin`.
+- `generator/` CLI: `survey`, `import`, `derive` (later `build`).
+- `newsarchive.toml` local paths. `paper-map.toml` old names → paper codes (owner approves).
+  `papers.toml` one entry per publication code.
+- Data lives outside git in `~/newsarchive-data/`: `originals/` (never modify), `scans/`, `cache/pages/<stem>/`.
+
+## Commands
+
+```sh
+odin test archive                                   # unit tests
+odin build generator -out:build-tools/generator     # build the CLI
+./build-tools/generator survey                      # propose paper-map.toml / papers.toml
+./build-tools/generator import [--dry-run]          # originals -> scans (hard links, splits whole issues)
+./build-tools/generator derive [--no-ocr] [--only <text>] [--limit <n>]
+```
+
+## Rules
+
+- Never modify or delete anything in `originals/`.
+- Never set `approved = true` in `paper-map.toml` yourself; the owner reviews and approves.
+- The owner holds the rights to all scans: never add date cutoffs or copyright filters.
+- Paper codes: lower-case letters, digits, `-`. Page files: `YYYY-MM-DD_<code>_pNN.pdf`.
+- `toml_get`/`toml_string` split keys on dots; use `toml_key`/`toml_key_string` for keys
+  that contain dots (file names).
+- `os.process_start` is not thread-safe: run external tools from one thread (see `derive.odin`).
+- No secrets in the repo. Claude API credentials come only from the environment or keyring.
+- Odin style: tabs, `snake_case` procs, `Ada_Case` types; keep the code plain (no template engines).

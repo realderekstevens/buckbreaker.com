@@ -1,0 +1,12 @@
+# Machine-local settings for the newsarchive tools. No secrets here.
+
+# Parallel jobs for image work and OCR (0 = one per CPU core).
+jobs = 0
+
+[paths]
+# Old Hugo-era PDFs, copied off the external drive. Never modified.
+originals = "~/newsarchive-data/originals"
+# Canonical single-page PDFs (YYYY-MM-DD_<paper>_pNN.pdf) and issues/ (whole issues).
+scans = "~/newsarchive-data/scans"
+# Derived images (full.jpg, r1600.webp, t300.webp) and OCR text, one folder per page.
+cache = "~/newsarchive-data/cache"

@@ -13,3 +13,4 @@ public/
 /generator/generator
 /desk/desk
 *.bin
+build-tools/
