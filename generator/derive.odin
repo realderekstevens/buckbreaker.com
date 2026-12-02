@@ -190,7 +190,7 @@ advance :: proc(j: ^Job, ocr_env: []string) -> bool {
 				j.step = .Done
 				continue
 			}
-			if spawn(j, {"tesseract", join_path(j.dir, "full.jpg"), join_path(j.dir, "ocr"), "-l", j.lang, "--psm", "3"}, ocr_env) do return true
+			if spawn(j, {"tesseract", join_path(j.dir, "full.jpg"), join_path(j.dir, "ocr"), "-l", j.lang, "--psm", "3", "-c", "tessedit_do_invert=0"}, ocr_env) do return true
 			return false
 		case .Done:
 		}

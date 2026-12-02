@@ -22,7 +22,11 @@ odin build generator -out:build-tools/generator     # build the CLI
 ./build-tools/generator derive [--no-ocr] [--only <text>] [--limit <n>]
 ./build-tools/generator build                       # static site -> build/site
 python3 -m http.server 8765 -d build/site           # preview at http://localhost:8765
+VPS_HOST=buckbreaker.com deploy/deploy.sh           # upload + nginx reload (owner runs this)
 ```
+
+`~/newsarchive-data/finish-step1.sh` runs import → images → OCR detached from any session;
+progress in `~/newsarchive-data/derive.log`.
 
 ## Rules
 
@@ -32,6 +36,9 @@ python3 -m http.server 8765 -d build/site           # preview at http://localhos
 - Paper codes: lower-case letters, digits, `-`. Page files: `YYYY-MM-DD_<code>_pNN.pdf`.
 - `toml_get`/`toml_string` split keys on dots; use `toml_key`/`toml_key_string` for keys
   that contain dots (file names).
+- Never run `deploy/deploy.sh` without the owner asking: it changes the live site.
+- When stopping background jobs, kill by PID; `pkill -f <pattern>` also matches the shell
+  running the command and kills it.
 - `os.process_start` is not thread-safe: run external tools from one thread (see `derive.odin`).
 - No secrets in the repo. Claude API credentials come only from the environment or keyring.
 - Odin style: tabs, `snake_case` procs, `Ada_Case` types; keep the code plain (no template engines).
