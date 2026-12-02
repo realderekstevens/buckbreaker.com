@@ -199,3 +199,9 @@ name = "The Wall Street Journal"
 kind = "newspaper"
 place = "New York"
 ocr_lang = "eng"
+
+[papers.new-york-tribune]
+name = "New-York Tribune"
+kind = "newspaper"
+place = "New York"
+ocr_lang = "eng"
