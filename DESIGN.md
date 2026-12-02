@@ -165,7 +165,7 @@ The phone app reads it and the WebP images, caching read issues for offline use.
 nginx on the existing VPS (already used by the old site), replacing the Hugo site.
 Generated, versioned config: `try_files $uri $uri/ =404`, gzip for HTML/CSS/JS,
 long cache for images/fonts, HTML revalidated. rsync `build/` to deploy.
-Space needed: ~16 GB PDFs + ~4 GB JPEGs + ~2 GB WebP ≈ 22 GB + growth — check with `df -h` on the VPS;
+Space needed (measured): ~19 GB PDFs (pages + whole issues) + ~13 GB JPEGs + ~1.4 GB WebP ≈ 33 GB + growth — check with `df -h` on the VPS;
 if tight, PDFs + full-res JPEGs go to object storage (Backblaze B2 / Cloudflare R2).
 Cloudflare's free proxy only if bandwidth becomes a problem.
 
