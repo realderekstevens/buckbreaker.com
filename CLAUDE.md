@@ -6,7 +6,8 @@ The full design is in `DESIGN.md`. Read it before changing behaviour.
 
 - `archive/` shared Odin package: TOML-subset parser (`toml.odin`), scan file names (`names.odin`),
   config (`config.odin`). Tests in `archive_test.odin`.
-- `generator/` CLI: `survey`, `import`, `derive` (later `build`).
+- `generator/` CLI: `survey`, `import`, `derive`, `build` (HTML is written by Odin procs in `build.odin`).
+- `site/static/` CSS, JS, fonts (IBM Plex, OFL), favicon — copied into the build as-is.
 - `newsarchive.toml` local paths. `paper-map.toml` old names → paper codes (owner approves).
   `papers.toml` one entry per publication code.
 - Data lives outside git in `~/newsarchive-data/`: `originals/` (never modify), `scans/`, `cache/pages/<stem>/`.
@@ -19,6 +20,8 @@ odin build generator -out:build-tools/generator     # build the CLI
 ./build-tools/generator survey                      # propose paper-map.toml / papers.toml
 ./build-tools/generator import [--dry-run]          # originals -> scans (hard links, splits whole issues)
 ./build-tools/generator derive [--no-ocr] [--only <text>] [--limit <n>]
+./build-tools/generator build                       # static site -> build/site
+python3 -m http.server 8765 -d build/site           # preview at http://localhost:8765
 ```
 
 ## Rules

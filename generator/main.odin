@@ -15,6 +15,7 @@ usage:
       --no-ocr                     skip OCR
       --only <text>                only pages whose name contains <text>
       --limit <n>                  stop after <n> pages that need work
+  generator build                  write the static site to build/site
 `
 
 main :: proc() {
@@ -53,6 +54,8 @@ main :: proc() {
 			opts.limit = n
 		}
 		ok = derive(cfg, opts)
+	case "build":
+		ok = build_site(cfg)
 	case "-h", "--help", "help":
 		fmt.print(USAGE)
 	case:

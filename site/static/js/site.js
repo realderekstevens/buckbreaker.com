@@ -1,0 +1,70 @@
+// buckbreaker.com — small progressive extras. The site works without this file.
+(function () {
+	var root = document.documentElement;
+	root.classList.add("js");
+
+	// Microfilm mode: on by default, remembered.
+	if (localStorage.getItem("film") === "off") root.classList.remove("mf");
+	document.querySelectorAll("[data-film]").forEach(function (b) {
+		b.addEventListener("click", function () {
+			var on = root.classList.toggle("mf");
+			localStorage.setItem("film", on ? "on" : "off");
+		});
+	});
+
+	// Left/right arrow keys follow the page's prev/next links.
+	document.addEventListener("keydown", function (e) {
+		if (e.altKey || e.ctrlKey || e.metaKey || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+		if (document.querySelector(".zoom")) { if (e.key === "Escape") closeZoom(); return; }
+		var rel = e.key === "ArrowLeft" ? "prev" : e.key === "ArrowRight" ? "next" : null;
+		var a = rel && document.querySelector('a[rel="' + rel + '"]');
+		if (a) location.href = a.href;
+	});
+
+	// Zoom: load the full-resolution scan on demand, drag to pan.
+	var zoomEl = null;
+	function closeZoom() { if (zoomEl) { zoomEl.remove(); zoomEl = null; } }
+	document.querySelectorAll("[data-zoom]").forEach(function (link) {
+		link.addEventListener("click", function (e) {
+			e.preventDefault();
+			zoomEl = document.createElement("div");
+			zoomEl.className = "zoom";
+			zoomEl.innerHTML = '<button class="btn close" type="button">Close ✕</button><div class="wait">Loading full resolution…</div>';
+			var img = new Image();
+			img.alt = link.querySelector("img") ? link.querySelector("img").alt : "";
+			img.onload = function () {
+				var w = zoomEl && zoomEl.querySelector(".wait");
+				if (w) w.remove();
+				var rect = link.getBoundingClientRect();
+				var fx = (e.clientX - rect.left) / rect.width, fy = (e.clientY - rect.top) / rect.height;
+				zoomEl.scrollLeft = img.width * fx - innerWidth / 2;
+				zoomEl.scrollTop = img.height * fy - innerHeight / 2;
+			};
+			img.src = link.getAttribute("data-zoom");
+			zoomEl.appendChild(img);
+			zoomEl.querySelector(".close").onclick = closeZoom;
+			document.body.appendChild(zoomEl);
+
+			var down = null;
+			zoomEl.addEventListener("pointerdown", function (ev) {
+				if (ev.target.closest(".close")) return;
+				down = { x: ev.clientX, y: ev.clientY, l: zoomEl.scrollLeft, t: zoomEl.scrollTop, moved: false };
+				zoomEl.classList.add("drag");
+				zoomEl.setPointerCapture(ev.pointerId);
+			});
+			zoomEl.addEventListener("pointermove", function (ev) {
+				if (!down) return;
+				var dx = ev.clientX - down.x, dy = ev.clientY - down.y;
+				if (Math.abs(dx) + Math.abs(dy) > 4) down.moved = true;
+				zoomEl.scrollLeft = down.l - dx;
+				zoomEl.scrollTop = down.t - dy;
+			});
+			zoomEl.addEventListener("pointerup", function () {
+				var clickOnly = down && !down.moved;
+				down = null;
+				zoomEl.classList.remove("drag");
+				if (clickOnly) closeZoom();
+			});
+		});
+	});
+})();

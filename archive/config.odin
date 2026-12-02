@@ -13,6 +13,9 @@ Config :: struct {
 	scans:     string, // canonical single-page PDFs (+ issues/)
 	cache:     string, // derived images and OCR text
 	jobs:      int,
+	site_title: string,
+	base_url:  string, // no trailing slash
+	out:       string, // absolute output folder for the site
 }
 
 // Finds newsarchive.toml in the current folder or a parent and loads it.
@@ -41,6 +44,10 @@ config_load :: proc(allocator := context.allocator) -> (cfg: Config, ok: bool) {
 			cfg.scans = expand_home(toml_string(t, "paths.scans"))
 			cfg.cache = expand_home(toml_string(t, "paths.cache"))
 			cfg.jobs = int(toml_int(t, "jobs", 0))
+			cfg.site_title = toml_string(t, "site.title", "BuckBreaker")
+			cfg.base_url = strings.trim_right(toml_string(t, "site.base_url", "https://buckbreaker.com"), "/")
+			out := toml_string(t, "site.out", "build/site")
+			cfg.out = out if strings.has_prefix(out, "/") else strings.concatenate({dir, "/", out})
 			if cfg.jobs <= 0 do cfg.jobs = os.get_processor_core_count()
 			if cfg.originals == "" || cfg.scans == "" || cfg.cache == "" {
 				fmt.eprintln("newsarchive.toml needs paths.originals, paths.scans and paths.cache")

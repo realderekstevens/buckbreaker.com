@@ -10,3 +10,9 @@ originals = "~/newsarchive-data/originals"
 scans = "~/newsarchive-data/scans"
 # Derived images (full.jpg, r1600.webp, t300.webp) and OCR text, one folder per page.
 cache = "~/newsarchive-data/cache"
+
+[site]
+title = "BuckBreaker"
+base_url = "https://buckbreaker.com"
+# Output folder for `generator build`, relative to this file.
+out = "build/site"
