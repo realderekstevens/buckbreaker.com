@@ -1,0 +1,15 @@
+# Scans live outside git (path set in newsarchive.toml)
+scans/
+*.pdf
+# Generated output and caches
+build/
+cache/
+public/
+# Local config / secrets
+*.conf
+*.local.toml
+.env
+# Binaries
+/generator/generator
+/desk/desk
+*.bin
