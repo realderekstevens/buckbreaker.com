@@ -1,59 +1,86 @@
 # buckbreaker.com — newspaper archive
 
-A static site for reading and transcribing old newspapers, page by page.
+A static site, a desktop transcription app and (later) a phone app for reading and transcribing
+old newspapers and magazines, page by page.
 Scope: newspapers only (the old stock screener / Postgres / finviz side is dropped).
 
 ## Repo layout
 
 ```
-archive/     shared Odin package: frontmatter (TOML subset) parser, scan filename parsing, scan index
-generator/   CLI: scans + articles -> static HTML/CSS/JS in build/
-desk/        raylib + Clay desktop transcription tool (setup borrowed from ~/Work/raylib-clay-app)
+archive/     shared Odin package: frontmatter (TOML subset) parser, scan filename parsing,
+             scan index, JSON data format shared by site and apps
+viewer/      shared Odin package: the reading experience (page browsing, zoom, articles),
+             emits Clay layout only — renderer-agnostic
+generator/   CLI: scans + articles -> static HTML/CSS/JS + JSON data in build/
+desk/        desktop app: viewer + transcription tools, drawn with raylib
+mobile/      (step 4) phone app: viewer alone, drawn with SDL3, Android + iPhone
 articles/    markdown articles (source of truth, in git)
 site/static/ fonts, CSS, JS copied into the build
-papers.toml  paper codes -> full names
+deploy/      generated nginx config + redirect map
+testdata/    ~6 fixture scans for generator tests
+papers.toml  publication codes -> details
+CLAUDE.md    conventions for Claude Code (admin work across the repo)
 ```
 
 Language: Odin. HTML is written by plain Odin procs into `strings.Builder` (no template language).
-Markdown via `vendor:commonmark`; frontmatter via a small hand-written TOML-subset parser
-(strings, dates, numbers, string arrays).
+Markdown via `vendor:commonmark`; frontmatter via a small hand-written TOML-subset parser.
 
 ## Scans
 
-- ~2,408 single-page PDFs (16 GB), each wrapping one 300 dpi grayscale JPEG (~4968×6323).
-- Live outside git; path set in config. Copied off the external drive onto the internal disk.
+Facts from the old archive:
+- 2,408 PDF files, 16 GB, each page a 300 dpi grayscale JPEG (~4968×6323).
+- 48 of them are whole issues (1,895 pages) → ~4,250 pages in total.
+- ~35 publications: US dailies (NYT 700, LA Times 250, Washington Post, Chicago Tribune, …),
+  magazines (Time, Printers' Ink, National Geographic), trade journals (Rock Products,
+  American Dyestuff Reporter, …), and non-US papers (Irish Times, Hong Kong Telegraph, China Mail, …).
+- 455 untagged scans, 1912–1963. Default `wsj`, but some are not (e.g. 1963-11-22 is
+  likely The Evening Star).
+- Most issues are partial (e.g. 1929-10-28 has pages 1, 13–15).
+
+Rules:
+- Live outside git; path set in `newsarchive.toml`. Copied onto the internal disk.
 - Canonical name: `YYYY-MM-DD_<paper>_p<NN>.pdf`, e.g. `1929-10-29_wsj_p01.pdf`.
-- Paper codes in `papers.toml`: `wsj` (all previously untagged scans), `nyt`, `time`, `star`, …
+  A second edition of the same day gets its own paper code, e.g. `star-extra`.
+- Import splits whole-issue PDFs into pages (PDF order); the whole-issue PDF stays downloadable.
+- Untagged scans go through a one-time review: the import tool lists them grouped by date
+  with `wsj` prefilled → `paper-map.toml`. Nothing is renamed before approval.
 - Scans define which issues/pages exist. No empty per-date content files.
-- Build fails on impossible dates (e.g. the old `1923/11/31`) or missing page numbers.
+- Partial issues are normal ("pages 1, 13–15"). The build fails only on impossible dates
+  (e.g. the old `1923/11/31`), duplicate pages, or unparseable names.
 - Everything is published — no date cutoff, no copyright filter (the owner holds the rights).
+
+`papers.toml` entries: `name`, `kind` (newspaper | magazine | journal), `place`, `ocr_lang` (default `eng`).
+Weeklies/monthlies use the same URL scheme keyed by cover date.
 
 ## Image pipeline (cached by file size + mtime, parallel across cores)
 
-1. `pdfimages -j` extracts the original JPEG losslessly → used as the zoom image.
-2. ImageMagick → WebP at ~300 px (thumbnail) and ~1600 px (reading).
+1. `pdfimages -j` extracts the original JPEG losslessly → zoom image (untouched).
+2. ImageMagick → WebP at ~300 px (thumbnail) and ~1600 px (reading), with gentle level
+   normalisation so microfilm mode looks crisp.
 3. Tesseract full-page OCR → raw text, cached.
 
 ## Articles
 
-Markdown with TOML frontmatter (format of the existing 9 articles):
+Path is the source of truth for date, paper and slug: `articles/1929/10/29/wsj/<slug>.md`.
 
 ```toml
 +++
-title       = "…"
-date        = 1929-10-29
-publication = "wsj"
-page        = 1
-column      = 3
-byline      = "…"
-summary     = "…"
-box         = [x, y, w, h]          # pixels on the full-res scan
-status      = "ocr"                 # ocr | corrected | proofread
+title          = "…"
+byline         = "…"
+summary        = "…"
+tags           = ["…"]
+boxes          = [{page = 1, x = 0.12, y = 0.30, w = 0.20, h = 0.45},
+                  {page = 12, x = 0.55, y = 0.05, w = 0.20, h = 0.30}]   # fractions 0–1
+status         = "ocr"                 # ocr | corrected | proofread
+transcribed_by = "claude-opus-5-5"     # claude-opus-5-5 | tesseract | human
 +++
 ```
 
+- Articles can span pages/columns via several boxes.
 - Stock tables are transcribed as markdown tables (no database).
-- Contributors may submit via GitHub PRs.
+- Site shows provenance + status ("AI transcription, unverified", "Proofread by a person").
+- Contributors may submit via GitHub PRs; `CONTRIBUTING.md` (when the repo goes public) says
+  contributed transcriptions are licensed to the owner (e.g. CC0).
 - Translations later as sibling files (`slug.zh.md`, `slug.ru.md`).
 
 ## URLs
@@ -61,8 +88,14 @@ status      = "ocr"                 # ocr | corrected | proofread
 - `/1929/10/29/` — all papers that day
 - `/1929/10/29/wsj/1/` — a page (scan + its articles + collapsed raw OCR)
 - `/1929/10/29/wsj/<slug>/` — an article
+- Browse by paper as well as by date.
 - Original PDF linked from every page.
-- Generator emits an nginx redirect map for old Hugo URLs (the 9 articles, old `/pdf/...` names).
+- Redirect map for old Hugo URLs (the 9 articles, old `/pdf/...` names).
+
+## SEO
+
+`sitemap.xml`, `robots.txt`, canonical URLs, schema.org `NewsArticle` / `PublicationIssue` JSON-LD,
+Open Graph images from thumbnails, descriptive alt text on scans.
 
 ## Look — Omarchy "Lumon"
 
@@ -79,35 +112,72 @@ Dark only. Colour roles (from `/usr/share/omarchy/themes/lumon/colors.toml`):
 | secondary (bylines, dates) | `#4d86b0` |
 | status `ocr` / `corrected` / `proofread` | `#456475` / `#6fb8e3` / `#b4e4f6` |
 
-- Type (self-hosted): IBM Plex Mono for UI/chrome; IBM Plex Serif for article text;
+- Type (self-hosted): IBM Plex Mono for UI; IBM Plex Serif for article text;
   headlines Plex Serif bold, uppercase, letter-spaced.
-- Scans: **microfilm mode** by default (CSS invert + blue tint), toggle to the original paper,
-  choice remembered. Zoom respects the mode.
-- Wide screens: scan left, text right. Phones: stacked.
-- No fake-vintage textures or fonts.
+- Scans: microfilm mode by default (CSS invert + blue tint), toggle to original paper, remembered.
+- Wide screens: scan left, text right. Phones: stacked. No fake-vintage textures or fonts.
+- The desktop and phone apps use the same palette and type.
 
 ## JavaScript
 
-Site fully works without JS (plain links, plain images). Progressive extras, < 10 KB total:
-on-demand full-res zoom/pan (~3 KB), ←/→ page turning, hover-highlight of article boxes,
-microfilm toggle. Search deferred; later an Odin-generated index + a few lines of JS.
+Site fully works without JS. Progressive extras, < 10 KB total: on-demand full-res zoom/pan,
+←/→ page turning, hover-highlight of article boxes, microfilm toggle.
+Search deferred (later: Odin-generated index + a few lines of JS).
 
-## Desk tool
+## JSON data for apps
 
-Open an issue → drag a box around an article → Tesseract OCRs just that crop →
-tool writes the `.md` (box/date/page prefilled, `status = "ocr"`) and opens it in `$EDITOR`,
-keeping the zoomed crop on screen. No in-app text editor.
+The generator also writes a static, versioned JSON API beside the HTML
+(`/api/v1/papers.json`, `/api/v1/1929/10/29.json`, …). Format defined in `archive/`.
+The phone app reads it and the WebP images, caching read issues for offline use.
 
-## Deploy
+## Desktop app (`desk/`)
 
-rsync `build/` to the existing VPS, replacing the Hugo site at buckbreaker.com.
+- Viewer + transcription tools, drawn with raylib + Clay (setup from `~/Work/raylib-clay-app`).
+- **Live reload:** app code reloads while running (hot-reload DLL pattern); local site preview
+  rebuilds on change.
+- Workflow: open an issue → drag a box → **Transcribe** → edit the `.md` in `$EDITOR`
+  with the zoomed crop on screen → raise status.
+- **Transcribe** sends the crop to Claude (`claude-opus-5-5`, server-side refusal fallback on);
+  Tesseract is the free offline fallback. Nothing is saved without approval.
+  Later options: suggest headline/summary/tags, proofread diff.
+- Claude API over raw HTTP (`vendor:curl` + `core:encoding/json`). Credentials only from the
+  environment / keyring (`ANTHROPIC_API_KEY` or `ant auth login`) — never in the repo.
+- **Ask Claude:** opens Claude Code in the normal terminal, tiled beside the app by Hyprland,
+  told which page/article is open. Claude Code is the admin agent for repo-wide work, guided by `CLAUDE.md`.
+- Bulk Claude transcription of all pages: not now. Later, test a ~50-page batch, measure cost, decide.
+
+## Phone app (`mobile/`, step 4)
+
+- Name "BuckBreaker", app ID `com.buckbreaker.reader`.
+- The `viewer/` package alone, drawn with SDL3 (supports Android + iPhone; raylib has no official iOS).
+- Android builds on Linux (Google Play, $25 once). iPhone builds on GitHub's macOS runners
+  (Apple developer account $99/yr); a used Mac mini is the fallback.
+- The website is installable as a PWA in the meantime.
+- If consumer AI features come later, they go through a small proxy on the VPS that holds the key,
+  with per-user rate limits. Never a key inside an app.
+
+## Delivery
+
+nginx on the existing VPS (already used by the old site), replacing the Hugo site.
+Generated, versioned config: `try_files $uri $uri/ =404`, gzip for HTML/CSS/JS,
+long cache for images/fonts, HTML revalidated. rsync `build/` to deploy.
+Space needed: ~16 GB PDFs + ~4 GB JPEGs + ~2 GB WebP ≈ 22 GB + growth — check with `df -h` on the VPS;
+if tight, PDFs + full-res JPEGs go to object storage (Backblaze B2 / Cloudflare R2).
+Cloudflare's free proxy only if bandwidth becomes a problem.
+
+## Testing
+
+Fixture set of ~6 scans (partial issue, whole-issue PDF, magazine, multi-page article) with
+snapshot tests; link check after every build; preview with `python -m http.server -d build`.
 
 ## Build order
 
-1. Scan import: rename + `papers.toml`, JPEG extraction, WebP, full-page OCR, cache.
-2. Generator: calendar/issue/page/article pages, CSS/JS, redirects; deploy, replace Hugo.
-3. Desk tool.
-4. Later: search, translations.
+1. Scan import: review untagged → rename, split whole issues, `papers.toml`, JPEG extraction,
+   WebP, full-page OCR, cache.
+2. Generator: pages, CSS/JS, JSON data, SEO files, nginx config + redirects; deploy, replace Hugo.
+3. Desktop app (with viewer written renderer-agnostic from the start).
+4. Phone app (Android, then iPhone).
+5. Later: search, translations, bulk Claude pass.
 
 ## Separately
 
