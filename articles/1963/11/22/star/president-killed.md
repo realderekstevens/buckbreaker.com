@@ -6,6 +6,7 @@ tags           = ["Kennedy", "assassination"]
 page           = 1
 status         = "corrected"
 transcribed_by = "human"
+aliases        = ["/1963/11/22/president-killed/"]
 # Moved from the old Hugo site (section: Extra). Boxes not drawn yet.
 +++
 

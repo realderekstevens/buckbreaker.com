@@ -75,6 +75,8 @@ build_site :: proc(cfg: archive.Config) -> bool {
 	write_papers(&s) or_return
 	write_not_found(&s) or_return
 	write_sitemap(&s) or_return
+	write_api(&s) or_return
+	write_redirects(&s) or_return
 
 	fmt.printfln("wrote %d pages to %s", s.written, cfg.out)
 	if s.no_images > 0 do fmt.printfln("%d scan pages have no images yet (run `generator derive`)", s.no_images)
@@ -725,6 +727,8 @@ json_str :: proc(text: string) -> string {
 			strings.write_string(&b, `\u003c`)
 		case '\n':
 			strings.write_string(&b, `\n`)
+		case '\t':
+			strings.write_string(&b, `\t`)
 		case:
 			if r < 0x20 do continue
 			strings.write_rune(&b, r)

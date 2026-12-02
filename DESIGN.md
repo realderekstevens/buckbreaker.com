@@ -23,18 +23,20 @@ CLAUDE.md    conventions for Claude Code (admin work across the repo)
 ```
 
 Language: Odin. HTML is written by plain Odin procs into `strings.Builder` (no template language).
-Markdown via `vendor:commonmark`; frontmatter via a small hand-written TOML-subset parser.
+Markdown via a small dependency-free renderer in `archive/markdown.odin` (supports pipe tables, which
+`vendor:commonmark` does not, and needs no system library); frontmatter via a hand-written TOML-subset parser.
 
 ## Scans
 
 Facts from the old archive:
 - 2,408 PDF files, 16 GB, each page a 300 dpi grayscale JPEG (~4968×6323).
-- 48 of them are whole issues (1,895 pages) → ~4,250 pages in total.
+- 48 of them are whole issues; 43 had already been split into pages by the old site, 5 needed
+  splitting (388 pages). Plus two odd-named whole issues (102 pages). → 2,846 pages in total.
 - ~35 publications: US dailies (NYT 700, LA Times 250, Washington Post, Chicago Tribune, …),
   magazines (Time, Printers' Ink, National Geographic), trade journals (Rock Products,
   American Dyestuff Reporter, …), and non-US papers (Irish Times, Hong Kong Telegraph, China Mail, …).
-- 455 untagged scans, 1912–1963. Default `wsj`, but some are not (e.g. 1963-11-22 is
-  likely The Evening Star).
+- 455 untagged scans, 1912–1963. Read from the mastheads: The Evening Star / Sunday Star
+  (Washington, D.C.), code `star`, except 1915-05-06/07 = New-York Tribune. Approved by the owner.
 - Most issues are partial (e.g. 1929-10-28 has pages 1, 13–15).
 
 Rules:
@@ -73,6 +75,8 @@ boxes          = [{page = 1, x = 0.12, y = 0.30, w = 0.20, h = 0.45},
                   {page = 12, x = 0.55, y = 0.05, w = 0.20, h = 0.30}]   # fractions 0–1
 status         = "ocr"                 # ocr | corrected | proofread
 transcribed_by = "claude-opus-5-5"     # claude-opus-5-5 | tesseract | human
+page           = 1                     # only needed when there are no boxes yet
+aliases        = ["/old/url/"]          # old URLs that redirect here
 +++
 ```
 

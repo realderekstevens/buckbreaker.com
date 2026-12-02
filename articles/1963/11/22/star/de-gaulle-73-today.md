@@ -6,6 +6,7 @@ tags           = ["De Gaulle"]
 page           = 1
 status         = "corrected"
 transcribed_by = "human"
+aliases        = ["/1963/11/22/De-Gaulle-73-Today/", "/1963/11/22/de-gaulle-73-today/"]
 # Moved from the old Hugo site (section: Extra). Boxes not drawn yet.
 +++
 

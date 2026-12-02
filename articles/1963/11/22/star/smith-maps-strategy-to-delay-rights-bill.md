@@ -6,6 +6,7 @@ tags           = ["Civil Rights", "Congress"]
 page           = 1
 status         = "corrected"
 transcribed_by = "human"
+aliases        = ["/1963/11/22/Smith-Maps-Strategy-To-Delay-Rights-Bill/", "/1963/11/22/smith-maps-strategy-to-delay-rights-bill/"]
 # Moved from the old Hugo site (section: Extra). Boxes not drawn yet.
 +++
 

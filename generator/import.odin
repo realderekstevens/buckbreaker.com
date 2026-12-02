@@ -58,9 +58,11 @@ Import_Stats :: struct {
 	linked, already, split_issues, split_pages, skipped_unapproved, problems: int,
 }
 
-import_scans :: proc(cfg: archive.Config, dry_run: bool) -> bool {
-	pm := load_paper_map(cfg) or_return
+// Works out what each original becomes. Shared by import and by build (old-URL redirects).
+plan_scans :: proc(cfg: archive.Config, pm: Paper_Map) -> (plan: [dynamic]Planned, problems: [dynamic]string, skipped: int, ok: bool) {
 	names := list_files(cfg.originals) or_return
+	plan = make([dynamic]Planned)
+	problems = make([dynamic]string)
 
 	// Which date|tag combinations have split pages.
 	page_keys := make(map[string]bool)
@@ -69,10 +71,6 @@ import_scans :: proc(cfg: archive.Config, dry_run: bool) -> bool {
 		if o.kind == .Page do page_keys[fmt.aprintf("%s|%s", o.date.raw, o.tag)] = true
 	}
 
-	plan := make([dynamic]Planned)
-	stats: Import_Stats
-	problems := make([dynamic]string)
-
 	for name in names {
 		o := archive.parse_original(name)
 		switch o.kind {
@@ -80,7 +78,7 @@ import_scans :: proc(cfg: archive.Config, dry_run: bool) -> bool {
 			code: string
 			if o.tag == "" {
 				if !pm.approved {
-					stats.skipped_unapproved += 1
+					skipped += 1
 					continue
 				}
 				code = archive.toml_key_string(pm.untagged_files, name)
@@ -116,7 +114,7 @@ import_scans :: proc(cfg: archive.Config, dry_run: bool) -> bool {
 				continue // left out on purpose (commented in paper-map.toml)
 			}
 			if !pm.approved {
-				stats.skipped_unapproved += 1
+				skipped += 1
 				continue
 			}
 			d, dok := archive.parse_date_prefix(archive.toml_string(entry, "date"))
@@ -128,6 +126,16 @@ import_scans :: proc(cfg: archive.Config, dry_run: bool) -> bool {
 			append(&plan, Planned{.Split_Issue, name, d, code, 0})
 		}
 	}
+
+	return plan, problems, skipped, true
+}
+
+import_scans :: proc(cfg: archive.Config, dry_run: bool) -> bool {
+	pm := load_paper_map(cfg) or_return
+	plan, problems, skipped, ok := plan_scans(cfg, pm)
+	if !ok do return false
+	stats: Import_Stats
+	stats.skipped_unapproved = skipped
 
 	// Duplicate targets.
 	targets := make(map[string]string)
