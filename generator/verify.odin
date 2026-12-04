@@ -162,7 +162,7 @@ column_roles :: proc(header: []string) -> Columns {
 			c.low = i
 		case l == "last" || l == "close":
 			c.last = i
-		case l == "open":
+		case l == "open" || l == "first":
 			c.open = i
 		case l == "sales":
 			c.sales = i

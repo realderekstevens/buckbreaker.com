@@ -133,6 +133,30 @@ One Markdown table per printed table, in printed order. Column headers the check
 
 Use `..` where the paper prints `..` (no change).
 
+#### Full-page stock tables (a day's NYSE list)
+
+A whole page of quotations (about 700 rows, e.g. `1929-10-29_nyt_p41`) took most of a session.
+What worked, and what to do differently:
+
+- **Work block by block into scratch files** (`p41_rows.md`, `p41_b2.md`, ...), rows only, and
+  append after every crop pair. A session that runs out mid-page loses nothing; assemble the
+  article at the end with a header, `cat` of the files and the footnotes.
+- **Scans are skewed.** Within a row, columns further right sit lower, and lower on the page the
+  columns shift left (about 0.012 of page width per page height). Shift each crop's `x` by
+  `-0.012 × y`. Never match numbers to names by height: read each column top to bottom and pair
+  by row order, anchored on a distinctive row (a big sales figure, a three-digit price).
+- **Two crops per segment, zoom 2, one image each:** a names crop (year High/Low + name + div,
+  `w ≈ 0.125`) and a numbers crop (First … Sales, `w ≈ 0.15`), both `h 0.16`, stepping `y` by
+  0.15 so consecutive crops overlap by a row or two. `--tile 1460x2100 --zoom 2.0` returns one
+  image per crop. Check that the Sales column is not cut off on the first crop before doing the rest.
+- **Arithmetic is the proofreader:** Low ≤ First, Last ≤ High; year Low ≤ day Low; Bid ≤ Ask;
+  First − Net ≈ the previous close. When a cell breaks this, re-look once, then mark `[?]` and
+  keep the reading. `generator verify` catches the rest.
+- **Token cost:** each zoom-2 image is expensive. Don't re-read a crop to double-check a single
+  cell; mark `[?]` instead. Skip the overview once the block boundaries are known (they are the
+  same every day on the same page layout). Do the ads on the page in a separate session.
+- **Leave the ads and footnotes for last**, and say in the commit what is not done.
+
 ## 4. Save
 
 `articles/YYYY/MM/DD/<paper>/<slug>.md`. The slug is the main headline, lower case, words joined with
