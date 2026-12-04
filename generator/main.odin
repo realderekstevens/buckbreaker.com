@@ -15,7 +15,8 @@ usage:
       --no-ocr                     skip OCR
       --only <text>                only pages whose name contains <text>
       --limit <n>                  stop after <n> pages that need work
-  generator build                  write the static site to build/site
+  generator build                  write the static site to build/site, then check its links
+  generator check                  check every internal link in build/site (and deploy/redirects.map)
 `
 
 main :: proc() {
@@ -55,7 +56,9 @@ main :: proc() {
 		}
 		ok = derive(cfg, opts)
 	case "build":
-		ok = build_site(cfg)
+		ok = build_site(cfg) && check_site(cfg)
+	case "check":
+		ok = check_site(cfg)
 	case "-h", "--help", "help":
 		fmt.print(USAGE)
 	case:

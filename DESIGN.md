@@ -168,7 +168,7 @@ nginx on the existing VPS (already used by the old site), replacing the Hugo sit
 Generated, versioned config: `try_files $uri $uri/ =404`, gzip for HTML/CSS/JS,
 long cache for images/fonts, HTML revalidated. rsync `build/` to deploy.
 Space needed (measured): ~13 GB full-size JPEGs + ~1.4 GB WebP ≈ 15 GB + growth (no PDFs) — check with `df -h` on the VPS;
-if tight, full-res JPEGs go to object storage (Backblaze B2 / Cloudflare R2).
+if tight, full-res JPEGs go to object storage (not Backblaze — owner declined).
 Cloudflare's free proxy only if bandwidth becomes a problem.
 
 ## Testing
