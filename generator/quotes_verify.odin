@@ -23,6 +23,7 @@ Quote_Problem :: struct {
 	q:       ^Quote,
 	kind:    string, // "day" | "cross-day" | "cross-paper"
 	message: string,
+	other:   ^Quote, // the row compared with (previous day, other paper), or nil
 }
 
 Quote_Check_Stats :: struct {
@@ -33,8 +34,8 @@ Quote_Check_Stats :: struct {
 
 check_quotes :: proc(quotes: []Quote) -> (problems: []Quote_Problem, stats: Quote_Check_Stats) {
 	out := make([dynamic]Quote_Problem)
-	add :: proc(out: ^[dynamic]Quote_Problem, q: ^Quote, kind: string, format: string, args: ..any) {
-		append(out, Quote_Problem{q = q, kind = kind, message = fmt.aprintf(format, ..args)})
+	add :: proc(out: ^[dynamic]Quote_Problem, q: ^Quote, kind: string, format: string, args: ..any, other: ^Quote = nil) {
+		append(out, Quote_Problem{q = q, kind = kind, message = fmt.aprintf(format, ..args), other = other})
 	}
 	val :: proc(q: ^Quote, f: Quote_Field) -> (f64, bool) {return q.cells[f].value, q.cells[f].has}
 	EPS :: 1e-6
@@ -91,8 +92,8 @@ check_quotes :: proc(quotes: []Quote) -> (problems: []Quote_Problem, stats: Quot
 			if abs(last - net - prev_last) < EPS {
 				stats.net_agree += 1
 			} else {
-				add(&out, &q, "cross-day", "Last %s with Net %s means %s closed at %s, but its Last was %s (%s:%d)",
-					q.cells[.Last].text, q.cells[.Net].text, prev_date, quote_number(last - net), p.cells[.Last].text, p.article, p.line)
+				add(&out, &q, "cross-day", "Last %s with Net %s means %s closed at %s, but its Last was %s",
+					q.cells[.Last].text, q.cells[.Net].text, prev_date, quote_number(last - net), p.cells[.Last].text, other = p)
 			}
 		}
 		if q.trade_date.year == p.trade_date.year {
@@ -101,8 +102,8 @@ check_quotes :: proc(quotes: []Quote) -> (problems: []Quote_Problem, stats: Quot
 			yl, l1 := val(&q, .Year_Low)
 			pyl, l2 := val(p, .Year_Low)
 			if (h1 && h2) || (l1 && l2) do stats.range_checked += 1
-			if h1 && h2 && yh < pyh - EPS do add(&out, &q, "cross-day", "1929 High %s is below %s's %s", q.cells[.Year_High].text, prev_date, p.cells[.Year_High].text)
-			if l1 && l2 && yl > pyl + EPS do add(&out, &q, "cross-day", "1929 Low %s is above %s's %s", q.cells[.Year_Low].text, prev_date, p.cells[.Year_Low].text)
+			if h1 && h2 && yh < pyh - EPS do add(&out, &q, "cross-day", "1929 High %s is below %s's %s", q.cells[.Year_High].text, prev_date, p.cells[.Year_High].text, other = p)
+			if l1 && l2 && yl > pyl + EPS do add(&out, &q, "cross-day", "1929 Low %s is above %s's %s", q.cells[.Year_Low].text, prev_date, p.cells[.Year_Low].text, other = p)
 		}
 	}
 
@@ -124,7 +125,7 @@ check_quotes :: proc(quotes: []Quote) -> (problems: []Quote_Problem, stats: Quot
 				va, ha := val(a, f)
 				vb, hb := val(b, f)
 				if ha && hb && abs(va - vb) > EPS {
-					add(&out, b, "cross-paper", "%s %s, but %s printed %s (%s:%d)", QUOTE_FIELD_NAMES[f], b.cells[f].text, a.paper, a.cells[f].text, a.article, a.line)
+					add(&out, b, "cross-paper", "%s %s, but %s printed %s", QUOTE_FIELD_NAMES[f], b.cells[f].text, a.paper, a.cells[f].text, other = a)
 				}
 			}
 		}
@@ -155,7 +156,9 @@ verify_quotes :: proc(cfg: archive.Config) -> bool {
 	unmapped := 0
 	for q in quotes do if q.security == "" do unmapped += 1
 	for p in problems {
-		fmt.printfln("articles/%s:%d: %s %s: %s", p.q.article, file_line(cfg, &offsets, p.q), iso_date(p.q.trade_date), p.q.resolved, p.message)
+		fmt.printf("articles/%s:%d: %s %s: %s", p.q.article, file_line(cfg, &offsets, p.q), iso_date(p.q.trade_date), p.q.resolved, p.message)
+		if p.other != nil do fmt.printf(" (articles/%s:%d)", p.other.article, file_line(cfg, &offsets, p.other))
+		fmt.println()
 	}
 	fmt.printfln("checked %s: %d of %d Net changes agree with the previous day's close, %d 1929 ranges compared, %d cross-paper pairs; %s (%d rows unmapped, not compared across days)",
 		plural(len(quotes), "quote", "quotes"), stats.net_agree, stats.net_checked, stats.range_checked, stats.paper_pairs, plural(len(problems), "problem", "problems"), unmapped)

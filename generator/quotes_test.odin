@@ -164,7 +164,7 @@ test_securities_benchmark :: proc(t: ^testing.T) {
 	testing.expect(t, load_names(&s), "names.toml does not load")
 	secs, ok := load_securities(root, s.names)
 	testing.expect(t, ok, "securities.toml does not load")
-	testing.expectf(t, len(secs.by_id) >= 800, "only %d securities", len(secs.by_id))
+	testing.expectf(t, len(secs.by_id) >= 1000, "only %d securities", len(secs.by_id))
 
 	quotes := make([dynamic]Quote)
 	for a in load_repo_articles(t) do extract_quotes(a, &quotes)
@@ -191,6 +191,26 @@ test_securities_benchmark :: proc(t: ^testing.T) {
 		seen_day[strings.clone(k)] = true
 	}
 	testing.expectf(t, rows_mapped == rows, "%d of %d daily rows mapped", rows_mapped, rows)
+
+	// Milestone 8: each day runs A to Z (the continuation pages are in), and the Sales column adds
+	// up to at least 95% of the day's total printed above the table (cells marked [?] count as 0;
+	// Oct 28 95.5%, or 97.3% counting them; Oct 29 97.3%, or 99.7%).
+	Day_Total :: struct {
+		date:    string,
+		printed: f64,
+	}
+	for d in ([]Day_Total{{"1929-10-28", 9_212_800}, {"1929-10-29", 16_410_030}}) {
+		sum := 0.0
+		has_a, has_z := false, false
+		for q in quotes {
+			if q.period != "day" || q.paper != "nyt" || iso_date(q.trade_date) != d.date do continue
+			if q.cells[.Sales].has do sum += q.cells[.Sales].value
+			has_a ||= q.security == "abitibi-power-paper"
+			has_z ||= q.security == "zenith-radio"
+		}
+		testing.expectf(t, has_a && has_z, "%s: the list does not run from Abitibi to Zenith", d.date)
+		testing.expectf(t, sum >= 0.95 * d.printed, "%s: sales add up to %.0f, %.1f%% of the printed %.0f", d.date, sum, 100 * sum / d.printed, d.printed)
+	}
 
 	want := map[string]string {
 		"1929-10-28|Hershey Chocolate"       = "hershey-chocolate",
@@ -255,7 +275,7 @@ test_quote_checks :: proc(t: ^testing.T) {
 	for &q in quotes do map_quote(&secs, &q)
 
 	problems, stats := check_quotes(quotes[:])
-	testing.expectf(t, stats.net_checked >= 500, "only %d Net changes compared across days", stats.net_checked)
+	testing.expectf(t, stats.net_checked >= 700, "only %d Net changes compared across days", stats.net_checked)
 	testing.expectf(t, stats.net_agree == stats.net_checked, "%d of %d Net changes agree", stats.net_agree, stats.net_checked)
 	for p in problems do testing.expectf(t, false, "%s %s: %s", iso_date(p.q.trade_date), p.q.resolved, p.message)
 

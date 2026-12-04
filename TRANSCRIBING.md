@@ -161,6 +161,13 @@ What worked, and what to do differently:
   and numbers `x 0.495`, block 3 names `x 0.618` and numbers `x 0.72`; `y` from 0.075 to 0.825.
   Big names make good anchors because you can check them against the day before (Hershey: Monday
   Last 112, Tuesday Net −26, Last 86).
+- **Continuation pages** (`1929-10-29_nyt_p43`, `1929-10-30_nyt_p34`): two narrower blocks
+  (w ≈ 0.235), so one crop per segment holds names and numbers: `--box x,y,0.235,0.075 --tile
+  1460x2100 --zoom 2.0`, stepping `y` by 0.071 and `x` by −0.001. Append the rows to the day's
+  article (one table, A–Z), add the page's boxes, and put the rights in their own table with a
+  `Rights` column (not `Stock`), so they stay out of the quotes dataset. On the second day, check
+  each Net change against the first day's close as you read: a mismatch is a misreading to look at
+  while the crop is open.
 - **After assembling a day, map its spellings and check across days.** Add the day's new
   spellings to `securities.toml` (match each unmapped row to the previous day's by 1929
   High/Low and Last − Net, a script can draft this), then run `generator verify --quotes`.
