@@ -289,6 +289,7 @@ site_quotes :: proc(s: ^Site) -> []Quote {
 			for a in iss.articles do extract_quotes(a, &out)
 		}
 	}
+	for &q in out do map_quote(&s.securities, &q)
 	return out[:]
 }
 

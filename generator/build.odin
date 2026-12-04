@@ -44,6 +44,7 @@ Site :: struct {
 	days:      [dynamic]^Day, // sorted
 	years:     [dynamic]int,
 	names:     map[string]^Name, // names.toml
+	securities: Securities, // securities.toml
 	urls:      [dynamic]string, // for the sitemap
 	written:   int,
 	no_images: int,
@@ -60,6 +61,7 @@ build_site :: proc(cfg: archive.Config) -> bool {
 	load_scans(&s) or_return
 	load_articles(&s) or_return
 	load_names(&s) or_return
+	s.securities = load_securities(cfg.root, s.names) or_return
 	find_mentions(&s)
 
 	os.remove_all(cfg.out)

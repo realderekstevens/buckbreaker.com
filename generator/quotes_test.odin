@@ -1,3 +1,4 @@
+#+feature dynamic-literals
 package generator
 
 // Benchmark for the stock quotes dataset (DESIGN.md, "Stock quotes"), milestone 1: extraction.
@@ -143,4 +144,53 @@ test_find_written_date :: proc(t: ^testing.T) {
 	testing.expect(t, ok && d.month == 10 && d.day == 26)
 	_, ok = find_written_date("Stocks collapse in record day")
 	testing.expect(t, !ok)
+}
+
+// Milestone 2: mapping. At least 95% of the shares traded on Oct 28 (page 41) map to a security,
+// and the Hershey rows of both days map to the right entries.
+@(test)
+test_securities_benchmark :: proc(t: ^testing.T) {
+	arena: virtual.Arena
+	if err := virtual.arena_init_growing(&arena); err != nil do testing.fail_now(t, "out of memory")
+	defer virtual.arena_destroy(&arena)
+	context.allocator = virtual.arena_allocator(&arena)
+
+	testdata, found := find_testdata()
+	if !found do testing.fail_now(t, "testdata/ not found from the working directory")
+	root := filepath.dir(testdata)
+	s := Site{}
+	s.cfg.root = root
+	testing.expect(t, load_names(&s), "names.toml does not load")
+	secs, ok := load_securities(root, s.names)
+	testing.expect(t, ok, "securities.toml does not load")
+	testing.expectf(t, len(secs.by_id) >= 300, "only %d securities", len(secs.by_id))
+
+	quotes := make([dynamic]Quote)
+	for a in load_repo_articles(t) do extract_quotes(a, &quotes)
+	total, mapped := 0.0, 0.0
+	for &q in quotes {
+		map_quote(&secs, &q)
+		if iso_date(q.trade_date) != "1929-10-28" || q.period != "day" || !q.cells[.Sales].has do continue
+		total += q.cells[.Sales].value
+		if q.security != "" do mapped += q.cells[.Sales].value
+	}
+	testing.expectf(t, total > 5_000_000, "Oct 28 sales only %v", total)
+	testing.expectf(t, mapped / total >= 0.95, "%.1f%% of Oct 28 shares mapped, want 95%%", 100 * mapped / total)
+
+	want := map[string]string {
+		"1929-10-28|Hershey Chocolate"       = "hershey-chocolate",
+		"1929-10-28|Hershey Choc. pf."       = "hershey-chocolate-pf",
+		"1929-10-28|Hershey Ch. pr. pf."     = "hershey-chocolate-prior-pf",
+		"1929-10-26|Hershey Chocolate"       = "hershey-chocolate",
+		"1929-10-26|Hershey Chocolate pf"    = "hershey-chocolate-pf",
+		"1929-10-26|Hershey Chocolate pr pf" = "hershey-chocolate-prior-pf",
+	}
+	seen := 0
+	for q in quotes {
+		id, has := want[fmt.tprintf("%s|%s", iso_date(q.trade_date), q.resolved)]
+		if !has do continue
+		seen += 1
+		testing.expectf(t, q.security == id, "%s %s mapped to %q, want %q", iso_date(q.trade_date), q.resolved, q.security, id)
+	}
+	testing.expectf(t, seen == len(want), "found %d of %d Hershey rows", seen, len(want))
 }

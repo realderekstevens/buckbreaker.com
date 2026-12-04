@@ -20,6 +20,9 @@ usage:
   generator crop <page> --overview           page view with a 5% grid, for drawing article boxes
   generator crop <page> --box x,y,w,h        that box at full resolution, in tiles (--tile 1200x640)
   generator verify [<article.md> ...]        check transcribed tables (price order, sales, [?] cells)
+  generator quotes <security-id> [--year Y] [--paper P] [--csv]   one security's quotes (securities.toml)
+  generator quotes --search <text>           find a security id
+  generator quotes --unmapped [--limit N]    printed names with no security, most shares traded first
 `
 
 main :: proc() {
@@ -66,6 +69,8 @@ main :: proc() {
 		ok = crop_page(cfg, args[1:])
 	case "verify":
 		ok = verify_articles(cfg, args[1:])
+	case "quotes":
+		ok = quotes_command(cfg, args[1:])
 	case "-h", "--help", "help":
 		fmt.print(USAGE)
 	case:

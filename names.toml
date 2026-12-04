@@ -60,6 +60,11 @@ name    = "Goodyear Tire & Rubber Company"
 kind    = "company"
 printed = ["Goodyear T. & R."]
 
+[hershey-chocolate]
+name    = "Hershey Chocolate Corporation"
+kind    = "company"
+printed = ["Hershey Chocolate"]
+
 [international-business-machines]
 name    = "International Business Machines Corporation"
 kind    = "company"
