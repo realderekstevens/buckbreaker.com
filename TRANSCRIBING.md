@@ -150,12 +150,21 @@ What worked, and what to do differently:
   0.15 so consecutive crops overlap by a row or two. `--tile 1460x2100 --zoom 2.0` returns one
   image per crop. Check that the Sales column is not cut off on the first crop before doing the rest.
 - **Arithmetic is the proofreader:** Low ≤ First, Last ≤ High; year Low ≤ day Low; Bid ≤ Ask;
-  First − Net ≈ the previous close. When a cell breaks this, re-look once, then mark `[?]` and
+  Last − Net = the previous day's Last. When a cell breaks this, re-look once, then mark `[?]` and
   keep the reading. `generator verify` catches the rest.
 - **Token cost:** each zoom-2 image is expensive. Don't re-read a crop to double-check a single
   cell; mark `[?]` instead. Skip the overview once the block boundaries are known (they are the
   same every day on the same page layout). Do the ads on the page in a separate session.
 - **Leave the ads and footnotes for last**, and say in the commit what is not done.
+- **Second and later days** (Oct 29, `1929-10-30_nyt_p31`, took about two thirds of a session):
+  the layout repeats, so go straight to the crops: block 1 at `x 0.16`, block 2 names `x 0.393`
+  and numbers `x 0.495`, block 3 names `x 0.618` and numbers `x 0.72`; `y` from 0.075 to 0.825.
+  Big names make good anchors because you can check them against the day before (Hershey: Monday
+  Last 112, Tuesday Net −26, Last 86).
+- **After assembling a day, map its spellings and check across days.** Add the day's new
+  spellings to `securities.toml` (match each unmapped row to the previous day's by 1929
+  High/Low and Last − Net, a script can draft this), then run `generator verify --quotes`.
+  Each line is a cell to look up on one of the two pages: a ⅜/⅞ misreading usually.
 
 ## 4. Save
 
@@ -184,6 +193,7 @@ transcribed_by = "claude-opus-5-5"
 Checks every table row (year low ≤ low ≤ last ≤ high ≤ year high, bid ≤ ask, sales are numbers)
 and lists every `[?]` cell. Re-read each problem from a 3× crop of that row
 (`--box x,y,w,0.016 --zoom 3`); fix misreadings, mark real inconsistencies in the print with `[?]`.
+For stock tables, also `generator verify --quotes` (against the day before, see above).
 Then `generator build` and look at the page: the coverage line ("N% of this page is transcribed")
 shows what is left.
 

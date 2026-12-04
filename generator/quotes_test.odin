@@ -10,6 +10,7 @@ import "core:fmt"
 import "core:mem/virtual"
 import "core:os"
 import "core:path/filepath"
+import "core:slice"
 import "core:strings"
 import "core:testing"
 
@@ -221,4 +222,54 @@ test_security_page_parts :: proc(t: ^testing.T) {
 	html := strings.to_string(b)
 	testing.expect(t, strings.contains(html, "<svg") && strings.contains(html, `class="bar"`), "no chart")
 	testing.expect(t, strings.contains(html, ">1929-10-28</a>") && strings.contains(html, "<td>114⅞</td>") && strings.contains(html, "<td>3,700</td>"), "no Oct 28 row")
+}
+
+// Milestone 4: checks. On the real Oct 28 and Oct 29 tables, at least 90% of the Net changes that
+// can be compared agree with the previous day's close (the rest are misreadings to look up), and
+// planted errors of each kind are found.
+@(test)
+test_quote_checks :: proc(t: ^testing.T) {
+	arena: virtual.Arena
+	if err := virtual.arena_init_growing(&arena); err != nil do testing.fail_now(t, "out of memory")
+	defer virtual.arena_destroy(&arena)
+	context.allocator = virtual.arena_allocator(&arena)
+
+	testdata, _ := find_testdata()
+	secs, _ := load_securities(filepath.dir(testdata))
+	quotes := make([dynamic]Quote)
+	for a in load_repo_articles(t) do extract_quotes(a, &quotes)
+	for &q in quotes do map_quote(&secs, &q)
+
+	problems, stats := check_quotes(quotes[:])
+	testing.expectf(t, stats.net_checked >= 250, "only %d Net changes compared across days", stats.net_checked)
+	testing.expectf(t, f64(stats.net_agree) >= 0.9 * f64(stats.net_checked), "%d of %d Net changes agree", stats.net_agree, stats.net_checked)
+
+	hershey := -1
+	for q, i in quotes do if q.security == "hershey-chocolate" && iso_date(q.trade_date) == "1929-10-29" && q.period == "day" do hershey = i
+	if hershey < 0 do testing.fail_now(t, "no Hershey Chocolate quote for Oct 29")
+	for p in problems do testing.expectf(t, p.q != &quotes[hershey], "real Hershey row flagged: %s", p.message)
+
+	found :: proc(problems: []Quote_Problem, kind, security: string) -> bool {
+		for p in problems do if p.kind == kind && p.q.security == security do return true
+		return false
+	}
+	// Last 87 with Net -26 means Monday closed at 113, but Monday's Last was 112.
+	bad := slice.clone(quotes[:])
+	bad[hershey].cells[.Last].value = 87
+	ps, _ := check_quotes(bad)
+	testing.expect(t, found(ps, "cross-day", "hershey-chocolate"), "wrong Last not found across days")
+
+	bad = slice.clone(quotes[:])
+	bad[hershey].cells[.Open].value = 99 // above High 95
+	ps, _ = check_quotes(bad)
+	testing.expect(t, found(ps, "day", "hershey-chocolate"), "First above High not found")
+
+	other := quotes[hershey]
+	other.paper = "wsj"
+	other.cells[.Last].value = 86.5
+	withpaper := make([dynamic]Quote)
+	append(&withpaper, ..quotes[:])
+	append(&withpaper, other)
+	ps, _ = check_quotes(withpaper[:])
+	testing.expect(t, found(ps, "cross-paper", "hershey-chocolate"), "papers disagreeing not found")
 }

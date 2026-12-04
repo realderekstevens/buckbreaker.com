@@ -170,9 +170,10 @@ security_chart :: proc(b: ^strings.Builder, quotes: []Quote, weekly: bool) {
 	}
 	span := max(last_day - first_day, 1)
 	plot_w := W - L - R
-	x_of :: proc(d, first, span: int, l, w: f64) -> f64 {
-		if span <= 1 && d == first do return l + w / 2
-		return l + 8 + (w - 16) * f64(d - first) / f64(span)
+	// One day: in the middle. Otherwise first and last day 24 px in from the edges.
+	x_of :: proc(d, first, span: int, l, w: f64, only_one: bool) -> f64 {
+		if only_one do return l + w / 2
+		return l + 24 + (w - 48) * f64(d - first) / f64(span)
 	}
 	y_of :: proc(v, lo, hi, t, h: f64) -> f64 {return t + (h - t) * (hi - v) / (hi - lo)}
 	only_one := first_day == last_day
@@ -189,7 +190,7 @@ security_chart :: proc(b: ^strings.Builder, quotes: []Quote, weekly: bool) {
 		fmt.sbprintfln(b, `<line class="range" x1="%d" x2="%d" y1="%.1f" y2="%.1f"/><text class="axis" x="%d" y="%.1f" text-anchor="end">1929 low %s</text>`, int(L), int(W - R), y, y, int(W - R - 4), y - 4, quote_number(yr_lo))
 	}
 	for q in quotes {
-		x := x_of(day_number(q.trade_date), first_day, 1 if only_one else span, L, plot_w)
+		x := x_of(day_number(q.trade_date), first_day, span, L, plot_w, only_one)
 		unsure := false
 		for f in Quote_Field do if q.cells[f].unsure do unsure = true
 		cls := "bar unsure" if unsure else "bar"

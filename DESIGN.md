@@ -192,7 +192,11 @@ prices across 1929 (e.g. Hershey Chocolate), compared across papers.
 - **Security pages** (planned): SVG chart drawn by Odin (low–high bar, last-price tick, dashed
   1929 range, sales bars), daily table, weekly table; one row per paper when papers disagree.
 - **CLI** (planned): `generator quotes <id> [--year] [--paper] [--csv]`, `--unmapped`, `--search`;
-  `generator verify --quotes` checks within a day, across papers and across consecutive days.
+  `generator verify --quotes` checks within a day, across papers and across consecutive days:
+  Last − Net must equal the previous trading day's Last (same security and paper), and the 1929
+  High/Low may only widen. Only rows mapped in securities.toml are compared across days, so
+  adding a day's new spellings to securities.toml is part of transcribing it. A stock that went
+  ex-dividend fails the Net check legitimately; every line is something to look up on the page.
 
 Benchmark, one commit per milestone, each with a test in `odin test generator`:
 
@@ -202,8 +206,8 @@ Benchmark, one commit per milestone, each with a test in `odin test generator`:
 | 1 | Extraction | every Stock-table row is in quotes.csv, none lost; 25 hand-checked rows exact (`quotes_test.odin`) (done: 1,638 rows) |
 | 2 | Mapping | `securities.toml` drafted (`checked = false` until reviewed); ≥ 95% of p41 sales volume mapped; `--unmapped`, `--search` (done: 310 securities, 96.0%) |
 | 3 | Pages | `/securities/hershey-chocolate-pf/` builds with the Oct 28 row and chart; link check clean; snapshots reviewed (done: 310 pages, build 12.2 s) |
-| 4 | Checks | `verify --quotes` finds within-day and cross-day problems (needs a second trading day) |
-| 5 | Speed | `generator build` at most 10% slower than the baseline |
+| 4 | Checks | `verify --quotes` finds within-day, cross-day and cross-paper problems; ≥ 90% of comparable Net changes agree with the previous close (done: Oct 29 added, 712 rows; 251 of 271 agree, 41 lines to look up) |
+| 5 | Speed | `generator build` at most 10% slower than the baseline (passing: 11.8 s with 3 stock tables) |
 
 ## Testing
 

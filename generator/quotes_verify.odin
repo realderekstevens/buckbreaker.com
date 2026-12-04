@@ -1,0 +1,163 @@
+package generator
+
+// generator verify --quotes: checks the quotes dataset (DESIGN.md, "Stock quotes").
+//
+//   within a day      Low <= First, Last <= High; the 1929 range includes the day's; Bid <= Ask
+//   across days       Last - Net = the previous trading day's Last (same security and paper);
+//                     the 1929 High never falls and the 1929 Low never rises
+//   across papers     the same security on the same day has the same figures in every paper
+//
+// Only rows mapped to a security (securities.toml) are compared across days and papers.
+// "Previous trading day" is the previous date with a day table in the same paper, so a gap in
+// the transcriptions never makes a false alarm. A stock that went ex-dividend can fail the
+// Net check legitimately: the problem lines are things to look at on the page, not errors.
+
+import "core:fmt"
+import "core:os"
+import "core:slice"
+import "core:strings"
+
+import "../archive"
+
+Quote_Problem :: struct {
+	q:       ^Quote,
+	kind:    string, // "day" | "cross-day" | "cross-paper"
+	message: string,
+}
+
+Quote_Check_Stats :: struct {
+	net_checked, net_agree: int, // Last - Net against the previous day's Last
+	range_checked:          int, // 1929 High/Low compared with the previous day's
+	paper_pairs:            int, // same security and day in two papers
+}
+
+check_quotes :: proc(quotes: []Quote) -> (problems: []Quote_Problem, stats: Quote_Check_Stats) {
+	out := make([dynamic]Quote_Problem)
+	add :: proc(out: ^[dynamic]Quote_Problem, q: ^Quote, kind: string, format: string, args: ..any) {
+		append(out, Quote_Problem{q = q, kind = kind, message = fmt.aprintf(format, ..args)})
+	}
+	val :: proc(q: ^Quote, f: Quote_Field) -> (f64, bool) {return q.cells[f].value, q.cells[f].has}
+	EPS :: 1e-6
+
+	// Within a day.
+	for &q in quotes {
+		lo, has_lo := val(&q, .Low)
+		hi, has_hi := val(&q, .High)
+		for f in ([]Quote_Field{.Open, .Last}) {
+			v, has := val(&q, f)
+			if !has do continue
+			if has_lo && v < lo - EPS do add(&out, &q, "day", "%s %s is below Low %s", QUOTE_FIELD_NAMES[f], q.cells[f].text, q.cells[.Low].text)
+			if has_hi && v > hi + EPS do add(&out, &q, "day", "%s %s is above High %s", QUOTE_FIELD_NAMES[f], q.cells[f].text, q.cells[.High].text)
+		}
+		if yl, ok := val(&q, .Year_Low); ok && has_lo && yl > lo + EPS do add(&out, &q, "day", "1929 Low %s is above Low %s", q.cells[.Year_Low].text, q.cells[.Low].text)
+		if yh, ok := val(&q, .Year_High); ok && has_hi && yh < hi - EPS do add(&out, &q, "day", "1929 High %s is below High %s", q.cells[.Year_High].text, q.cells[.High].text)
+		b, has_b := val(&q, .Bid)
+		a, has_a := val(&q, .Ask)
+		if has_b && has_a && b > a + EPS do add(&out, &q, "day", "Bid %s is above Ask %s", q.cells[.Bid].text, q.cells[.Ask].text)
+	}
+
+	// Trading days per paper: the dates that have a day table.
+	days := make(map[string][dynamic]string) // paper -> sorted ISO dates
+	for &q in quotes {
+		if q.period != "day" || !q.date_found do continue
+		d := iso_date(q.trade_date)
+		list := days[q.paper]
+		if !slice.contains(list[:], d) do append(&list, d)
+		days[q.paper] = list
+	}
+	for _, list in days do slice.sort(list[:])
+	previous_day :: proc(list: []string, d: string) -> string {
+		for x, i in list do if x == d && i > 0 do return list[i - 1]
+		return ""
+	}
+
+	// Across days: index by paper|security|date.
+	by_key := make(map[string]^Quote)
+	for &q in quotes {
+		if q.period != "day" || q.security == "" || !q.date_found do continue
+		by_key[fmt.aprintf("%s|%s|%s", q.paper, q.security, iso_date(q.trade_date))] = &q
+	}
+	for &q in quotes {
+		if q.period != "day" || q.security == "" || !q.date_found do continue
+		prev_date := previous_day(days[q.paper][:], iso_date(q.trade_date))
+		if prev_date == "" do continue
+		p, found := by_key[fmt.aprintf("%s|%s|%s", q.paper, q.security, prev_date)]
+		if !found do continue // did not trade that day
+		last, has_last := val(&q, .Last)
+		net, has_net := val(&q, .Net)
+		prev_last, has_prev := val(p, .Last)
+		if has_last && has_net && has_prev {
+			stats.net_checked += 1
+			if abs(last - net - prev_last) < EPS {
+				stats.net_agree += 1
+			} else {
+				add(&out, &q, "cross-day", "Last %s with Net %s means %s closed at %s, but its Last was %s (%s:%d)",
+					q.cells[.Last].text, q.cells[.Net].text, prev_date, quote_number(last - net), p.cells[.Last].text, p.article, p.line)
+			}
+		}
+		if q.trade_date.year == p.trade_date.year {
+			yh, h1 := val(&q, .Year_High)
+			pyh, h2 := val(p, .Year_High)
+			yl, l1 := val(&q, .Year_Low)
+			pyl, l2 := val(p, .Year_Low)
+			if (h1 && h2) || (l1 && l2) do stats.range_checked += 1
+			if h1 && h2 && yh < pyh - EPS do add(&out, &q, "cross-day", "1929 High %s is below %s's %s", q.cells[.Year_High].text, prev_date, p.cells[.Year_High].text)
+			if l1 && l2 && yl > pyl + EPS do add(&out, &q, "cross-day", "1929 Low %s is above %s's %s", q.cells[.Year_Low].text, prev_date, p.cells[.Year_Low].text)
+		}
+	}
+
+	// Across papers: the same security, period and trading day.
+	groups := make(map[string][dynamic]^Quote)
+	for &q in quotes {
+		if q.security == "" do continue
+		k := fmt.aprintf("%s|%s|%s", q.security, q.period, iso_date(q.trade_date))
+		g := groups[k]
+		append(&g, &q)
+		groups[k] = g
+	}
+	for _, g in groups {
+		for i in 0 ..< len(g) do for j in i + 1 ..< len(g) {
+			a, b := g[i], g[j]
+			if a.paper == b.paper do continue
+			stats.paper_pairs += 1
+			for f in Quote_Field {
+				va, ha := val(a, f)
+				vb, hb := val(b, f)
+				if ha && hb && abs(va - vb) > EPS {
+					add(&out, b, "cross-paper", "%s %s, but %s printed %s (%s:%d)", QUOTE_FIELD_NAMES[f], b.cells[f].text, a.paper, a.cells[f].text, a.article, a.line)
+				}
+			}
+		}
+	}
+	return out[:], stats
+}
+
+verify_quotes :: proc(cfg: archive.Config) -> bool {
+	quotes, _, ok := load_all_quotes(cfg)
+	if !ok do return false
+	problems, stats := check_quotes(quotes)
+	// Body line -> file line, as in `generator verify`.
+	offsets := make(map[string]int)
+	file_line :: proc(cfg: archive.Config, offsets: ^map[string]int, q: ^Quote) -> int {
+		off, has := offsets[q.article]
+		if !has {
+			data, err := os.read_entire_file(join_path(cfg.root, "articles", q.article), context.allocator)
+			if err == nil {
+				text := string(data)
+				if a, perr := archive.parse_article(q.article, text); perr == "" {
+					if at := strings.index(text, a.body); at >= 0 do off = strings.count(text[:at], "\n")
+				}
+			}
+			offsets[q.article] = off
+		}
+		return off + q.line
+	}
+	unmapped := 0
+	for q in quotes do if q.security == "" do unmapped += 1
+	for p in problems {
+		fmt.printfln("articles/%s:%d: %s %s: %s", p.q.article, file_line(cfg, &offsets, p.q), iso_date(p.q.trade_date), p.q.resolved, p.message)
+	}
+	fmt.printfln("checked %s: %d of %d Net changes agree with the previous day's close, %d 1929 ranges compared, %d cross-paper pairs; %s (%d rows unmapped, not compared across days)",
+		plural(len(quotes), "quote", "quotes"), stats.net_agree, stats.net_checked, stats.range_checked, stats.paper_pairs, plural(len(problems), "problem", "problems"), unmapped)
+	return len(problems) == 0
+}
