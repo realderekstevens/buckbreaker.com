@@ -10,7 +10,9 @@ package generator
 //   /1929/10/29/nyt/3/        page: scan, raw OCR, downloads
 //   /papers/ and /papers/nyt/ browse by publication
 //   /img/<stem>/...           derived images (hard links into the cache)
-//   /pdf/<page>.pdf, /pdf/issues/<issue>.pdf
+//
+// PDFs are not published: each scan PDF only wraps the JPEG that full.jpg already is, byte for byte.
+// They stay on the local disk (originals/, scans/).
 
 import "core:fmt"
 import "core:os"
@@ -28,7 +30,6 @@ Issue :: struct {
 	date:      archive.Date,
 	code:      string,
 	pages:     [dynamic]archive.Scan_Page,
-	issue_pdf: string, // base name in scans/issues, or ""
 	articles:  [dynamic]^archive.Article,
 }
 
@@ -116,11 +117,6 @@ load_papers :: proc(s: ^Site) -> bool {
 
 load_scans :: proc(s: ^Site) -> bool {
 	names := list_files(s.cfg.scans) or_return
-	issue_pdfs := make(map[string]bool)
-	if os.exists(join_path(s.cfg.scans, "issues")) {
-		inames := list_files(join_path(s.cfg.scans, "issues")) or_return
-		for n in inames do issue_pdfs[n] = true
-	}
 
 	issues := make(map[string]^Issue) // "date|code"
 	days := make(map[string]^Day)
@@ -133,8 +129,6 @@ load_scans :: proc(s: ^Site) -> bool {
 			iss = new(Issue)
 			iss.date = pg.date
 			iss.code = pg.code
-			in_name := archive.issue_name(pg.date, pg.code)
-			if issue_pdfs[in_name] do iss.issue_pdf = in_name
 			issues[key] = iss
 			day, dfound := days[pg.date.raw]
 			if !dfound {
@@ -393,17 +387,6 @@ publish_image :: proc(s: ^Site, stem, file: string) -> string {
 	return fmt.aprintf("/img/%s/%s", stem, file)
 }
 
-publish_pdf :: proc(s: ^Site, sub, file: string) -> string {
-	src := join_path(s.cfg.scans, sub, file) if sub != "" else join_path(s.cfg.scans, file)
-	dir := join_path(s.cfg.out, "pdf", sub) if sub != "" else join_path(s.cfg.out, "pdf")
-	ensure_dir(dir)
-	dst := join_path(dir, file)
-	if !os.exists(dst) {
-		if err := os.link(src, dst); err != nil do os.copy_file(dst, src)
-	}
-	return fmt.aprintf("/pdf/%s/%s", sub, file) if sub != "" else fmt.aprintf("/pdf/%s", file)
-}
-
 thumb :: proc(s: ^Site, b: ^strings.Builder, href, stem, label, alt: string) {
 	t := publish_image(s, stem, "t300.webp")
 	fmt.sbprintf(b, `<a class="thumb" href="%s">`, href)
@@ -545,11 +528,7 @@ write_issue :: proc(s: ^Site, iss: ^Issue) -> bool {
 	if len(iss.pages) > 0 do og = publish_image(s, iss.pages[0].stem, "t300.webp")
 	open_page(s, &b, {title = title, url = url, image = og, description = fmt.aprintf("%s, %s — %s.", name, long_date(iss.date), page_summary(iss)), crumbs = {{"Home", "/"}, {fmt.aprintf("%d", iss.date.year), fmt.aprintf("/%d/", iss.date.year)}, {short_date(iss.date), day_url(iss.date)}, {name, ""}}})
 	fmt.sbprintfln(&b, `<h1>%s</h1>`, esc(name))
-	fmt.sbprintfln(&b, `<p class="meta">%s · %s`, esc(long_date(iss.date)), page_summary(iss))
-	if iss.issue_pdf != "" {
-		fmt.sbprintf(&b, ` · <a href="%s">whole issue (PDF)</a>`, publish_pdf(s, "issues", iss.issue_pdf))
-	}
-	fmt.sbprintln(&b, `</p>`)
+	fmt.sbprintfln(&b, `<p class="meta">%s · %s</p>`, esc(long_date(iss.date)), page_summary(iss))
 	if len(iss.articles) > 0 {
 		fmt.sbprintln(&b, `<h2>Transcribed articles</h2>`)
 		article_list(s, &b, iss)
@@ -573,7 +552,6 @@ write_page :: proc(s: ^Site, iss: ^Issue, idx: int) -> bool {
 	reading := publish_image(s, p.stem, "r1600.webp")
 	full := publish_image(s, p.stem, "full.jpg")
 	small := publish_image(s, p.stem, "t300.webp")
-	pdf := publish_pdf(s, "", p.file)
 	if reading == "" do s.no_images += 1
 
 	ocr_text := ""
@@ -618,7 +596,7 @@ write_page :: proc(s: ^Site, iss: ^Issue, idx: int) -> bool {
 			}
 		}
 	} else {
-		fmt.sbprintfln(&b, `<a class="missing" href="%s">Image is being prepared — open the PDF</a>`, pdf)
+		fmt.sbprintln(&b, `<p class="missing">Image is being prepared.</p>`)
 	}
 	fmt.sbprintln(&b, `</div>`)
 	fmt.sbprintln(&b, `</div>`)
@@ -641,11 +619,11 @@ write_page :: proc(s: ^Site, iss: ^Issue, idx: int) -> bool {
 	}
 	fmt.sbprintln(&b, `</div>`)
 
-	fmt.sbprintln(&b, `<div class="panel"><h2>Download</h2><ul class="downloads">`)
-	if full != "" do fmt.sbprintfln(&b, `<li><a href="%s">Full-resolution scan (JPEG)</a></li>`, full)
-	fmt.sbprintfln(&b, `<li><a href="%s">This page (PDF)</a></li>`, pdf)
-	if iss.issue_pdf != "" do fmt.sbprintfln(&b, `<li><a href="%s">Whole issue (PDF)</a></li>`, publish_pdf(s, "issues", iss.issue_pdf))
-	fmt.sbprintln(&b, `</ul></div>`)
+	if full != "" {
+		fmt.sbprintln(&b, `<div class="panel"><h2>Download</h2><ul class="downloads">`)
+		fmt.sbprintfln(&b, `<li><a href="%s" download>Full-resolution scan (JPEG, 300 dpi)</a></li>`, full)
+		fmt.sbprintln(&b, `</ul></div>`)
+	}
 
 	if ocr_text != "" {
 		fmt.sbprintln(&b, `<div class="panel"><details class="ocr"><summary>Uncorrected machine text (OCR)</summary>`)

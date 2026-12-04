@@ -43,7 +43,9 @@ Rules:
 - Live outside git; path set in `newsarchive.toml`. Copied onto the internal disk.
 - Canonical name: `YYYY-MM-DD_<paper>_p<NN>.pdf`, e.g. `1929-10-29_wsj_p01.pdf`.
   A second edition of the same day gets its own paper code, e.g. `star-extra`.
-- Import splits whole-issue PDFs into pages (PDF order); the whole-issue PDF stays downloadable.
+- Import splits whole-issue PDFs into pages (PDF order); the whole-issue PDF is kept locally.
+- PDFs are never published. Each page PDF only wraps a JPEG; `full.jpg` is those exact bytes,
+  so the site serves that instead and the PDFs stay on the local disk for posterity (owner decision, 2026-12-03).
 - Untagged scans go through a one-time review: the import tool lists them grouped by date
   with `wsj` prefilled → `paper-map.toml`. Nothing is renamed before approval.
 - Scans define which issues/pages exist. No empty per-date content files.
@@ -93,8 +95,8 @@ aliases        = ["/old/url/"]          # old URLs that redirect here
 - `/1929/10/29/wsj/1/` — a page (scan + its articles + collapsed raw OCR)
 - `/1929/10/29/wsj/<slug>/` — an article
 - Browse by paper as well as by date.
-- Original PDF linked from every page.
-- Redirect map for old Hugo URLs (the 9 articles, old `/pdf/...` names).
+- Full-resolution JPEG (the original scan, unchanged) linked from every page.
+- Redirect map for old Hugo URLs (the 9 articles; old `/pdf/...` names → the page or issue showing that scan).
 
 ## SEO
 
@@ -165,8 +167,8 @@ The phone app reads it and the WebP images, caching read issues for offline use.
 nginx on the existing VPS (already used by the old site), replacing the Hugo site.
 Generated, versioned config: `try_files $uri $uri/ =404`, gzip for HTML/CSS/JS,
 long cache for images/fonts, HTML revalidated. rsync `build/` to deploy.
-Space needed (measured): ~19 GB PDFs (pages + whole issues) + ~13 GB JPEGs + ~1.4 GB WebP ≈ 33 GB + growth — check with `df -h` on the VPS;
-if tight, PDFs + full-res JPEGs go to object storage (Backblaze B2 / Cloudflare R2).
+Space needed (measured): ~13 GB full-size JPEGs + ~1.4 GB WebP ≈ 15 GB + growth (no PDFs) — check with `df -h` on the VPS;
+if tight, full-res JPEGs go to object storage (Backblaze B2 / Cloudflare R2).
 Cloudflare's free proxy only if bandwidth becomes a problem.
 
 ## Testing
