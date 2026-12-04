@@ -1,0 +1,5 @@
+# Fixture paper map: one untagged scan, mapped to the Star.
+approved = true
+
+[untagged]
+"1912-04-14" = "star"

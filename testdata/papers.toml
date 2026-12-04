@@ -1,0 +1,16 @@
+# Fixture publications (subset of ../papers.toml).
+
+[papers.nyt]
+name = "The New York Times"
+kind = "newspaper"
+place = "New York"
+
+[papers.printers-ink]
+name = "Printers' Ink"
+kind = "magazine"
+place = "New York"
+
+[papers.star]
+name = "The Evening Star"
+kind = "newspaper"
+place = "Washington, D.C."

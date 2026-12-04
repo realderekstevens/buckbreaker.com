@@ -173,8 +173,9 @@ Cloudflare's free proxy only if bandwidth becomes a problem.
 
 ## Testing
 
-Fixture set of ~6 scans (partial issue, whole-issue PDF, magazine, multi-page article) with
-snapshot tests; link check after every build; preview with `python -m http.server -d build`.
+Fixture set in `testdata/` (partial issue, whole-issue magazine, two-page article, page without images,
+untagged scan, redirects) with snapshot tests (`odin test generator`, see `testdata/README.md`);
+link check (`generator check`) after every build; preview with `python -m http.server -d build`.
 
 ## Build order
 

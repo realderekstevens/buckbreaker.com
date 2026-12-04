@@ -16,11 +16,14 @@ The full design is in `DESIGN.md`. Read it before changing behaviour.
 
 ```sh
 odin test archive                                   # unit tests
+odin test generator -out:/tmp/gen-test              # build testdata/ site, link-check, compare with testdata/expected
+NEWSARCHIVE_UPDATE_SNAPSHOTS=1 odin test generator -out:/tmp/gen-test   # after an intended HTML change; review the diff
 odin build generator -out:build-tools/generator     # build the CLI
 ./build-tools/generator survey                      # propose paper-map.toml / papers.toml
 ./build-tools/generator import [--dry-run]          # originals -> scans (hard links, splits whole issues)
 ./build-tools/generator derive [--no-ocr] [--only <text>] [--limit <n>]
-./build-tools/generator build                       # static site -> build/site
+./build-tools/generator build                       # static site -> build/site, then link check
+./build-tools/generator check                       # link check only
 python3 -m http.server 8765 -d build/site           # preview at http://localhost:8765
 VPS_HOST=buckbreaker.com deploy/deploy.sh           # upload + nginx reload (owner runs this)
 ```
@@ -42,4 +45,5 @@ progress in `~/newsarchive-data/derive.log`.
   running the command and kills it.
 - `os.process_start` is not thread-safe: run external tools from one thread (see `derive.odin`).
 - No secrets in the repo. Claude API credentials come only from the environment or keyring.
+- Don't rebuild `build-tools/generator` while `derive` is running from it; build elsewhere (`-out:`) to test.
 - Odin style: tabs, `snake_case` procs, `Ada_Case` types; keep the code plain (no template engines).

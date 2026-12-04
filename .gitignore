@@ -15,3 +15,9 @@ public/
 /desk/desk
 *.bin
 build-tools/
+# Fixtures: tiny scans and cache are tracked; build output is not
+!testdata/scans/
+!testdata/cache/
+!testdata/**/*.pdf
+testdata/out/
+testdata/deploy/

@@ -1,0 +1,10 @@
+# Fixture config. The snapshot test (generator/snapshot_test.odin) builds this folder.
+[paths]
+originals = "originals"
+scans = "scans"
+cache = "cache"
+
+[site]
+title = "BuckBreaker"
+base_url = "https://buckbreaker.com"
+out = "out/site"
