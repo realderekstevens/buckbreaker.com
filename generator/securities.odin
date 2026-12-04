@@ -8,6 +8,8 @@ package generator
 //   class    = "preferred"                  # common | preferred | prior-preferred | class-a …
 //   exchange = "NYSE"
 //   printed  = ["Hershey Choc. pf.", "Hershey Chocolate pf"]   # any paper ("Do" resolved)
+//                                            # "Pub. Svc., N. J. pf. (8)": with the dividend, when
+//                                            # one name covers several securities
 //   printed_nyt = []                         # spellings only one paper uses
 //   checked  = false                         # true once the owner has reviewed the entry
 //
@@ -112,11 +114,21 @@ load_securities :: proc(root: string, names: map[string]^Name = nil) -> (secs: S
 }
 
 // Sets q.security from the printed name: a paper's own spelling first, then any paper's.
+// A form with the dividend ("Pub. Svc., N. J. pf. (8)") is tried before the bare name, for
+// names a paper uses for more than one security on the same day.
 map_quote :: proc(secs: ^Securities, q: ^Quote) {
-	if id, has := secs.per_paper[fmt.tprintf("%s|%s", q.paper, q.resolved)]; has {
-		q.security = id
-	} else if id2, has2 := secs.any_paper[q.resolved]; has2 {
-		q.security = id2
+	div := strings.trim_right(strings.trim_space(q.div), "*")
+	names := [2]string{fmt.tprintf("%s %s", q.resolved, div) if div != "" else "", q.resolved}
+	for name in names {
+		if name == "" do continue
+		if id, has := secs.per_paper[fmt.tprintf("%s|%s", q.paper, name)]; has {
+			q.security = id
+			return
+		}
+		if id, has := secs.any_paper[name]; has {
+			q.security = id
+			return
+		}
 	}
 }
 

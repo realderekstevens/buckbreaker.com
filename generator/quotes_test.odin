@@ -164,7 +164,7 @@ test_securities_benchmark :: proc(t: ^testing.T) {
 	testing.expect(t, load_names(&s), "names.toml does not load")
 	secs, ok := load_securities(root, s.names)
 	testing.expect(t, ok, "securities.toml does not load")
-	testing.expectf(t, len(secs.by_id) >= 300, "only %d securities", len(secs.by_id))
+	testing.expectf(t, len(secs.by_id) >= 800, "only %d securities", len(secs.by_id))
 
 	quotes := make([dynamic]Quote)
 	for a in load_repo_articles(t) do extract_quotes(a, &quotes)
@@ -177,6 +177,20 @@ test_securities_benchmark :: proc(t: ^testing.T) {
 	}
 	testing.expectf(t, total > 5_000_000, "Oct 28 sales only %v", total)
 	testing.expectf(t, mapped / total >= 0.95, "%.1f%% of Oct 28 shares mapped, want 95%%", 100 * mapped / total)
+
+	// Milestone 6: every daily row of both days maps, and no security has two rows on one day.
+	rows, rows_mapped := 0, 0
+	seen_day := make(map[string]bool)
+	for q in quotes {
+		if q.period != "day" do continue
+		rows += 1
+		if q.security == "" do continue
+		rows_mapped += 1
+		k := fmt.tprintf("%s|%s|%s", q.paper, iso_date(q.trade_date), q.security)
+		testing.expectf(t, !seen_day[k], "%s: two rows map to %s", iso_date(q.trade_date), q.security)
+		seen_day[strings.clone(k)] = true
+	}
+	testing.expectf(t, rows_mapped == rows, "%d of %d daily rows mapped", rows_mapped, rows)
 
 	want := map[string]string {
 		"1929-10-28|Hershey Chocolate"       = "hershey-chocolate",
@@ -241,7 +255,7 @@ test_quote_checks :: proc(t: ^testing.T) {
 	for &q in quotes do map_quote(&secs, &q)
 
 	problems, stats := check_quotes(quotes[:])
-	testing.expectf(t, stats.net_checked >= 250, "only %d Net changes compared across days", stats.net_checked)
+	testing.expectf(t, stats.net_checked >= 550, "only %d Net changes compared across days", stats.net_checked)
 	testing.expectf(t, f64(stats.net_agree) >= 0.9 * f64(stats.net_checked), "%d of %d Net changes agree", stats.net_agree, stats.net_checked)
 
 	hershey := -1

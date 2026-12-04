@@ -185,7 +185,9 @@ prices across 1929 (e.g. Hershey Chocolate), compared across papers.
   `NYSE` or `Curb`. The publication date, paper, page and article are kept.
 - **Names**: `printed` as in the paper, `resolved` with a "Do" ditto replaced by the stock above.
   `security` links the row to an entry in `securities.toml` (one entry per security, with its
-  printed forms, optionally per paper; `company` points at names.toml). Unmapped rows stay in
+  printed forms, optionally per paper; `company` points at names.toml). When a paper prints one
+  name for several securities on the same day (three "Pub. Svc., N. J. pf." with different
+  dividends), the printed form carries the dividend: `"Pub. Svc., N. J. pf. (8)"`. Unmapped rows stay in
   with a blank `security`.
 - **Cells**: each price column as a number and as printed. `[?]` cells get no number and are
   listed in `unsure`; `..` in Net is 0, elsewhere no figure.
@@ -208,6 +210,11 @@ Benchmark, one commit per milestone, each with a test in `odin test generator`:
 | 3 | Pages | `/securities/hershey-chocolate-pf/` builds with the Oct 28 row and chart; link check clean; snapshots reviewed (done: 310 pages, build 12.2 s) |
 | 4 | Checks | `verify --quotes` finds within-day, cross-day and cross-paper problems; ≥ 90% of comparable Net changes agree with the previous close (done: Oct 29 added, 712 rows; 251 of 271 agree, 41 lines to look up) |
 | 5 | Speed | `generator build` at most 10% slower than the baseline (passing: 11.8 s with 3 stock tables) |
+| 6 | Coverage | every daily row of the transcribed days maps to a security, no security has two rows on one day, and every stock that traded on consecutive days is compared (done: 844 securities; Oct 28 707/707, Oct 29 710/710; 552 of 552 comparable Net changes checked, 512 agree) |
+| 7 | Clean | `verify --quotes` reports nothing that has not been looked up on the scan: each line fixed, marked `[?]`, or explained (ex-dividend) |
+| 8 | Complete days | Oct 28 and Oct 29 include their continuation pages (p43, p34), so each day's list runs A–Z |
+| 9 | Second paper | one day transcribed from a second paper; cross-paper disagreements under 1% of cells |
+| 10 | Sustained | 10 trading days transcribed; `generator build` still within 10% of the baseline |
 
 ## Testing
 
