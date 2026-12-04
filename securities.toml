@@ -3533,11 +3533,18 @@ exchange = "NYSE"
 printed  = ["Curtis Publish. pf."]
 checked  = false
 
-[cushmans-sons-pf]
+[cushmans-sons-7-pf]
 name     = "Cushman's Sons, Inc."
-class    = "preferred"
+class    = "preferred ($7)"
 exchange = "NYSE"
-printed  = ["Cushman's Sons pf."]
+printed  = ["Cushman's Sons pf. (7)"]
+checked  = false
+
+[cushmans-sons-8-pf]
+name     = "Cushman's Sons, Inc."
+class    = "preferred ($8)"
+exchange = "NYSE"
+printed  = ["Cushman's Sons pf. (8)"]
 checked  = false
 
 [cutler-hammer]
@@ -3981,11 +3988,18 @@ exchange = "NYSE"
 printed  = ["Gen. Elec. special"]
 checked  = false
 
-[general-gas-electric-pf-a]
+[general-gas-electric-7-pf-a]
 name     = "General Gas & Electric Corporation"
-class    = "preferred class-a"
+class    = "preferred ($7) class-a"
 exchange = "NYSE"
-printed  = ["Gen. G. & E. pf., A"]
+printed  = ["Gen. G. & E. pf., A (7)"]
+checked  = false
+
+[general-gas-electric-8-pf-a]
+name     = "General Gas & Electric Corporation"
+class    = "preferred ($8) class-a"
+exchange = "NYSE"
+printed  = ["Gen. G. & E. pf., A (8)"]
 checked  = false
 
 [general-mills-pf]
@@ -4427,6 +4441,13 @@ name     = "Interstate Department Stores"
 class    = "preferred"
 exchange = "NYSE"
 printed  = ["Int. Dept. St. pf.", "Inter. D. St. pf."]
+checked  = false
+
+[interstate-department-stores-pf-xw]
+name     = "Interstate Department Stores"
+class    = "preferred ex-warrants"
+exchange = "NYSE"
+printed  = ["Inter. D. St. pf. (7) x w"]
 checked  = false
 
 [intertype]

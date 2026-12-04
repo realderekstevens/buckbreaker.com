@@ -238,9 +238,9 @@ test_security_page_parts :: proc(t: ^testing.T) {
 	testing.expect(t, strings.contains(html, ">1929-10-28</a>") && strings.contains(html, "<td>114⅞</td>") && strings.contains(html, "<td>3,700</td>"), "no Oct 28 row")
 }
 
-// Milestone 4: checks. On the real Oct 28 and Oct 29 tables, at least 90% of the Net changes that
-// can be compared agree with the previous day's close (the rest are misreadings to look up), and
-// planted errors of each kind are found.
+// Milestones 4 and 7: checks. On the real Oct 28 and Oct 29 tables every Net change that can be
+// compared agrees with the previous day's close and no check fails (milestone 7: each problem was
+// looked up on the scan and corrected or marked [?]), and planted errors of each kind are found.
 @(test)
 test_quote_checks :: proc(t: ^testing.T) {
 	arena: virtual.Arena
@@ -255,8 +255,9 @@ test_quote_checks :: proc(t: ^testing.T) {
 	for &q in quotes do map_quote(&secs, &q)
 
 	problems, stats := check_quotes(quotes[:])
-	testing.expectf(t, stats.net_checked >= 550, "only %d Net changes compared across days", stats.net_checked)
-	testing.expectf(t, f64(stats.net_agree) >= 0.9 * f64(stats.net_checked), "%d of %d Net changes agree", stats.net_agree, stats.net_checked)
+	testing.expectf(t, stats.net_checked >= 500, "only %d Net changes compared across days", stats.net_checked)
+	testing.expectf(t, stats.net_agree == stats.net_checked, "%d of %d Net changes agree", stats.net_agree, stats.net_checked)
+	for p in problems do testing.expectf(t, false, "%s %s: %s", iso_date(p.q.trade_date), p.q.resolved, p.message)
 
 	hershey := -1
 	for q, i in quotes do if q.security == "hershey-chocolate" && iso_date(q.trade_date) == "1929-10-29" && q.period == "day" do hershey = i

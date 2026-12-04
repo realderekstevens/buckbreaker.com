@@ -211,7 +211,7 @@ Benchmark, one commit per milestone, each with a test in `odin test generator`:
 | 4 | Checks | `verify --quotes` finds within-day, cross-day and cross-paper problems; ≥ 90% of comparable Net changes agree with the previous close (done: Oct 29 added, 712 rows; 251 of 271 agree, 41 lines to look up) |
 | 5 | Speed | `generator build` at most 10% slower than the baseline (passing: 11.8 s with 3 stock tables) |
 | 6 | Coverage | every daily row of the transcribed days maps to a security, no security has two rows on one day, and every stock that traded on consecutive days is compared (done: 844 securities; Oct 28 707/707, Oct 29 710/710; 552 of 552 comparable Net changes checked, 512 agree) |
-| 7 | Clean | `verify --quotes` reports nothing that has not been looked up on the scan: each line fixed, marked `[?]`, or explained (ex-dividend) |
+| 7 | Clean | `verify --quotes` reports nothing that has not been looked up on the scan: each line fixed, marked `[?]`, or explained (ex-dividend) (done: 86 lines looked up; 18 cells corrected to the scan, 63 marked `[?]` where the print disagrees with the other day, 3 names split into two securities by dividend or warrants; now 520 of 520 Net changes agree and `verify --quotes` reports 0 problems) |
 | 8 | Complete days | Oct 28 and Oct 29 include their continuation pages (p43, p34), so each day's list runs A–Z |
 | 9 | Second paper | one day transcribed from a second paper; cross-paper disagreements under 1% of cells |
 | 10 | Sustained | 10 trading days transcribed; `generator build` still within 10% of the baseline |
