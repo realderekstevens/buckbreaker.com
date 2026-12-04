@@ -201,7 +201,7 @@ Benchmark, one commit per milestone, each with a test in `odin test generator`:
 | 0 | Baseline | build time recorded: 11.9 s (median of 5, 2026-12-04, 2 stock-table articles) |
 | 1 | Extraction | every Stock-table row is in quotes.csv, none lost; 25 hand-checked rows exact (`quotes_test.odin`) (done: 1,638 rows) |
 | 2 | Mapping | `securities.toml` drafted (`checked = false` until reviewed); ≥ 95% of p41 sales volume mapped; `--unmapped`, `--search` (done: 310 securities, 96.0%) |
-| 3 | Pages | `/securities/hershey-chocolate/` builds with the Oct 28 row and chart; link check clean; snapshots reviewed |
+| 3 | Pages | `/securities/hershey-chocolate-pf/` builds with the Oct 28 row and chart; link check clean; snapshots reviewed (done: 310 pages, build 12.2 s) |
 | 4 | Checks | `verify --quotes` finds within-day and cross-day problems (needs a second trading day) |
 | 5 | Speed | `generator build` at most 10% slower than the baseline |
 

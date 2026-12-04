@@ -194,3 +194,31 @@ test_securities_benchmark :: proc(t: ^testing.T) {
 	}
 	testing.expectf(t, seen == len(want), "found %d of %d Hershey rows", seen, len(want))
 }
+
+// Milestone 3: the Hershey preferred page has a chart and the Oct 28 row.
+@(test)
+test_security_page_parts :: proc(t: ^testing.T) {
+	arena: virtual.Arena
+	if err := virtual.arena_init_growing(&arena); err != nil do testing.fail_now(t, "out of memory")
+	defer virtual.arena_destroy(&arena)
+	context.allocator = virtual.arena_allocator(&arena)
+
+	testdata, _ := find_testdata()
+	secs, _ := load_securities(filepath.dir(testdata))
+	daily := make([dynamic]Quote)
+	for a in load_repo_articles(t) {
+		qs := make([dynamic]Quote)
+		extract_quotes(a, &qs)
+		for &q in qs {
+			map_quote(&secs, &q)
+			if q.security == "hershey-chocolate-pf" && q.period == "day" do append(&daily, q)
+		}
+	}
+	testing.expect(t, len(daily) >= 1, "no daily Hershey preferred quotes")
+	b := strings.builder_make()
+	security_chart(&b, daily[:], false)
+	quote_table(&b, daily[:], true)
+	html := strings.to_string(b)
+	testing.expect(t, strings.contains(html, "<svg") && strings.contains(html, `class="bar"`), "no chart")
+	testing.expect(t, strings.contains(html, ">1929-10-28</a>") && strings.contains(html, "<td>114⅞</td>") && strings.contains(html, "<td>3,700</td>"), "no Oct 28 row")
+}

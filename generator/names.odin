@@ -213,6 +213,7 @@ write_names :: proc(s: ^Site) -> bool {
 	open_page(s, &b, {title = "Names", url = "/names/", description = "Companies, people and places in the archive, with every appearance under any spelling.", crumbs = {{"Home", "/"}, {"Names", ""}}})
 	fmt.sbprintln(&b, `<h1>Names</h1>`)
 	fmt.sbprintln(&b, `<p class="lede">Companies, people and places, with every appearance under the spellings the papers used.</p>`)
+	if len(s.securities.by_id) > 0 do fmt.sbprintln(&b, `<p>Stock prices: <a href="/securities/">securities</a>.</p>`)
 	if len(names) == 0 do fmt.sbprintln(&b, `<p class="note">None listed yet.</p>`)
 	fmt.sbprintln(&b, `<ul class="articles">`)
 	for n in names {
@@ -229,6 +230,16 @@ write_names :: proc(s: ^Site) -> bool {
 		fmt.sbprintfln(&nb, `<h1>%s</h1>`, esc(n.name))
 		fmt.sbprintfln(&nb, `<p class="meta">%s · printed as %s</p>`, n.kind, esc(strings.join(n.printed, ", ")))
 		if n.notes != "" do fmt.sbprintfln(&nb, `<p>%s</p>`, esc(n.notes))
+		{
+			secs := make([dynamic]^Security)
+			for _, sec in s.securities.by_id do if sec.company == n.id do append(&secs, sec)
+			slice.sort_by(secs[:], proc(a, b: ^Security) -> bool {return a.id < b.id})
+			if len(secs) > 0 {
+				links := make([dynamic]string)
+				for sec in secs do append(&links, fmt.aprintf(`<a href="%s">%s</a>`, security_url(sec.id), esc(sec.class)))
+				fmt.sbprintfln(&nb, `<p>Stock prices: %s</p>`, strings.join(links[:], ", "))
+			}
+		}
 		if len(n.mentions) == 0 {
 			fmt.sbprintln(&nb, `<p class="note">No transcribed appearances yet.</p>`)
 		} else {

@@ -293,8 +293,8 @@ site_quotes :: proc(s: ^Site) -> []Quote {
 	return out[:]
 }
 
-write_quotes :: proc(s: ^Site) -> bool {
+write_quotes :: proc(s: ^Site, quotes: []Quote) -> bool {
 	dir := join_path(s.cfg.out, "data")
 	ensure_dir(dir) or_return
-	return write_text(join_path(dir, "quotes.csv"), quotes_csv(site_quotes(s)))
+	return write_text(join_path(dir, "quotes.csv"), quotes_csv(quotes))
 }

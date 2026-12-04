@@ -155,3 +155,17 @@ ul.articles li.hot a { color: var(--head); }
 	.side { position: static; }
 	h1 { font-size: 24px; }
 }
+
+/* Security pages: price chart and quote tables. */
+.chart { margin: 1em 0 1.5em; max-width: 680px; }
+.chart svg { width: 100%; height: auto; background: var(--panel); border: 1px solid var(--rule); }
+.chart .bar { stroke: var(--accent); stroke-width: 2; }
+.chart .bar.unsure { stroke-dasharray: 3 2; stroke: var(--dim); }
+.chart .range { stroke: var(--dim); stroke-dasharray: 4 4; }
+.chart .sales { fill: var(--dim); }
+.chart .axis { fill: var(--text); font: 11px var(--mono); }
+.chart figcaption { font-size: 13px; color: var(--dim); margin-top: 4px; }
+table.quotes { border-collapse: collapse; font: 14px/1.5 var(--mono); }
+table.quotes th, table.quotes td { padding: 3px 10px; border-bottom: 1px solid var(--rule); text-align: right; white-space: nowrap; }
+table.quotes th:first-child, table.quotes th:nth-child(2), table.quotes td:first-child, table.quotes td:nth-child(2) { text-align: left; }
+table.quotes td.differs { background: var(--select); color: var(--head); }

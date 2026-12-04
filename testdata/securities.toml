@@ -1,0 +1,7 @@
+# Test fixture: maps the testdata stock table.
+[united-states-steel]
+name     = "United States Steel Corporation"
+class    = "common"
+exchange = "NYSE"
+printed  = ["U.S. Steel"]
+checked  = true
