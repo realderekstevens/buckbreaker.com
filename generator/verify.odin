@@ -95,8 +95,8 @@ verify_body :: proc(name, body: string, first_line: int) -> (problems, unsure, r
 		}
 		get :: proc(cells: []string, col: int) -> (v: f64, present: bool, ok: bool) {
 			if col < 0 || col >= len(cells) do return 0, false, true
-			c := cells[col]
-			if c == "" || c == ".." || c == "…" || strings.contains(c, "[?]") do return 0, false, true
+			c := strings.trim_left(cells[col], "*")
+			if is_blank_cell(c) || strings.contains(c, "[?]") do return 0, false, true
 			v, ok = parse_price(c)
 			return v, true, ok
 		}
@@ -132,7 +132,7 @@ verify_body :: proc(name, body: string, first_line: int) -> (problems, unsure, r
 		if bp && ap && bok && aok && bv > av + 1e-9 do problems += report(name, lno, header, cells, cols.bid, cols.ask, "above")
 		if cols.sales >= 0 {
 			s := cells[cols.sales]
-			if s != "" && !strings.contains(s, "[?]") && !is_whole_number(s) {
+			if !is_blank_cell(s) && !strings.contains(s, "[?]") && !is_whole_number(s) {
 				fmt.printfln("%s:%d: Sales \"%s\" is not a whole number", name, lno, s)
 				problems += 1
 			}
@@ -173,6 +173,14 @@ column_roles :: proc(header: []string) -> Columns {
 		}
 	}
 	return c
+}
+
+// "", "..", "....", "…": the paper printed no figure.
+is_blank_cell :: proc(c: string) -> bool {
+	s := strings.trim_space(c)
+	if s == "…" do return true
+	for ch in transmute([]u8)s do if ch != '.' do return false
+	return true
 }
 
 is_whole_number :: proc(s: string) -> bool {

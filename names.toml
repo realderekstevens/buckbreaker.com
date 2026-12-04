@@ -1,0 +1,148 @@
+# Name reference list: who or what each printed spelling refers to.
+#
+# Articles keep the spelling the paper printed; the site lists every appearance of any
+# spelling below on /names/<id>/. Add an entry only when the identification is certain.
+# Printed forms are case-sensitive whole words; a form may belong to one entry only.
+# Format and rules: TRANSCRIBING.md.
+
+[american-telephone-telegraph]
+name    = "American Telephone and Telegraph Company"
+kind    = "company"
+printed = ["Am Tel & Tel", "American Telephone and Telegraph"]
+
+[anaconda-copper]
+name    = "Anaconda Copper Mining Company"
+kind    = "company"
+printed = ["Anaconda Copper"]
+
+[bethlehem-steel]
+name    = "Bethlehem Steel Corporation"
+kind    = "company"
+printed = ["Bethlehem Steel"]
+
+[chrysler]
+name    = "Chrysler Corporation"
+kind    = "company"
+printed = ["Chrysler Corp"]
+
+[consolidated-gas-new-york]
+name    = "Consolidated Gas Company of New York"
+kind    = "company"
+printed = ["Consol Gas"]
+
+[du-pont]
+name    = "E. I. du Pont de Nemours & Company"
+kind    = "company"
+printed = ["Du Pont d Nem"]
+
+[federal-reserve]
+name    = "Federal Reserve System"
+kind    = "institution"
+printed = ["Federal Reserve"]
+
+[general-electric]
+name    = "General Electric Company"
+kind    = "company"
+printed = ["General Electric"]
+
+[general-motors]
+name    = "General Motors Corporation"
+kind    = "company"
+printed = ["General Motors"]
+
+[goodrich]
+name    = "The B. F. Goodrich Company"
+kind    = "company"
+printed = ["Goodrich (B. F.)"]
+
+[goodyear]
+name    = "Goodyear Tire & Rubber Company"
+kind    = "company"
+printed = ["Goodyear T. & R."]
+
+[international-business-machines]
+name    = "International Business Machines Corporation"
+kind    = "company"
+printed = ["Int Business Mch"]
+
+[international-harvester]
+name    = "International Harvester Company"
+kind    = "company"
+printed = ["Int Harvester"]
+
+[international-nickel]
+name    = "International Nickel Company of Canada"
+kind    = "company"
+printed = ["Int Nickel of Can"]
+
+[international-telephone-telegraph]
+name    = "International Telephone and Telegraph Corporation"
+kind    = "company"
+printed = ["Int Tel & Tel"]
+
+[kennecott-copper]
+name    = "Kennecott Copper Corporation"
+kind    = "company"
+printed = ["Kennecott Copper"]
+
+[kreuger-toll]
+name    = "Kreuger & Toll"
+kind    = "company"
+printed = ["Kreuger & Toll"]
+notes   = "Swedish match and finance group led by Ivar Kreuger."
+
+[merrill-lynch]
+name    = "Merrill, Lynch & Co."
+kind    = "company"
+printed = ["Merrill, Lynch & Co."]
+
+[montgomery-ward]
+name    = "Montgomery Ward & Co."
+kind    = "company"
+printed = ["Montgom Ward"]
+
+[nash-motors]
+name    = "Nash Motors Company"
+kind    = "company"
+printed = ["NASH MOTORS"]
+
+[national-city-company]
+name    = "The National City Company"
+kind    = "company"
+printed = ["The National City Company"]
+notes   = "Securities affiliate of the National City Bank of New York."
+
+[new-york-central]
+name    = "New York Central Railroad"
+kind    = "company"
+printed = ["N Y Central", "New York Central"]
+
+[northern-pacific]
+name    = "Northern Pacific Railway"
+kind    = "company"
+printed = ["Northern Pacific"]
+
+[packard]
+name    = "Packard Motor Car Company"
+kind    = "company"
+printed = ["Packard Mot C"]
+
+[pennsylvania-railroad]
+name    = "Pennsylvania Railroad"
+kind    = "company"
+printed = ["Penn R R"]
+
+[port-of-new-york-authority]
+name    = "Port of New York Authority"
+kind    = "institution"
+printed = ["Port of New York Authority"]
+
+[radio-corporation-of-america]
+name    = "Radio Corporation of America"
+kind    = "company"
+printed = ["RADIO CORP"]
+
+[sears-roebuck]
+name    = "Sears, Roebuck and Co."
+kind    = "company"
+printed = ["Sears Roebuck"]
