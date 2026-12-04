@@ -3,7 +3,7 @@ title          = "Ambassador Dawes Tells of His Great Emotion on Learning of Mac
 summary        = "At a London Press Club dinner in his honor, Ambassador Dawes says New York's welcome to MacDonald moved him a great deal; Lord Riddell reads a letter of regret from the Premier."
 kind           = "story"
 tags           = ["charles g. dawes", "ramsay macdonald", "great britain"]
-boxes          = [{page = 1, x = 0.612, y = 0.805, w = 0.237, h = 0.175}]
+boxes          = [{page = 1, x = 0.612, y = 0.805, w = 0.237, h = 0.150}, {page = 1, x = 0.612, y = 0.955, w = 0.118, h = 0.025}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"
 +++

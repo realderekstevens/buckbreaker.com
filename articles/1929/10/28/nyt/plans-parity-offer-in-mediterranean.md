@@ -3,7 +3,7 @@ title          = "Plans Parity Offer in Mediterranean"
 summary        = "France was about to propose to Italy, before the Briand government fell, never to keep a larger Mediterranean fleet than Italy's, with Britain as guarantor: a 'naval Locarno' ahead of the London naval conference."
 kind           = "story"
 tags           = ["France", "Italy", "naval disarmament", "London Naval Conference", "Briand", "Mussolini"]
-boxes          = [{page = 1, x = 0.165, y = 0.330, w = 0.115, h = 0.620}]
+boxes          = [{page = 1, x = 0.165, y = 0.330, w = 0.115, h = 0.445}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"
 +++

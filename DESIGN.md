@@ -225,7 +225,7 @@ Baseline (2026-12-04, NYT Oct 1–7 front pages): 48 crop tiles a page on averag
 | # | Milestone | Passes when |
 |---|---|---|
 | T1 | October front pages | every scanned NYT front page of October 1929 (Oct 1–7, 28–31) at ≥ 80% coverage |
-| T2 | Box check | `generator verify` warns when two boxes on a page overlap by more than 10% of the smaller box, and reports coverage per page; 0 warnings on the October front pages |
+| T2 | Box check | `generator verify` warns when two boxes on a page overlap by more than 10% of the smaller box, and reports coverage per page; 0 warnings on the October front pages (done: 9 overlaps found in 5 articles, all boxes drawn too long; fixed on the scan, now 0; `boxes_test.odin`) |
 | T3 | Open jumps | `generator jumps` lists every "Continued on Page N" not yet followed, with the target page and whether its scan exists; the list matches `grep` |
 | T4 | Jumps followed | every front-page story of Oct 1–7 is complete: its continuation is appended (second box on page N) and its jump line removed; 0 open jumps for those days in `generator jumps` |
 | T5 | Cheaper pages | a front page in ≤ 35 crop tiles at ≥ 80% coverage, using the front-page notes in TRANSCRIBING.md (a `crop --column N` preset with that day's skew would help) |

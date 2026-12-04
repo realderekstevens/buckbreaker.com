@@ -3,7 +3,7 @@ title          = "Dry Law Class Legislation, Says Gen. Butler; Tells Hoover Comm
 summary        = "Major Gen. Smedley D. Butler tells the Wickersham commission that prohibition is \"the grossest piece of class legislation in the country's history\" and that enforcement uses \"16-inch guns to kill sparrows.\""
 kind           = "story"
 tags           = ["prohibition", "smedley d. butler", "wickersham commission"]
-boxes          = [{page = 1, x = 0.152, y = 0.810, w = 0.237, h = 0.150}]
+boxes          = [{page = 1, x = 0.152, y = 0.810, w = 0.237, h = 0.030}, {page = 1, x = 0.152, y = 0.840, w = 0.118, h = 0.120}, {page = 1, x = 0.270, y = 0.840, w = 0.119, h = 0.100}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"
 +++

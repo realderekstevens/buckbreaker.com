@@ -9,7 +9,8 @@ package generator
 //   - Low <= Close/Last <= High, Bid <= Ask
 //   - Sales are whole numbers ("14,500")
 //   - prices parse ("57⅞", ".08¾", "*112½", "1.15")
-// and lists every cell marked [?]. Prints one line per problem; fails if there are any.
+// and lists every cell marked [?]. Then checks the boxes of every page those articles are on
+// (overlaps, coverage per page; boxes_verify.odin). Prints one line per problem; fails if any.
 
 import "core:fmt"
 import "core:os"
@@ -53,7 +54,9 @@ verify_articles :: proc(cfg: archive.Config, args: []string) -> bool {
 		unsure += u
 		rows += r
 	}
-	fmt.printfln("checked %s in %s: %s, %s marked [?]", plural(rows, "table row", "table rows"), plural(len(files), "article", "articles"), plural(problems, "problem", "problems"), plural(unsure, "cell", "cells"))
+	overlaps := verify_boxes(root, files[:])
+	problems += overlaps
+	fmt.printfln("checked %s in %s: %s, %s marked [?], %s", plural(rows, "table row", "table rows"), plural(len(files), "article", "articles"), plural(problems, "problem", "problems"), plural(unsure, "cell", "cells"), plural(overlaps, "box overlap", "box overlaps"))
 	return problems == 0
 }
 

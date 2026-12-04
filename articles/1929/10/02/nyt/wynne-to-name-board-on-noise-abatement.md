@@ -3,7 +3,7 @@ title          = "Wynne to Name Board on Noise Abatement; Experts to Study Means
 summary        = "Health Commissioner Wynne is organizing a committee of eleven authorities in neurology, otology, engineering, building and law to study the abatement of noise in New York."
 kind           = "story"
 tags           = ["new york city", "noise", "public health"]
-boxes          = [{page = 1, x = 0.610, y = 0.800, w = 0.237, h = 0.170}]
+boxes          = [{page = 1, x = 0.610, y = 0.800, w = 0.237, h = 0.165}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"
 +++

@@ -279,18 +279,22 @@ article_names :: proc(s: ^Site, a: ^archive.Article) -> []^Name {
 COVER_GRID :: 200
 
 page_coverage :: proc(iss: ^Issue, page: int) -> f64 {
+	boxes := make([dynamic]archive.Box, context.temp_allocator)
+	for a in iss.articles do for bx in a.boxes do if bx.page == page do append(&boxes, bx)
+	return boxes_coverage(boxes[:])
+}
+
+// Share of the page covered by the union of the boxes (all on one page), on a COVER_GRID grid.
+boxes_coverage :: proc(boxes: []archive.Box) -> f64 {
+	if len(boxes) == 0 do return 0
 	cells := make([]bool, COVER_GRID * COVER_GRID, context.temp_allocator)
-	any := false
-	for a in iss.articles do for bx in a.boxes {
-		if bx.page != page do continue
-		any = true
+	for bx in boxes {
 		x0 := clamp(int(bx.x * COVER_GRID), 0, COVER_GRID)
 		y0 := clamp(int(bx.y * COVER_GRID), 0, COVER_GRID)
 		x1 := clamp(int((bx.x + bx.w) * COVER_GRID + 0.5), 0, COVER_GRID)
 		y1 := clamp(int((bx.y + bx.h) * COVER_GRID + 0.5), 0, COVER_GRID)
 		for y in y0 ..< y1 do for x in x0 ..< x1 do cells[y * COVER_GRID + x] = true
 	}
-	if !any do return 0
 	n := 0
 	for c in cells do if c do n += 1
 	return f64(n) / f64(COVER_GRID * COVER_GRID)
