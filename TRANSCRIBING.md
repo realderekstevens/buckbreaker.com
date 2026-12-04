@@ -21,6 +21,43 @@ The loop that works, one page at a time:
    gutters. Anything missing at a higher figure is an item you skipped.
 6. **Report** to the owner: articles written per page, coverage, `[?]` cells, open continuations,
    anything printed wrong. Commit only when the owner asks.
+7. **Paper errors go in the article they belong to.** Write the italic `*"..." as printed.*` note at
+   the end of the article where the error is, while that article is open; don't collect them for later.
+8. **Give a status line every few items** ("Oct 5: 12 items done; reading column 5"). A page is
+   30–50 tool calls, and the owner may be watching from another device.
+
+### Front pages (NYT, October 1929)
+
+Seven front pages (Oct 1–7) took about 48 crop tiles each and gave 16–21 articles at 80–82%.
+What the layout always holds, so a page can be planned from the overview in one look:
+
+- **Eight columns**, left edges ≈ 0.030, 0.148, 0.263, 0.378, 0.493, 0.608, 0.723, 0.840.
+  The lead story is in column 8: its headline spans columns 6–8 (sometimes 5–8) at y ≈ 0.115–0.19,
+  its decks and body run down column 8. Give it two boxes: the spanning headline, then the column.
+  The second story is in column 1, often with a two-column headline (cols 1–2).
+- **Boxed items in italic heads** (two columns wide) sit at the top of columns 2–4 and at the foot
+  of the page across columns 2–3, 5–6 or 6–7. Crop them with `--box x,y,0.240,h --tile 1250x1000`.
+  Check their y-extent before cropping the columns beside them, so no column crop runs into them.
+- **A reading notice at the foot of every column** ("...—Advt."), 5–8 per page. The same advertisers
+  recur (Murray Anderson's Almanac, Abbott's Bitters, Yellow Taxi, Knickerbocker hats, "Whoopee",
+  Eatmor, Whiting): reuse the earlier file's title and tags, and read the text again, since it changes.
+- **Weather ear:** `--box 0.790,0.045,0.170,0.060 --tile 910x330 --zoom 2`, using whichever of the two
+  tiles shows the whole box. The page number for the forecast is small: mark it `[?]` unless sharp.
+- **Skew.** The scans are rotated a little, differently on each day. Column 1 often needs x 0.020–0.026
+  in its lower half; columns 6–8 often need +0.005–0.010 at the top and −0.005 at the foot. Look at the
+  *first* tile of every column crop: if letters are cut at either edge, delete the tiles and re-crop
+  the rest of the column shifted before reading on (a cut column costs a second pass of tiles).
+- **Crop the column from the foot of the item above it**, not from the top of the page, so you don't
+  re-read headlines that were already saved. Crop a story whose headline you saw in the overview
+  once, at full height (4–6 tiles), rather than in pieces.
+- **The foot of column 8 is often cut off** on the scan (Oct 3–6): the lead story's last lines and
+  its "Continued on Page" line are missing. End the article where the scan ends, with
+  `*The foot of the column, with its continuation line, is not visible on the scan.*`
+- **Boxes must not overlap.** When an item is found below another in the same column, shorten the
+  upper item's box to end where the new one starts.
+- **Weekly tables in stories** (a week's range, as in the Sunday market story) name their first
+  column `Issue`, not `Stock`, so they stay out of the daily quotes dataset.
+- `kind = "notice"` is for classified columns only; a short boxed announcement is a `story`.
 
 Build the CLI outside `build-tools/` if `derive` may be running (`odin build generator -out:$TMPDIR/generator`),
 and run every command from the repo root.

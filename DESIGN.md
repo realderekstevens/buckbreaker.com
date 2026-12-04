@@ -216,6 +216,23 @@ Benchmark, one commit per milestone, each with a test in `odin test generator`:
 | 9 | Second paper | one day transcribed from a second paper; cross-paper disagreements under 1% of cells |
 | 10 | Sustained | 10 trading days transcribed; `generator build` still within 10% of the baseline |
 
+### Transcription benchmark (front pages and jumps)
+
+Baseline (2026-12-04, NYT Oct 1–7 front pages): 48 crop tiles a page on average, 16–21 articles,
+80–82% coverage, 49 stories ending in "Continued on Page N" (all their pages are scanned),
+4 lead stories cut off at the foot of the scan. Planned milestones, one commit each:
+
+| # | Milestone | Passes when |
+|---|---|---|
+| T1 | October front pages | every scanned NYT front page of October 1929 (Oct 1–7, 28–31) at ≥ 80% coverage |
+| T2 | Box check | `generator verify` warns when two boxes on a page overlap by more than 10% of the smaller box, and reports coverage per page; 0 warnings on the October front pages |
+| T3 | Open jumps | `generator jumps` lists every "Continued on Page N" not yet followed, with the target page and whether its scan exists; the list matches `grep` |
+| T4 | Jumps followed | every front-page story of Oct 1–7 is complete: its continuation is appended (second box on page N) and its jump line removed; 0 open jumps for those days in `generator jumps` |
+| T5 | Cheaper pages | a front page in ≤ 35 crop tiles at ≥ 80% coverage, using the front-page notes in TRANSCRIBING.md (a `crop --column N` preset with that day's skew would help) |
+| T6 | Accuracy | the owner proofreads 20 randomly chosen paragraphs from T1 against the scan: ≤ 1 word wrong in 500, no dropped or repeated line; each error found is fixed and its cause added to TRANSCRIBING.md |
+| T7 | Double reading | 10 random paragraphs re-read from a zoom-2 crop by a fresh session and diffed with the saved text; disagreements ≤ 1 in 500 words, each one settled on the scan |
+| T8 | Names | every person and place in the T1 front-page headlines resolves to a `names.toml` entry or is listed as unknown; 0 duplicate entries |
+
 ## Testing
 
 Fixture set in `testdata/` (partial issue, whole-issue magazine, two-page article, page without images,
