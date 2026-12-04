@@ -21,6 +21,7 @@ usage:
   generator crop <page> --box x,y,w,h        that box at full resolution, in tiles (--tile 1200x640)
   generator verify [<article.md> ...]        check transcribed tables (price order, sales, [?] cells)
   generator verify --quotes                  check quotes across days and papers (Net vs previous close)
+  generator jumps [--date YYYY-MM-DD] [--paper P]   stories still ending "Continued on Page N"
   generator quotes <security-id> [--year Y] [--paper P] [--csv]   one security's quotes (securities.toml)
   generator quotes --search <text>           find a security id
   generator quotes --unmapped [--limit N]    printed names with no security, most shares traded first
@@ -72,6 +73,8 @@ main :: proc() {
 		ok = verify_quotes(cfg) if has_flag(args[1:], "--quotes") else verify_articles(cfg, args[1:])
 	case "quotes":
 		ok = quotes_command(cfg, args[1:])
+	case "jumps":
+		ok = jumps_command(cfg, args[1:])
 	case "-h", "--help", "help":
 		fmt.print(USAGE)
 	case:

@@ -8,7 +8,7 @@ site. Every item on a page becomes its own article file — stories, tables, ads
 The loop that works, one page at a time:
 
 1. **Pick up open work.** List stories still waiting for their continuation:
-   `grep -rl "Continued on Page" articles/` — a page that holds a continuation is merged into the
+   `generator jumps [--date YYYY-MM-DD]` (target page, scan, articles already on it) — a page that holds a continuation is merged into the
    existing article (see *Jumps*), not written as a new one.
 2. **Overview** the page (step 1) and note the column edges and every item: headline, column,
    rough y-range. Front pages and news pages have 8 columns of ~0.117 page width each.

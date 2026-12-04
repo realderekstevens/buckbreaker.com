@@ -26,7 +26,8 @@ odin build generator -out:build-tools/generator     # build the CLI
 ./build-tools/generator check                       # link check only
 ./build-tools/generator crop <page> --overview      # gridded page view for drawing article boxes
 ./build-tools/generator crop <page> --box x,y,w,h [--tile 910x330 --zoom 2]   # crops to transcribe
-./build-tools/generator verify [<article.md>]       # check transcribed tables
+./build-tools/generator verify [<article.md>]       # check tables, box overlaps, coverage per page
+./build-tools/generator jumps [--date YYYY-MM-DD]   # stories still ending "Continued on Page N"
 python3 -m http.server 8765 -d build/site           # preview at http://localhost:8765
 VPS_HOST=buckbreaker.com deploy/deploy.sh           # upload + nginx reload (owner runs this)
 ```
