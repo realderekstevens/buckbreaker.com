@@ -3,6 +3,28 @@
 Claude Code transcribes in a session (reading crops of the scan itself); a person proofreads on the
 site. Every item on a page becomes its own article file — stories, tables, ads, notices, weather.
 
+## Session workflow
+
+The loop that works, one page at a time:
+
+1. **Pick up open work.** List stories still waiting for their continuation:
+   `grep -rl "Continued on Page" articles/` — a page that holds a continuation is merged into the
+   existing article (see *Jumps*), not written as a new one.
+2. **Overview** the page (step 1) and note the column edges and every item: headline, column,
+   rough y-range. Front pages and news pages have 8 columns of ~0.117 page width each.
+3. **Go column by column, left to right, top to bottom.** Crop one column (step 2), read every
+   tile, and save each item as soon as its last line is read — don't hold a whole page in memory.
+   For a long item, append paragraphs to a scratch file (`$TMPDIR/<slug>.md`) tile by tile, then
+   prepend the frontmatter. Check for words split across tiles ("con- / tinued") when joining.
+4. **Ads and notices last** in each column; they need wider or larger tiles.
+5. **Check** (step 5): `verify`, `build`, coverage per page. Aim for ~80%+; the rest is margins and
+   gutters. Anything missing at a higher figure is an item you skipped.
+6. **Report** to the owner: articles written per page, coverage, `[?]` cells, open continuations,
+   anything printed wrong. Commit only when the owner asks.
+
+Build the CLI outside `build-tools/` if `derive` may be running (`odin build generator -out:$TMPDIR/generator`),
+and run every command from the repo root.
+
 ## 1. Map the page
 
 ```sh
@@ -22,6 +44,20 @@ continues on another page gets one more box there; boxes are listed in reading o
 ./build-tools/generator crop <page> --box 0.279,0.098,0.174,0.894 --tile 910x330 --zoom 2
 ```
 
+Settings that read well on 1920s newsprint:
+
+| Item | Box | Flags |
+|---|---|---|
+| one text column | x = column left edge, w ≈ 0.117 (one column only) | `--tile 640x1100 --zoom 1.0` |
+| classified / agate type | one column | `--tile 650x800 --zoom 1.3` |
+| ad 1 column wide | w ≈ 0.13 | `--tile 700x1000 --zoom 1.0` |
+| ad 2 columns wide | w ≈ 0.24 | `--tile 1250x1000 --zoom 1.0` |
+| tables | see above | `--tile 910x330 --zoom 2` |
+
+A zoom above 1.0 on a full column splits it into left and right half-tiles that repeat each other;
+keep 1.0 and narrow the box instead. If a tile's text runs off its left or right side, the box
+straddles two columns: move x to the column rule and re-crop.
+
 Tiles overlap by 40 px; skip the repeated rows at the top of each tile. If a tile clips the right
 edge of a column (net-change fractions), widen the box. Never read small print from the overview.
 
@@ -36,6 +72,51 @@ edge of a column (net-change fractions), widen the box. Never read small print f
   keep what is printed and mark it.
 - Dotted leaders, column rules and hyphenation at line ends are dropped; paragraphs are kept.
 - Headlines and decks go in `title` (and the first lines of the body if there are several decks).
+- The paper's own errors stay as printed ("Rpublican", a wrong first name, a sentence ending in a
+  comma); add one italic line at the end of the body saying what looks wrong:
+  `*"Rpublican" as printed.*` Never correct the text itself.
+
+### Story layout
+
+```markdown
+**Second deck—As Printed, With Its Dashes.**
+
+By WALTER DURANTY.            ← byline, plain
+
+*Special to The New York Times.*      ← credit line, italic
+
+WASHINGTON, Oct. 27.—First paragraph, with the dateline as printed.
+
+**Subhead in the Story**
+
+More paragraphs.
+```
+
+The first (main) headline is `title`, in title case; further decks are bold paragraphs at the top.
+Quoted letters, lists and verse keep their line breaks (end lines with two spaces).
+
+### Jumps
+
+A story that ends "*Continued on Page 8.*" (or "Continued on Page 8, Column 3.") keeps that line until
+page 8 is transcribed. Then the continuation (headed "TARIFF BILL ..., Continued from Page One") is
+**merged into the same article**: replace the "Continued on Page" line with the continued text,
+drop the "Continued from" head, and add the page-8 box to `boxes`. Never make a second article for a jump.
+
+### Ads, notices, photos
+
+- `kind = "ad"`, slug `ad-<advertiser>-<headline>`. Write all the copy, in order; display type in
+  bold, then describe pictures in one italic bracket: `*[Drawing of a pair of gloves]*`,
+  `*[Chart, 1921–1929, ...]*`. Coupons keep their fields (`*Name* . . . . .`).
+- One-line reading notices at a column foot ("...—Advt.") are small `ad-*` articles of their own.
+- A classified column (Public Notices, Lost and Found) is one `kind = "notice"` article: the
+  run-in caps of each item in bold, items separated by blank lines, the printed order kept.
+- Weather boxes are `kind = "weather"`; photos with captions `kind = "photo"`, the caption as body.
+
+### Checking figures in prose
+
+Tables inside stories (pluralities, votes, budgets) are not order-checked, so add them up yourself:
+when the printed total disagrees with its column, keep both as printed, mark the doubtful figure `[?]`,
+and add a note: `*The column sums to 402,123.*` Do the same for arithmetic stated in the text.
 
 ### Tables
 
@@ -54,12 +135,16 @@ Use `..` where the paper prints `..` (no change).
 
 ## 4. Save
 
-`articles/YYYY/MM/DD/<paper>/<slug>.md`:
+`articles/YYYY/MM/DD/<paper>/<slug>.md`. The slug is the main headline, lower case, words joined with
+`-` (`lost-in-east-river-when-boat-hits-log`); ads start with `ad-`. Boxes are in reading order and
+should cover the headline through the last line, so the site's coverage figure stays honest.
 
 ```toml
 +++
 title          = "New York Stock Exchange: Week Ended October 26, 1929"
+summary        = "One or two plain sentences: who, what, the key figure."   # shown in listings
 kind           = "table"            # story | table | ad | notice | weather | photo | other
+tags           = ["crash of 1929", "New York Stock Exchange"]           # lower case, 2–5
 boxes          = [{page = 32, x = 0.279, y = 0.098, w = 0.174, h = 0.894}]
 status         = "ocr"              # machine transcription, not yet checked by a person
 transcribed_by = "claude-opus-5-5"
@@ -95,4 +180,6 @@ printed = ["Norilly", "North Lily"]
 ```
 
 The site links every appearance to `/names/<id>/`. Add an entry only when the identification is
-certain; leave unknown abbreviations alone.
+certain; leave unknown abbreviations alone. A printed form can belong to one entry only, and forms
+match as whole words, case-sensitively — so add a common word like "Walker" only if every use in the
+archive means the same person.
