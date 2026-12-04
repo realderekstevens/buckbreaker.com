@@ -174,6 +174,37 @@ Space needed (measured): ~13 GB full-size JPEGs + ~1.4 GB WebP ≈ 15 GB + growt
 if tight, full-res JPEGs go to object storage (not Backblaze — owner declined).
 Cloudflare's free proxy only if bandwidth becomes a problem.
 
+## Stock quotes
+
+Every row of every article table with a `Stock` column is one quote (`generator/quotes.odin`).
+The build writes them all to `/data/quotes.csv`; the goal is a page per security with its daily
+prices across 1929 (e.g. Hershey Chocolate), compared across papers.
+
+- **Trading date** comes from the article title or first lines ("Monday, October 28, 1929",
+  "Week Ended Oct. 26, 1929"), not the paper's date; `period` is `day` or `week`, `exchange`
+  `NYSE` or `Curb`. The publication date, paper, page and article are kept.
+- **Names**: `printed` as in the paper, `resolved` with a "Do" ditto replaced by the stock above.
+  `security` links the row to an entry in `securities.toml` (one entry per security, with its
+  printed forms, optionally per paper; `company` points at names.toml). Unmapped rows stay in
+  with a blank `security`.
+- **Cells**: each price column as a number and as printed. `[?]` cells get no number and are
+  listed in `unsure`; `..` in Net is 0, elsewhere no figure.
+- **Security pages** (planned): SVG chart drawn by Odin (low–high bar, last-price tick, dashed
+  1929 range, sales bars), daily table, weekly table; one row per paper when papers disagree.
+- **CLI** (planned): `generator quotes <id> [--year] [--paper] [--csv]`, `--unmapped`, `--search`;
+  `generator verify --quotes` checks within a day, across papers and across consecutive days.
+
+Benchmark, one commit per milestone, each with a test in `odin test generator`:
+
+| # | Milestone | Passes when |
+|---|---|---|
+| 0 | Baseline | build time recorded: 11.9 s (median of 5, 2026-12-04, 2 stock-table articles) |
+| 1 | Extraction | every Stock-table row is in quotes.csv, none lost; 25 hand-checked rows exact (`quotes_test.odin`) |
+| 2 | Mapping | `securities.toml` drafted (`checked = false` until reviewed); ≥ 95% of p41 sales volume mapped; `--unmapped`, `--search` |
+| 3 | Pages | `/securities/hershey-chocolate/` builds with the Oct 28 row and chart; link check clean; snapshots reviewed |
+| 4 | Checks | `verify --quotes` finds within-day and cross-day problems (needs a second trading day) |
+| 5 | Speed | `generator build` at most 10% slower than the baseline |
+
 ## Testing
 
 Fixture set in `testdata/` (partial issue, whole-issue magazine, two-page article, page without images,

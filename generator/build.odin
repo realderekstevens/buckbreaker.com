@@ -81,6 +81,7 @@ build_site :: proc(cfg: archive.Config) -> bool {
 	write_not_found(&s) or_return
 	write_sitemap(&s) or_return
 	write_api(&s) or_return
+	write_quotes(&s) or_return
 	write_redirects(&s) or_return
 
 	fmt.printfln("wrote %d pages to %s", s.written, cfg.out)

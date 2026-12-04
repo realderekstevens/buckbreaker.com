@@ -1,0 +1,146 @@
+package generator
+
+// Benchmark for the stock quotes dataset (DESIGN.md, "Stock quotes"), milestone 1: extraction.
+// Runs on the real articles/ folder, not testdata/:
+//   - every row of every table with a Stock column becomes exactly one quote (none lost)
+//   - 25 hand-checked rows come out with exactly these numbers
+
+import "core:fmt"
+import "core:mem/virtual"
+import "core:os"
+import "core:path/filepath"
+import "core:strings"
+import "core:testing"
+
+import "../archive"
+
+load_repo_articles :: proc(t: ^testing.T) -> []^archive.Article {
+	testdata, found := find_testdata()
+	if !found do testing.fail_now(t, "testdata/ not found from the working directory")
+	root := join_path(filepath.dir(testdata), "articles")
+	files := make([dynamic]string)
+	walk_md(root, "", &files)
+	out := make([dynamic]^archive.Article)
+	for rel in files {
+		data, err := os.read_entire_file(join_path(root, rel), context.allocator)
+		if err != nil do testing.fail_now(t, fmt.aprintf("cannot read %s", rel))
+		a := new(archive.Article)
+		perr: string
+		a^, perr = archive.parse_article(rel, string(data))
+		if perr != "" do testing.fail_now(t, fmt.aprintf("%s: %s", rel, perr))
+		append(&out, a)
+	}
+	return out[:]
+}
+
+// Rows under a header with a Stock cell, counted without the extractor.
+count_stock_rows :: proc(body: string) -> int {
+	n := 0
+	in_table, counting := false, false
+	for line in strings.split_lines(body) {
+		l := strings.trim_space(line)
+		if !strings.has_prefix(l, "|") {
+			in_table = false
+			continue
+		}
+		if !in_table {
+			in_table = true
+			counting = strings.contains(l, "| Stock |") || strings.has_prefix(l, "| Stock |")
+			continue
+		}
+		if counting && !strings.has_prefix(l, "|---") && !strings.has_prefix(l, "|:") do n += 1
+	}
+	return n
+}
+
+// "year_high,year_low,open,high,low,last,net,bid,ask,sales": "?" for [?], "" for no figure.
+quote_numbers :: proc(q: Quote) -> string {
+	parts := make([dynamic]string)
+	for f in Quote_Field {
+		c := q.cells[f]
+		switch {
+		case c.unsure:
+			append(&parts, "?")
+		case c.has:
+			append(&parts, quote_number(c.value))
+		case:
+			append(&parts, "")
+		}
+	}
+	return strings.join(parts[:], ",")
+}
+
+@(test)
+test_quotes_benchmark :: proc(t: ^testing.T) {
+	arena: virtual.Arena
+	if err := virtual.arena_init_growing(&arena); err != nil do testing.fail_now(t, "out of memory")
+	defer virtual.arena_destroy(&arena)
+	context.allocator = virtual.arena_allocator(&arena)
+
+	articles := load_repo_articles(t)
+	quotes := make([dynamic]Quote)
+	expected_rows := 0
+	for a in articles {
+		before := len(quotes)
+		extract_quotes(a, &quotes)
+		want := count_stock_rows(a.body)
+		expected_rows += want
+		testing.expectf(t, len(quotes) - before == want, "%s: %d quotes, %d table rows", a.path, len(quotes) - before, want)
+	}
+	testing.expectf(t, len(quotes) == expected_rows, "%d quotes for %d table rows", len(quotes), expected_rows)
+	testing.expectf(t, len(quotes) >= 709 + 900, "only %d quotes; p41 alone has 709 rows", len(quotes))
+
+	Fixture :: struct {
+		date, period, resolved, numbers: string,
+	}
+	D :: "1929-10-28"
+	W :: "1929-10-26"
+	fixtures := []Fixture {
+		{D, "day", "Hershey Chocolate", "143.875,64,130,130,112,112,?,112,115,2900"},
+		{D, "day", "Hershey Choc. pf.", "143.25,80,130,130,114.875,114.875,-14.5,112,115,3700"},
+		{D, "day", "Hershey Ch. pr. pf.", "?,104,106,106,106,106,0,106,107.25,100"},
+		{D, "day", "Am. Can", "184.5,107.75,150,150,135.25,136,-17.5,136,137,69300"},
+		{D, "day", "Am. Can pf.", "142,136.5,141.75,141.75,138.25,138.25,-3.75,138,141,1000"},
+		{D, "day", "Columbia G. & E.", "140,53.5,91.5,91.5,70,70.75,-22,70.25,71,140500"},
+		{D, "day", "Gen. Motors", "91.75,47.5,53.25,53.25,47.5,47.5,?,47.5,47.625,384300"},
+		{D, "day", "Int. Nickel of Can.", "72.75,37.625,45.5,?,37.625,38,-7.875,37.75,38,144900"},
+		{D, "day", "Int. Tel. & Tel.", "149.25,78,100,100,85,88,-15,87,88,110700"},
+		{D, "day", "Johns-Manville", "242.75,130,158.5,158.5,130,132,-28.25,130,134,23400"},
+		{D, "day", "Kennecott Copper", "104.875,67,76.125,76.5,70.625,70.625,-6.625,70.625,71,88000"},
+		{D, "day", "Lambert Co.", "157.25,101.125,115.625,115.625,101.125,101.125,-14.375,101,105,10300"},
+		{D, "day", "Nat. Biscuit", "236.75,166.5,200,200,180,180,-23.25,180,185,15100"},
+		{D, "day", "N. Y. Central", "256.25,178.5,208,208.25,186,186,-22.625,186,190,44800"},
+		{D, "day", "Otis Elevator", "450,276,350,350,290,290,-60,285,290,2800"},
+		{D, "day", "Packard Mot. Car.", "32.5,13.5,21.75,21.75,18,18,-3.625,18,18.5,157900"},
+		{D, "day", "Penn. R. R.", "110,72.5,96,96.625,90,90,-6.125,90,90.5,42800"},
+		{D, "day", "Pullman Corp.", "99.25,77.5,86.75,86.75,77.5,79,-7.75,79,82,33300"},
+		{D, "day", "Mont. Ward", "156.875,50,71.5,72.25,?,59.5,-15.375,59,60,197100"},
+		{D, "day", "Kreuger & Toll.", "46.375,30.125,33,33,30.125,30.125,-3.25,30.125,30.5,?"},
+		{W, "week", "Hershey Chocolate", "143.875,64,,137.75,109.5,126.5,-4,,,23400"},
+		{W, "week", "Hershey Chocolate pf", "143.25,80,,138,115,129,-0.5,,,16300"},
+		{W, "week", "Hershey Chocolate pr pf", "106.375,104,,106.375,106,106,1.5,,,800"},
+		{W, "week", "RADIO CORP", "114.75,44.5,,83.5,44.5,58.625,?,,,1200000"},
+		{W, "week", "ABITIBI POW & P pf", "88.625,76,,81.625,76,80,0,,,1700"},
+	}
+	for fx in fixtures {
+		matches := 0
+		for q in quotes {
+			if q.resolved != fx.resolved || iso_date(q.trade_date) != fx.date || q.period != fx.period do continue
+			matches += 1
+			got := quote_numbers(q)
+			testing.expectf(t, got == fx.numbers, "%s %s:\n  got  %s\n  want %s", fx.date, fx.resolved, got, fx.numbers)
+			testing.expectf(t, q.exchange == "NYSE", "%s: exchange %q", fx.resolved, q.exchange)
+		}
+		testing.expectf(t, matches == 1, "%s %s %s: %d rows found, want 1", fx.date, fx.period, fx.resolved, matches)
+	}
+}
+
+@(test)
+test_find_written_date :: proc(t: ^testing.T) {
+	d, ok := find_written_date("Transactions on the New York Stock Exchange, Monday, October 28, 1929")
+	testing.expect(t, ok && d.year == 1929 && d.month == 10 && d.day == 28)
+	d, ok = find_written_date("Week Ended Oct. 26, 1929")
+	testing.expect(t, ok && d.month == 10 && d.day == 26)
+	_, ok = find_written_date("Stocks collapse in record day")
+	testing.expect(t, !ok)
+}

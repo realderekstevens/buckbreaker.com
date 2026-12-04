@@ -108,7 +108,7 @@ collect_snapshot :: proc(dir, rel: string, out: ^map[string]string) {
 			continue
 		}
 		if fi.type != .Regular do continue
-		if !(strings.has_suffix(path, ".html") || strings.has_suffix(path, ".json") || strings.has_suffix(path, ".xml") || strings.has_suffix(path, ".txt") || strings.has_suffix(path, ".map")) do continue
+		if !(strings.has_suffix(path, ".html") || strings.has_suffix(path, ".json") || strings.has_suffix(path, ".xml") || strings.has_suffix(path, ".txt") || strings.has_suffix(path, ".map") || strings.has_suffix(path, ".csv")) do continue
 		data, rerr := os.read_entire_file(join_path(dir, path), context.allocator)
 		if rerr == nil do out[path] = string(data)
 	}
