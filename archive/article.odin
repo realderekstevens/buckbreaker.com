@@ -12,6 +12,7 @@ package archive
 //   tags           = ["Kennedy"]
 //   page           = 1                        # used when there are no boxes
 //   boxes          = [{page = 1, x = 0.1, y = 0.2, w = 0.3, h = 0.4}]   # fractions 0–1
+//   kind           = "story"                  # story | table | ad | notice | weather | photo | other
 //   status         = "corrected"              # ocr | corrected | proofread
 //   transcribed_by = "human"                  # human | tesseract | claude-…
 //   aliases        = ["/1963/11/22/president-killed/"]   # old URLs, redirected here
@@ -36,6 +37,7 @@ Article :: struct {
 	tags:           []string,
 	page:           int, // first page the article appears on
 	boxes:          []Box,
+	kind:           string, // one of KINDS; "story" when left out
 	status:         string,
 	transcribed_by: string,
 	aliases:        []string, // old URLs that should redirect here
@@ -43,6 +45,7 @@ Article :: struct {
 }
 
 STATUSES :: [3]string{"ocr", "corrected", "proofread"}
+KINDS :: [7]string{"story", "table", "ad", "notice", "weather", "photo", "other"}
 
 slug_valid :: proc(slug: string) -> bool {
 	return code_valid(slug)
@@ -83,6 +86,10 @@ parse_article :: proc(rel, text: string, allocator := context.allocator) -> (a: 
 	a.summary = toml_string(t, "summary")
 	a.status = toml_string(t, "status", "ocr")
 	a.transcribed_by = toml_string(t, "transcribed_by")
+	a.kind = toml_string(t, "kind", "story")
+	valid_kind := false
+	for k in KINDS do if a.kind == k do valid_kind = true
+	if !valid_kind do return a, fmt.aprintf("kind must be story, table, ad, notice, weather, photo or other, not %q", a.kind)
 	valid_status := false
 	for s in STATUSES do if a.status == s do valid_status = true
 	if !valid_status do return a, fmt.aprintf("status must be ocr, corrected or proofread, not %q", a.status)

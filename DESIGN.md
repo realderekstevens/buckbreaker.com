@@ -83,6 +83,9 @@ aliases        = ["/old/url/"]          # old URLs that redirect here
 ```
 
 - Articles can span pages/columns via several boxes.
+- `kind` = story | table | ad | notice | weather | photo | other. Every item on a page gets an article;
+  the page view shows how much of the page the boxes cover. Workflow in `TRANSCRIBING.md`.
+- `names.toml`: printed spellings -> full names; the site lists every appearance on `/names/<id>/`.
 - Stock tables are transcribed as markdown tables (no database).
 - Site shows provenance + status ("AI transcription, unverified", "Proofread by a person").
 - Contributors may submit via GitHub PRs; `CONTRIBUTING.md` (when the repo goes public) says
@@ -138,7 +141,7 @@ The phone app reads it and the WebP images, caching read issues for offline use.
 
 ## Desktop app (`desk/`)
 
-- Viewer + transcription tools, drawn with raylib + Clay (setup from `~/Work/raylib-clay-app`).
+- Viewer + transcription tools, drawn with raylib (Odin `vendor:raylib`) + Clay (Odin bindings vendored into this repo).
 - **Live reload:** app code reloads while running (hot-reload DLL pattern); local site preview
   rebuilds on change.
 - Workflow: open an issue → drag a box → **Transcribe** → edit the `.md` in `$EDITOR`

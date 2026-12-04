@@ -155,11 +155,17 @@ test_article :: proc(t: ^testing.T) {
 	testing.expect_value(t, len(a.boxes), 2)
 	testing.expect_value(t, a.boxes[1].page, 12)
 	testing.expect_value(t, a.body, "DALLAS, Nov. 22 (AP).")
+	testing.expect_value(t, a.kind, "story") // default
 
 	_, err = parse_article("1963/11/31/star/x.md", src)
 	testing.expect(t, err != "")
 	_, err = parse_article("1963/11/22/star/Bad_Slug.md", src)
 	testing.expect(t, err != "")
 	_, err = parse_article("1963/11/22/star/x.md", "+++\ntitle = \"x\"\nstatus = \"done\"\npage = 1\n+++\n")
+	testing.expect(t, err != "")
+	a, err = parse_article("1963/11/22/star/x.md", "+++\ntitle = \"x\"\nkind = \"table\"\npage = 1\n+++\n")
+	testing.expect_value(t, err, "")
+	testing.expect_value(t, a.kind, "table")
+	_, err = parse_article("1963/11/22/star/x.md", "+++\ntitle = \"x\"\nkind = \"advert\"\npage = 1\n+++\n")
 	testing.expect(t, err != "")
 }

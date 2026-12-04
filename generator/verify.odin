@@ -1,0 +1,232 @@
+package generator
+
+// verify: checks transcribed tables for misreadings (see TRANSCRIBING.md).
+//
+//   generator verify [<article.md> ...]      default: every article
+//
+// For each Markdown table it reads the header and checks every row:
+//   - Year Low <= Low <= Last <= High <= Year High   (columns that are present)
+//   - Low <= Close/Last <= High, Bid <= Ask
+//   - Sales are whole numbers ("14,500")
+//   - prices parse ("57⅞", ".08¾", "*112½", "1.15")
+// and lists every cell marked [?]. Prints one line per problem; fails if there are any.
+
+import "core:fmt"
+import "core:os"
+import "core:strconv"
+import "core:strings"
+
+import "../archive"
+
+verify_articles :: proc(cfg: archive.Config, args: []string) -> bool {
+	root := join_path(cfg.root, "articles")
+	files := make([dynamic]string)
+	if len(args) == 0 {
+		walk_md(root, "", &files)
+	} else {
+		for a in args {
+			rel := a
+			if i := strings.index(a, "articles/"); i >= 0 do rel = a[i + len("articles/"):]
+			append(&files, rel)
+		}
+	}
+	problems, unsure, rows := 0, 0, 0
+	for rel in files {
+		data, err := os.read_entire_file(join_path(root, rel), context.allocator)
+		if err != nil {
+			fmt.eprintfln("articles/%s: cannot read: %v", rel, err)
+			problems += 1
+			continue
+		}
+		a, perr := archive.parse_article(rel, string(data))
+		if perr != "" {
+			fmt.eprintfln("articles/%s: %s", rel, perr)
+			problems += 1
+			continue
+		}
+		// Line numbers in the file: the body starts after the frontmatter.
+		text := string(data)
+		body_at := strings.index(text, a.body)
+		first_line := strings.count(text[:max(body_at, 0)], "\n") + 1
+		p, u, r := verify_body(fmt.aprintf("articles/%s", rel), a.body, first_line)
+		problems += p
+		unsure += u
+		rows += r
+	}
+	fmt.printfln("checked %s in %s: %s, %s marked [?]", plural(rows, "table row", "table rows"), plural(len(files), "article", "articles"), plural(problems, "problem", "problems"), plural(unsure, "cell", "cells"))
+	return problems == 0
+}
+
+Columns :: struct {
+	yr_high, yr_low, high, low, last, open, sales, bid, ask: int,
+}
+
+verify_body :: proc(name, body: string, first_line: int) -> (problems, unsure, rows: int) {
+	cols := Columns{-1, -1, -1, -1, -1, -1, -1, -1, -1}
+	header: []string
+	in_table := false
+	for line, i in strings.split_lines(body) {
+		lno := first_line + i
+		l := strings.trim_space(line)
+		if !strings.has_prefix(l, "|") {
+			in_table = false
+			continue
+		}
+		cells := table_cells(l)
+		if !in_table {
+			in_table = true
+			header = cells
+			cols = column_roles(cells)
+			continue
+		}
+		if is_separator_row(cells) do continue
+		rows += 1
+		for c, ci in cells {
+			if strings.contains(c, "[?]") {
+				unsure += 1
+				col := header[ci] if ci < len(header) else "?"
+				fmt.printfln("%s:%d: unsure %s: \"%s\"", name, lno, col, c)
+			}
+		}
+		if len(cells) != len(header) {
+			fmt.printfln("%s:%d: %d cells, header has %d", name, lno, len(cells), len(header))
+			problems += 1
+			continue
+		}
+		get :: proc(cells: []string, col: int) -> (v: f64, present: bool, ok: bool) {
+			if col < 0 || col >= len(cells) do return 0, false, true
+			c := cells[col]
+			if c == "" || c == ".." || c == "…" || strings.contains(c, "[?]") do return 0, false, true
+			v, ok = parse_price(c)
+			return v, true, ok
+		}
+		vals: [6]f64
+		have: [6]bool
+		price_cols := [6]int{cols.yr_low, cols.low, cols.last, cols.high, cols.yr_high, cols.open}
+		bad := false
+		for col, k in price_cols {
+			v, present, ok := get(cells, col)
+			if !ok {
+				fmt.printfln("%s:%d: %s \"%s\" is not a price", name, lno, header[col], cells[col])
+				problems += 1
+				bad = true
+			}
+			vals[k], have[k] = v, present && ok
+		}
+		if bad do continue
+		// Chain: yr_low <= low <= last <= high <= yr_high
+		order := [5]int{0, 1, 2, 3, 4}
+		for a in 0 ..< 5 do for b in a + 1 ..< 5 {
+			ia, ib := order[a], order[b]
+			if have[ia] && have[ib] && vals[ia] > vals[ib] + 1e-9 {
+				fmt.printfln("%s:%d: %s %s is above %s %s", name, lno, header[price_cols[ia]], cells[price_cols[ia]], header[price_cols[ib]], cells[price_cols[ib]])
+				problems += 1
+			}
+		}
+		if have[5] {
+			if have[1] && vals[5] < vals[1] - 1e-9 do problems += report(name, lno, header, cells, cols.open, cols.low, "below")
+			if have[3] && vals[5] > vals[3] + 1e-9 do problems += report(name, lno, header, cells, cols.open, cols.high, "above")
+		}
+		bv, bp, bok := get(cells, cols.bid)
+		av, ap, aok := get(cells, cols.ask)
+		if bp && ap && bok && aok && bv > av + 1e-9 do problems += report(name, lno, header, cells, cols.bid, cols.ask, "above")
+		if cols.sales >= 0 {
+			s := cells[cols.sales]
+			if s != "" && !strings.contains(s, "[?]") && !is_whole_number(s) {
+				fmt.printfln("%s:%d: Sales \"%s\" is not a whole number", name, lno, s)
+				problems += 1
+			}
+		}
+	}
+	return
+}
+
+report :: proc(name: string, lno: int, header, cells: []string, a, b: int, rel: string) -> int {
+	fmt.printfln("%s:%d: %s %s is %s %s %s", name, lno, header[a], cells[a], rel, header[b], cells[b])
+	return 1
+}
+
+// Header names -> roles. Names are listed in TRANSCRIBING.md.
+column_roles :: proc(header: []string) -> Columns {
+	c := Columns{-1, -1, -1, -1, -1, -1, -1, -1, -1}
+	for h, i in header {
+		l := strings.to_lower(h, context.temp_allocator)
+		switch {
+		case strings.has_suffix(l, " high") && l != "high":
+			c.yr_high = i // "1929 High", "Year High"
+		case strings.has_suffix(l, " low") && l != "low":
+			c.yr_low = i
+		case l == "high":
+			c.high = i
+		case l == "low":
+			c.low = i
+		case l == "last" || l == "close":
+			c.last = i
+		case l == "open":
+			c.open = i
+		case l == "sales":
+			c.sales = i
+		case l == "bid":
+			c.bid = i
+		case l == "ask" || l == "asked":
+			c.ask = i
+		}
+	}
+	return c
+}
+
+is_whole_number :: proc(s: string) -> bool {
+	digits := 0
+	for ch in transmute([]u8)s {
+		switch ch {
+		case '0' ..= '9':
+			digits += 1
+		case ',':
+		case:
+			return false
+		}
+	}
+	return digits > 0
+}
+
+// "57⅞" -> 57.875, ".08¾" -> 0.0875, "*112½" -> 112.5, "1.15" -> 1.15.
+// Leading marks (*, †, ‡, §) are footnote signs and are ignored.
+parse_price :: proc(text: string) -> (v: f64, ok: bool) {
+	s := strings.trim_space(text)
+	for {
+		trimmed := false
+		for mark in ([]string{"*", "†", "‡", "§", "xr", "x", "a", "b"}) {
+			if strings.has_prefix(s, mark) && len(s) > len(mark) {
+				s = s[len(mark):]
+				trimmed = true
+			}
+		}
+		if !trimmed do break
+	}
+	FRACTIONS := [?]struct {
+		glyph: string,
+		value: f64,
+	}{{"½", 0.5}, {"¼", 0.25}, {"¾", 0.75}, {"⅛", 0.125}, {"⅜", 0.375}, {"⅝", 0.625}, {"⅞", 0.875}, {"1/16", 0.0625}, {"1/32", 0.03125}}
+	frac := 0.0
+	for f in FRACTIONS {
+		if strings.has_suffix(s, f.glyph) {
+			frac = f.value
+			s = s[:len(s) - len(f.glyph)]
+			break
+		}
+	}
+	s = strings.trim_space(s)
+	if s == "" do return frac, frac > 0
+	// Decimal prices with a fraction: ".08¾" means 0.08 + ¾ of a cent.
+	if strings.contains(s, ".") {
+		base, bok := strconv.parse_f64(s)
+		if !bok do return 0, false
+		decimals := len(s) - strings.index(s, ".") - 1
+		unit := 1.0
+		for _ in 0 ..< decimals do unit /= 10
+		return base + frac * unit, true
+	}
+	n, nok := strconv.parse_int(s)
+	if !nok do return 0, false
+	return f64(n) + frac, true
+}

@@ -24,12 +24,17 @@ odin build generator -out:build-tools/generator     # build the CLI
 ./build-tools/generator derive [--no-ocr] [--only <text>] [--limit <n>]
 ./build-tools/generator build                       # static site -> build/site, then link check
 ./build-tools/generator check                       # link check only
+./build-tools/generator crop <page> --overview      # gridded page view for drawing article boxes
+./build-tools/generator crop <page> --box x,y,w,h [--tile 910x330 --zoom 2]   # crops to transcribe
+./build-tools/generator verify [<article.md>]       # check transcribed tables
 python3 -m http.server 8765 -d build/site           # preview at http://localhost:8765
 VPS_HOST=buckbreaker.com deploy/deploy.sh           # upload + nginx reload (owner runs this)
 ```
 
 `~/newsarchive-data/finish-step1.sh` runs import → images → OCR detached from any session;
 progress in `~/newsarchive-data/derive.log`.
+
+Transcribing pages: follow `TRANSCRIBING.md`. Names (printed spelling -> full name) live in `names.toml`.
 
 ## Rules
 

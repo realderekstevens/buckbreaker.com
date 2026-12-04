@@ -10,7 +10,7 @@ transcribed_by = "human"
 aliases        = ["/old/stocks-collapse/"]
 +++
 
-Brokers & bankers met at noon; "orderly" was the <word> of the day.
+U.S. Steel led the decline. Brokers & bankers met at noon; "orderly" was the <word> of the day.
 
 | Stock | Open | Close |
 |---|---|---|

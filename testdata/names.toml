@@ -1,0 +1,11 @@
+# Fixture names: one company found in a table row, one found in prose.
+[us-steel]
+name    = "United States Steel Corporation"
+kind    = "company"
+printed = ["U.S. Steel", "U S Steel"]
+
+[att]
+name    = "American Telephone and Telegraph Company"
+kind    = "company"
+printed = ["A. T. & T.", "Am Tel & Tel"]
+notes   = "Fixture entry."

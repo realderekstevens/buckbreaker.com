@@ -43,6 +43,7 @@ Site :: struct {
 	papers:    map[string]^Paper,
 	days:      [dynamic]^Day, // sorted
 	years:     [dynamic]int,
+	names:     map[string]^Name, // names.toml
 	urls:      [dynamic]string, // for the sitemap
 	written:   int,
 	no_images: int,
@@ -58,6 +59,8 @@ build_site :: proc(cfg: archive.Config) -> bool {
 	load_papers(&s) or_return
 	load_scans(&s) or_return
 	load_articles(&s) or_return
+	load_names(&s) or_return
+	find_mentions(&s)
 
 	os.remove_all(cfg.out)
 	ensure_dir(cfg.out) or_return
@@ -74,6 +77,7 @@ build_site :: proc(cfg: archive.Config) -> bool {
 		}
 	}
 	write_papers(&s) or_return
+	write_names(&s) or_return
 	write_not_found(&s) or_return
 	write_sitemap(&s) or_return
 	write_api(&s) or_return
@@ -246,7 +250,7 @@ article_list :: proc(s: ^Site, b: ^strings.Builder, iss: ^Issue, only_page := 0)
 	for a in iss.articles {
 		if only_page > 0 && !article_on_page(a, only_page) do continue
 		fmt.sbprintf(b, `<li data-article="%s"><a href="%s">%s</a>`, a.slug, article_url(iss, a), esc(a.title))
-		fmt.sbprintf(b, `<span class="meta">page %d · <span class="status %s">%s</span></span>`, a.page, a.status, a.status)
+		fmt.sbprintf(b, `<span class="meta">%s · page %d · <span class="status %s">%s</span></span>`, a.kind, a.page, a.status, a.status)
 		fmt.sbprintln(b, `</li>`)
 	}
 	fmt.sbprintln(b, `</ul>`)
@@ -339,7 +343,7 @@ open_page :: proc(s: ^Site, b: ^strings.Builder, h: Page_Head) {
 	fmt.sbprintln(b, MICROFILM_FILTER)
 	fmt.sbprintln(b, `<header class="site-header"><div class="inner">`)
 	fmt.sbprintfln(b, `<a class="brand" href="/">%s</a>`, esc(s.cfg.site_title))
-	fmt.sbprintln(b, `<nav class="nav"><a href="/#dates">Dates</a><a href="/papers/">Papers</a></nav>`)
+	fmt.sbprintln(b, `<nav class="nav"><a href="/#dates">Dates</a><a href="/papers/">Papers</a><a href="/names/">Names</a></nav>`)
 	fmt.sbprintln(b, `</div></header>`)
 	fmt.sbprintln(b, `<main>`)
 	if len(h.crumbs) > 0 {
@@ -612,6 +616,7 @@ write_page :: proc(s: ^Site, iss: ^Issue, idx: int) -> bool {
 	on_page := 0
 	for a in iss.articles do if article_on_page(a, p.page) do on_page += 1
 	fmt.sbprintln(&b, `<div class="panel"><h2>Articles</h2>`)
+	if on_page > 0 do fmt.sbprintfln(&b, `<p class="note">%d%% of this page is transcribed.</p>`, int(page_coverage(iss, p.page) * 100 + 0.5))
 	if on_page > 0 {
 		article_list(s, &b, iss, p.page)
 	} else {
@@ -654,7 +659,7 @@ write_article :: proc(s: ^Site, iss: ^Issue, a: ^archive.Article) -> bool {
 
 	fmt.sbprintln(&b, `<div class="page-view">`)
 	fmt.sbprintln(&b, `<article class="article">`)
-	fmt.sbprintfln(&b, `<p class="meta">%s · %s · page %d</p>`, esc(name), esc(long_date(iss.date)), a.page)
+	fmt.sbprintfln(&b, `<p class="meta">%s · %s · page %d · %s</p>`, esc(name), esc(long_date(iss.date)), a.page, a.kind)
 	fmt.sbprintfln(&b, `<h1 class="headline">%s</h1>`, esc(a.title))
 	if a.byline != "" do fmt.sbprintfln(&b, `<p class="byline">%s</p>`, esc(a.byline))
 	fmt.sbprintfln(&b, `<p><span class="status %s">%s</span></p>`, a.status, status_label(a))
@@ -676,6 +681,11 @@ write_article :: proc(s: ^Site, iss: ^Issue, a: ^archive.Article) -> bool {
 		fmt.sbprintfln(&b, `<p class="note">Continued on <a href="%s">page %d</a>.</p>`, page_url(iss, bx.page), bx.page)
 	}
 	fmt.sbprintln(&b, `</div>`)
+	if names := article_names(s, a); len(names) > 0 {
+		fmt.sbprintln(&b, `<div class="panel"><h2>Names</h2><ul class="articles">`)
+		for n in names do fmt.sbprintfln(&b, `<li><a href="%s">%s</a></li>`, name_url(n), esc(n.name))
+		fmt.sbprintln(&b, `</ul></div>`)
+	}
 	others := 0
 	for o in iss.articles do if o != a do others += 1
 	if others > 0 {

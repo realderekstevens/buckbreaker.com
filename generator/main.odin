@@ -17,6 +17,9 @@ usage:
       --limit <n>                  stop after <n> pages that need work
   generator build                  write the static site to build/site, then check its links
   generator check                  check every internal link in build/site (and deploy/redirects.map)
+  generator crop <page> --overview           page view with a 5% grid, for drawing article boxes
+  generator crop <page> --box x,y,w,h        that box at full resolution, in tiles (--tile 1200x640)
+  generator verify [<article.md> ...]        check transcribed tables (price order, sales, [?] cells)
 `
 
 main :: proc() {
@@ -59,6 +62,10 @@ main :: proc() {
 		ok = build_site(cfg) && check_site(cfg)
 	case "check":
 		ok = check_site(cfg)
+	case "crop":
+		ok = crop_page(cfg, args[1:])
+	case "verify":
+		ok = verify_articles(cfg, args[1:])
 	case "-h", "--help", "help":
 		fmt.print(USAGE)
 	case:
