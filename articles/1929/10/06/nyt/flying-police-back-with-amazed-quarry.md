@@ -3,7 +3,7 @@ title          = "Flying Police Back With Amazed Quarry"
 summary        = "New York police in an amphibian plane land beside the tug Harry S. Keeler in the Cape Cod Canal and arrest Captain William G. Baker, wanted in a barge captain's death; Commissioner Whalen hails the capture, though Boston police may protest."
 kind           = "story"
 tags           = ["police", "aviation", "grover a. whalen", "crime"]
-boxes          = [{page = 1, x = 0.155, y = 0.325, w = 0.117, h = 0.475}]
+boxes          = [{page = 1, x = 0.155, y = 0.325, w = 0.117, h = 0.485}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"
 +++

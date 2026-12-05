@@ -3,7 +3,7 @@ title          = "Briand Foreign Minister in New Daladier Cabinet; Socialists Ho
 summary        = "Edouard Daladier wins Aristide Briand for the Foreign Ministry, but his Cabinet waits on a Socialist congress that may refuse to join, while the French Right attacks President Doumergue."
 kind           = "story"
 tags           = ["France", "Cabinet crisis", "Briand", "Daladier", "Socialists"]
-boxes          = [{page = 1, x = 0.048, y = 0.105, w = 0.119, h = 0.845}]
+boxes          = [{page = 1, x = 0.048, y = 0.105, w = 0.119, h = 0.845}, {page = 1, x = 0.167, y = 0.105, w = 0.113, h = 0.076}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"
 +++

@@ -3,7 +3,7 @@ title          = "City's Food Tied Up as Truckmen Strike for Eight-Hour Day"
 summary        = "2,000 drivers who carry New York's fruit and vegetables from the railroad terminals strike for an eight-hour day after mediators fail; some 2,000 carloads worth $4,000,000 are tied up."
 kind           = "story"
 tags           = ["strikes", "labor", "teamsters", "food supply"]
-boxes          = [{page = 1, x = 0.270, y = 0.115, w = 0.117, h = 0.685}]
+boxes          = [{page = 1, x = 0.270, y = 0.115, w = 0.117, h = 0.695}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"
 +++

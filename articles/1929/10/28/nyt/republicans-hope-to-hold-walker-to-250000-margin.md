@@ -3,7 +3,7 @@ title          = "Republicans Hope to Hold Walker to 250,000 Margin as Omen of 1
 summary        = "Tammany expects Mayor Walker to beat La Guardia by about half a million; many Republican leaders privately concede the race and hope only to hold Walker's plurality to 250,000 ahead of the 1930 State campaign."
 kind           = "story"
 tags           = ["New York City", "mayoral election", "Walker", "La Guardia", "Tammany"]
-boxes          = [{page = 1, x = 0.848, y = 0.105, w = 0.125, h = 0.860}, {page = 2, x = 0.050, y = 0.040, w = 0.121, h = 0.905}]
+boxes          = [{page = 1, x = 0.736, y = 0.105, w = 0.112, h = 0.072}, {page = 1, x = 0.848, y = 0.105, w = 0.125, h = 0.860}, {page = 2, x = 0.050, y = 0.040, w = 0.121, h = 0.905}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"
 +++

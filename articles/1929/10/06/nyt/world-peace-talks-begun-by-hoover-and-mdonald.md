@@ -3,7 +3,7 @@ title          = "World Peace Talks Begun by Hoover and M'Donald in the Presiden
 summary        = "Ramsay MacDonald and his daughter are the President's guests at the Rapidan camp, where the two leaders begin week-end talks aimed at making the Kellogg pact the cornerstone of a naval limitation agreement."
 kind           = "story"
 tags           = ["ramsay macdonald", "hoover", "kellogg pact", "naval disarmament"]
-boxes          = [{page = 1, x = 0.728, y = 0.115, w = 0.237, h = 0.070}, {page = 1, x = 0.845, y = 0.185, w = 0.120, h = 0.775}]
+boxes          = [{page = 1, x = 0.728, y = 0.115, w = 0.237, h = 0.070}, {page = 1, x = 0.845, y = 0.185, w = 0.120, h = 0.787}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"
 +++
