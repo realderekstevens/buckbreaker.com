@@ -171,7 +171,7 @@ test_securities_benchmark :: proc(t: ^testing.T) {
 	total, mapped := 0.0, 0.0
 	for &q in quotes {
 		map_quote(&secs, &q)
-		if iso_date(q.trade_date) != "1929-10-28" || q.period != "day" || !q.cells[.Sales].has do continue
+		if iso_date(q.trade_date) != "1929-10-28" || q.period != "day" || q.exchange == "Curb" || !q.cells[.Sales].has do continue
 		total += q.cells[.Sales].value
 		if q.security != "" do mapped += q.cells[.Sales].value
 	}
@@ -182,7 +182,7 @@ test_securities_benchmark :: proc(t: ^testing.T) {
 	rows, rows_mapped := 0, 0
 	seen_day := make(map[string]bool)
 	for q in quotes {
-		if q.period != "day" do continue
+		if q.period != "day" || q.exchange == "Curb" do continue
 		rows += 1
 		if q.security == "" do continue
 		rows_mapped += 1
@@ -203,7 +203,7 @@ test_securities_benchmark :: proc(t: ^testing.T) {
 		sum := 0.0
 		has_a, has_z := false, false
 		for q in quotes {
-			if q.period != "day" || q.paper != "nyt" || iso_date(q.trade_date) != d.date do continue
+			if q.period != "day" || q.paper != "nyt" || q.exchange == "Curb" || iso_date(q.trade_date) != d.date do continue
 			if q.cells[.Sales].has do sum += q.cells[.Sales].value
 			has_a ||= q.security == "abitibi-power-paper"
 			has_z ||= q.security == "zenith-radio"

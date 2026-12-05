@@ -214,6 +214,21 @@ parse_price :: proc(text: string) -> (v: f64, ok: bool) {
 		}
 		if !trimmed do break
 	}
+	// Sixteenths and thirty-seconds have no glyph: "7/16", "2 7/16" (whole part before a space).
+	if slash := strings.index_byte(s, '/'); slash > 0 {
+		whole := 0.0
+		f := s
+		if sp := strings.last_index_byte(s, ' '); sp > 0 {
+			w, wok := strconv.parse_int(strings.trim_space(s[:sp]))
+			if !wok do return 0, false
+			whole, f = f64(w), s[sp + 1:]
+			slash = strings.index_byte(f, '/')
+		}
+		num, nok := strconv.parse_int(f[:slash])
+		den, dok := strconv.parse_int(f[slash + 1:])
+		if !nok || !dok || den <= 0 || num < 0 || num >= den do return 0, false
+		return whole + f64(num) / f64(den), true
+	}
 	FRACTIONS := [?]struct {
 		glyph: string,
 		value: f64,

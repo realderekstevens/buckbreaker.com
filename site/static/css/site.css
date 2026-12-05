@@ -200,3 +200,51 @@ table.quotes { border-collapse: collapse; font: 14px/1.5 var(--mono); }
 table.quotes th, table.quotes td { padding: 3px 10px; border-bottom: 1px solid var(--rule); text-align: right; white-space: nowrap; }
 table.quotes th:first-child, table.quotes th:nth-child(2), table.quotes td:first-child, table.quotes td:nth-child(2) { text-align: left; }
 table.quotes td.differs { background: var(--select); color: var(--head); }
+
+/* Markets: an issue's financial pages (/YYYY/MM/DD/<paper>/markets/) and the issue-page panel. */
+:root { --up: #7fcf9f; --down: #e8938f; }
+.up { color: var(--up); }
+.down { color: var(--down); }
+.chip { display: inline-block; font: 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; padding: 5px 10px; margin: 0 6px 6px 0; border: 1px solid var(--rule); background: var(--panel-2); color: var(--accent); }
+.chip:hover { border-color: var(--accent); text-decoration: none; }
+.chip span { color: var(--dim); margin-left: 4px; }
+.markets-panel { background: var(--panel); border: 1px solid var(--rule); padding: 18px 22px 8px; margin: 18px 0 28px; }
+.markets-panel h2 { margin-top: 0; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin: 14px 0 10px; }
+.tile { background: var(--panel-2); border: 1px solid var(--rule); padding: 12px 14px; }
+.tile .v { display: block; font: 600 26px/1.15 var(--mono); color: var(--head); font-variant-numeric: tabular-nums; }
+.tile .v.up { color: var(--up); }
+.tile .v.down { color: var(--down); }
+.tile .k { font: 11px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
+.breadth { display: flex; height: 8px; margin: 0 0 16px; border: 1px solid var(--rule); }
+.breadth .up { background: var(--up); }
+.breadth .flat { background: var(--dim); }
+.breadth .down { background: var(--down); }
+.markets nav.sections { position: sticky; top: 0; z-index: 2; background: var(--bg); padding: 10px 0 4px; border-bottom: 1px solid var(--rule); margin-bottom: 8px; }
+.markets section { scroll-margin-top: 64px; }
+.markets h2 { margin-top: 40px; padding-bottom: 6px; border-bottom: 1px solid var(--rule); }
+.hist rect.down { fill: var(--down); opacity: .85; }
+.hist rect.up { fill: var(--up); opacity: .85; }
+.hist rect.flat { fill: var(--dim); }
+table.quotes td.unsure { color: var(--dim); }
+.hist .tick { stroke: var(--rule); }
+.movers-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 18px; }
+.movers h3 { font: 500 13px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--head); margin: 0 0 6px; }
+table.quotes.compact { width: 100%; font-size: 13px; }
+table.quotes.compact th, table.quotes.compact td { padding: 3px 6px; }
+table.quotes td.num { text-align: right; font-variant-numeric: tabular-nums; }
+.market-table { margin: 22px 0 30px; }
+.market-table h3 { font-size: 20px; margin: 0 0 2px; }
+.market-table .filter { font: 14px var(--mono); color: var(--text); background: var(--panel); border: 1px solid var(--rule); padding: 7px 10px; width: min(360px, 100%); margin: 6px 0 8px; }
+.market-table .scroll { overflow: auto; border: 1px solid var(--rule); background: var(--panel); }
+.market-table .scroll.tall { max-height: 70vh; }
+.market-table .table { margin: 0; overflow: visible; }
+.market-table table { border-collapse: collapse; font: 13px/1.45 var(--mono); width: 100%; }
+.market-table th { position: sticky; top: 0; background: var(--panel-2); color: var(--head); font-weight: 500; text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+.market-table td { padding: 3px 10px; border-bottom: 1px solid #22384a; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.market-table tbody tr:nth-child(even) td { background: #182a35; }
+.market-table tbody tr:hover td { background: var(--select); color: var(--head); }
+.market-table td.n { text-align: right; }
+.market-table .scroll > p, .market-table .scroll > h2, .market-table .scroll > h3 { padding: 0 12px; font-size: 14px; }
+.market-table tr[hidden] { display: none; }
+#news .summary { margin: 2px 0 0; font-size: 15px; color: var(--text); }

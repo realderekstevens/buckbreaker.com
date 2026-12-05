@@ -78,7 +78,14 @@ write_security :: proc(s: ^Site, sec: ^Security, quotes: []Quote) -> bool {
 	})
 	daily := make([dynamic]Quote)
 	weekly := make([dynamic]Quote)
-	for q in quotes do append(&daily if q.period == "day" else &weekly, q)
+	for q in quotes {
+		switch q.period {
+		case "day":
+			append(&daily, q)
+		case "week":
+			append(&weekly, q)
+		}
+	}
 	title := security_title(sec)
 	url := security_url(sec.id)
 

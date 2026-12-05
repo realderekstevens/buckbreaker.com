@@ -222,6 +222,50 @@ Benchmark, one commit per milestone, each with a test in `odin test generator`:
 | 9 | Second paper | one day transcribed from a second paper; cross-paper disagreements under 1% of cells |
 | 10 | Sustained | 10 trading days transcribed; `generator build` still within 10% of the baseline |
 
+## Markets pages
+
+Each issue with `kind = "table"` articles gets `/YYYY/MM/DD/<paper>/markets/` (`generator/markets.odin`)
+and a Markets panel on its issue page; the day page links it. Tables are grouped by title keywords
+into sections (Curb, bonds, stocks, unlisted, out-of-town exchanges, money, commodities,
+dividends, other), so an article's title decides its section. "The day in figures" is drawn per
+exchange (NYSE, then Curb) from that issue's daily quotes: shares traded (the printed Day's Sales if
+transcribed), advances/declines/unchanged with a breadth bar, a histogram of % changes, and the
+most active, biggest declines and biggest gains. Each table is shown whole with a row filter.
+Stories tagged with market tags are listed as market news. A stock table inside a `kind = "story"`
+article is `period = "summary"` (a selection), not part of the day's list.
+
+`securities.toml` holds NYSE issues only: Curb rows are not mapped (same printed names, other
+companies), and the quote benchmarks above count NYSE rows only.
+
+### Financial pages benchmark (Oct 29, 1929 NYT, then other issues)
+
+Goal (owner, 2026-12-05): every financial table of the Oct 29 NYT transcribed and shown on its
+markets page; then the same for every issue. One commit per milestone.
+
+| # | Milestone | Passes when |
+|---|---|---|
+| F1 | Markets page | issue panel + markets page with per-exchange figures, sections, filterable tables, market news (done) |
+| F2 | Curb, p48 | `transactions-on-the-new-york-curb-exchange-monday-october-28.md`: summary table, 688 stock rows (Adams Express–Zonite), 9 rights; `verify` 0 problems, 121 cells `[?]` (done) |
+| F3 | Curb, p49 | append p49 to the same article (second box): the rest of the rights (top left), Domestic Bonds (left column, ~250 rows), Foreign Bonds (top of centre column); new articles for "Curb Bid and Asked Quotations" (centre, ~250) and "Dividends Declared" (centre bottom) |
+| F4 | Bonds, p46 | NYSE bond sales (large) as a `kind = "table"` article titled with "Bonds" |
+| F5 | Unlisted, p50 | over-the-counter securities |
+| F6 | Out of town, p51 | other exchanges and mining stocks |
+| F7 | Money, p45 + p52 | money/call loans, investment trusts, London/Paris/Berlin, foreign exchange, redemption notices |
+| F8 | Commodities, p47 + p53 | Produce Exchange, grain/wheat, bank and trust company stocks |
+| F9 | Market news, p42 + p44 + p48 left | financial stories ("Topics in Wall Street"), railway earnings table and "Railway Incomes Less Last Month" (p48, x 0.18–0.30) |
+| F10 | Star | Kansas City Star Oct 29 financial pages 13–15 |
+| F11 | Curb securities | Curb entries in `securities.toml` (marked by exchange) so Curb rows map and get pages |
+
+How the p48 Curb table was read (and how to do p49): the scans are skewed about 3°. Rotate the
+full scan once (`magick full.jpg -background white -rotate -3 +repage p48r.jpg`), then crop
+strips of the rotated image about 0.075 of the page high and one block wide, at 1.8–1.9×
+(`magick p48r.jpg -crop WxH+X+Y +repage -resize 180% out.jpg`, fractions × image size).
+Columns still lean: x drifts about −0.002 for every 0.068 down. In straightened strips each Sales
+figure sits slightly below its row: assign it to the row above. Start strips ~0.01 left of the
+1929 High column, or the leading digit of a 3-digit high is lost. Sixteenths are written `7/16`,
+`2 7/16` (parse_price reads them). Rights go in a separate table with a `Rights | Expire` header,
+like the NYSE article, so they are not quotes.
+
 ### Transcription benchmark (front pages and jumps)
 
 Baseline (2026-12-04, NYT Oct 1–7 front pages): 48 crop tiles a page on average, 16–21 articles,

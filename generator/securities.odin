@@ -117,6 +117,9 @@ load_securities :: proc(root: string, names: map[string]^Name = nil) -> (secs: S
 // A form with the dividend ("Pub. Svc., N. J. pf. (8)") is tried before the bare name, for
 // names a paper uses for more than one security on the same day.
 map_quote :: proc(secs: ^Securities, q: ^Quote) {
+	// securities.toml lists New York Stock Exchange issues. The Curb trades other companies, and
+	// some under the same printed names ("Gen. Baking pf."), so its rows are not mapped (yet).
+	if q.exchange == "Curb" do return
 	div := strings.trim_right(strings.trim_space(q.div), "*")
 	names := [2]string{fmt.tprintf("%s %s", q.resolved, div) if div != "" else "", q.resolved}
 	for name in names {

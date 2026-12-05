@@ -57,6 +57,9 @@ What the layout always holds, so a page can be planned from the overview in one 
   upper item's box to end where the new one starts.
 - **Weekly tables in stories** (a week's range, as in the Sunday market story) name their first
   column `Issue`, not `Stock`, so they stay out of the daily quotes dataset.
+- A `Stock` table inside a `kind = "story"` article (a selection of the day's biggest moves) goes
+  into the quotes dataset as `period = "summary"`, dated the previous trading day unless the story
+  writes a date: it is kept, but not charted or checked against the full daily list.
 - `kind = "notice"` is for classified columns only; a short boxed announcement is a `story`.
 
 Build the CLI outside `build-tools/` if `derive` may be running (`odin build generator -out:$TMPDIR/generator`),

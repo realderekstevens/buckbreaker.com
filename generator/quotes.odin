@@ -51,7 +51,7 @@ Quote_Cell :: struct {
 Quote :: struct {
 	trade_date: archive.Date,
 	date_found: bool, // false: no date in the title or first lines, trade_date is the paper's date
-	period:     string, // "day" | "week"
+	period:     string, // "day" | "week" | "summary" (a table quoted inside a news story)
 	exchange:   string, // "NYSE" | "Curb" | ""
 	pub_date:   archive.Date,
 	paper:      string,
@@ -197,7 +197,27 @@ quote_context :: proc(a: ^archive.Article) -> (date: archive.Date, found: bool, 
 	}
 	date, found = find_written_date(head)
 	if !found do date = a.date
+	if a.kind == "story" {
+		// A story's table is a selection ("the most drastic changes ... yesterday"), not the day's
+		// list: it neither has to map in full nor may clash with the stock-table page's rows. Unless
+		// a date is written, it is the previous trading day's (a morning paper; no Sunday trading).
+		period = "summary"
+		if !found do date = previous_trading_day(a.date)
+	}
 	return
+}
+
+previous_trading_day :: proc(d: archive.Date) -> archive.Date {
+	p := d
+	for {
+		p.day -= 1
+		if p.day < 1 {
+			p.month -= 1
+			if p.month < 1 do p.year, p.month = p.year - 1, 12
+			p.day = archive.days_in_month(p.year, p.month)
+		}
+		if weekday(p.year, p.month, p.day) != 0 do return p
+	}
 }
 
 // Finds the first "October 28, 1929" or "Oct. 26, 1929" in text.

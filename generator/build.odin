@@ -69,12 +69,15 @@ build_site :: proc(cfg: archive.Config) -> bool {
 	ensure_dir(cfg.out) or_return
 	copy_tree(join_path(cfg.root, "site", "static"), cfg.out) or_return
 
+	quotes := site_quotes(&s)
 	write_home(&s) or_return
 	for y in s.years do write_year(&s, y) or_return
 	for d in s.days {
-		write_day(&s, d) or_return
+		write_day(&s, d, quotes) or_return
 		for iss in d.issues {
-			write_issue(&s, iss) or_return
+			m, has_markets := issue_markets(iss, quotes)
+			write_issue(&s, iss, &m if has_markets else nil) or_return
+			if has_markets do write_markets(&s, iss, &m) or_return
 			for p, i in iss.pages do write_page(&s, iss, i) or_return
 			for a in iss.articles do write_article(&s, iss, a) or_return
 		}
@@ -84,7 +87,6 @@ build_site :: proc(cfg: archive.Config) -> bool {
 	write_not_found(&s) or_return
 	write_sitemap(&s) or_return
 	write_api(&s) or_return
-	quotes := site_quotes(&s)
 	write_quotes(&s, quotes) or_return
 	write_securities(&s, quotes) or_return
 	write_redirects(&s) or_return
@@ -459,7 +461,7 @@ write_year :: proc(s: ^Site, year: int) -> bool {
 	return emit(s, url, &b)
 }
 
-write_day :: proc(s: ^Site, d: ^Day) -> bool {
+write_day :: proc(s: ^Site, d: ^Day, quotes: []Quote = nil) -> bool {
 	b := strings.builder_make()
 	url := day_url(d.date)
 	title := long_date(d.date)
@@ -470,6 +472,7 @@ write_day :: proc(s: ^Site, d: ^Day) -> bool {
 	for iss in d.issues {
 		fmt.sbprintln(&b, `<section class="issue-block">`)
 		fmt.sbprintfln(&b, `<h2><a href="%s">%s</a></h2>`, issue_url(iss), esc(paper_name(s, iss.code)))
+		if _, has := issue_markets(iss, quotes); has do fmt.sbprintfln(&b, `<p><a class="chip" href="%s">Markets: the financial pages →</a></p>`, markets_url(iss))
 		if len(iss.articles) > 0 do article_list(s, &b, iss)
 		fmt.sbprintln(&b, `<div class="thumbs">`)
 		for p in iss.pages {
@@ -498,7 +501,7 @@ page_summary :: proc(iss: ^Issue) -> string {
 	return fmt.aprintf("pages %s", strings.join(parts[:], ", "))
 }
 
-write_issue :: proc(s: ^Site, iss: ^Issue) -> bool {
+write_issue :: proc(s: ^Site, iss: ^Issue, markets: ^Issue_Markets = nil) -> bool {
 	b := strings.builder_make()
 	url := issue_url(iss)
 	name := paper_name(s, iss.code)
@@ -508,6 +511,7 @@ write_issue :: proc(s: ^Site, iss: ^Issue) -> bool {
 	open_page(s, &b, {title = title, url = url, image = og, description = fmt.aprintf("%s, %s — %s.", name, long_date(iss.date), page_summary(iss)), crumbs = {{"Home", "/"}, {fmt.aprintf("%d", iss.date.year), fmt.aprintf("/%d/", iss.date.year)}, {short_date(iss.date), day_url(iss.date)}, {name, ""}}})
 	fmt.sbprintfln(&b, `<h1>%s</h1>`, esc(name))
 	fmt.sbprintfln(&b, `<p class="meta">%s · %s</p>`, esc(long_date(iss.date)), page_summary(iss))
+	if markets != nil do write_markets_panel(s, &b, iss, markets)
 	if len(iss.articles) > 0 {
 		fmt.sbprintln(&b, `<h2>Transcribed articles</h2>`)
 		article_list(s, &b, iss)

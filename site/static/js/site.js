@@ -77,4 +77,24 @@
 			});
 		});
 	});
+
+	// Market tables: right-align numbers, colour net changes, filter rows.
+	document.querySelectorAll(".market-table table").forEach(function (t) {
+		var net = -1;
+		t.querySelectorAll("thead th").forEach(function (th, i) { if (/^net/i.test(th.textContent.trim())) net = i; });
+		t.querySelectorAll("tbody tr").forEach(function (tr) {
+			Array.prototype.forEach.call(tr.cells, function (td, i) {
+				var v = td.textContent.trim();
+				if (/^[-+−$(]?[\d.,¼½¾⅛⅜⅝⅞\/]+[%)]?(\[\?\])?$/.test(v) || v === "..") td.classList.add("n");
+				if (i === net) { if (/^[-−]/.test(v)) td.classList.add("down"); else if (/^\+/.test(v)) td.classList.add("up"); }
+			});
+		});
+	});
+	document.querySelectorAll(".market-table .filter").forEach(function (input) {
+		var rows = input.parentNode.querySelectorAll("tbody tr");
+		input.addEventListener("input", function () {
+			var q = input.value.trim().toLowerCase();
+			rows.forEach(function (tr) { tr.hidden = q !== "" && tr.textContent.toLowerCase().indexOf(q) < 0; });
+		});
+	});
 })();
