@@ -21,3 +21,5 @@ build-tools/
 !testdata/**/*.pdf
 testdata/out/
 testdata/deploy/
+# Article clips are rebuilt from full.jpg by every build
+testdata/cache/pages/*/clips/

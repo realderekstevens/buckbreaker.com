@@ -16,3 +16,6 @@ title = "BuckBreaker"
 base_url = "https://buckbreaker.com"
 # Output folder for `generator build`, relative to this file.
 out = "build/site"
+# The month the home page features (YYYY-MM), with its opening paragraph. Leave out for a plain home page.
+feature = "1929-10"
+feature_intro = "The month of the Great Crash, as The New York Times printed it: the front page of every scanned day, the stories that ran beside the market news, and the full stock tables of October 28 and 29."

@@ -16,6 +16,8 @@ Config :: struct {
 	site_title: string,
 	base_url:  string, // no trailing slash
 	out:       string, // absolute output folder for the site
+	feature:   string, // "YYYY-MM": the month the home page features; "" for none
+	feature_intro: string, // the home page's opening paragraph for that month
 }
 
 // Finds newsarchive.toml in the current folder or a parent and loads it.
@@ -46,6 +48,8 @@ config_load :: proc(allocator := context.allocator) -> (cfg: Config, ok: bool) {
 			cfg.jobs = int(toml_int(t, "jobs", 0))
 			cfg.site_title = toml_string(t, "site.title", "BuckBreaker")
 			cfg.base_url = strings.trim_right(toml_string(t, "site.base_url", "https://buckbreaker.com"), "/")
+			cfg.feature = toml_string(t, "site.feature")
+			cfg.feature_intro = toml_string(t, "site.feature_intro")
 			out := toml_string(t, "site.out", "build/site")
 			cfg.out = out if strings.has_prefix(out, "/") else strings.concatenate({dir, "/", out})
 			if cfg.jobs <= 0 do cfg.jobs = os.get_processor_core_count()

@@ -91,7 +91,7 @@ h3 { font-size: 16px; margin: 0; }
 
 /* ---- microfilm mode: ink becomes pale blue on dark film */
 .scan { background: var(--panel-2); }
-html.mf .scan img, html.mf .thumb img, html.mf .zoom img { filter: url(#microfilm); }
+html.mf .scan img, html.mf .thumb img, html.mf .zoom img, html.mf .clip img { filter: url(#microfilm); }
 
 /* ---- page view */
 .page-view { display: grid; grid-template-columns: minmax(0, 3fr) minmax(280px, 2fr); gap: 32px; align-items: start; }
@@ -149,7 +149,38 @@ ul.articles li.hot a { color: var(--head); }
 .zoom .close { position: fixed; top: 14px; right: 18px; z-index: 11; }
 .zoom .wait { position: fixed; top: 50%; left: 0; right: 0; text-align: center; font: 13px var(--mono); color: var(--dim); }
 
+/* Article: clips of the original */
+.clips { max-height: 80vh; overflow-y: auto; padding-right: 4px; }
+.clip-page { font: 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; margin: 12px 0 6px; }
+.clip-page:first-child { margin-top: 0; }
+.clip { display: block; border: 1px solid var(--rule); background: var(--panel-2); margin-bottom: 6px; }
+.clip:hover { border-color: var(--accent); }
+.clip img { width: 100%; }
+
+/* Home: featured month */
+.kicker { font: 500 12px var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--accent); margin: 0 0 4px; }
+.feature h1 { font-size: 40px; }
+.feature-body { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 28px; align-items: start; margin-top: 22px; }
+.feature-cal { position: sticky; top: 16px; }
+.cal a.t { background: var(--accent); color: var(--bg); }
+.cal a.t:hover { background: var(--head); }
+.legend { margin: 8px 0 0; display: flex; align-items: center; gap: 6px; font-size: 12px; }
+.legend .key { display: inline-block; width: 12px; height: 12px; background: var(--panel-2); }
+.legend .key.t { background: var(--accent); }
+.legend .key + * { margin-right: 8px; }
+.fronts { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 20px; }
+.front .meta { margin: 8px 0 2px; }
+.front h3 { font-size: 14px; line-height: 1.35; letter-spacing: .04em; text-transform: uppercase; }
+.front h3 a { color: var(--head); }
+.front h3 a:hover { color: var(--accent); }
+.archive-head { margin-top: 64px; }
+h3#dates, .archive-head ~ h3 { font: 500 13px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--head); margin: 24px 0 10px; }
+
 @media (max-width: 860px) {
+	.feature-body { grid-template-columns: 1fr; }
+	.feature-cal { position: static; max-width: 320px; }
+	.fronts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+	.front h3 { font-size: 13px; }
 	body { font-size: 16px; }
 	.page-view { grid-template-columns: 1fr; }
 	.side { position: static; }

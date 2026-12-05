@@ -63,6 +63,7 @@ build_site :: proc(cfg: archive.Config) -> bool {
 	load_names(&s) or_return
 	s.securities = load_securities(cfg.root, s.names) or_return
 	find_mentions(&s)
+	make_clips(&s) or_return
 
 	os.remove_all(cfg.out)
 	ensure_dir(cfg.out) or_return
@@ -255,7 +256,7 @@ article_list :: proc(s: ^Site, b: ^strings.Builder, iss: ^Issue, only_page := 0)
 	for a in iss.articles {
 		if only_page > 0 && !article_on_page(a, only_page) do continue
 		fmt.sbprintf(b, `<li data-article="%s"><a href="%s">%s</a>`, a.slug, article_url(iss, a), esc(a.title))
-		fmt.sbprintf(b, `<span class="meta">%s · page %d · <span class="status %s">%s</span></span>`, a.kind, a.page, a.status, a.status)
+		fmt.sbprintf(b, `<span class="meta">%s · Page %d · <span class="status %s">%s</span></span>`, capitalize(a.kind), a.page, a.status, a.status)
 		fmt.sbprintln(b, `</li>`)
 	}
 	fmt.sbprintln(b, `</ul>`)
@@ -387,9 +388,8 @@ emit :: proc(s: ^Site, url: string, b: ^strings.Builder) -> bool {
 publish_image :: proc(s: ^Site, stem, file: string) -> string {
 	src := join_path(s.cfg.cache, "pages", stem, file)
 	if !os.exists(src) do return ""
-	dir := join_path(s.cfg.out, "img", stem)
-	ensure_dir(dir)
-	dst := join_path(dir, file)
+	dst := join_path(s.cfg.out, "img", stem, file)
+	ensure_dir(parent_dir(dst))
 	if !os.exists(dst) {
 		if err := os.link(src, dst); err != nil do os.copy_file(dst, src)
 	}
@@ -409,23 +409,6 @@ thumb :: proc(s: ^Site, b: ^strings.Builder, href, stem, label, alt: string) {
 
 // ---------------------------------------------------------------------------------------------
 // Pages
-
-write_home :: proc(s: ^Site) -> bool {
-	b := strings.builder_make()
-	total_pages := 0
-	for d in s.days do for iss in d.issues do total_pages += len(iss.pages)
-	open_page(s, &b, {title = s.cfg.site_title, url = "/", description = "Old newspapers and magazines, page by page: scans, transcriptions and machine text."})
-	fmt.sbprintln(&b, `<h1>The newspaper archive</h1>`)
-	fmt.sbprintfln(&b, `<p class="lede">Old newspapers and magazines, page by page — %d pages from %d publications, %d to %d. Read the scans, zoom into the print, and read the machine text.</p>`, total_pages, len(papers_with_issues(s)), s.years[0], s.years[len(s.years) - 1])
-	fmt.sbprintln(&b, `<h2 id="dates">Browse by date</h2>`)
-	fmt.sbprintln(&b, `<div class="years">`)
-	for y in s.years do fmt.sbprintf(&b, `<a href="/%d/">%d</a>`, y, y)
-	fmt.sbprintln(&b, `</div>`)
-	fmt.sbprintln(&b, `<h2>Browse by publication</h2>`)
-	write_paper_list(s, &b)
-	close_page(s, &b)
-	return emit(s, "/", &b)
-}
 
 // Method-style helper used by write_home.
 papers_with_issues :: proc(s: ^Site) -> []^Paper {
@@ -469,20 +452,7 @@ write_year :: proc(s: ^Site, year: int) -> bool {
 	}
 	fmt.sbprintln(&b, `<div class="months">`)
 	for m in 1 ..= 12 {
-		days, ok := has[m]
-		if !ok do continue
-		fmt.sbprintfln(&b, `<section class="month"><h3>%s</h3><div class="cal">`, MONTHS[m - 1])
-		for w in WEEKDAYS do fmt.sbprintf(&b, `<span class="dow">%s</span>`, w[:2])
-		lead := weekday(year, m, 1)
-		for _ in 0 ..< lead do fmt.sbprint(&b, `<span></span>`)
-		for d in 1 ..= archive.days_in_month(year, m) {
-			if days[d] {
-				fmt.sbprintf(&b, `<a href="/%04d/%02d/%02d/">%d</a>`, year, m, d, d)
-			} else {
-				fmt.sbprintf(&b, `<span class="d">%d</span>`, d)
-			}
-		}
-		fmt.sbprintln(&b, `</div></section>`)
+		if days, ok := has[m]; ok do write_month_cal(&b, year, m, days)
 	}
 	fmt.sbprintln(&b, `</div>`)
 	close_page(s, &b)
@@ -664,7 +634,7 @@ write_article :: proc(s: ^Site, iss: ^Issue, a: ^archive.Article) -> bool {
 
 	fmt.sbprintln(&b, `<div class="page-view">`)
 	fmt.sbprintln(&b, `<article class="article">`)
-	fmt.sbprintfln(&b, `<p class="meta">%s · %s · page %d · %s</p>`, esc(name), esc(long_date(iss.date)), a.page, a.kind)
+	fmt.sbprintfln(&b, `<p class="meta">%s · %s · Page %d · %s</p>`, esc(name), esc(long_date(iss.date)), a.page, capitalize(a.kind))
 	fmt.sbprintfln(&b, `<h1 class="headline">%s</h1>`, esc(a.title))
 	if a.byline != "" do fmt.sbprintfln(&b, `<p class="byline">%s</p>`, esc(a.byline))
 	fmt.sbprintfln(&b, `<p><span class="status %s">%s</span></p>`, a.status, status_label(a))
@@ -677,13 +647,14 @@ write_article :: proc(s: ^Site, iss: ^Issue, a: ^archive.Article) -> bool {
 	fmt.sbprintln(&b, `</article>`)
 
 	fmt.sbprintln(&b, `<aside class="side">`)
+	write_clips(s, &b, iss, a)
 	fmt.sbprintln(&b, `<div class="panel"><h2>On the page</h2>`)
 	if stem != "" do thumb(s, &b, page_url(iss, a.page), stem, fmt.aprintf("Page %d", a.page), fmt.aprintf("%s, %s, page %d", name, short_date(iss.date), a.page))
 	pages_seen := make(map[int]bool)
 	for bx in a.boxes {
 		if bx.page == a.page || pages_seen[bx.page] do continue
 		pages_seen[bx.page] = true
-		fmt.sbprintfln(&b, `<p class="note">Continued on <a href="%s">page %d</a>.</p>`, page_url(iss, bx.page), bx.page)
+		fmt.sbprintfln(&b, `<p class="note">Continued on <a href="%s">Page %d</a>.</p>`, page_url(iss, bx.page), bx.page)
 	}
 	fmt.sbprintln(&b, `</div>`)
 	if names := article_names(s, a); len(names) > 0 {
@@ -697,7 +668,7 @@ write_article :: proc(s: ^Site, iss: ^Issue, a: ^archive.Article) -> bool {
 		fmt.sbprintln(&b, `<div class="panel"><h2>More from this issue</h2><ul class="articles">`)
 		for o in iss.articles {
 			if o == a do continue
-			fmt.sbprintfln(&b, `<li><a href="%s">%s</a><span class="meta">page %d</span></li>`, article_url(iss, o), esc(o.title), o.page)
+			fmt.sbprintfln(&b, `<li><a href="%s">%s</a><span class="meta">Page %d</span></li>`, article_url(iss, o), esc(o.title), o.page)
 		}
 		fmt.sbprintln(&b, `</ul></div>`)
 	}
@@ -803,6 +774,17 @@ copy_tree :: proc(src, dst: string) -> bool {
 		}
 	}
 	return true
+}
+
+// "story" -> "Story".
+capitalize :: proc(word: string) -> string {
+	if word == "" do return word
+	return strings.concatenate({strings.to_upper(word[:1]), word[1:]})
+}
+
+parent_dir :: proc(path: string) -> string {
+	i := strings.last_index_byte(path, '/')
+	return path[:i] if i > 0 else path
 }
 
 plural :: proc(n: int, one, many: string) -> string {

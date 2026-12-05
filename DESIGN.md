@@ -83,6 +83,9 @@ aliases        = ["/old/url/"]          # old URLs that redirect here
 ```
 
 - Articles can span pages/columns via several boxes.
+- The article page shows the original beside the text: each box cropped from `full.jpg` (≤ 640 px wide,
+  WebP), grouped by page, in a scrolling panel. Clips are cached in `cache/pages/<stem>/clips/`, named by the
+  box, so a moved box gets a fresh clip; one ImageMagick run per page makes the missing ones.
 - `kind` = story | table | ad | notice | weather | photo | other. Every item on a page gets an article;
   the page view shows how much of the page the boxes cover. Workflow in `TRANSCRIBING.md`.
 - `names.toml`: printed spellings -> full names; the site lists every appearance on `/names/<id>/`.
@@ -94,6 +97,9 @@ aliases        = ["/old/url/"]          # old URLs that redirect here
 
 ## URLs
 
+- `/` — the featured month (`site.feature = "1929-10"` in `newsarchive.toml`, with `site.feature_intro`): its
+  calendar (transcribed days marked) and a card per transcribed front page with its lead story, then
+  the whole archive (years, publications). Without `site.feature` the home page is the archive alone.
 - `/1929/10/29/` — all papers that day
 - `/1929/10/29/wsj/1/` — a page (scan + its articles + collapsed raw OCR)
 - `/1929/10/29/wsj/<slug>/` — an article

@@ -12,6 +12,7 @@ import "core:os"
 import "core:path/filepath"
 import "core:slice"
 import "core:strings"
+import "core:sync"
 import "core:testing"
 
 import "../archive"
@@ -24,6 +25,8 @@ test_site_snapshot :: proc(t: ^testing.T) {
 	}
 	defer virtual.arena_destroy(&arena)
 	context.allocator = virtual.arena_allocator(&arena)
+	sync.mutex_lock(&testdata_build_lock) // see home_test.odin
+	defer sync.mutex_unlock(&testdata_build_lock)
 
 	root, found := find_testdata()
 	if !found do testing.fail_now(t, "testdata/ not found from the working directory")
