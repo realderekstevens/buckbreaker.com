@@ -31,7 +31,8 @@ The loop that works, one page at a time:
 Seven front pages (Oct 1–7) took about 48 crop tiles each and gave 16–21 articles at 80–82%.
 What the layout always holds, so a page can be planned from the overview in one look:
 
-- **Eight columns**, left edges ≈ 0.030, 0.148, 0.263, 0.378, 0.493, 0.608, 0.723, 0.840.
+- **Eight columns**, left edges ≈ 0.030, 0.148, 0.263, 0.378, 0.493, 0.608, 0.723, 0.840 (each page's
+  own edges, ±0.015 of these, are in `columns.txt` once a column has been cropped).
   The lead story is in column 8: its headline spans columns 6–8 (sometimes 5–8) at y ≈ 0.115–0.19,
   its decks and body run down column 8. Give it two boxes: the spanning headline, then the column.
   The second story is in column 1, often with a two-column headline (cols 1–2).
@@ -43,13 +44,21 @@ What the layout always holds, so a page can be planned from the overview in one 
   Eatmor, Whiting): reuse the earlier file's title and tags, and read the text again, since it changes.
 - **Weather ear:** `--box 0.790,0.045,0.170,0.060 --tile 910x330 --zoom 2`, using whichever of the two
   tiles shows the whole box. The page number for the forecast is small: mark it `[?]` unless sharp.
-- **Skew.** The scans are rotated a little, differently on each day. Column 1 often needs x 0.020–0.026
-  in its lower half; columns 6–8 often need +0.005–0.010 at the top and −0.005 at the foot. Look at the
-  *first* tile of every column crop: if letters are cut at either edge, delete the tiles and re-crop
-  the rest of the column shifted before reading on (a cut column costs a second pass of tiles).
-- **Crop the column from the foot of the item above it**, not from the top of the page, so you don't
-  re-read headlines that were already saved. Crop a story whose headline you saw in the overview
-  once, at full height (4–6 tiles), rather than in pieces.
+- **Skew is taken out for you.** Every crop (and the overview) comes from the page turned upright:
+  the first crop of a page measures its skew and keeps it in `skew.txt` in the crops folder. Fractions
+  you give and the tool prints are on the upright page; each tile also prints its `scan box`. Article
+  `boxes` are on the scan: take them from the `scan box` lines, or convert a box you read off the
+  overview with `crop <page> --to-scan x,y,w,h`. (Front pages lean 0–0.6°, so the two differ by under
+  0.003 there; table pages lean 3–4°, where it matters.)
+- **Crop columns with `--column N`**: the page's own nine gutters are found (kept in `columns.txt`), so
+  the crop is exactly one column, never clipped, in tiles one column wide and up to 1560 px tall —
+  4 tiles for a full column, about 32 for a page. Start it at the foot of the item above
+  (`--from 0.42`) so saved headlines are not read again, and stop it with `--to` above a boxed item.
+  Crop a story whose headline you saw in the overview once, at full height, rather than in pieces.
+  `--column` is for the eight-column news layout; table pages and ads use `--box`.
+- **Count what you read.** `crop <page> --tally` gives tiles and megapixels cut for the page so far
+  (the overview included); put the figures in the transcription commit ("32 tiles, 31 megapixels,
+  81%"). `--tally --reset` before a page is started again.
 - **The foot of column 8 is often cut off** on the scan (Oct 3–6): the lead story's last lines and
   its "Continued on Page" line are missing. End the article where the scan ends, with
   `*The foot of the column, with its continuation line, is not visible on the scan.*`
@@ -88,7 +97,7 @@ Settings that read well on 1920s newsprint:
 
 | Item | Box | Flags |
 |---|---|---|
-| one text column | x = column left edge, w ≈ 0.117 (one column only) | `--tile 640x1100 --zoom 1.0` |
+| one text column | `--column N` (no box needed) | defaults (one column wide, 1560 px tall) |
 | classified / agate type | one column | `--tile 650x800 --zoom 1.3` |
 | ad 1 column wide | w ≈ 0.13 | `--tile 700x1000 --zoom 1.0` |
 | ad 2 columns wide | w ≈ 0.24 | `--tile 1250x1000 --zoom 1.0` |

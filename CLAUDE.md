@@ -25,7 +25,10 @@ odin build generator -out:build-tools/generator     # build the CLI
 ./build-tools/generator build                       # static site -> build/site, then link check
 ./build-tools/generator check                       # link check only
 ./build-tools/generator crop <page> --overview      # gridded page view for drawing article boxes
+./build-tools/generator crop <page> --column N [--from Y] [--to Y]            # one news column, tall tiles
 ./build-tools/generator crop <page> --box x,y,w,h [--tile 910x330 --zoom 2]   # crops to transcribe
+./build-tools/generator crop <page> --to-scan x,y,w,h   # box on the upright crops -> article box on the scan
+./build-tools/generator crop <page> --tally [--reset]   # tiles and megapixels read, for the commit message
 ./build-tools/generator verify [<article.md>]       # check tables, box overlaps, coverage per page
 ./build-tools/generator jumps [--date YYYY-MM-DD]   # stories still ending "Continued on Page N"
 python3 -m http.server 8765 -d build/site           # preview at http://localhost:8765

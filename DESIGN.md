@@ -259,8 +259,10 @@ markets page; then the same for every issue. One commit per milestone.
 | F10 | Star | Kansas City Star Oct 29 financial pages 13–15 |
 | F11 | Curb securities | Curb entries in `securities.toml` (marked by exchange) so Curb rows map and get pages |
 
-How the p48 Curb table was read (and how to do p49): the scans are skewed about 3°. Rotate the
-full scan once (`magick full.jpg -background white -rotate -3 +repage p48r.jpg`), then crop
+How the p48 Curb table was read (and how to do p49): the scans are skewed about 3–4°. (Since T5
+`crop` turns the page upright itself, measured at −3.86° for p48, so use `crop --box` on it
+rather than rotating by hand; the strip sizes below still apply.) p48 was rotated by hand
+(`magick full.jpg -background white -rotate -3 +repage p48r.jpg`), then cropped in
 strips of the rotated image about 0.075 of the page high and one block wide, at 1.8–1.9×
 (`magick p48r.jpg -crop WxH+X+Y +repage -resize 180% out.jpg`, fractions × image size).
 Columns still lean: x drifts about −0.002 for every 0.068 down. In straightened strips each Sales
@@ -281,7 +283,7 @@ Baseline (2026-12-04, NYT Oct 1–7 front pages): 48 crop tiles a page on averag
 | T2 | Box check | `generator verify` warns when two boxes on a page overlap by more than 10% of the smaller box, and reports coverage per page; 0 warnings on the October front pages (done: 9 overlaps found in 5 articles, all boxes drawn too long; fixed on the scan, now 0; `boxes_test.odin`) |
 | T3 | Open jumps | `generator jumps` lists every "Continued on Page N" not yet followed, with the target page and whether its scan exists; the list matches `grep` (done: 53 open jumps, all with scans; matches `grep -i`, which caught one lower-case "page 34" a plain grep missed; `jumps_test.odin`) |
 | T4 | Jumps followed | every front-page story of Oct 1–7 is complete: its continuation is appended (second box on page N) and its jump line removed; 0 open jumps for those days in `generator jumps` |
-| T5 | Cheaper pages | a front page in ≤ 35 crop tiles at ≥ 80% coverage, with no loss of legibility (images are not shrunk; T6 guards accuracy). Tools: `crop --column N` (the eight column edges built in, starting at the foot of the item above) and the day's skew measured once and applied, so no column is cut and re-cropped. Each page is transcribed in a fresh session, and each transcription commit records tiles, total pixels read and coverage (e.g. "34 tiles, 24 megapixels, 81%"), since pixels, not tiles, are the real token cost |
+| T5 | Cheaper pages | a front page in ≤ 35 crop tiles at ≥ 80% coverage, with no loss of legibility (images are not shrunk; T6 guards accuracy). Tools: `crop --column N` (the eight column edges built in, starting at the foot of the item above) and the day's skew measured once and applied, so no column is cut and re-cropped. Each page is transcribed in a fresh session, and each transcription commit records tiles, total pixels read and coverage (e.g. "34 tiles, 24 megapixels, 81%"), since pixels, not tiles, are the real token cost (tool done: crops come from the page turned upright, skew measured once per page by the column profile and kept in `skew.txt`; `--column N` uses the page's own nine gutters, found and kept in `columns.txt`, in tiles one column wide and ≤ 1560 px tall, so a full column is 4 tiles and a page about 32; `--to-scan` turns an upright box into an article box; `--tally` gives tiles and megapixels; `skew_test.odin`. Passes when a page is transcribed with it) |
 | T6 | Accuracy | the owner proofreads 20 randomly chosen paragraphs from T1 against the scan: ≤ 1 word wrong in 500, no dropped or repeated line; each error found is fixed and its cause added to TRANSCRIBING.md |
 | T7 | Double reading | 10 random paragraphs re-read from a zoom-2 crop by a fresh session and diffed with the saved text; disagreements ≤ 1 in 500 words, each one settled on the scan |
 | T8 | Names | every person and place in the T1 front-page headlines resolves to a `names.toml` entry or is listed as unknown; 0 duplicate entries |
