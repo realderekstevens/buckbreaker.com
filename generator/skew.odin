@@ -104,7 +104,10 @@ measure_skew :: proc(g: Gray) -> f64 {
 	}
 	for deg := -SKEW_MAX; deg <= SKEW_MAX + 1e-9; deg += 0.25 do try(g, y0, y1, margin, deg, profile, &best, &best_score)
 	coarse := best
-	for deg := coarse - 0.25; deg <= coarse + 0.25 + 1e-9; deg += 0.02 do try(g, y0, y1, margin, deg, profile, &best, &best_score)
+	for deg := max(coarse - 0.25, -SKEW_MAX); deg <= min(coarse + 0.25, SKEW_MAX) + 1e-9; deg += 0.02 do try(g, y0, y1, margin, deg, profile, &best, &best_score)
+	// A best angle at the edge of the search is no measurement (a page of boxed ads, a picture):
+	// leave the page as scanned.
+	if abs(best) >= SKEW_MAX - 0.3 do return 0
 	return math.round(best * 100) / 100
 }
 
@@ -157,6 +160,7 @@ page_skew :: proc(src, out, override: string) -> (deg: f64, ok: bool) {
 	}
 	g := load_gray(src, SKEW_SAMPLE_WIDTH, join_path(out, "skew-sample.pgm")) or_return
 	deg = measure_skew(g)
+	if deg == 0 do fmt.eprintln("note: no clear column lean found; page kept as scanned (set one with --skew DEG if columns slant)")
 	write_text(path, fmt.aprintf("%.2f\n", deg)) or_return
 	return deg, true
 }
