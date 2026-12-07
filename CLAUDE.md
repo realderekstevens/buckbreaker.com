@@ -29,7 +29,7 @@ odin build generator -out:build-tools/generator     # build the CLI
 ./build-tools/generator verify [<article.md>]       # check tables, box overlaps, coverage per page
 ./build-tools/generator jumps [--date YYYY-MM-DD]   # stories still ending "Continued on Page N"
 python3 -m http.server 8765 -d build/site           # preview at http://localhost:8765
-VPS_HOST=buckbreaker.com deploy/deploy.sh           # upload + nginx reload (owner runs this)
+VPS_HOST=buckbreaker.com deploy/deploy.sh           # main only: tests, build, link check, upload, nginx reload (owner asks)
 ```
 
 `~/newsarchive-data/finish-step1.sh` runs import → images → OCR detached from any session;

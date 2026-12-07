@@ -16,7 +16,7 @@ usage:
       --only <text>                only pages whose name contains <text>
       --limit <n>                  stop after <n> pages that need work
   generator build                  write the static site to build/site, then check its links
-  generator check                  check every internal link in build/site (and deploy/redirects.map)
+  generator check                  check every internal link in build/site
   generator crop <page> --overview           page view with a 5% grid, for drawing article boxes
   generator crop <page> --box x,y,w,h        that box at full resolution, in tiles (--tile 1200x640)
   generator verify [<article.md> ...]        check transcribed tables (price order, sales, [?] cells)

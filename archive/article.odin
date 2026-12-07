@@ -15,7 +15,6 @@ package archive
 //   kind           = "story"                  # story | table | ad | notice | weather | photo | other
 //   status         = "corrected"              # ocr | corrected | proofread
 //   transcribed_by = "human"                  # human | tesseract | claude-…
-//   aliases        = ["/1963/11/22/president-killed/"]   # old URLs, redirected here
 //   +++
 
 import "core:fmt"
@@ -40,7 +39,6 @@ Article :: struct {
 	kind:           string, // one of KINDS; "story" when left out
 	status:         string,
 	transcribed_by: string,
-	aliases:        []string, // old URLs that should redirect here
 	body:           string, // Markdown
 }
 
@@ -99,13 +97,6 @@ parse_article :: proc(rel, text: string, allocator := context.allocator) -> (a: 
 			tags := make([dynamic]string)
 			for item in arr do if s, sok := item.(string); sok do append(&tags, s)
 			a.tags = tags[:]
-		}
-	}
-	if v, has := toml_get(t, "aliases"); has {
-		if arr, is := v.([]Value); is {
-			al := make([dynamic]string)
-			for item in arr do if s, sok := item.(string); sok && strings.has_prefix(s, "/") do append(&al, s)
-			a.aliases = al[:]
 		}
 	}
 	if v, has := toml_get(t, "boxes"); has {

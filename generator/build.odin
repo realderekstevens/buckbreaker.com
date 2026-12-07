@@ -89,7 +89,6 @@ build_site :: proc(cfg: archive.Config) -> bool {
 	write_api(&s) or_return
 	write_quotes(&s, quotes) or_return
 	write_securities(&s, quotes) or_return
-	write_redirects(&s) or_return
 
 	fmt.printfln("wrote %d pages to %s", s.written, cfg.out)
 	if s.no_images > 0 do fmt.printfln("%d scan pages have no images yet (run `generator derive`)", s.no_images)

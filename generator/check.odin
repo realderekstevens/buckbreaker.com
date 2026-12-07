@@ -7,7 +7,6 @@ package generator
 //   *.css           url(...)
 //   *.json          every string value that is a site path ("/...")
 //   sitemap.xml     <loc> entries
-//   deploy/redirects.map   every redirect target
 //
 // A link is fine when the file exists, or when it ends in "/" (or names a folder) and that
 // folder has index.html — the same rules as nginx's `try_files $uri $uri/`.
@@ -39,7 +38,6 @@ check_site :: proc(cfg: archive.Config) -> bool {
 		return false
 	}
 	check_dir(&c, "")
-	check_redirects(&c)
 
 	fmt.printfln("checked %s in %s (%s skipped)", plural(c.links, "link", "links"), plural(c.files, "file", "files"), plural(c.external, "external link", "external links"))
 	if len(c.broken) == 0 {
@@ -169,19 +167,6 @@ check_sitemap :: proc(c: ^Link_Checker, path: string) {
 		if j < 0 do break
 		check_link(c, path, "/", rest[:j])
 		rest = rest[j:]
-	}
-}
-
-check_redirects :: proc(c: ^Link_Checker) {
-	data, err := os.read_entire_file(join_path(c.cfg.root, "deploy", "redirects.map"), context.allocator)
-	if err != nil do return // no redirects yet
-	c.files += 1
-	for line in strings.split_lines(string(data)) {
-		l := strings.trim_space(line)
-		if l == "" || strings.has_prefix(l, "#") do continue
-		f := strings.fields(strings.trim_right(l, ";"))
-		if len(f) < 2 do continue
-		check_link(c, "deploy/redirects.map", "/", strings.trim(f[len(f) - 1], `"`))
 	}
 }
 

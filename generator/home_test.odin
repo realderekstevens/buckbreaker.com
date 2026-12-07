@@ -12,8 +12,8 @@ import "core:testing"
 
 import "../archive"
 
-// Held by every test that builds testdata/: a build rewrites testdata/deploy/redirects.map,
-// which the snapshot test reads, and tests run on parallel threads.
+// Held by every test that builds testdata/: each build rewrites testdata/out, and tests run on
+// parallel threads.
 testdata_build_lock: sync.Mutex
 
 @(test)

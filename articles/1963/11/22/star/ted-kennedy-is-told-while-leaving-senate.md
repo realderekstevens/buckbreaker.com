@@ -6,7 +6,6 @@ tags           = ["Kennedy", "assassination"]
 page           = 1
 status         = "corrected"
 transcribed_by = "human"
-aliases        = ["/1963/11/22/Ted-Kennedy-Is-Told-While-Leaving-Senate/", "/1963/11/22/ted-kennedy-is-told-while-leaving-senate/"]
 # Moved from the old Hugo site (section: Extra). Boxes not drawn yet.
 +++
 

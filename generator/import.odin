@@ -58,7 +58,7 @@ Import_Stats :: struct {
 	linked, already, split_issues, split_pages, skipped_unapproved, problems: int,
 }
 
-// Works out what each original becomes. Shared by import and by build (old-URL redirects).
+// Works out what each original becomes. Used by import.
 plan_scans :: proc(cfg: archive.Config, pm: Paper_Map) -> (plan: [dynamic]Planned, problems: [dynamic]string, skipped: int, ok: bool) {
 	names := list_files(cfg.originals) or_return
 	plan = make([dynamic]Planned)

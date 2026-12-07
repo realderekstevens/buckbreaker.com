@@ -16,7 +16,7 @@ desk/        desktop app: viewer + transcription tools, drawn with raylib
 mobile/      (step 4) phone app: viewer alone, drawn with SDL3, Android + iPhone
 articles/    markdown articles (source of truth, in git)
 site/static/ fonts, CSS, JS copied into the build
-deploy/      generated nginx config + redirect map
+deploy/      nginx config (HTTPS included) + deploy.sh
 testdata/    ~6 fixture scans for generator tests
 papers.toml  publication codes -> details
 CLAUDE.md    conventions for Claude Code (admin work across the repo)
@@ -78,7 +78,6 @@ boxes          = [{page = 1, x = 0.12, y = 0.30, w = 0.20, h = 0.45},
 status         = "ocr"                 # ocr | corrected | proofread
 transcribed_by = "claude-opus-5-5"     # claude-opus-5-5 | tesseract | human
 page           = 1                     # only needed when there are no boxes yet
-aliases        = ["/old/url/"]          # old URLs that redirect here
 +++
 ```
 
@@ -173,12 +172,16 @@ The phone app reads it and the WebP images, caching read issues for offline use.
 
 ## Delivery
 
-nginx on the existing VPS (already used by the old site), replacing the Hugo site.
-Generated, versioned config: `try_files $uri $uri/ =404`, gzip for HTML/CSS/JS,
-long cache for images/fonts, HTML revalidated. rsync `build/` to deploy.
-Space needed (measured): ~13 GB full-size JPEGs + ~1.4 GB WebP ≈ 15 GB + growth (no PDFs) — check with `df -h` on the VPS;
-if tight, full-res JPEGs go to object storage (not Backblaze — owner declined).
-Cloudflare's free proxy only if bandwidth becomes a problem.
+nginx on a new VPS (OS not chosen yet: Debian or Arch; set up together when it exists). The old
+Hugo site and its URLs are gone: no old-URL redirects. `deploy/buckbreaker.conf` (versioned) does
+http -> https, www -> buckbreaker.com and trailing-slash redirects, holds the HTTPS lines itself
+(certbot only issues and renews the certificate via a webroot), `try_files $uri $uri/ =404`, gzip
+for HTML/CSS/JS, long cache for images/fonts, HTML revalidated. Search engines are allowed.
+
+`deploy/deploy.sh` deploys only from `main` with a clean tree, after `odin test generator`, a
+fresh build and a clean link check; then rsyncs `build/site/` and reloads nginx. Uploads go from
+this machine straight to the VPS (never through GitHub). Space: ~15 GB of scans + growth; a bigger
+server if needed.
 
 ## Stock quotes
 
@@ -286,14 +289,14 @@ Baseline (2026-12-04, NYT Oct 1–7 front pages): 48 crop tiles a page on averag
 ## Testing
 
 Fixture set in `testdata/` (partial issue, whole-issue magazine, two-page article, page without images,
-untagged scan, redirects) with snapshot tests (`odin test generator`, see `testdata/README.md`);
+untagged scan) with snapshot tests (`odin test generator`, see `testdata/README.md`);
 link check (`generator check`) after every build; preview with `python -m http.server -d build`.
 
 ## Build order
 
 1. Scan import: review untagged → rename, split whole issues, `papers.toml`, JPEG extraction,
    WebP, full-page OCR, cache.
-2. Generator: pages, CSS/JS, JSON data, SEO files, nginx config + redirects; deploy, replace Hugo.
+2. Generator: pages, CSS/JS, JSON data, SEO files, nginx config; deploy to a new VPS.
 3. Desktop app (with viewer written renderer-agnostic from the start).
 4. Phone app (Android, then iPhone).
 5. Later: search, translations, bulk Claude pass.

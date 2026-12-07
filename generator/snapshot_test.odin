@@ -46,9 +46,6 @@ test_site_snapshot :: proc(t: ^testing.T) {
 
 	got := make(map[string]string)
 	collect_snapshot(cfg.out, "", &got)
-	if redirects, err := os.read_entire_file(join_path(root, "deploy", "redirects.map"), context.allocator); err == nil {
-		got["deploy/redirects.map"] = string(redirects)
-	}
 	testing.expect(t, len(got) > 10, "suspiciously few files built")
 
 	expected_dir := join_path(root, "expected")
