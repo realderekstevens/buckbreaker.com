@@ -276,7 +276,7 @@ test_quote_checks :: proc(t: ^testing.T) {
 
 	problems, stats := check_quotes(quotes[:])
 	testing.expectf(t, stats.net_checked >= 700, "only %d Net changes compared across days", stats.net_checked)
-	testing.expectf(t, stats.net_agree == stats.net_checked, "%d of %d Net changes agree", stats.net_agree, stats.net_checked)
+	testing.expectf(t, stats.net_agree + stats.net_ex == stats.net_checked, "%d of %d Net changes agree (%d ex-dividend)", stats.net_agree, stats.net_checked, stats.net_ex)
 	for p in problems do testing.expectf(t, false, "%s %s: %s", iso_date(p.q.trade_date), p.q.resolved, p.message)
 
 	hershey := -1
@@ -307,4 +307,25 @@ test_quote_checks :: proc(t: ^testing.T) {
 	append(&withpaper, other)
 	ps, _ = check_quotes(withpaper[:])
 	testing.expect(t, found(ps, "cross-paper", "hershey-chocolate"), "papers disagreeing not found")
+}
+
+// The trading marks after a stock's name: which rows may fail the Net check legitimately.
+@(test)
+test_quote_marks :: proc(t: ^testing.T) {
+	cases := []struct {
+		name: string,
+		want: Quote_Mark,
+	}{
+		{"Penn. R. R., x d.", .Ex_Dividend},
+		{"Burns Br., Cl. A xd", .Ex_Dividend},
+		{"Comwlth. & So. ex d", .Ex_Dividend},
+		{"Loew's pf. x w x d", .Ex_Dividend},
+		{"Grigsby Grun. x rts.", .Ex_Rights},
+		{"Reynolds Spring ex rts.", .Ex_Rights},
+		{"Am. Ice pf. s. 10 d.", .Sellers_Option},
+		{"Alg. Corp. pf. x w", .None},
+		{"Federal Screw Works", .None},
+		{"Pub. Svc., N. J. pf.", .None},
+	}
+	for c in cases do testing.expectf(t, quote_mark(c.name) == c.want, "%q: got %v, want %v", c.name, quote_mark(c.name), c.want)
 }

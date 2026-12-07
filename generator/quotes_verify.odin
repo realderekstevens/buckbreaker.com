@@ -9,8 +9,13 @@ package generator
 //
 // Only rows mapped to a security (securities.toml) are compared across days and papers.
 // "Previous trading day" is the previous date with a day table in the same paper, so a gap in
-// the transcriptions never makes a false alarm. A stock that went ex-dividend can fail the
-// Net check legitimately: the problem lines are things to look at on the page, not errors.
+// the transcriptions never makes a false alarm. A stock that went ex-dividend (or ex-rights) that
+// day fails the Net check legitimately, since the paper measures Net from the close less the
+// dividend: when the printed name carries the mark ("x d", "xd", "ex d", "x rts", "ex rts") a
+// Net that disagrees is counted as explained, not as a problem. A seller's-option sale
+// ("s. 10 d.") is outside the regular market: the paper leaves it out of the 1929 range and the
+// Net change, so it is left out of those checks too. Other problem lines are things to look at on
+// the page, not errors.
 
 import "core:fmt"
 import "core:os"
@@ -28,6 +33,7 @@ Quote_Problem :: struct {
 
 Quote_Check_Stats :: struct {
 	net_checked, net_agree: int, // Last - Net against the previous day's Last
+	net_ex:                 int, // of the disagreeing ones, explained by an ex-dividend or ex-rights mark
 	range_checked:          int, // 1929 High/Low compared with the previous day's
 	paper_pairs:            int, // same security and day in two papers
 }
@@ -42,6 +48,7 @@ check_quotes :: proc(quotes: []Quote) -> (problems: []Quote_Problem, stats: Quot
 
 	// Within a day.
 	for &q in quotes {
+		if quote_mark(q.resolved) == .Sellers_Option do continue
 		lo, has_lo := val(&q, .Low)
 		hi, has_hi := val(&q, .High)
 		for f in ([]Quote_Field{.Open, .Last}) {
@@ -84,6 +91,8 @@ check_quotes :: proc(quotes: []Quote) -> (problems: []Quote_Problem, stats: Quot
 		if prev_date == "" do continue
 		p, found := by_key[fmt.aprintf("%s|%s|%s", q.paper, q.security, prev_date)]
 		if !found do continue // did not trade that day
+		mark := quote_mark(q.resolved)
+		if mark == .Sellers_Option do continue
 		last, has_last := val(&q, .Last)
 		net, has_net := val(&q, .Net)
 		prev_last, has_prev := val(p, .Last)
@@ -91,6 +100,8 @@ check_quotes :: proc(quotes: []Quote) -> (problems: []Quote_Problem, stats: Quot
 			stats.net_checked += 1
 			if abs(last - net - prev_last) < EPS {
 				stats.net_agree += 1
+			} else if mark == .Ex_Dividend || mark == .Ex_Rights {
+				stats.net_ex += 1
 			} else {
 				add(&out, &q, "cross-day", "Last %s with Net %s means %s closed at %s, but its Last was %s",
 					q.cells[.Last].text, q.cells[.Net].text, prev_date, quote_number(last - net), p.cells[.Last].text, other = p)
@@ -133,6 +144,36 @@ check_quotes :: proc(quotes: []Quote) -> (problems: []Quote_Problem, stats: Quot
 	return out[:], stats
 }
 
+Quote_Mark :: enum {
+	None,
+	Ex_Dividend, // "x d", "xd", "ex d": first day without the dividend
+	Ex_Rights, // "x rts", "ex rts"
+	Sellers_Option, // "s. 10 d.", "s 30 d": delivery at the seller's option within N days
+}
+
+// The trading mark printed after a stock's name, if any. "x w" (without warrants) names a
+// separate security, not a day's event, so it is no mark here.
+quote_mark :: proc(name: string) -> Quote_Mark {
+	words := make([dynamic]string, context.temp_allocator)
+	start := -1
+	for i in 0 ..= len(name) {
+		c := i < len(name) ? name[i] : ' '
+		is_word := (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9')
+		if is_word && start < 0 do start = i
+		if !is_word && start >= 0 {
+			append(&words, strings.to_lower(name[start:i], context.temp_allocator))
+			start = -1
+		}
+	}
+	for w, i in words {
+		next := i + 1 < len(words) ? words[i + 1] : ""
+		if w == "xd" || ((w == "x" || w == "ex") && next == "d") do return .Ex_Dividend
+		if (w == "x" || w == "ex") && (next == "rts" || next == "rights") do return .Ex_Rights
+		if w == "s" && i + 2 < len(words) && words[i + 2] == "d" && len(next) > 0 && next[0] >= '0' && next[0] <= '9' do return .Sellers_Option
+	}
+	return .None
+}
+
 verify_quotes :: proc(cfg: archive.Config) -> bool {
 	quotes, _, ok := load_all_quotes(cfg)
 	if !ok do return false
@@ -160,7 +201,7 @@ verify_quotes :: proc(cfg: archive.Config) -> bool {
 		if p.other != nil do fmt.printf(" (articles/%s:%d)", p.other.article, file_line(cfg, &offsets, p.other))
 		fmt.println()
 	}
-	fmt.printfln("checked %s: %d of %d Net changes agree with the previous day's close, %d 1929 ranges compared, %d cross-paper pairs; %s (%d rows unmapped, not compared across days)",
-		plural(len(quotes), "quote", "quotes"), stats.net_agree, stats.net_checked, stats.range_checked, stats.paper_pairs, plural(len(problems), "problem", "problems"), unmapped)
+	fmt.printfln("checked %s: %d of %d Net changes agree with the previous day's close (%d more explained by an ex-dividend or ex-rights mark), %d 1929 ranges compared, %d cross-paper pairs; %s (%d rows unmapped, not compared across days)",
+		plural(len(quotes), "quote", "quotes"), stats.net_agree, stats.net_checked, stats.net_ex, stats.range_checked, stats.paper_pairs, plural(len(problems), "problem", "problems"), unmapped)
 	return len(problems) == 0
 }

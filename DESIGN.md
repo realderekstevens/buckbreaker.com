@@ -207,7 +207,11 @@ prices across 1929 (e.g. Hershey Chocolate), compared across papers.
   Last − Net must equal the previous trading day's Last (same security and paper), and the 1929
   High/Low may only widen. Only rows mapped in securities.toml are compared across days, so
   adding a day's new spellings to securities.toml is part of transcribing it. A stock that went
-  ex-dividend fails the Net check legitimately; every line is something to look up on the page.
+  ex-dividend fails the Net check legitimately (Net is measured from the close less the
+  dividend): a row whose printed name carries "x d", "xd", "ex d" or "x rts"/"ex rts" and whose
+  Net disagrees is counted as explained, not reported. A seller's-option sale ("s. 10 d.") is
+  left out of the 1929 range and the Net change by the paper, and so by the checks. Every other
+  line is something to look up on the page.
 
 Benchmark, one commit per milestone, each with a test in `odin test generator`:
 

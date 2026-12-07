@@ -117,10 +117,14 @@ verify_body :: proc(name, body: string, first_line: int) -> (problems, unsure, r
 			vals[k], have[k] = v, present && ok
 		}
 		if bad do continue
+		// A seller's-option sale ("s. 10 d.") is left out of the 1929 range by the paper itself.
+		sellers_option := false
+		for h, i in header do if strings.to_lower(h, context.temp_allocator) == "stock" do sellers_option = quote_mark(cells[i]) == .Sellers_Option
 		// Chain: yr_low <= low <= last <= high <= yr_high
 		order := [5]int{0, 1, 2, 3, 4}
 		for a in 0 ..< 5 do for b in a + 1 ..< 5 {
 			ia, ib := order[a], order[b]
+			if sellers_option && (ia == 0 || ib == 4) do continue
 			if have[ia] && have[ib] && vals[ia] > vals[ib] + 1e-9 {
 				fmt.printfln("%s:%d: %s %s is above %s %s", name, lno, header[price_cols[ia]], cells[price_cols[ia]], header[price_cols[ib]], cells[price_cols[ib]])
 				problems += 1
