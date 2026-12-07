@@ -256,7 +256,7 @@ markets page; then the same for every issue. One commit per milestone.
 | F7 | Money, p45 + p52 | money/call loans, investment trusts, London/Paris/Berlin, foreign exchange, redemption notices |
 | F8 | Commodities, p47 + p53 | Produce Exchange, grain/wheat, bank and trust company stocks |
 | F9 | Market news, p42 + p44 + p48 left | financial stories ("Topics in Wall Street"), railway earnings table and "Railway Incomes Less Last Month" (p48, x 0.18–0.30) |
-| F10 | Star | Kansas City Star Oct 29 financial pages 13–15 |
+| F10 | Star | Washington Evening Star Oct 29 financial pages 13–15 |
 | F11 | Curb securities | Curb entries in `securities.toml` (marked by exchange) so Curb rows map and get pages |
 
 How the p48 Curb table was read (and how to do p49): the scans are skewed about 3–4°. (Since T5

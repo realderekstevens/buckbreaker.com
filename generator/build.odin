@@ -472,12 +472,13 @@ write_day :: proc(s: ^Site, d: ^Day, quotes: []Quote = nil) -> bool {
 		fmt.sbprintln(&b, `<section class="issue-block">`)
 		fmt.sbprintfln(&b, `<h2><a href="%s">%s</a></h2>`, issue_url(iss), esc(paper_name(s, iss.code)))
 		if _, has := issue_markets(iss, quotes); has do fmt.sbprintfln(&b, `<p><a class="chip" href="%s">Markets: the financial pages →</a></p>`, markets_url(iss))
-		if len(iss.articles) > 0 do article_list(s, &b, iss)
 		fmt.sbprintln(&b, `<div class="thumbs">`)
 		for p in iss.pages {
 			thumb(s, &b, page_url(iss, p.page), p.stem, fmt.aprintf("Page %d", p.page), fmt.aprintf("%s, %s, page %d", paper_name(s, iss.code), short_date(iss.date), p.page))
 		}
-		fmt.sbprintln(&b, `</div></section>`)
+		fmt.sbprintln(&b, `</div>`)
+		if len(iss.articles) > 0 do article_list(s, &b, iss)
+		fmt.sbprintln(&b, `</section>`)
 	}
 	close_page(s, &b)
 	return emit(s, url, &b)
@@ -511,16 +512,16 @@ write_issue :: proc(s: ^Site, iss: ^Issue, markets: ^Issue_Markets = nil) -> boo
 	fmt.sbprintfln(&b, `<h1>%s</h1>`, esc(name))
 	fmt.sbprintfln(&b, `<p class="meta">%s · %s</p>`, esc(long_date(iss.date)), page_summary(iss))
 	if markets != nil do write_markets_panel(s, &b, iss, markets)
-	if len(iss.articles) > 0 {
-		fmt.sbprintln(&b, `<h2>Transcribed articles</h2>`)
-		article_list(s, &b, iss)
-		fmt.sbprintln(&b, `<h2>Pages</h2>`)
-	}
+	if len(iss.articles) > 0 do fmt.sbprintln(&b, `<h2>Pages</h2>`)
 	fmt.sbprintln(&b, `<div class="thumbs">`)
 	for p in iss.pages {
 		thumb(s, &b, page_url(iss, p.page), p.stem, fmt.aprintf("Page %d", p.page), fmt.aprintf("%s, %s, page %d", name, short_date(iss.date), p.page))
 	}
 	fmt.sbprintln(&b, `</div>`)
+	if len(iss.articles) > 0 {
+		fmt.sbprintln(&b, `<h2>Transcribed articles</h2>`)
+		article_list(s, &b, iss)
+	}
 	close_page(s, &b)
 	return emit(s, url, &b)
 }
@@ -635,14 +636,16 @@ write_article :: proc(s: ^Site, iss: ^Issue, a: ^archive.Article) -> bool {
 	if og != "" do fmt.sbprintf(&b, `,"image":"%s%s"`, s.cfg.base_url, og)
 	fmt.sbprintln(&b, `}</script>`)
 
-	fmt.sbprintln(&b, `<div class="page-view">`)
+	// A table article takes the full width, with the original scan and the other panels below it,
+	// so no column of the table is hidden.
+	fmt.sbprintln(&b, `<div class="page-view wide">` if a.kind == "table" else `<div class="page-view">`)
 	fmt.sbprintln(&b, `<article class="article">`)
 	fmt.sbprintfln(&b, `<p class="meta">%s · %s · Page %d · %s</p>`, esc(name), esc(long_date(iss.date)), a.page, capitalize(a.kind))
 	fmt.sbprintfln(&b, `<h1 class="headline">%s</h1>`, esc(a.title))
 	if a.byline != "" do fmt.sbprintfln(&b, `<p class="byline">%s</p>`, esc(a.byline))
 	fmt.sbprintfln(&b, `<p><span class="status %s">%s</span></p>`, a.status, status_label(a))
 	fmt.sbprintln(&b, `<div class="article-body">`)
-	fmt.sbprint(&b, archive.markdown_to_html(a.body))
+	fmt.sbprint(&b, add_table_csvs(s, url, a.slug, a.body, archive.markdown_to_html(a.body)))
 	fmt.sbprintln(&b, `</div>`)
 	if len(a.tags) > 0 {
 		fmt.sbprintf(&b, `<p class="meta">Tags: %s</p>`, esc(strings.join(a.tags, ", ")))
