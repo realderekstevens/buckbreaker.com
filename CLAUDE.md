@@ -35,6 +35,11 @@ python3 -m http.server 8765 -d build/site           # preview at http://localhos
 VPS_HOST=buckbreaker.com deploy/deploy.sh           # main only: tests, build, link check, upload, nginx reload (owner asks)
 ```
 
+New scans arrive in `~/newsarchive-data/inbox/` (one whole issue per PDF, e.g. archive.org
+`sim_new-york-times_1929-11-01_….pdf`). `scripts/process-inbox.sh` copies each into `originals/` as
+`YYYY-MM-DD-<paper>.pdf`, imports, derives images + OCR for those issues, then clears the inbox copy;
+`--status` counts what is waiting. Log: `~/newsarchive-data/inbox.log`.
+
 `~/newsarchive-data/finish-step1.sh` runs import → images → OCR detached from any session;
 progress in `~/newsarchive-data/derive.log`.
 
