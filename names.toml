@@ -65,7 +65,7 @@ printed = ["Goodyear T. & R.", "Goodyear Tire & Rubber Company", "Goodyear Tire 
 [hershey-chocolate]
 name    = "Hershey Chocolate Corporation"
 kind    = "company"
-printed = ["Hershey Chocolate", "Hershey Chocolate Corporation"]
+printed = ["Hershey Chocolate", "Hershey Chocolate Corporation", "Hershey Company"]
 
 [international-business-machines]
 name    = "International Business Machines Corporation"
@@ -147,7 +147,7 @@ printed = ["Port of New York Authority"]
 [radio-corporation-of-america]
 name    = "Radio Corporation of America"
 kind    = "company"
-printed = ["RADIO CORP", "Radio Corporation of America"]
+printed = ["RADIO CORP", "Radio Corporation of America", "Radio Corporation"]
 
 [sears-roebuck]
 name    = "Sears, Roebuck and Co."
@@ -300,6 +300,41 @@ name    = "Czarnikow-Rionda Company"
 kind    = "company"
 printed = ["Czarnikow Company"]
 notes   = "New York sugar brokers, a contributor to the 1929 lobby for lower sugar duties."
+
+[rca-victor]
+name    = "R. C. A.-Victor Corporation"
+kind    = "company"
+printed = ["R. C. A.-Victor Corporation"]
+notes   = "Formed in 1929 at Camden, N. J., from the Victor Talking Machine Company and the radio set business of RCA, General Electric and Westinghouse."
+
+[radio-victor]
+name    = "Radio-Victor Corporation of America"
+kind    = "company"
+printed = ["Radio-Victor Company"]
+notes   = "RCA's sales company for radio sets and talking machines."
+
+[victor-talking-machine]
+name    = "Victor Talking Machine Company"
+kind    = "company"
+printed = ["Victor Talking Machine Company", "Victor Company"]
+notes   = "Camden record and phonograph maker, bought by RCA in 1929."
+
+[colgate-palmolive-peet]
+name    = "Colgate-Palmolive-Peet Company"
+kind    = "company"
+printed = ["Colgate-Palmolive-Peet Company"]
+
+[fleischmann-company]
+name    = "The Fleischmann Company"
+kind    = "company"
+printed = ["Fleischmann Company"]
+notes   = "Yeast maker; a unit of Standard Brands from 1929."
+
+[e-w-gillett]
+name    = "E. W. Gillett Company, Ltd."
+kind    = "company"
+printed = ["E. W. Gillet Company"]
+notes   = "Toronto maker of baking powder and lye; a unit of Standard Brands."
 
 # ---- Companies listed on the New York Stock Exchange in October 1929 --------------------------
 # Drafted from securities.toml (one entry per issuer, every security linked by `company`).
@@ -3837,7 +3872,7 @@ checked = false
 [royal-baking-powder]
 name    = "Royal Baking Powder Company"
 kind    = "company"
-printed = ["Royal Baking Powder Company", "Royal Baking Powder"]
+printed = ["Royal Baking Powder Company", "Royal Baking Powder", "Royal Baking Power Company"]
 checked = false
 
 [royal-dutch-petroleum]
