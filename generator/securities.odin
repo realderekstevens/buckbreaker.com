@@ -11,6 +11,10 @@ package generator
 //                                            # "Pub. Svc., N. J. pf. (8)": with the dividend, when
 //                                            # one name covers several securities
 //   printed_nyt = []                         # spellings only one paper uses
+//   until    = "1929-10-26"                  # optional: the forms mean this entry only up to this
+//                                            # date (old stock before a split, when the new stock
+//                                            # later trades under the same name); later quotes
+//                                            # fall through to the entry that lists the form plainly
 //   checked  = false                         # true once the owner has reviewed the entry
 //
 // Commands:
@@ -27,6 +31,7 @@ import "../archive"
 
 Security :: struct {
 	id, name, company, class, exchange: string,
+	until:                              string, // ISO date; "" = no limit
 	checked:                            bool,
 	printed:                            []string, // all papers
 	printed_by_paper:                   map[string][]string,
@@ -36,6 +41,7 @@ Securities :: struct {
 	by_id:     map[string]^Security,
 	any_paper: map[string]string, // printed form -> id
 	per_paper: map[string]string, // "<paper>|<printed form>" -> id
+	dated:     map[string][dynamic]string, // printed form -> ids of entries with `until`
 }
 
 load_securities :: proc(root: string, names: map[string]^Name = nil) -> (secs: Securities, ok: bool) {
@@ -75,6 +81,7 @@ load_securities :: proc(root: string, names: map[string]^Name = nil) -> (secs: S
 			class    = archive.toml_string(sub, "class", "common"),
 			exchange = archive.toml_string(sub, "exchange"),
 			checked  = archive.toml_bool(sub, "checked"),
+			until    = archive.toml_string(sub, "until"),
 		}
 		if sec.name == "" {
 			fmt.eprintfln("securities.toml: [%s] needs a name", id)
@@ -87,6 +94,14 @@ load_securities :: proc(root: string, names: map[string]^Name = nil) -> (secs: S
 		for key, val in sub {
 			if key == "printed" {
 				sec.printed = strings_of(val)
+				if sec.until != "" {
+					for p in sec.printed {
+						list := secs.dated[p]
+						append(&list, id)
+						secs.dated[p] = list
+					}
+					continue
+				}
 				for p in sec.printed {
 					if other, dup := secs.any_paper[p]; dup {
 						fmt.eprintfln("securities.toml: %q is listed under both [%s] and [%s]", p, other, id)
@@ -122,8 +137,15 @@ map_quote :: proc(secs: ^Securities, q: ^Quote) {
 	if q.exchange == "Curb" do return
 	div := strings.trim_right(strings.trim_space(q.div), "*")
 	names := [2]string{fmt.tprintf("%s %s", q.resolved, div) if div != "" else "", q.resolved}
+	date := iso_date(q.trade_date)
 	for name in names {
 		if name == "" do continue
+		if ids, has := secs.dated[name]; has && q.date_found {
+			for id in ids do if sec := secs.by_id[id]; sec != nil && date <= sec.until {
+				q.security = id
+				return
+			}
+		}
 		if id, has := secs.per_paper[fmt.tprintf("%s|%s", q.paper, name)]; has {
 			q.security = id
 			return

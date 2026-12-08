@@ -8,13 +8,15 @@ package generator
 //   across papers     the same security on the same day has the same figures in every paper
 //
 // Only rows mapped to a security (securities.toml) are compared across days and papers.
-// "Previous trading day" is the previous date with a day table in the same paper, so a gap in
-// the transcriptions never makes a false alarm. A stock that went ex-dividend (or ex-rights) that
+// "Previous trading day" is the previous date with a day table in the same paper. The Net check
+// needs the day just before (Saturday for a Monday), so it is skipped across a gap in the
+// transcriptions; the 1929 range check holds across any gap. A stock that went ex-dividend (or ex-rights) that
 // day fails the Net check legitimately, since the paper measures Net from the close less the
 // dividend: when the printed name carries the mark ("x d", "xd", "ex d", "x rts", "ex rts") a
 // Net that disagrees is counted as explained, not as a problem. A seller's-option sale
 // ("s. 10 d.") is outside the regular market: the paper leaves it out of the 1929 range and the
-// Net change, so it is left out of those checks too. Other problem lines are things to look at on
+// Net change, so it is left out of those checks too; so is a cash sale ("Seaboard Air L., cash"),
+// printed beside the regular-way row of the same stock. Other problem lines are things to look at on
 // the page, not errors.
 
 import "core:fmt"
@@ -82,7 +84,7 @@ check_quotes :: proc(quotes: []Quote) -> (problems: []Quote_Problem, stats: Quot
 	// Across days: index by paper|security|date.
 	by_key := make(map[string]^Quote)
 	for &q in quotes {
-		if q.period != "day" || q.security == "" || !q.date_found do continue
+		if q.period != "day" || q.security == "" || !q.date_found || special_delivery(quote_mark(q.resolved)) do continue
 		by_key[fmt.aprintf("%s|%s|%s", q.paper, q.security, iso_date(q.trade_date))] = &q
 	}
 	for &q in quotes {
@@ -92,11 +94,11 @@ check_quotes :: proc(quotes: []Quote) -> (problems: []Quote_Problem, stats: Quot
 		p, found := by_key[fmt.aprintf("%s|%s|%s", q.paper, q.security, prev_date)]
 		if !found do continue // did not trade that day
 		mark := quote_mark(q.resolved)
-		if mark == .Sellers_Option do continue
+		if special_delivery(mark) do continue
 		last, has_last := val(&q, .Last)
 		net, has_net := val(&q, .Net)
 		prev_last, has_prev := val(p, .Last)
-		if has_last && has_net && has_prev {
+		if has_last && has_net && has_prev && next_trading_day(p.trade_date, q.trade_date) {
 			stats.net_checked += 1
 			if abs(last - net - prev_last) < EPS {
 				stats.net_agree += 1
@@ -149,11 +151,17 @@ Quote_Mark :: enum {
 	Ex_Dividend, // "x d", "xd", "ex d": first day without the dividend
 	Ex_Rights, // "x rts", "ex rts"
 	Sellers_Option, // "s. 10 d.", "s 30 d": delivery at the seller's option within N days
+	Cash, // ", cash": delivery the same day, beside the regular-way row
 }
+
+// A row outside the regular market (seller's option, cash): it sits beside the stock's regular row
+// on the same day and stays out of the Net and 1929 range checks.
+special_delivery :: proc(m: Quote_Mark) -> bool {return m == .Sellers_Option || m == .Cash}
 
 // The trading mark printed after a stock's name, if any. "x w" (without warrants) names a
 // separate security, not a day's event, so it is no mark here.
 quote_mark :: proc(name: string) -> Quote_Mark {
+	if strings.has_suffix(strings.to_lower(strings.trim_space(name), context.temp_allocator), ", cash") do return .Cash
 	words := make([dynamic]string, context.temp_allocator)
 	start := -1
 	for i in 0 ..= len(name) {
@@ -204,4 +212,23 @@ verify_quotes :: proc(cfg: archive.Config) -> bool {
 	fmt.printfln("checked %s: %d of %d Net changes agree with the previous day's close (%d more explained by an ex-dividend or ex-rights mark), %d 1929 ranges compared, %d cross-paper pairs; %s (%d rows unmapped, not compared across days)",
 		plural(len(quotes), "quote", "quotes"), stats.net_agree, stats.net_checked, stats.net_ex, stats.range_checked, stats.paper_pairs, plural(len(problems), "problem", "problems"), unmapped)
 	return len(problems) == 0
+}
+
+// b is the trading day after a: the next calendar day, or Monday after a Saturday (the exchange
+// traded on Saturdays in 1929). Holidays are not known here, so the day after one counts as a gap.
+next_trading_day :: proc(a, b: archive.Date) -> bool {
+	gap := days_from_civil(b) - days_from_civil(a)
+	if gap == 1 do return true
+	return gap == 2 && (days_from_civil(a) + 1 + 4) % 7 == 0 // the day between is a Sunday
+}
+
+// Days since 1970-01-01 (Howard Hinnant's days_from_civil); 1970-01-01 was a Thursday.
+days_from_civil :: proc(d: archive.Date) -> int {
+	y := d.year - (1 if d.month <= 2 else 0)
+	era := (y if y >= 0 else y - 399) / 400
+	yoe := y - era * 400
+	m := d.month
+	doy := (153 * (m + (-3 if m > 2 else 9)) + 2) / 5 + d.day - 1
+	doe := yoe * 365 + yoe / 4 - yoe / 100 + doy
+	return era * 146097 + doe - 719468
 }

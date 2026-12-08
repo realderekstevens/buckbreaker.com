@@ -196,7 +196,9 @@ prices across 1929 (e.g. Hershey Chocolate), compared across papers.
   `security` links the row to an entry in `securities.toml` (one entry per security, with its
   printed forms, optionally per paper; `company` points at names.toml). When a paper prints one
   name for several securities on the same day (three "Pub. Svc., N. J. pf." with different
-  dividends), the printed form carries the dividend: `"Pub. Svc., N. J. pf. (8)"`. Unmapped rows stay in
+  dividends), the printed form carries the dividend: `"Pub. Svc., N. J. pf. (8)"`. When a name
+  moves from an old stock to a new one (W. T. Grant after its 1929 split), the old stock's entry
+  has `until = "YYYY-MM-DD"`, the last date the name meant it. Unmapped rows stay in
   with a blank `security`.
 - **Cells**: each price column as a number and as printed. `[?]` cells get no number and are
   listed in `unsure`; `..` in Net is 0, elsewhere no figure.
@@ -210,7 +212,9 @@ prices across 1929 (e.g. Hershey Chocolate), compared across papers.
   ex-dividend fails the Net check legitimately (Net is measured from the close less the
   dividend): a row whose printed name carries "x d", "xd", "ex d" or "x rts"/"ex rts" and whose
   Net disagrees is counted as explained, not reported. A seller's-option sale ("s. 10 d.") is
-  left out of the 1929 range and the Net change by the paper, and so by the checks. Every other
+  left out of the 1929 range and the Net change by the paper, and so by the checks; so is a cash
+  sale ("Seaboard Air L., cash"), which maps to the same security as the regular-way row beside
+  it and is the one case of two rows for a security on one day. Every other
   line is something to look up on the page.
 
 Benchmark, one commit per milestone, each with a test in `odin test generator`:

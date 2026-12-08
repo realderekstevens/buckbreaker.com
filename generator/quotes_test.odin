@@ -186,6 +186,7 @@ test_securities_benchmark :: proc(t: ^testing.T) {
 		rows += 1
 		if q.security == "" do continue
 		rows_mapped += 1
+		if special_delivery(quote_mark(q.resolved)) do continue // beside the regular row
 		k := fmt.tprintf("%s|%s|%s", q.paper, iso_date(q.trade_date), q.security)
 		testing.expectf(t, !seen_day[k], "%s: two rows map to %s", iso_date(q.trade_date), q.security)
 		seen_day[strings.clone(k)] = true
@@ -323,9 +324,22 @@ test_quote_marks :: proc(t: ^testing.T) {
 		{"Grigsby Grun. x rts.", .Ex_Rights},
 		{"Reynolds Spring ex rts.", .Ex_Rights},
 		{"Am. Ice pf. s. 10 d.", .Sellers_Option},
+		{"Seaboard Air L., cash", .Cash},
+		{"Nat. Cash Reg., A", .None},
 		{"Alg. Corp. pf. x w", .None},
 		{"Federal Screw Works", .None},
 		{"Pub. Svc., N. J. pf.", .None},
 	}
 	for c in cases do testing.expectf(t, quote_mark(c.name) == c.want, "%q: got %v, want %v", c.name, quote_mark(c.name), c.want)
+}
+
+@(test)
+test_next_trading_day :: proc(t: ^testing.T) {
+	d :: proc(y, m, dd: int) -> archive.Date {return archive.Date{year = y, month = m, day = dd}}
+	testing.expect(t, next_trading_day(d(1929, 10, 28), d(1929, 10, 29)), "Monday -> Tuesday")
+	testing.expect(t, next_trading_day(d(1929, 10, 26), d(1929, 10, 28)), "Saturday -> Monday")
+	testing.expect(t, !next_trading_day(d(1929, 10, 25), d(1929, 10, 27)), "Friday -> Sunday is a gap")
+	testing.expect(t, !next_trading_day(d(1929, 10, 21), d(1929, 10, 28)), "a week is a gap")
+	testing.expect(t, next_trading_day(d(1929, 12, 31), d(1930, 1, 2)) == false, "New Year's Day is a gap")
+	testing.expect(t, days_from_civil(d(1970, 1, 1)) == 0, "epoch")
 }
