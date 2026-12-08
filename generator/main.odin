@@ -22,7 +22,7 @@ usage:
   generator crop <page> --box x,y,w,h        that box at full resolution, in tiles (--tile 1200x640)
   generator crop <page> --to-scan x,y,w,h    a box read off the crops, as an article box on the scan
   generator crop <page> --tally [--reset]    tiles and megapixels cut for the page so far
-      crops come from the page turned upright (skew measured once, --skew DEG to set it)
+      crops come from the page turned upright (skew measured once, --skew DEG or COLS,LINES to set it)
   generator verify [<article.md> ...]        check transcribed tables (price order, sales, [?] cells)
   generator verify --quotes                  check quotes across days and papers (Net vs previous close)
   generator verify --names [<article.md> ...]   company names in the text that names.toml does not cover

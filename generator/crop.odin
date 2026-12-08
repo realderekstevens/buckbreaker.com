@@ -10,7 +10,8 @@ package generator
 //   generator crop <page> --to-scan x,y,w,h      a box read off the crops, as a box on the scan
 //   generator crop <page> --tally [--reset]      tiles and megapixels cut for this page so far
 //   options: --tile 1200x640 (default; 640x1560 with --column)  --zoom 2 (enlarge each tile)
-//            --skew DEG (default: measured once and kept in skew.txt; 0 = as scanned)
+//            --skew DEG or COLS,LINES (default: measured once and kept in skew.txt; 0 = as scanned;
+//            COLS,LINES for a sheared page whose columns and lines lean by different angles)
 //            --out <folder> (default ~/newsarchive-data/crops)
 //
 // Every crop is cut from the page turned upright (the skew taken out), so columns are straight
@@ -56,16 +57,16 @@ crop_page :: proc(cfg: archive.Config, args: []string) -> bool {
 
 	pw, ph, iok := image_size(src)
 	if !iok do return false
-	deg := page_skew(src, out, flag_value(args, "--skew")) or_return
+	sk := page_skew(src, out, flag_value(args, "--skew")) or_return
 
 	if b := flag_value(args, "--to-scan"); b != "" {
 		f := parse_box(b, "--to-scan") or_return
-		fmt.printfln("scan box %s  (skew %.2f°)", format_box(box_to_scan(f, deg, pw, ph)), deg)
+		fmt.printfln("scan box %s  (skew %s)", format_box(box_to_scan(f, sk, pw, ph)), skew_string(sk))
 		return true
 	}
 
-	img := straight_image(src, out, deg) or_return
-	fmt.printfln("page upright (skew %.2f° taken out; fractions below are on the upright page)", deg)
+	img := straight_image(src, out, sk) or_return
+	fmt.printfln("page upright (skew %s taken out; fractions below are on the upright page)", skew_string(sk))
 
 	if has_flag(args, "--overview") {
 		dst := join_path(out, "overview.jpg")
@@ -111,7 +112,7 @@ crop_page :: proc(cfg: archive.Config, args: []string) -> bool {
 			fmt.eprintln("--to must be below --from")
 			return false
 		}
-		edges := page_columns(img, out, deg) or_return
+		edges := page_columns(img, out, sk) or_return
 		x0 := max(edges[n - 1] - COLUMN_PAD, 0)
 		f = {x0, y0, min(edges[n] + COLUMN_PAD, 1) - x0, y1 - y0}
 		tw, th = COLUMN_TILE[0], COLUMN_TILE[1]
@@ -178,7 +179,7 @@ crop_page :: proc(cfg: archive.Config, args: []string) -> bool {
 			tally_add(out, name, ow, oh)
 			pixels += ow * oh
 			t := [4]f64{f64(cx) / f64(pw), f64(cy) / f64(ph), f64(cw) / f64(pw), f64(ch) / f64(ph)}
-			fmt.printfln("%s  (x %.3f–%.3f, y %.3f–%.3f; scan box %s)", dst, t[0], t[0] + t[2], t[1], t[1] + t[3], format_box(box_to_scan(t, deg, pw, ph)))
+			fmt.printfln("%s  (x %.3f–%.3f, y %.3f–%.3f; scan box %s)", dst, t[0], t[0] + t[2], t[1], t[1] + t[3], format_box(box_to_scan(t, sk, pw, ph)))
 		}
 	}
 	fmt.printfln("%d tiles, %.1f megapixels", n, f64(pixels) / 1e6)
@@ -186,14 +187,13 @@ crop_page :: proc(cfg: archive.Config, args: []string) -> bool {
 }
 
 // The page's nine gutters on the upright image: read from columns.txt, or found and written there.
-page_columns :: proc(img, out: string, deg: f64) -> (edges: [9]f64, ok: bool) {
+page_columns :: proc(img, out: string, sk: Skew) -> (edges: [9]f64, ok: bool) {
 	path := join_path(out, "columns.txt")
 	if data, err := os.read_entire_file(path, context.allocator); err == nil {
 		f := strings.fields(string(data))
 		// First field is the skew the gutters were found at; a different skew means find them again.
 		if len(f) == 10 {
-			s, sok := strconv.parse_f64(f[0])
-			good := sok && abs(s - deg) < 0.005
+			good := f[0] == skew_string(sk)
 			for i in 0 ..< 9 {
 				v, vok := strconv.parse_f64(f[i + 1])
 				good = good && vok
@@ -206,7 +206,7 @@ page_columns :: proc(img, out: string, deg: f64) -> (edges: [9]f64, ok: bool) {
 	expected := COLUMN_GUTTERS
 	found := find_gutters(g, expected[:], COLUMN_REACH)
 	b := strings.builder_make()
-	fmt.sbprintf(&b, "%.2f", deg)
+	fmt.sbprintf(&b, "%s", skew_string(sk))
 	for v, i in found {
 		edges[i] = v
 		fmt.sbprintf(&b, " %.4f", v)

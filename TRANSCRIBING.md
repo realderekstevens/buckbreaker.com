@@ -50,6 +50,11 @@ What the layout always holds, so a page can be planned from the overview in one 
   `boxes` are on the scan: take them from the `scan box` lines, or convert a box you read off the
   overview with `crop <page> --to-scan x,y,w,h`. (Front pages lean 0–0.6°, so the two differ by under
   0.003 there; table pages lean 3–4°, where it matters.)
+  Some microfilm frames are **sheared**, not turned: the columns lean but the text lines stay level
+  (1929-10-25 p4: columns −3.76°, lines 0°). The measurement checks the lines separately and then
+  keeps two angles, `COLS,LINES`, in `skew.txt` ("note: page is sheared" is printed). A plain turn
+  would leave such a page's lines tilted and its columns drifting sideways down the tile. To set it by
+  hand: `--skew COLS,LINES` (or `--skew DEG` for a plain turn); the value is kept for later crops.
 - **Crop columns with `--column N`**: the page's own nine gutters are found (kept in `columns.txt`), so
   the crop is exactly one column, never clipped, in tiles one column wide and up to 1560 px tall —
   4 tiles for a full column, about 32 for a page. Start it at the foot of the item above

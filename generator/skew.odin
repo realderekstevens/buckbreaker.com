@@ -1,9 +1,13 @@
 package generator
 
-// Skew: how far a scan's columns lean, measured once per page and then taken out by rotating the
-// page (see crop.odin). Column rules and gutters are the strongest vertical lines on a newspaper
-// page: shearing the page by the right angle lines them up, which makes the column profile (ink
-// summed down each pixel column) as sharp as it gets.
+// Skew: how far a scan's columns and text lines lean, measured once per page and then taken out
+// (see crop.odin). Column rules and gutters are the strongest vertical lines on a newspaper page:
+// shearing the page by the right angle lines them up, which makes the column profile (ink summed
+// down each pixel column) as sharp as it gets. Text lines are found the same way, crosswise.
+//
+// Usually the two leans are one turn of the page (lines lean the opposite way to the columns by
+// the same angle) and the page is rotated. A microfilm frame shot at a slant can shear the page
+// instead: columns and lines lean by different angles, and each is taken out on its own.
 
 import "core:fmt"
 import "core:math"
@@ -12,7 +16,37 @@ import "core:strconv"
 import "core:strings"
 
 SKEW_SAMPLE_WIDTH :: 1280 // the page is measured at this width
+LINE_SAMPLE_WIDTH :: 2400 // text lines are measured at this width (line pitch ~7 px)
 SKEW_MAX :: 6.0 // degrees searched either way
+SHEAR_MIN :: 0.4 // lines leaning this far from a plain turn (degrees): shear, not rotate
+
+// How a page leans. `cols`: the columns, positive when a column's foot is right of its head.
+// `lines`: the text lines, positive when a line's right end is lower than its left. When `shear`
+// is false the page is simply turned and `lines` is -cols.
+Skew :: struct {
+	cols, lines: f64,
+	shear:       bool,
+}
+
+// As written in skew.txt and printed: "DEG" for a turn, "COLS,LINES" for a shear.
+skew_string :: proc(s: Skew) -> string {
+	if s.shear do return fmt.aprintf("%.2f,%.2f", s.cols, s.lines)
+	return fmt.aprintf("%.2f", s.cols)
+}
+
+parse_skew :: proc(text: string) -> (s: Skew, ok: bool) {
+	parts := strings.split(strings.trim_space(text), ",")
+	if len(parts) == 1 {
+		v := strconv.parse_f64(strings.trim_space(parts[0])) or_return
+		if abs(v) > 15 do return {}, false
+		return {v, -v, false}, true
+	}
+	if len(parts) != 2 do return {}, false
+	a := strconv.parse_f64(strings.trim_space(parts[0])) or_return
+	b := strconv.parse_f64(strings.trim_space(parts[1])) or_return
+	if abs(a) > 15 || abs(b) > 15 do return {}, false
+	return {a, b, true}, true
+}
 
 Gray :: struct {
 	w, h: int,
@@ -111,25 +145,85 @@ measure_skew :: proc(g: Gray) -> f64 {
 	return math.round(best * 100) / 100
 }
 
+// Sharpness of the text lines when each pixel row is taken to lean by `deg`: the page is cut into
+// narrow vertical strips (lines of neighbouring columns need not line up), each strip's ink is
+// summed along the leaning rows, and the squared row-to-row steps of every strip are added up.
+line_score :: proc(g: Gray, strip, margin: int, deg: f64, profile: []f64) -> f64 {
+	t := math.tan(deg * math.PI / 180)
+	total := 0.0
+	for x0 := 0; x0 + strip <= g.w; x0 += strip {
+		for &p in profile do p = 0
+		xc := f64(x0) + f64(strip) / 2
+		for x in x0 ..< x0 + strip {
+			// A row at y on the strip's centre is at y + shift here; nearest pixel, as blending
+			// neighbours would blur the line edges more at some angles than at others.
+			shift := int(math.round((f64(x) - xc) * t))
+			for y in margin ..< g.h - margin do profile[y] += 255 - f64(g.pix[(y + shift) * g.w + x])
+		}
+		// Squared steps between neighbouring rows: sharp line edges count, broad grey areas
+		// (pictures, headlines, white space) hardly do.
+		for y in margin ..< g.h - margin - 1 {
+			d := profile[y + 1] - profile[y]
+			total += d * d
+		}
+	}
+	return total
+}
+
+// The lean of the page's text lines in degrees (see Skew); -cols (a plain turn) when no clear
+// best angle is found.
+measure_line_skew :: proc(g: Gray, cols: f64) -> f64 {
+	strip := g.w / 12 // two thirds of a column
+	margin := int(f64(strip) * math.tan(SKEW_MAX * math.PI / 180)) + 2
+	if 2 * margin >= g.h || strip < 16 do return -cols
+	profile := make([]f64, g.h)
+	defer delete(profile)
+	// Near 0 a strip's rows shift by under half a pixel and score the same: the best angle is the
+	// middle of the run of equal best scores.
+	search :: proc(g: Gray, strip, margin: int, lo, hi, step: f64, profile: []f64) -> f64 {
+		first, last, best := lo, lo, -1.0
+		for deg := lo; deg <= hi + 1e-9; deg += step {
+			s := line_score(g, strip, margin, deg, profile)
+			if s > best {
+				first, last, best = deg, deg, s
+			} else if s == best && abs(last + step - deg) < 1e-6 {
+				last = deg
+			}
+		}
+		return (first + last) / 2
+	}
+	coarse := search(g, strip, margin, -SKEW_MAX, SKEW_MAX, 0.25, profile)
+	if abs(coarse) >= SKEW_MAX - 0.3 do return -cols // at the edge: no measurement
+	best := search(g, strip, margin, max(coarse - 0.25, -SKEW_MAX), min(coarse + 0.25, SKEW_MAX), 0.05, profile)
+	return math.round(best * 100) / 100
+}
+
 // A point given as page fractions on the straightened image, as fractions of the scan. The
-// straightened image is the scan turned clockwise by `deg` about its centre, same size.
-straight_to_scan :: proc(x, y, deg: f64, pw, ph: int) -> (sx, sy: f64) {
-	r := -deg * math.PI / 180
+// straightened image is the same size as the scan: the scan turned clockwise by `cols` about its
+// centre, or for a shear, the scan with the columns' and the lines' leans each taken out.
+straight_to_scan :: proc(x, y: f64, s: Skew, pw, ph: int) -> (sx, sy: f64) {
 	cx, cy := f64(pw) / 2, f64(ph) / 2
 	dx, dy := x * f64(pw) - cx, y * f64(ph) - cy
-	ox := cx + dx * math.cos(r) - dy * math.sin(r)
-	oy := cy + dx * math.sin(r) + dy * math.cos(r)
+	ox, oy: f64
+	if s.shear {
+		ox = cx + dx + dy * math.tan(s.cols * math.PI / 180)
+		oy = cy + dy + dx * math.tan(s.lines * math.PI / 180)
+	} else {
+		r := -s.cols * math.PI / 180
+		ox = cx + dx * math.cos(r) - dy * math.sin(r)
+		oy = cy + dx * math.sin(r) + dy * math.cos(r)
+	}
 	return ox / f64(pw), oy / f64(ph)
 }
 
 // The smallest box on the scan holding a box drawn on the straightened image.
-box_to_scan :: proc(b: [4]f64, deg: f64, pw, ph: int) -> [4]f64 {
+box_to_scan :: proc(b: [4]f64, s: Skew, pw, ph: int) -> [4]f64 {
 	xs := [4]f64{b[0], b[0] + b[2], b[0], b[0] + b[2]}
 	ys := [4]f64{b[1], b[1], b[1] + b[3], b[1] + b[3]}
 	lo := [2]f64{1e9, 1e9}
 	hi := [2]f64{-1e9, -1e9}
 	for i in 0 ..< 4 {
-		sx, sy := straight_to_scan(xs[i], ys[i], deg, pw, ph)
+		sx, sy := straight_to_scan(xs[i], ys[i], s, pw, ph)
 		lo = {min(lo.x, sx), min(lo.y, sy)}
 		hi = {max(hi.x, sx), max(hi.y, sy)}
 	}
@@ -143,34 +237,60 @@ format_box :: proc(b: [4]f64) -> string {
 }
 
 // The page's skew: read from skew.txt in its crops folder, or measured and written there.
-// `override` (from --skew) wins and is saved.
-page_skew :: proc(src, out, override: string) -> (deg: f64, ok: bool) {
+// `override` (from --skew DEG or --skew COLS,LINES) wins and is saved.
+page_skew :: proc(src, out, override: string) -> (s: Skew, ok: bool) {
 	path := join_path(out, "skew.txt")
 	if override != "" {
-		v, vok := strconv.parse_f64(override)
-		if !vok || abs(v) > 15 {
-			fmt.eprintln("--skew needs degrees, e.g. -3.2 (0 = leave the page as scanned)")
-			return 0, false
+		v, vok := parse_skew(override)
+		if !vok {
+			fmt.eprintln("--skew needs degrees: DEG to turn the page (e.g. -3.2; 0 = as scanned), or COLS,LINES for the columns' and the lines' own leans (e.g. -3.8,5.2)")
+			return {}, false
 		}
-		write_text(path, fmt.aprintf("%.2f\n", v)) or_return
+		write_text(path, fmt.aprintf("%s\n", skew_string(v))) or_return
 		return v, true
 	}
 	if data, err := os.read_entire_file(path, context.allocator); err == nil {
-		if v, vok := strconv.parse_f64(strings.trim_space(string(data))); vok do return v, true
+		if v, vok := parse_skew(string(data)); vok do return v, true
 	}
-	g := load_gray(src, SKEW_SAMPLE_WIDTH, join_path(out, "skew-sample.pgm")) or_return
-	deg = measure_skew(g)
-	if deg == 0 do fmt.eprintln("note: no clear column lean found; page kept as scanned (set one with --skew DEG if columns slant)")
-	write_text(path, fmt.aprintf("%.2f\n", deg)) or_return
-	return deg, true
+	s = measure_page_skew(src, out) or_return
+	write_text(path, fmt.aprintf("%s\n", skew_string(s))) or_return
+	return s, true
 }
 
-// The straightened page (straight.jpg in the crops folder), made once per skew value.
-straight_image :: proc(src, out: string, deg: f64) -> (path: string, ok: bool) {
-	if abs(deg) < 0.005 do return src, true
-	path = join_path(out, fmt.aprintf("straight%+.2f.jpg", deg))
+// Measures the columns' lean, then the lines' lean; a shear only when they disagree clearly.
+measure_page_skew :: proc(src, out: string) -> (s: Skew, ok: bool) {
+	g := load_gray(src, SKEW_SAMPLE_WIDTH, join_path(out, "skew-sample.pgm")) or_return
+	cols := measure_skew(g)
+	if cols == 0 {
+		fmt.eprintln("note: no clear column lean found; page kept as scanned (set one with --skew DEG if columns slant)")
+		return {}, true
+	}
+	lg := load_gray(src, LINE_SAMPLE_WIDTH, join_path(out, "line-sample.pgm")) or_return
+	lines := measure_line_skew(lg, cols)
+	if abs(lines + cols) < SHEAR_MIN do return {cols, -cols, false}, true
+	fmt.eprintfln("note: page is sheared: columns lean %.2f°, lines %.2f°; both taken out", cols, lines)
+	return {cols, lines, true}, true
+}
+
+// The straightened page (straight<skew>.jpg in the crops folder), made once per skew.
+straight_image :: proc(src, out: string, s: Skew) -> (path: string, ok: bool) {
+	if !s.shear && abs(s.cols) < 0.005 do return src, true
+	if !s.shear {
+		path = join_path(out, fmt.aprintf("straight%+.2f.jpg", s.cols))
+		if os.exists(path) do return path, true
+		run_capture({"magick", src, "-virtual-pixel", "white", "-distort", "SRT", fmt.aprintf("%.2f", s.cols), "-quality", "95", path}) or_return
+		return path, true
+	}
+	path = join_path(out, fmt.aprintf("straight%+.2f%+.2f.jpg", s.cols, s.lines))
 	if os.exists(path) do return path, true
-	run_capture({"magick", src, "-virtual-pixel", "white", "-distort", "SRT", fmt.aprintf("%.2f", deg), "-quality", "95", path}) or_return
+	w, h := image_size(src) or_return
+	// Three points of the upright page and where each is on the scan: "scan_x,scan_y up_x,up_y".
+	pts := strings.builder_make()
+	for p in ([3][2]f64{{0.5, 0.5}, {0.9, 0.5}, {0.5, 0.9}}) {
+		sx, sy := straight_to_scan(p[0], p[1], s, w, h)
+		fmt.sbprintf(&pts, "%.2f,%.2f %.2f,%.2f ", sx * f64(w), sy * f64(h), p[0] * f64(w), p[1] * f64(h))
+	}
+	run_capture({"magick", src, "-virtual-pixel", "white", "-distort", "Affine", strings.to_string(pts), "-quality", "95", path}) or_return
 	return path, true
 }
 
