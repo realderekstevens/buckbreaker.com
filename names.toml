@@ -213,6 +213,22 @@ kind    = "institution"
 printed = ["Stock Clearing Corporation"]
 notes   = "Clearing house of the New York Stock Exchange."
 
+[city-trust-company]
+name    = "City Trust Company"
+kind    = "company"
+printed = ["City Trust Company"]
+notes   = "New York bank founded by Francesco M. Ferrari; closed by the State in 1929. Its failure led to the bribery trial of Frank H. Warder, State Superintendent of Banks."
+
+[irving-trust]
+name    = "Irving Trust Company"
+kind    = "company"
+printed = ["Irving Trust Company"]
+
+[federal-reserve-bank-of-new-york]
+name    = "Federal Reserve Bank of New York"
+kind    = "institution"
+printed = ["Federal Reserve Bank of New York", "New York Reserve Bank"]
+
 # ---- Companies listed on the New York Stock Exchange in October 1929 --------------------------
 # Drafted from securities.toml (one entry per issuer, every security linked by `company`).
 # The listing is the evidence the company existed in 1929. `checked = false`: the full name was
