@@ -295,6 +295,12 @@ kind    = "company"
 printed = ["Royal Flower Co."]
 notes   = "247 West 35th Street, New York."
 
+[czarnikow-rionda]
+name    = "Czarnikow-Rionda Company"
+kind    = "company"
+printed = ["Czarnikow Company"]
+notes   = "New York sugar brokers, a contributor to the 1929 lobby for lower sugar duties."
+
 # ---- Companies listed on the New York Stock Exchange in October 1929 --------------------------
 # Drafted from securities.toml (one entry per issuer, every security linked by `company`).
 # The listing is the evidence the company existed in 1929. `checked = false`: the full name was
