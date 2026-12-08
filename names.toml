@@ -173,7 +173,7 @@ printed = ["Guaranty Trust Company", "Guaranty Trust"]
 [chase-national-bank]
 name    = "The Chase National Bank of the City of New York"
 kind    = "company"
-printed = ["Chase National Bank"]
+printed = ["Chase National Bank", "Chase Bank"]
 
 [bankers-trust]
 name    = "Bankers Trust Company"
@@ -228,6 +228,72 @@ printed = ["Irving Trust Company"]
 name    = "Federal Reserve Bank of New York"
 kind    = "institution"
 printed = ["Federal Reserve Bank of New York", "New York Reserve Bank"]
+
+[aluminum-company-of-america]
+name    = "Aluminum Company of America"
+kind    = "company"
+printed = ["Aluminum Company of America", "Aluminum Company"]
+notes   = "Traded on the New York Curb Exchange in 1929."
+
+[cleveland-trust]
+name    = "The Cleveland Trust Company"
+kind    = "company"
+printed = ["Cleveland Trust Company"]
+
+[guardian-trust-cleveland]
+name    = "The Guardian Trust Company (Cleveland)"
+kind    = "company"
+printed = ["Guardian Trust"]
+
+[cliffs-corporation]
+name    = "Cliffs Corporation"
+kind    = "company"
+printed = ["Cliffs Corporation"]
+notes   = "Cleveland holding company formed in 1929 by the Cleveland-Cliffs Iron Company interests."
+
+[cord-corporation]
+name    = "Cord Corporation"
+kind    = "company"
+printed = ["Cord Corporation"]
+notes   = "E. L. Cord's holding company for Auburn Automobile and others; listed in Chicago and on the Curb."
+
+[nehi-corporation]
+name    = "Nehi Corporation"
+kind    = "company"
+printed = ["Nehi Corporation"]
+
+[transamerica-corporation]
+name    = "Transamerica Corporation"
+kind    = "company"
+printed = ["Transamerica Corporation"]
+
+[pennsylvania-company-for-insurances]
+name    = "The Pennsylvania Company for Insurances on Lives and Granting Annuities"
+kind    = "company"
+printed = ["Pennsylvania Company for Insurance on Lives"]
+notes   = "Philadelphia trust company."
+
+[baltimore-trust]
+name    = "Baltimore Trust Company"
+kind    = "company"
+printed = ["Baltimore Trust"]
+
+[richard-whitney-co]
+name    = "Richard Whitney & Co."
+kind    = "company"
+printed = ["Richard Whitney & Co."]
+notes   = "Bond brokerage of Richard Whitney, vice president of the New York Stock Exchange."
+
+[fried-gold-co]
+name    = "Fried-Gold Co., Inc."
+kind    = "company"
+printed = ["Fried-Gold Co."]
+
+[royal-flower-co]
+name    = "Royal Flower Co."
+kind    = "company"
+printed = ["Royal Flower Co."]
+notes   = "247 West 35th Street, New York."
 
 # ---- Companies listed on the New York Stock Exchange in October 1929 --------------------------
 # Drafted from securities.toml (one entry per issuer, every security linked by `company`).
