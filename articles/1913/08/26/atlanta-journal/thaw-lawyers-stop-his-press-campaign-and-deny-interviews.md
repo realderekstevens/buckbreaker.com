@@ -3,7 +3,7 @@ title          = "Thaw Lawyers Stop His Press Campaign and Deny Interviews"
 summary        = "At Sherbrooke, Harry K. Thaw's lawyers cut him off from interviewers as a long legal siege over his deportation looms; New York formally asks Canada to deport him, Matteawan's superintendent heads north, and Evelyn Nesbit Thaw testifies about an annulment contract."
 kind           = "story"
 tags           = ["harry k. thaw", "william travers jerome", "evelyn nesbit", "sherbrooke", "matteawan"]
-boxes          = [{page = 1, x = 0.007, y = 0.489, w = 0.148, h = 0.467}, {page = 9, x = 0.010, y = 0.530, w = 0.162, h = 0.465}]
+boxes          = [{page = 1, x = 0.007, y = 0.489, w = 0.148, h = 0.467}, {page = 9, x = 0.010, y = 0.530, w = 0.150, h = 0.465}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"
 +++
