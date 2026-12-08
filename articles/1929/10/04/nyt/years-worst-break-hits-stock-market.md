@@ -2,7 +2,7 @@
 title          = "Year's Worst Break Hits Stock Market"
 summary        = "Selling of 1,500,000 shares in the final hour drives the widest decline of the year on the Stock Exchange; U. S. Steel drops 10 points as fear of a big rise in brokers' loans and weak accounts weigh on prices. Sales total 4,747,330 shares."
 kind           = "story"
-tags           = ["crash of 1929", "new york stock exchange", "brokers' loans", "wall street"]
+tags           = ["crash of 1929", "new york stock exchange", "brokers' loans", "wall street", "october-breaks"]
 boxes          = [{page = 1, x = 0.270, y = 0.440, w = 0.117, h = 0.540}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"

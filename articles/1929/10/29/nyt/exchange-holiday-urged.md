@@ -2,7 +2,7 @@
 title          = "Exchange Holiday Urged"
 summary        = "With brokerage houses swamped, partners in large Stock Exchange houses expect trading to be suspended next Monday for a three-day shutdown over Election Day, though Exchange authorities oppose closing except in an emergency."
 kind           = "story"
-tags           = ["crash of 1929", "new york stock exchange", "brokers"]
+tags           = ["crash of 1929", "new york stock exchange", "brokers", "black-monday", "exchange-closings"]
 boxes          = [{page = 2, x = 0.397, y = 0.537, w = 0.118, h = 0.128}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"

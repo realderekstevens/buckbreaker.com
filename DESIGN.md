@@ -94,6 +94,16 @@ page           = 1                     # only needed when there are no boxes yet
   contributed transcriptions are licensed to the owner (e.g. CC0).
 - Translations later as sibling files (`slug.zh.md`, `slug.ru.md`).
 
+## Events
+
+`events.toml` lists events (owner, 2026-12-07: the American Great Crash and the JFK
+assassination first). Each has short kebab-case tags (`black-thursday`, `nyse-halt`) with key
+dates; an article joins an event through its `tags` (the event id, a tag id, or an `also`
+spelling such as the older "crash of 1929", case ignored). `/events/` lists the events;
+`/events/<id>/` has one section per tag (`#<tag>`) with its key dates linked to day pages and
+its articles. Article pages link their event tags; day pages name the events with a key date
+that day. Code: `generator/events.odin`.
+
 ## URLs
 
 - `/` — the featured month (`site.feature = "1929-10"` in `newsarchive.toml`, with `site.feature_intro`): its

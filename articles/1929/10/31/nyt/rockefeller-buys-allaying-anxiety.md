@@ -2,7 +2,7 @@
 title          = "Rockefeller Buys, Allaying Anxiety"
 summary        = "John D. Rockefeller Sr. announces that the recent declines are unwarranted and that he and his son are buying common stocks; the statement, his first on the market in years, speeds the recovery."
 kind           = "story"
-tags           = ["john d. rockefeller", "crash of 1929", "wall street"]
+tags           = ["john d. rockefeller", "crash of 1929", "wall street", "rally"]
 boxes          = [{page = 1, x = 0.610, y = 0.440, w = 0.118, h = 0.325}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"

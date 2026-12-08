@@ -2,7 +2,7 @@
 title          = "Stocks Mount in Strong All-Day Rally; Rockefeller Buying Heartens Market; 2-Day Closing Ordered to Ease Strain"
 summary        = "Stocks come back with a rush on 10,727,320 shares, gaining up to 36 points on the Stock Exchange and 38¾ on the Curb, as John D. Rockefeller announces he and his son are buying; the Exchange will open at noon today and close Friday and Saturday."
 kind           = "story"
-tags           = ["crash of 1929", "new york stock exchange", "john d. rockefeller", "stocks"]
+tags           = ["crash of 1929", "new york stock exchange", "john d. rockefeller", "stocks", "rally"]
 boxes          = [{page = 1, x = 0.610, y = 0.113, w = 0.355, h = 0.077}, {page = 1, x = 0.847, y = 0.190, w = 0.117, h = 0.780}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"

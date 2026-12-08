@@ -2,7 +2,7 @@
 title          = "Financial Markets: The Wall Street Readjustment; Its Present Meaning and Significance for the Future"
 summary        = "The Times's weekly market column after Black Thursday: the crash ends the 'new era' philosophy of speculation, but need not bring a trade depression, comparing 1929 with the panics of 1901, 1920 and 1926."
 kind           = "story"
-tags           = ["crash of 1929", "Wall Street", "speculation", "Federal Reserve"]
+tags           = ["crash of 1929", "Wall Street", "speculation", "Federal Reserve", "margin-calls"]
 boxes          = [{page = 32, x = 0.163, y = 0.040, w = 0.117, h = 0.757}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"

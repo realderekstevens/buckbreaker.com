@@ -2,7 +2,7 @@
 title          = "New York Stock Exchange: Week Ended October 26, 1929"
 summary        = "Weekly high, low and last prices, sales and net change for every stock traded on the New York Stock Exchange in the week of Black Thursday, with each stock's 1929 range."
 kind           = "table"
-tags           = ["stock tables", "New York Stock Exchange", "crash of 1929"]
+tags           = ["stock tables", "New York Stock Exchange", "crash of 1929", "black-thursday"]
 boxes          = [{page = 32, x = 0.278, y = 0.040, w = 0.336, h = 0.058},
                   {page = 32, x = 0.279, y = 0.098, w = 0.174, h = 0.894},
                   {page = 32, x = 0.450, y = 0.098, w = 0.174, h = 0.894},

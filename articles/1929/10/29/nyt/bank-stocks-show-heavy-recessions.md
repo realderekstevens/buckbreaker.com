@@ -2,7 +2,7 @@
 title          = "Bank Stocks Show Heavy Recessions"
 summary        = "The selling reaches the unlisted bank stocks held chiefly by rich men: First National's bid falls $500 and Guaranty Trust's $160; insurance shares also drop, while trading in other counter securities slows to a small volume."
 kind           = "story"
-tags           = ["crash of 1929", "banks", "unlisted securities", "insurance"]
+tags           = ["crash of 1929", "banks", "unlisted securities", "insurance", "black-monday"]
 boxes          = [{page = 2, x = 0.512, y = 0.073, w = 0.118, h = 0.595}, {page = 2, x = 0.627, y = 0.073, w = 0.118, h = 0.250}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"

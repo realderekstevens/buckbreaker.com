@@ -1,0 +1,158 @@
+# Events: themed collections of articles, listed on /events/.
+#
+# An article belongs to an event when its `tags` include the event's id, one of the event's
+# tag ids, or a spelling in an `also` list (older articles use long tags like "crash of 1929").
+# Matching ignores case. On the event page each tag gets its own section, in the order below,
+# with its key dates linked to the scanned papers of that day.
+#
+#   [[event]]
+#   id    = "great-crash"            # URL /events/great-crash/; also the umbrella tag
+#   title = "…"
+#   span  = "1929–1939"              # shown under the title
+#   intro = "…"
+#   also  = ["crash of 1929"]        # existing article tags that mean the whole event
+#
+#   [[event.tag]]
+#   id    = "black-thursday"         # short tag for article frontmatter
+#   label = "Black Thursday"
+#   dates = [1929-10-24, 1929-10-25] # days to link (the event, and the papers that reported it)
+#   about = "…"
+#   also  = ["Black Thursday"]
+
+[[event]]
+id    = "great-crash"
+title = "American Great Crash"
+span  = "1929–1939"
+intro = "The stock market crash of October 1929 and the Great Depression that followed, as the newspapers reported it day by day: the stock tables alongside the stories."
+also  = ["crash of 1929", "great depression"]
+
+[[event.tag]]
+id    = "bull-market"
+label = "Bull Market"
+dates = [1929-09-03]
+about = "The 1929 boom: record prices, buying on margin, and the market's peak on September 3."
+
+[[event.tag]]
+id    = "october-breaks"
+label = "October Breaks"
+dates = [1929-10-03, 1929-10-04, 1929-10-23]
+about = "The sharp drops of early and mid October that came before the crash."
+
+[[event.tag]]
+id    = "black-thursday"
+label = "Black Thursday"
+dates = [1929-10-24, 1929-10-25]
+about = "Thursday, October 24: a record 12.9 million shares traded in a morning panic."
+also  = ["Black Thursday"]
+
+[[event.tag]]
+id    = "bankers-pool"
+label = "Bankers' Pool"
+dates = [1929-10-24, 1929-10-25]
+about = "The leading bankers who met at J. P. Morgan & Co. and bought stock to hold up prices."
+also  = ["bankers' pool"]
+
+[[event.tag]]
+id    = "black-monday"
+label = "Black Monday"
+dates = [1929-10-28, 1929-10-29]
+about = "Monday, October 28: the support gave way and prices fell faster than before."
+also  = ["black monday"]
+
+[[event.tag]]
+id    = "black-tuesday"
+label = "Black Tuesday"
+dates = [1929-10-29, 1929-10-30]
+about = "Tuesday, October 29: 16.4 million shares traded, the worst day of the crash."
+also  = ["black tuesday"]
+
+[[event.tag]]
+id    = "margin-calls"
+label = "Margin Calls"
+about = "Brokers' loans and margin calls that forced investors to sell."
+also  = ["brokers' loans"]
+
+[[event.tag]]
+id    = "rally"
+label = "Rally"
+dates = [1929-10-30, 1929-10-31]
+about = "The recovery of October 30 and 31, with the Rockefellers' buying and extra dividends."
+
+[[event.tag]]
+id    = "exchange-closings"
+label = "Exchange Closings"
+dates = [1929-10-31, 1929-11-01, 1929-11-02]
+about = "Shorter trading hours and days of rest, so brokers could catch up on their paperwork."
+
+[[event.tag]]
+id    = "hoover-response"
+label = "Hoover's Response"
+about = "President Hoover's reassurances, his conferences with business leaders, and the tax cut."
+
+[[event.tag]]
+id    = "bank-failures"
+label = "Bank Failures"
+about = "Bank runs and failures, 1930–1933."
+
+[[event.tag]]
+id    = "smoot-hawley"
+label = "Smoot-Hawley Tariff"
+about = "The tariff bill debated in 1929 and signed in June 1930."
+also  = ["tariff"]
+
+[[event.tag]]
+id    = "unemployment"
+label = "Unemployment"
+about = "Lost jobs, breadlines and relief."
+
+[[event.tag]]
+id    = "bank-holiday"
+label = "Bank Holiday"
+about = "The national bank holiday of March 1933."
+
+[[event.tag]]
+id    = "new-deal"
+label = "New Deal"
+about = "Roosevelt's recovery programs from 1933."
+
+[[event]]
+id    = "jfk-assassination"
+title = "JFK Assassination"
+span  = "November 1963"
+intro = "President Kennedy was shot in Dallas on Friday, November 22, 1963. The New York Stock Exchange closed early as prices fell, stayed shut on the day of the funeral, and had a record rally when it reopened."
+
+[[event.tag]]
+id    = "dallas"
+label = "Dallas"
+dates = [1963-11-22]
+about = "The shooting in Dallas and the news of the President's death."
+
+[[event.tag]]
+id    = "nyse-halt"
+label = "Trading Halted"
+dates = [1963-11-22]
+about = "The New York Stock Exchange closed at 2:07 p.m., after the Dow Jones average fell about 21 points in half an hour."
+
+[[event.tag]]
+id    = "johnson-transition"
+label = "Johnson Sworn In"
+dates = [1963-11-22]
+about = "Lyndon B. Johnson takes the oath of office and takes over the government."
+
+[[event.tag]]
+id    = "funeral-closing"
+label = "Day of Mourning"
+dates = [1963-11-25]
+about = "The exchanges closed on Monday, November 25, the day of the funeral."
+
+[[event.tag]]
+id    = "rebound"
+label = "Rebound"
+dates = [1963-11-26]
+about = "Tuesday, November 26: the Dow's biggest one-day gain up to that time."
+
+[[event.tag]]
+id    = "jfk-markets-before"
+label = "Markets Before"
+dates = [1963-11-19, 1963-11-20, 1963-11-21]
+about = "The days just before the shooting, for comparison."

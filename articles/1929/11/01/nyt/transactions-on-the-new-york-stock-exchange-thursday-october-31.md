@@ -2,7 +2,7 @@
 title          = "Transactions on the New York Stock Exchange, Thursday, October 31, 1929"
 summary        = "The full stock table for October 31, Abitibi to Zenith Radio, and 16 rights: 7,149,390 shares traded in a short session as the rally went on, with the year's high and low, the day's prices, closing bid and ask, and sales for each issue."
 kind           = "table"
-tags           = ["crash of 1929", "New York Stock Exchange", "stock quotations", "trading volume"]
+tags           = ["crash of 1929", "New York Stock Exchange", "stock quotations", "trading volume", "rally", "exchange-closings"]
 boxes          = [{page = 32, x = 0.166, y = 0.051, w = 0.249, h = 0.905}, {page = 32, x = 0.396, y = 0.048, w = 0.247, h = 0.905}, {page = 32, x = 0.625, y = 0.045, w = 0.254, h = 0.905}, {page = 34, x = 0.172, y = 0.487, w = 0.235, h = 0.477}, {page = 34, x = 0.398, y = 0.485, w = 0.234, h = 0.407}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"

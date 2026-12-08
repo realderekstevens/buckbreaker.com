@@ -2,7 +2,7 @@
 title          = "Sixteen Leading Issues Down $2,893,520,108; Tel. & Tel. and Steel Among Heaviest Losers"
 summary        = "Monday's decline cut the open market value of sixteen representative stocks by $2,893,520,108; American Telephone and Telegraph lost $448,905,162 and United States Steel fell 17½ points."
 kind           = "story"
-tags           = ["crash of 1929", "new york stock exchange", "stocks"]
+tags           = ["crash of 1929", "new york stock exchange", "stocks", "black-monday"]
 boxes          = [{page = 1, x = 0.605, y = 0.185, w = 0.240, h = 0.275}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"

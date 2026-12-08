@@ -45,6 +45,7 @@ Site :: struct {
 	years:     [dynamic]int,
 	names:     map[string]^Name, // names.toml
 	securities: Securities, // securities.toml
+	events:    [dynamic]^Event, // events.toml
 	urls:      [dynamic]string, // for the sitemap
 	written:   int,
 	no_images: int,
@@ -61,8 +62,10 @@ build_site :: proc(cfg: archive.Config) -> bool {
 	load_scans(&s) or_return
 	load_articles(&s) or_return
 	load_names(&s) or_return
+	load_events(&s) or_return
 	s.securities = load_securities(cfg.root, s.names) or_return
 	find_mentions(&s)
+	find_event_hits(&s)
 	make_clips(&s) or_return
 
 	os.remove_all(cfg.out)
@@ -84,6 +87,7 @@ build_site :: proc(cfg: archive.Config) -> bool {
 	}
 	write_papers(&s) or_return
 	write_names(&s) or_return
+	write_events(&s) or_return
 	write_not_found(&s) or_return
 	write_sitemap(&s) or_return
 	write_api(&s) or_return
@@ -350,7 +354,7 @@ open_page :: proc(s: ^Site, b: ^strings.Builder, h: Page_Head) {
 	fmt.sbprintln(b, MICROFILM_FILTER)
 	fmt.sbprintln(b, `<header class="site-header"><div class="inner">`)
 	fmt.sbprintfln(b, `<a class="brand" href="/">%s</a>`, esc(s.cfg.site_title))
-	fmt.sbprintln(b, `<nav class="nav"><a href="/#dates">Dates</a><a href="/papers/">Papers</a><a href="/names/">Names</a></nav>`)
+	fmt.sbprintln(b, `<nav class="nav"><a href="/#dates">Dates</a><a href="/papers/">Papers</a><a href="/events/">Events</a><a href="/names/">Names</a></nav>`)
 	fmt.sbprintln(b, `</div></header>`)
 	fmt.sbprintln(b, `<main>`)
 	if len(h.crumbs) > 0 {
@@ -468,6 +472,11 @@ write_day :: proc(s: ^Site, d: ^Day, quotes: []Quote = nil) -> bool {
 	for iss in d.issues do append(&names, paper_name(s, iss.code))
 	open_page(s, &b, {title = title, url = url, description = fmt.aprintf("%s: %s.", title, strings.join(names[:], ", ")), crumbs = {{"Home", "/"}, {fmt.aprintf("%d", d.date.year), fmt.aprintf("/%d/", d.date.year)}, {short_date(d.date), ""}}})
 	fmt.sbprintfln(&b, `<h1>%s</h1>`, esc(title))
+	if tags := day_event_tags(s, d.date); len(tags) > 0 {
+		fmt.sbprint(&b, `<p class="tags">Events: `)
+		for t in tags do fmt.sbprintf(&b, `<a class="tag" href="%s">%s · %s</a>`, event_tag_url(t), esc(t.event.title), esc(t.label))
+		fmt.sbprintln(&b, `</p>`)
+	}
 	for iss in d.issues {
 		fmt.sbprintln(&b, `<section class="issue-block">`)
 		fmt.sbprintfln(&b, `<h2><a href="%s">%s</a></h2>`, issue_url(iss), esc(paper_name(s, iss.code)))
@@ -647,6 +656,11 @@ write_article :: proc(s: ^Site, iss: ^Issue, a: ^archive.Article) -> bool {
 	fmt.sbprintln(&b, `<div class="article-body">`)
 	fmt.sbprint(&b, add_table_csvs(s, url, a.slug, a.body, archive.markdown_to_html(a.body)))
 	fmt.sbprintln(&b, `</div>`)
+	if links := article_event_links(s, a); len(links) > 0 {
+		fmt.sbprint(&b, `<p class="tags">`)
+		for l in links do fmt.sbprintf(&b, `<a class="tag" href="%s">%s</a>`, l.url, esc(l.label))
+		fmt.sbprintln(&b, `</p>`)
+	}
 	if len(a.tags) > 0 {
 		fmt.sbprintf(&b, `<p class="meta">Tags: %s</p>`, esc(strings.join(a.tags, ", ")))
 	}

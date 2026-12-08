@@ -222,6 +222,13 @@ What worked, and what to do differently:
   High/Low and Last − Net, a script can draft this), then run `generator verify --quotes`.
   Each line is a cell to look up on one of the two pages: a ⅜/⅞ misreading usually.
 
+### Event tags
+
+If an article belongs to an event in `events.toml` (on `/events/`), add the event's short tag to
+its `tags`, e.g. `"black-tuesday"` or `"nyse-halt"`. Use the most specific tag that fits, and as
+many as apply; the event's own id (`"great-crash"`, `"jfk-assassination"`) is only for articles
+that fit none of its tags. A new tag or event goes in `events.toml` first.
+
 ## 4. Save
 
 `articles/YYYY/MM/DD/<paper>/<slug>.md`. The slug is the main headline, lower case, words joined with

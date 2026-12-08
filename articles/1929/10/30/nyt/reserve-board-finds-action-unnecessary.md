@@ -2,7 +2,7 @@
 title          = "Reserve Board Finds Action Unnecessary"
 summary        = "The Federal Reserve Board, with Secretary Mellon attending, sits for six hours on the market break but leaves the New York rediscount rate unchanged; a cut from 6 to 5 per cent is thought likely soon."
 kind           = "story"
-tags           = ["federal reserve", "andrew w. mellon", "rediscount rate", "crash of 1929"]
+tags           = ["federal reserve", "andrew w. mellon", "rediscount rate", "crash of 1929", "black-tuesday"]
 boxes          = [{page = 1, x = 0.730, y = 0.365, w = 0.117, h = 0.597}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"

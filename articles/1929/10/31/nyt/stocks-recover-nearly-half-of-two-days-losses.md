@@ -2,7 +2,7 @@
 title          = "Stocks Recover Nearly Half of Two Days' Losses; Total Gain in 16 Leading Issues Is $2,367,986,611"
 summary        = "Sixteen representative stocks that lost $2,893,520,108 on Monday recover $2,367,986,611 in value yesterday; American Telephone and Telegraph gains $475,311,348 on a 36-point advance."
 kind           = "table"
-tags           = ["crash of 1929", "new york stock exchange", "stocks"]
+tags           = ["crash of 1929", "new york stock exchange", "stocks", "rally"]
 boxes          = [{page = 1, x = 0.610, y = 0.190, w = 0.236, h = 0.250}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"

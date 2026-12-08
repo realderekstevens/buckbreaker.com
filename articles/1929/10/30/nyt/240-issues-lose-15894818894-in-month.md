@@ -2,7 +2,7 @@
 title          = "240 Issues Lose $15,894,818,894 in Month; Slump in Full Exchange List Vastly Larger"
 summary        = "The Times's valuation tables put the October decline in 240 representative Stock Exchange issues at $15,894,818,894, more than one-sixth of the $87,073,630,423 value of all listed securities on Oct. 1."
 kind           = "story"
-tags           = ["crash of 1929", "new york stock exchange", "stocks"]
+tags           = ["crash of 1929", "new york stock exchange", "stocks", "black-tuesday"]
 boxes          = [{page = 1, x = 0.612, y = 0.190, w = 0.236, h = 0.175}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"

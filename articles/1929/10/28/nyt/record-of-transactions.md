@@ -2,7 +2,7 @@
 title          = "Record of Transactions: New York Stock Exchange, Week Ended Oct. 26, 1929"
 summary        = "Daily share and bond volume for crash week against the same weeks of 1928 and 1927: 12,894,650 shares on Black Thursday, 37,502,180 for the week."
 kind           = "table"
-tags           = ["crash of 1929", "New York Stock Exchange", "trading volume", "bonds"]
+tags           = ["crash of 1929", "New York Stock Exchange", "trading volume", "bonds", "black-thursday"]
 boxes          = [{page = 32, x = 0.163, y = 0.793, w = 0.120, h = 0.200}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"

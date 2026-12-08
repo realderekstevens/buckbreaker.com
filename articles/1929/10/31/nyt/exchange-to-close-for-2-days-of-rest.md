@@ -2,7 +2,7 @@
 title          = "Exchange to Close for 2 Days of Rest"
 summary        = "With its staffs exhausted by a week of record trading, the New York Stock Exchange will open at noon today for three hours and close tomorrow and Saturday; the Curb, the Chicago Stock Exchange and other markets follow."
 kind           = "story"
-tags           = ["new york stock exchange", "crash of 1929", "wall street"]
+tags           = ["new york stock exchange", "crash of 1929", "wall street", "exchange-closings"]
 boxes          = [{page = 1, x = 0.728, y = 0.440, w = 0.119, h = 0.513}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"

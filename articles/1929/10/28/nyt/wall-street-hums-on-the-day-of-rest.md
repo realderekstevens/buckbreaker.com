@@ -2,7 +2,7 @@
 title          = "Wall Street Hums on the Day of Rest to Catch Up on Work"
 summary        = "Brokers, banks and transfer offices work all Sunday to clear the paperwork of the biggest stock market week in history, while sight-seers tour the district and pick up ticker tape as souvenirs."
 kind           = "story"
-tags           = ["crash of 1929", "Wall Street", "New York Stock Exchange", "Treasury"]
+tags           = ["crash of 1929", "Wall Street", "New York Stock Exchange", "Treasury", "black-thursday"]
 boxes          = [{page = 1, x = 0.280, y = 0.105, w = 0.114, h = 0.675}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"

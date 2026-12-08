@@ -2,7 +2,7 @@
 title          = "Transactions on the New York Stock Exchange, Monday, October 21, 1929"
 summary        = "The full stock table for Monday, October 21, Abitibi to Zenith Radio, and 11 rights: 6,091,870 shares traded in the first heavy selling of the week before the crash, with the year's high and low, the day's prices, closing bid and ask, and sales for each issue."
 kind           = "table"
-tags           = ["crash of 1929", "New York Stock Exchange", "stock quotations", "trading volume"]
+tags           = ["crash of 1929", "New York Stock Exchange", "stock quotations", "trading volume", "october-breaks"]
 boxes          = [{page = 38, x = 0.119, y = 0.042, w = 0.300, h = 0.958}, {page = 38, x = 0.352, y = 0.046, w = 0.303, h = 0.954}, {page = 38, x = 0.584, y = 0.055, w = 0.304, h = 0.944}, {page = 40, x = 0.175, y = 0.250, w = 0.235, h = 0.725}, {page = 40, x = 0.405, y = 0.250, w = 0.240, h = 0.130}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"

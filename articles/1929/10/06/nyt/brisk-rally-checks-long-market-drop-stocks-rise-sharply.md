@@ -2,7 +2,7 @@
 title          = "Brisk Rally Checks Long Market Drop, Stocks Rise Sharply"
 summary        = "Stocks rally a point to more than 30 on the Stock Exchange after a week of sharp declines, on 2,451,870 shares; short covering, institutional buying and higher cigarette prices lead the recovery. Includes the week's widest declines and gains."
 kind           = "story"
-tags           = ["crash of 1929", "new york stock exchange", "wall street"]
+tags           = ["crash of 1929", "new york stock exchange", "wall street", "october-breaks"]
 boxes          = [{page = 1, x = 0.040, y = 0.115, w = 0.120, h = 0.865}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"

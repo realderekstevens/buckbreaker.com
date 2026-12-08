@@ -2,7 +2,7 @@
 title          = "Bankers Mobilize for Buying Today"
 summary        = "After a meeting at J. P. Morgan & Co., Wall Street expects the bankers' group that rescued the market last Thursday to throw heavy buying into it today; investment trusts are expected to buy too."
 kind           = "story"
-tags           = ["crash of 1929", "j. p. morgan & co.", "thomas w. lamont", "banks", "new york stock exchange"]
+tags           = ["crash of 1929", "j. p. morgan & co.", "thomas w. lamont", "banks", "new york stock exchange", "bankers-pool", "black-monday"]
 boxes          = [{page = 1, x = 0.722, y = 0.460, w = 0.118, h = 0.495}, {page = 2, x = 0.280, y = 0.685, w = 0.118, h = 0.280}, {page = 2, x = 0.397, y = 0.668, w = 0.118, h = 0.297}, {page = 2, x = 0.512, y = 0.676, w = 0.118, h = 0.289}, {page = 2, x = 0.627, y = 0.672, w = 0.118, h = 0.200}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"

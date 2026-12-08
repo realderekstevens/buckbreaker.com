@@ -2,7 +2,7 @@
 title          = "Stock Prices Break on Chicago Market"
 summary        = "Monday's slump on the New York Stock Exchange sends prices down on the Chicago, Boston, Philadelphia, Baltimore and Cleveland exchanges; professional shorts hammer Chicago's volatile issues, and twenty Philadelphia stocks reach new lows."
 kind           = "story"
-tags           = ["crash of 1929", "stocks", "chicago", "boston", "philadelphia", "baltimore", "cleveland"]
+tags           = ["crash of 1929", "stocks", "chicago", "boston", "philadelphia", "baltimore", "cleveland", "black-monday"]
 boxes          = [{page = 2, x = 0.280, y = 0.073, w = 0.118, h = 0.592}, {page = 2, x = 0.397, y = 0.073, w = 0.118, h = 0.462}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"

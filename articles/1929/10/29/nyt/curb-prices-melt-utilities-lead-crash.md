@@ -2,7 +2,7 @@
 title          = "Curb Prices Melt, Utilities Lead Crash"
 summary        = "Utility stocks lead a collapse on the Curb Exchange: Middle West Utilities old shares lose 119 points, Aluminum of America more than 50, and scores of issues reach new lows."
 kind           = "story"
-tags           = ["crash of 1929", "curb exchange", "utilities", "stocks"]
+tags           = ["crash of 1929", "curb exchange", "utilities", "stocks", "black-monday"]
 boxes          = [{page = 2, x = 0.627, y = 0.325, w = 0.118, h = 0.340}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"
