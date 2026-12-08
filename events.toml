@@ -156,3 +156,40 @@ id    = "jfk-markets-before"
 label = "Markets Before"
 dates = [1963-11-19, 1963-11-20, 1963-11-21]
 about = "The days just before the shooting, for comparison."
+
+[[event]]
+id    = "leo-frank-case"
+title = "Leo Frank Case"
+span  = "1913–1915"
+intro = "The murder of 13-year-old Mary Phagan at the National Pencil Company in Atlanta, the trial and conviction of its superintendent, Leo M. Frank, the commutation of his death sentence, and his lynching at Marietta, as Atlanta and national papers reported it."
+also  = ["leo frank"]
+
+[[event.tag]]
+id    = "phagan-murder"
+label = "Mary Phagan's Murder"
+dates = [1913-04-27, 1913-04-28]
+about = "Mary Phagan was found dead in the basement of the pencil factory on April 27, 1913; Frank was arrested two days later."
+
+[[event.tag]]
+id    = "frank-trial"
+label = "The Trial"
+dates = [1913-07-28]
+about = "Frank's trial in Fulton County Superior Court, July 28 to August 25, 1913, with Jim Conley as the state's chief witness."
+
+[[event.tag]]
+id    = "frank-verdict"
+label = "Verdict and Sentence"
+dates = [1913-08-25, 1913-08-26]
+about = "The jury found Frank guilty on August 25, 1913; Judge Roan sentenced him to hang the next day."
+
+[[event.tag]]
+id    = "slaton-commutation"
+label = "Slaton's Commutation"
+dates = [1915-06-21, 1915-06-22]
+about = "Governor John M. Slaton commuted Frank's sentence to life imprisonment on June 21, 1915, days before leaving office."
+
+[[event.tag]]
+id    = "frank-lynching"
+label = "The Lynching"
+dates = [1915-08-17, 1915-08-18]
+about = "A band of men took Frank from the state prison farm at Milledgeville on the night of August 16, 1915, and hanged him near Marietta the next morning."

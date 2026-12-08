@@ -205,3 +205,21 @@ name = "New-York Tribune"
 kind = "newspaper"
 place = "New York"
 ocr_lang = "eng"
+
+[papers.atlanta-georgian]
+name = "The Atlanta Georgian"
+kind = "newspaper"
+place = "Atlanta"
+ocr_lang = "eng"
+
+[papers.atlanta-journal]
+name = "The Atlanta Journal"
+kind = "newspaper"
+place = "Atlanta"
+ocr_lang = "eng"
+
+[papers.boston-american]
+name = "Boston American"
+kind = "newspaper"
+place = "Boston"
+ocr_lang = "eng"
