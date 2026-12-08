@@ -3,37 +3,39 @@
 # Articles keep the spelling the paper printed; the site lists every appearance of any
 # spelling below on /names/<id>/. Add an entry only when the identification is certain.
 # Printed forms are case-sensitive whole words; a form may belong to one entry only.
+# `checked = false`: drafted by Claude (from securities.toml); the owner has not reviewed it.
+# `generator verify --names` lists company names in article text that no entry covers.
 # Format and rules: TRANSCRIBING.md.
 
 [american-telephone-telegraph]
 name    = "American Telephone and Telegraph Company"
 kind    = "company"
-printed = ["Am Tel & Tel", "American Telephone and Telegraph"]
+printed = ["Am Tel & Tel", "American Telephone and Telegraph", "American Telephone and Telegraph Company"]
 
 [anaconda-copper]
 name    = "Anaconda Copper Mining Company"
 kind    = "company"
-printed = ["Anaconda Copper"]
+printed = ["Anaconda Copper", "Anaconda Copper Mining Company", "Anaconda Copper Mining"]
 
 [bethlehem-steel]
 name    = "Bethlehem Steel Corporation"
 kind    = "company"
-printed = ["Bethlehem Steel"]
+printed = ["Bethlehem Steel", "Bethlehem Steel Corporation"]
 
 [chrysler]
 name    = "Chrysler Corporation"
 kind    = "company"
-printed = ["Chrysler Corp"]
+printed = ["Chrysler Corp", "Chrysler Corporation"]
 
 [consolidated-gas-new-york]
 name    = "Consolidated Gas Company of New York"
 kind    = "company"
-printed = ["Consol Gas"]
+printed = ["Consol Gas", "Consolidated Gas Company of New York"]
 
 [du-pont]
 name    = "E. I. du Pont de Nemours & Company"
 kind    = "company"
-printed = ["Du Pont d Nem"]
+printed = ["Du Pont d Nem", "E. I. du Pont de Nemours & Company"]
 
 [federal-reserve]
 name    = "Federal Reserve System"
@@ -43,52 +45,52 @@ printed = ["Federal Reserve"]
 [general-electric]
 name    = "General Electric Company"
 kind    = "company"
-printed = ["General Electric"]
+printed = ["General Electric", "General Electric Company"]
 
 [general-motors]
 name    = "General Motors Corporation"
 kind    = "company"
-printed = ["General Motors"]
+printed = ["General Motors", "General Motors Corporation"]
 
 [goodrich]
 name    = "The B. F. Goodrich Company"
 kind    = "company"
-printed = ["Goodrich (B. F.)"]
+printed = ["Goodrich (B. F.)", "The B. F. Goodrich Company", "B. F. Goodrich Company", "B. F. Goodrich"]
 
 [goodyear]
 name    = "Goodyear Tire & Rubber Company"
 kind    = "company"
-printed = ["Goodyear T. & R."]
+printed = ["Goodyear T. & R.", "Goodyear Tire & Rubber Company", "Goodyear Tire & Rubber"]
 
 [hershey-chocolate]
 name    = "Hershey Chocolate Corporation"
 kind    = "company"
-printed = ["Hershey Chocolate"]
+printed = ["Hershey Chocolate", "Hershey Chocolate Corporation"]
 
 [international-business-machines]
 name    = "International Business Machines Corporation"
 kind    = "company"
-printed = ["Int Business Mch"]
+printed = ["Int Business Mch", "International Business Machines Corporation", "International Business Machines"]
 
 [international-harvester]
 name    = "International Harvester Company"
 kind    = "company"
-printed = ["Int Harvester"]
+printed = ["Int Harvester", "International Harvester Company", "International Harvester"]
 
 [international-nickel]
 name    = "International Nickel Company of Canada"
 kind    = "company"
-printed = ["Int Nickel of Can"]
+printed = ["Int Nickel of Can", "International Nickel Company of Canada"]
 
 [international-telephone-telegraph]
 name    = "International Telephone and Telegraph Corporation"
 kind    = "company"
-printed = ["Int Tel & Tel"]
+printed = ["Int Tel & Tel", "International Telephone and Telegraph Corporation", "International Telephone and Telegraph"]
 
 [kennecott-copper]
 name    = "Kennecott Copper Corporation"
 kind    = "company"
-printed = ["Kennecott Copper"]
+printed = ["Kennecott Copper", "Kennecott Copper Corporation"]
 
 [kreuger-toll]
 name    = "Kreuger & Toll"
@@ -104,38 +106,38 @@ printed = ["Merrill, Lynch & Co."]
 [montgomery-ward]
 name    = "Montgomery Ward & Co."
 kind    = "company"
-printed = ["Montgom Ward"]
+printed = ["Montgom Ward", "Montgomery Ward & Co."]
 
 [nash-motors]
 name    = "Nash Motors Company"
 kind    = "company"
-printed = ["NASH MOTORS"]
+printed = ["NASH MOTORS", "Nash Motors Company", "Nash Motors"]
 
 [national-city-company]
 name    = "The National City Company"
 kind    = "company"
-printed = ["The National City Company"]
+printed = ["The National City Company", "National City Company"]
 notes   = "Securities affiliate of the National City Bank of New York."
 
 [new-york-central]
 name    = "New York Central Railroad"
 kind    = "company"
-printed = ["N Y Central", "New York Central"]
+printed = ["N Y Central", "New York Central", "New York Central Railroad"]
 
 [northern-pacific]
 name    = "Northern Pacific Railway"
 kind    = "company"
-printed = ["Northern Pacific"]
+printed = ["Northern Pacific", "Northern Pacific Railway"]
 
 [packard]
 name    = "Packard Motor Car Company"
 kind    = "company"
-printed = ["Packard Mot C"]
+printed = ["Packard Mot C", "Packard Motor Car Company", "Packard Motor Car"]
 
 [pennsylvania-railroad]
 name    = "Pennsylvania Railroad"
 kind    = "company"
-printed = ["Penn R R"]
+printed = ["Penn R R", "Pennsylvania Railroad"]
 
 [port-of-new-york-authority]
 name    = "Port of New York Authority"
@@ -145,9 +147,4651 @@ printed = ["Port of New York Authority"]
 [radio-corporation-of-america]
 name    = "Radio Corporation of America"
 kind    = "company"
-printed = ["RADIO CORP"]
+printed = ["RADIO CORP", "Radio Corporation of America"]
 
 [sears-roebuck]
 name    = "Sears, Roebuck and Co."
 kind    = "company"
 printed = ["Sears Roebuck"]
+
+[j-p-morgan]
+name    = "J. P. Morgan & Co."
+kind    = "company"
+printed = ["J. P. Morgan & Co."]
+notes   = "Private bank at 23 Wall Street; Thomas W. Lamont, partner, led the bankers' pool of October 24, 1929."
+
+[national-city-bank]
+name    = "The National City Bank of New York"
+kind    = "company"
+printed = ["National City Bank of New York", "National City Bank"]
+
+[guaranty-trust]
+name    = "Guaranty Trust Company of New York"
+kind    = "company"
+printed = ["Guaranty Trust Company", "Guaranty Trust"]
+
+[chase-national-bank]
+name    = "The Chase National Bank of the City of New York"
+kind    = "company"
+printed = ["Chase National Bank"]
+
+[bankers-trust]
+name    = "Bankers Trust Company"
+kind    = "company"
+printed = ["Bankers Trust Company", "Bankers Trust"]
+
+[equitable-trust]
+name    = "The Equitable Trust Company of New York"
+kind    = "company"
+printed = ["Equitable Trust Company"]
+
+[kuhn-loeb]
+name    = "Kuhn, Loeb & Co."
+kind    = "company"
+printed = ["Kuhn, Loeb & Co."]
+
+[bank-of-united-states]
+name    = "Bank of United States"
+kind    = "company"
+printed = ["Bank of United States"]
+notes   = "New York commercial bank; not a government bank despite the name."
+
+[bank-of-england]
+name    = "Bank of England"
+kind    = "institution"
+printed = ["Bank of England"]
+
+[bank-for-international-settlements]
+name    = "Bank for International Settlements"
+kind    = "institution"
+printed = ["Bank for International Settlements", "International Bank"]
+notes   = "Planned under the Young plan of 1929 to receive German reparation payments; opened at Basel in 1930. Papers of 1929 call it \"the International Bank\"."
+
+[stock-clearing-corporation]
+name    = "Stock Clearing Corporation"
+kind    = "institution"
+printed = ["Stock Clearing Corporation"]
+notes   = "Clearing house of the New York Stock Exchange."
+
+# ---- Companies listed on the New York Stock Exchange in October 1929 --------------------------
+# Drafted from securities.toml (one entry per issuer, every security linked by `company`).
+# The listing is the evidence the company existed in 1929. `checked = false`: the full name was
+# drafted by Claude from the stock-table abbreviation; the owner has not reviewed it.
+
+[a-g-spalding-bros]
+name    = "A. G. Spalding & Bros."
+kind    = "company"
+printed = ["A. G. Spalding & Bros."]
+checked = false
+
+[a-hollander-son]
+name    = "A. Hollander & Son"
+kind    = "company"
+printed = ["A. Hollander & Son"]
+checked = false
+
+[a-m-byers]
+name    = "A. M. Byers Company"
+kind    = "company"
+printed = ["A. M. Byers Company", "A. M. Byers"]
+checked = false
+
+[abitibi-power-paper]
+name    = "Abitibi Power & Paper Company"
+kind    = "company"
+printed = ["Abitibi Power & Paper Company", "Abitibi Power & Paper"]
+checked = false
+
+[abraham-straus]
+name    = "Abraham & Straus, Inc."
+kind    = "company"
+printed = ["Abraham & Straus, Inc.", "Abraham & Straus"]
+checked = false
+
+[adams-express]
+name    = "Adams Express Company"
+kind    = "company"
+printed = ["Adams Express Company", "Adams Express"]
+checked = false
+
+[adams-millis]
+name    = "Adams-Millis Corporation"
+kind    = "company"
+printed = ["Adams-Millis Corporation"]
+checked = false
+
+[adolf-gobel]
+name    = "Adolf Gobel, Inc."
+kind    = "company"
+printed = ["Adolf Gobel, Inc.", "Adolf Gobel"]
+checked = false
+
+[advance-rumely]
+name    = "Advance-Rumely Company"
+kind    = "company"
+printed = ["Advance-Rumely Company"]
+checked = false
+
+[ahumada-lead]
+name    = "Ahumada Lead Company"
+kind    = "company"
+printed = ["Ahumada Lead Company", "Ahumada Lead"]
+checked = false
+
+[air-reduction]
+name    = "Air Reduction Company"
+kind    = "company"
+printed = ["Air Reduction Company", "Air Reduction"]
+checked = false
+
+[air-way-electric-appliance]
+name    = "Air-Way Electric Appliance Corporation"
+kind    = "company"
+printed = ["Air-Way Electric Appliance Corporation", "Air-Way Electric Appliance"]
+checked = false
+
+[ajax-rubber]
+name    = "Ajax Rubber Company"
+kind    = "company"
+printed = ["Ajax Rubber Company", "Ajax Rubber"]
+checked = false
+
+[alaska-juneau-gold-mining]
+name    = "Alaska Juneau Gold Mining Company"
+kind    = "company"
+printed = ["Alaska Juneau Gold Mining Company", "Alaska Juneau Gold Mining"]
+checked = false
+
+[albany-perforated-wrapping-paper]
+name    = "Albany Perforated Wrapping Paper Company"
+kind    = "company"
+printed = ["Albany Perforated Wrapping Paper Company", "Albany Perforated Wrapping Paper"]
+checked = false
+
+[alleghany]
+name    = "Alleghany Corporation"
+kind    = "company"
+printed = ["Alleghany Corporation"]
+checked = false
+
+[alliance-realty]
+name    = "Alliance Realty Company"
+kind    = "company"
+printed = ["Alliance Realty Company", "Alliance Realty"]
+checked = false
+
+[allied-chemical-dye]
+name    = "Allied Chemical & Dye Corporation"
+kind    = "company"
+printed = ["Allied Chemical & Dye Corporation", "Allied Chemical & Dye"]
+checked = false
+
+[allis-chalmers-manufacturing]
+name    = "Allis-Chalmers Manufacturing Company"
+kind    = "company"
+printed = ["Allis-Chalmers Manufacturing Company", "Allis-Chalmers Manufacturing"]
+checked = false
+
+[alpha-portland-cement]
+name    = "Alpha Portland Cement Company"
+kind    = "company"
+printed = ["Alpha Portland Cement Company", "Alpha Portland Cement"]
+checked = false
+
+[amalgamated-leather-companies]
+name    = "Amalgamated Leather Companies"
+kind    = "company"
+printed = ["Amalgamated Leather Companies"]
+checked = false
+
+[amerada]
+name    = "Amerada Corporation"
+kind    = "company"
+printed = ["Amerada Corporation"]
+checked = false
+
+[american-foreign-power]
+name    = "American & Foreign Power Company"
+kind    = "company"
+printed = ["American & Foreign Power Company", "American & Foreign Power"]
+checked = false
+
+[american-agricultural-chemical]
+name    = "American Agricultural Chemical Company"
+kind    = "company"
+printed = ["American Agricultural Chemical Company", "American Agricultural Chemical"]
+checked = false
+
+[american-bank-note]
+name    = "American Bank Note Company"
+kind    = "company"
+printed = ["American Bank Note Company", "American Bank Note"]
+checked = false
+
+[american-beet-sugar]
+name    = "American Beet Sugar Company"
+kind    = "company"
+printed = ["American Beet Sugar Company", "American Beet Sugar"]
+checked = false
+
+[american-bosch-magneto]
+name    = "American Bosch Magneto Corporation"
+kind    = "company"
+printed = ["American Bosch Magneto Corporation", "American Bosch Magneto"]
+checked = false
+
+[american-brake-shoe-foundry]
+name    = "American Brake Shoe & Foundry Company"
+kind    = "company"
+printed = ["American Brake Shoe & Foundry Company", "American Brake Shoe & Foundry"]
+checked = false
+
+[american-brown-boveri-electric]
+name    = "American Brown Boveri Electric Corporation"
+kind    = "company"
+printed = ["American Brown Boveri Electric Corporation", "American Brown Boveri Electric"]
+checked = false
+
+[american-can]
+name    = "American Can Company"
+kind    = "company"
+printed = ["American Can Company", "American Can"]
+checked = false
+
+[american-car-foundry]
+name    = "American Car & Foundry Company"
+kind    = "company"
+printed = ["American Car & Foundry Company", "American Car & Foundry"]
+checked = false
+
+[american-chain]
+name    = "American Chain Company"
+kind    = "company"
+printed = ["American Chain Company", "American Chain"]
+checked = false
+
+[american-chicle]
+name    = "American Chicle Company"
+kind    = "company"
+printed = ["American Chicle Company", "American Chicle"]
+checked = false
+
+[american-commercial-alcohol]
+name    = "American Commercial Alcohol Corporation"
+kind    = "company"
+printed = ["American Commercial Alcohol Corporation", "American Commercial Alcohol"]
+checked = false
+
+[american-encaustic-tiling]
+name    = "American Encaustic Tiling Company"
+kind    = "company"
+printed = ["American Encaustic Tiling Company", "American Encaustic Tiling"]
+checked = false
+
+[american-european-securities]
+name    = "American European Securities Company"
+kind    = "company"
+printed = ["American European Securities Company", "American European Securities"]
+checked = false
+
+[american-hide-leather]
+name    = "American Hide & Leather Company"
+kind    = "company"
+printed = ["American Hide & Leather Company", "American Hide & Leather"]
+checked = false
+
+[american-home-products]
+name    = "American Home Products Corporation"
+kind    = "company"
+printed = ["American Home Products Corporation", "American Home Products"]
+checked = false
+
+[american-ice]
+name    = "American Ice Company"
+kind    = "company"
+printed = ["American Ice Company", "American Ice"]
+checked = false
+
+[american-international]
+name    = "American International Corporation"
+kind    = "company"
+printed = ["American International Corporation"]
+checked = false
+
+[american-la-france-foamite]
+name    = "American La France & Foamite Corporation"
+kind    = "company"
+printed = ["American La France & Foamite Corporation", "American La France & Foamite"]
+checked = false
+
+[american-locomotive]
+name    = "American Locomotive Company"
+kind    = "company"
+printed = ["American Locomotive Company", "American Locomotive"]
+checked = false
+
+[american-machine-foundry]
+name    = "American Machine & Foundry Company"
+kind    = "company"
+printed = ["American Machine & Foundry Company", "American Machine & Foundry"]
+checked = false
+
+[american-metal]
+name    = "American Metal Company"
+kind    = "company"
+printed = ["American Metal Company", "American Metal"]
+checked = false
+
+[american-natural-gas]
+name    = "American Natural Gas Corporation"
+kind    = "company"
+printed = ["American Natural Gas Corporation", "American Natural Gas"]
+checked = false
+
+[american-piano]
+name    = "American Piano Company"
+kind    = "company"
+printed = ["American Piano Company", "American Piano"]
+checked = false
+
+[american-power-light]
+name    = "American Power & Light Company"
+kind    = "company"
+printed = ["American Power & Light Company", "American Power & Light"]
+checked = false
+
+[american-radiator-standard-sanitary]
+name    = "American Radiator & Standard Sanitary Corporation"
+kind    = "company"
+printed = ["American Radiator & Standard Sanitary Corporation", "American Radiator & Standard Sanitary"]
+checked = false
+
+[american-republics]
+name    = "American Republics Corporation"
+kind    = "company"
+printed = ["American Republics Corporation", "American Republics"]
+checked = false
+
+[american-rolling-mill]
+name    = "American Rolling Mill Company"
+kind    = "company"
+printed = ["American Rolling Mill Company", "American Rolling Mill"]
+checked = false
+
+[american-safety-razor]
+name    = "American Safety Razor Corporation"
+kind    = "company"
+printed = ["American Safety Razor Corporation", "American Safety Razor"]
+checked = false
+
+[american-seating]
+name    = "American Seating Company"
+kind    = "company"
+printed = ["American Seating Company", "American Seating"]
+checked = false
+
+[american-ship-commerce]
+name    = "American Ship & Commerce Corporation"
+kind    = "company"
+printed = ["American Ship & Commerce Corporation", "American Ship & Commerce"]
+checked = false
+
+[american-ship-building]
+name    = "American Ship Building Company"
+kind    = "company"
+printed = ["American Ship Building Company", "American Ship Building"]
+checked = false
+
+[american-smelting-refining]
+name    = "American Smelting & Refining Company"
+kind    = "company"
+printed = ["American Smelting & Refining Company", "American Smelting & Refining"]
+checked = false
+
+[american-snuff]
+name    = "American Snuff Company"
+kind    = "company"
+printed = ["American Snuff Company", "American Snuff"]
+checked = false
+
+[american-steel-foundries]
+name    = "American Steel Foundries"
+kind    = "company"
+printed = ["American Steel Foundries"]
+checked = false
+
+[american-stores]
+name    = "American Stores Company"
+kind    = "company"
+printed = ["American Stores Company", "American Stores"]
+checked = false
+
+[american-sugar-refining]
+name    = "American Sugar Refining Company"
+kind    = "company"
+printed = ["American Sugar Refining Company", "American Sugar Refining"]
+checked = false
+
+[american-sumatra-tobacco]
+name    = "American Sumatra Tobacco Corporation"
+kind    = "company"
+printed = ["American Sumatra Tobacco Corporation", "American Sumatra Tobacco"]
+checked = false
+
+[american-telegraph-cable]
+name    = "American Telegraph & Cable Company"
+kind    = "company"
+printed = ["American Telegraph & Cable Company", "American Telegraph & Cable"]
+checked = false
+
+[american-type-founders]
+name    = "American Type Founders Company"
+kind    = "company"
+printed = ["American Type Founders Company", "American Type Founders"]
+checked = false
+
+[american-water-works-electric]
+name    = "American Water Works & Electric Company"
+kind    = "company"
+printed = ["American Water Works & Electric Company", "American Water Works & Electric"]
+checked = false
+
+[american-woolen]
+name    = "American Woolen Company"
+kind    = "company"
+printed = ["American Woolen Company", "American Woolen"]
+checked = false
+
+[american-writing-paper]
+name    = "American Writing Paper Company"
+kind    = "company"
+printed = ["American Writing Paper Company", "American Writing Paper"]
+checked = false
+
+[american-zinc-lead-smelting]
+name    = "American Zinc, Lead & Smelting Company"
+kind    = "company"
+printed = ["American Zinc, Lead & Smelting Company", "American Zinc, Lead & Smelting"]
+checked = false
+
+[american-hawaiian-steamship]
+name    = "American-Hawaiian Steamship Company"
+kind    = "company"
+printed = ["American-Hawaiian Steamship Company", "American-Hawaiian Steamship"]
+checked = false
+
+[anaconda-wire-cable]
+name    = "Anaconda Wire & Cable Company"
+kind    = "company"
+printed = ["Anaconda Wire & Cable Company", "Anaconda Wire & Cable"]
+checked = false
+
+[anchor-cap]
+name    = "Anchor Cap Corporation"
+kind    = "company"
+printed = ["Anchor Cap Corporation", "Anchor Cap"]
+checked = false
+
+[andes-copper-mining]
+name    = "Andes Copper Mining Company"
+kind    = "company"
+printed = ["Andes Copper Mining Company", "Andes Copper Mining"]
+checked = false
+
+[archer-daniels-midland]
+name    = "Archer-Daniels-Midland Company"
+kind    = "company"
+printed = ["Archer-Daniels-Midland Company"]
+checked = false
+
+[armour-co-delaware]
+name    = "Armour & Co. (Delaware)"
+kind    = "company"
+printed = ["Armour & Co. (Delaware)"]
+checked = false
+
+[armour-company-illinois]
+name    = "Armour & Company (Illinois)"
+kind    = "company"
+printed = ["Armour & Company (Illinois)"]
+checked = false
+
+[arnold-constable]
+name    = "Arnold, Constable & Company"
+kind    = "company"
+printed = ["Arnold, Constable & Company"]
+checked = false
+
+[art-metal-construction]
+name    = "Art Metal Construction Company"
+kind    = "company"
+printed = ["Art Metal Construction Company", "Art Metal Construction"]
+checked = false
+
+[artloom]
+name    = "Artloom Corporation"
+kind    = "company"
+printed = ["Artloom Corporation"]
+checked = false
+
+[associated-apparel-industries]
+name    = "Associated Apparel Industries"
+kind    = "company"
+printed = ["Associated Apparel Industries"]
+checked = false
+
+[associated-dry-goods]
+name    = "Associated Dry Goods Corporation"
+kind    = "company"
+printed = ["Associated Dry Goods Corporation", "Associated Dry Goods"]
+checked = false
+
+[associated-oil]
+name    = "Associated Oil Company"
+kind    = "company"
+printed = ["Associated Oil Company", "Associated Oil"]
+checked = false
+
+[atchison-topeka-santa-fe-railway]
+name    = "Atchison, Topeka & Santa Fe Railway"
+kind    = "company"
+printed = ["Atchison, Topeka & Santa Fe Railway"]
+checked = false
+
+[atlantic-coast-line-railroad]
+name    = "Atlantic Coast Line Railroad"
+kind    = "company"
+printed = ["Atlantic Coast Line Railroad"]
+checked = false
+
+[atlantic-refining]
+name    = "Atlantic Refining Company"
+kind    = "company"
+printed = ["Atlantic Refining Company", "Atlantic Refining"]
+checked = false
+
+[atlantic-gulf-west-indies-steamship-lines]
+name    = "Atlantic, Gulf & West Indies Steamship Lines"
+kind    = "company"
+printed = ["Atlantic, Gulf & West Indies Steamship Lines"]
+checked = false
+
+[atlas-powder]
+name    = "Atlas Powder Company"
+kind    = "company"
+printed = ["Atlas Powder Company", "Atlas Powder"]
+checked = false
+
+[atlas-tack]
+name    = "Atlas Tack Corporation"
+kind    = "company"
+printed = ["Atlas Tack Corporation", "Atlas Tack"]
+checked = false
+
+[auburn-automobile]
+name    = "Auburn Automobile Company"
+kind    = "company"
+printed = ["Auburn Automobile Company", "Auburn Automobile"]
+checked = false
+
+[austin-nichols]
+name    = "Austin, Nichols & Co."
+kind    = "company"
+printed = ["Austin, Nichols & Co."]
+checked = false
+
+[austrian-credit-anstalt]
+name    = "Austrian Credit-Anstalt"
+kind    = "company"
+printed = ["Austrian Credit-Anstalt"]
+checked = false
+
+[autosales]
+name    = "Autosales Corporation"
+kind    = "company"
+printed = ["Autosales Corporation"]
+checked = false
+
+[autostrop-safety-razor]
+name    = "AutoStrop Safety Razor Company"
+kind    = "company"
+printed = ["AutoStrop Safety Razor Company", "AutoStrop Safety Razor"]
+checked = false
+
+[aviation-corporation-delaware]
+name    = "Aviation Corporation (Delaware)"
+kind    = "company"
+printed = ["Aviation Corporation (Delaware)"]
+checked = false
+
+[b-kuppenheimer]
+name    = "B. Kuppenheimer & Co."
+kind    = "company"
+printed = ["B. Kuppenheimer & Co."]
+checked = false
+
+[baldwin-locomotive-works]
+name    = "Baldwin Locomotive Works"
+kind    = "company"
+printed = ["Baldwin Locomotive Works"]
+checked = false
+
+[baltimore-ohio-railroad]
+name    = "Baltimore & Ohio Railroad"
+kind    = "company"
+printed = ["Baltimore & Ohio Railroad"]
+checked = false
+
+[bangor-aroostook-railroad]
+name    = "Bangor & Aroostook Railroad"
+kind    = "company"
+printed = ["Bangor & Aroostook Railroad"]
+checked = false
+
+[barker-brothers]
+name    = "Barker Brothers Corporation"
+kind    = "company"
+printed = ["Barker Brothers Corporation", "Barker Brothers"]
+checked = false
+
+[barnet-leather]
+name    = "Barnet Leather Company"
+kind    = "company"
+printed = ["Barnet Leather Company", "Barnet Leather"]
+checked = false
+
+[barnsdall]
+name    = "Barnsdall Corporation"
+kind    = "company"
+printed = ["Barnsdall Corporation"]
+checked = false
+
+[bayuk-cigars]
+name    = "Bayuk Cigars, Inc."
+kind    = "company"
+printed = ["Bayuk Cigars, Inc.", "Bayuk Cigars"]
+checked = false
+
+[beacon-oil]
+name    = "Beacon Oil Company"
+kind    = "company"
+printed = ["Beacon Oil Company", "Beacon Oil"]
+checked = false
+
+[beatrice-creamery]
+name    = "Beatrice Creamery Company"
+kind    = "company"
+printed = ["Beatrice Creamery Company", "Beatrice Creamery"]
+checked = false
+
+[beech-nut-packing]
+name    = "Beech-Nut Packing Company"
+kind    = "company"
+printed = ["Beech-Nut Packing Company", "Beech-Nut Packing"]
+checked = false
+
+[belding-heminway]
+name    = "Belding Heminway Company"
+kind    = "company"
+printed = ["Belding Heminway Company", "Belding Heminway"]
+checked = false
+
+[belgian-national-railways]
+name    = "Belgian National Railways"
+kind    = "company"
+printed = ["Belgian National Railways"]
+checked = false
+
+[bendix-aviation]
+name    = "Bendix Aviation Corporation"
+kind    = "company"
+printed = ["Bendix Aviation Corporation", "Bendix Aviation"]
+checked = false
+
+[best]
+name    = "Best & Co."
+kind    = "company"
+printed = ["Best & Co."]
+checked = false
+
+[bloomingdale-brothers]
+name    = "Bloomingdale Brothers, Inc."
+kind    = "company"
+printed = ["Bloomingdale Brothers, Inc.", "Bloomingdale Brothers"]
+checked = false
+
+[bohn-aluminum-brass]
+name    = "Bohn Aluminum & Brass Corporation"
+kind    = "company"
+printed = ["Bohn Aluminum & Brass Corporation", "Bohn Aluminum & Brass"]
+checked = false
+
+[bon-ami]
+name    = "Bon Ami Company"
+kind    = "company"
+printed = ["Bon Ami Company", "Bon Ami"]
+checked = false
+
+[booth-fisheries]
+name    = "Booth Fisheries Company"
+kind    = "company"
+printed = ["Booth Fisheries Company", "Booth Fisheries"]
+checked = false
+
+[borg-warner]
+name    = "Borg-Warner Corporation"
+kind    = "company"
+printed = ["Borg-Warner Corporation"]
+checked = false
+
+[boston-maine-railroad]
+name    = "Boston & Maine Railroad"
+kind    = "company"
+printed = ["Boston & Maine Railroad"]
+checked = false
+
+[botany-consolidated-mills]
+name    = "Botany Consolidated Mills"
+kind    = "company"
+printed = ["Botany Consolidated Mills"]
+checked = false
+
+[briggs-stratton]
+name    = "Briggs & Stratton Corporation"
+kind    = "company"
+printed = ["Briggs & Stratton Corporation", "Briggs & Stratton"]
+checked = false
+
+[briggs-manufacturing]
+name    = "Briggs Manufacturing Company"
+kind    = "company"
+printed = ["Briggs Manufacturing Company", "Briggs Manufacturing"]
+checked = false
+
+[british-empire-steel]
+name    = "British Empire Steel Corporation"
+kind    = "company"
+printed = ["British Empire Steel Corporation", "British Empire Steel"]
+checked = false
+
+[brockway-motor-truck]
+name    = "Brockway Motor Truck Corporation"
+kind    = "company"
+printed = ["Brockway Motor Truck Corporation", "Brockway Motor Truck"]
+checked = false
+
+[brooklyn-queens-transit]
+name    = "Brooklyn & Queens Transit Corporation"
+kind    = "company"
+printed = ["Brooklyn & Queens Transit Corporation", "Brooklyn & Queens Transit"]
+checked = false
+
+[brooklyn-union-gas]
+name    = "Brooklyn Union Gas Company"
+kind    = "company"
+printed = ["Brooklyn Union Gas Company", "Brooklyn Union Gas"]
+checked = false
+
+[brooklyn-manhattan-transit]
+name    = "Brooklyn-Manhattan Transit Corporation"
+kind    = "company"
+printed = ["Brooklyn-Manhattan Transit Corporation", "Brooklyn-Manhattan Transit"]
+checked = false
+
+[brown-shoe]
+name    = "Brown Shoe Company"
+kind    = "company"
+printed = ["Brown Shoe Company", "Brown Shoe"]
+checked = false
+
+[brunswick-terminal-railway-securities]
+name    = "Brunswick Terminal & Railway Securities Company"
+kind    = "company"
+printed = ["Brunswick Terminal & Railway Securities Company", "Brunswick Terminal & Railway Securities"]
+checked = false
+
+[brunswick-balke-collender]
+name    = "Brunswick-Balke-Collender Company"
+kind    = "company"
+printed = ["Brunswick-Balke-Collender Company"]
+checked = false
+
+[bucyrus-erie]
+name    = "Bucyrus-Erie Company"
+kind    = "company"
+printed = ["Bucyrus-Erie Company"]
+checked = false
+
+[buffalo-susquehanna-railroad]
+name    = "Buffalo & Susquehanna Railroad"
+kind    = "company"
+printed = ["Buffalo & Susquehanna Railroad"]
+checked = false
+
+[buffalo-rochester-pittsburgh-railway]
+name    = "Buffalo, Rochester & Pittsburgh Railway"
+kind    = "company"
+printed = ["Buffalo, Rochester & Pittsburgh Railway"]
+checked = false
+
+[bullard]
+name    = "Bullard Company"
+kind    = "company"
+printed = ["Bullard Company"]
+checked = false
+
+[bulova-watch]
+name    = "Bulova Watch Company"
+kind    = "company"
+printed = ["Bulova Watch Company", "Bulova Watch"]
+checked = false
+
+[burns-brothers]
+name    = "Burns Brothers"
+kind    = "company"
+printed = ["Burns Brothers"]
+checked = false
+
+[burroughs-adding-machine]
+name    = "Burroughs Adding Machine Company"
+kind    = "company"
+printed = ["Burroughs Adding Machine Company", "Burroughs Adding Machine"]
+checked = false
+
+[bush-terminal-buildings]
+name    = "Bush Terminal Buildings Company"
+kind    = "company"
+printed = ["Bush Terminal Buildings Company", "Bush Terminal Buildings"]
+checked = false
+
+[bush-terminal]
+name    = "Bush Terminal Company"
+kind    = "company"
+printed = ["Bush Terminal Company", "Bush Terminal"]
+checked = false
+
+[butte-superior-mining]
+name    = "Butte & Superior Mining Company"
+kind    = "company"
+printed = ["Butte & Superior Mining Company", "Butte & Superior Mining"]
+checked = false
+
+[butte-copper-zinc]
+name    = "Butte Copper & Zinc Company"
+kind    = "company"
+printed = ["Butte Copper & Zinc Company", "Butte Copper & Zinc"]
+checked = false
+
+[butterick]
+name    = "Butterick Company"
+kind    = "company"
+printed = ["Butterick Company"]
+checked = false
+
+[by-products-coke]
+name    = "By-Products Coke Corporation"
+kind    = "company"
+printed = ["By-Products Coke Corporation", "By-Products Coke"]
+checked = false
+
+[california-packing]
+name    = "California Packing Corporation"
+kind    = "company"
+printed = ["California Packing Corporation", "California Packing"]
+checked = false
+
+[california-petroleum]
+name    = "California Petroleum Corporation"
+kind    = "company"
+printed = ["California Petroleum Corporation", "California Petroleum"]
+checked = false
+
+[callahan-zinc-lead]
+name    = "Callahan Zinc-Lead Company"
+kind    = "company"
+printed = ["Callahan Zinc-Lead Company", "Callahan Zinc-Lead"]
+checked = false
+
+[calumet-arizona-mining]
+name    = "Calumet & Arizona Mining Company"
+kind    = "company"
+printed = ["Calumet & Arizona Mining Company", "Calumet & Arizona Mining"]
+checked = false
+
+[calumet-hecla-consolidated-copper]
+name    = "Calumet & Hecla Consolidated Copper Company"
+kind    = "company"
+printed = ["Calumet & Hecla Consolidated Copper Company", "Calumet & Hecla Consolidated Copper"]
+checked = false
+
+[campbell-wyant-cannon-foundry]
+name    = "Campbell, Wyant & Cannon Foundry Company"
+kind    = "company"
+printed = ["Campbell, Wyant & Cannon Foundry Company", "Campbell, Wyant & Cannon Foundry"]
+checked = false
+
+[canada-dry-ginger-ale]
+name    = "Canada Dry Ginger Ale, Inc."
+kind    = "company"
+printed = ["Canada Dry Ginger Ale, Inc.", "Canada Dry Ginger Ale"]
+checked = false
+
+[canada-southern-railway]
+name    = "Canada Southern Railway"
+kind    = "company"
+printed = ["Canada Southern Railway"]
+checked = false
+
+[canadian-pacific-railway]
+name    = "Canadian Pacific Railway"
+kind    = "company"
+printed = ["Canadian Pacific Railway"]
+checked = false
+
+[cannon-mills]
+name    = "Cannon Mills Company"
+kind    = "company"
+printed = ["Cannon Mills Company", "Cannon Mills"]
+checked = false
+
+[capital-administration]
+name    = "Capital Administration Company"
+kind    = "company"
+printed = ["Capital Administration Company", "Capital Administration"]
+checked = false
+
+[carolina-clinchfield-ohio-railway]
+name    = "Carolina, Clinchfield & Ohio Railway"
+kind    = "company"
+printed = ["Carolina, Clinchfield & Ohio Railway"]
+checked = false
+
+[cavanagh-dobbs]
+name    = "Cavanagh-Dobbs, Inc."
+kind    = "company"
+printed = ["Cavanagh-Dobbs, Inc."]
+checked = false
+
+[central-aguirre-associates]
+name    = "Central Aguirre Associates"
+kind    = "company"
+printed = ["Central Aguirre Associates"]
+checked = false
+
+[central-alloy-steel]
+name    = "Central Alloy Steel Corporation"
+kind    = "company"
+printed = ["Central Alloy Steel Corporation", "Central Alloy Steel"]
+checked = false
+
+[central-railroad-of-new-jersey]
+name    = "Central Railroad of New Jersey"
+kind    = "company"
+printed = ["Central Railroad of New Jersey"]
+checked = false
+
+[century-ribbon-mills]
+name    = "Century Ribbon Mills"
+kind    = "company"
+printed = ["Century Ribbon Mills"]
+checked = false
+
+[cerro-de-pasco-copper]
+name    = "Cerro de Pasco Copper Corporation"
+kind    = "company"
+printed = ["Cerro de Pasco Copper Corporation", "Cerro de Pasco Copper"]
+checked = false
+
+[certain-teed-products]
+name    = "Certain-teed Products Corporation"
+kind    = "company"
+printed = ["Certain-teed Products Corporation", "Certain-teed Products"]
+checked = false
+
+[checker-cab-manufacturing]
+name    = "Checker Cab Manufacturing Corporation"
+kind    = "company"
+printed = ["Checker Cab Manufacturing Corporation", "Checker Cab Manufacturing"]
+checked = false
+
+[chesapeake-ohio-railway]
+name    = "Chesapeake & Ohio Railway"
+kind    = "company"
+printed = ["Chesapeake & Ohio Railway"]
+checked = false
+
+[chesapeake]
+name    = "Chesapeake Corporation"
+kind    = "company"
+printed = ["Chesapeake Corporation"]
+checked = false
+
+[chicago-alton-railroad]
+name    = "Chicago & Alton Railroad"
+kind    = "company"
+printed = ["Chicago & Alton Railroad"]
+checked = false
+
+[chicago-north-western-railway]
+name    = "Chicago & North Western Railway"
+kind    = "company"
+printed = ["Chicago & North Western Railway"]
+checked = false
+
+[chicago-great-western-railroad]
+name    = "Chicago Great Western Railroad"
+kind    = "company"
+printed = ["Chicago Great Western Railroad"]
+checked = false
+
+[chicago-pneumatic-tool]
+name    = "Chicago Pneumatic Tool Company"
+kind    = "company"
+printed = ["Chicago Pneumatic Tool Company", "Chicago Pneumatic Tool"]
+checked = false
+
+[chicago-yellow-cab]
+name    = "Chicago Yellow Cab Company"
+kind    = "company"
+printed = ["Chicago Yellow Cab Company", "Chicago Yellow Cab"]
+checked = false
+
+[chicago-indianapolis-louisville-railway]
+name    = "Chicago, Indianapolis & Louisville Railway"
+kind    = "company"
+printed = ["Chicago, Indianapolis & Louisville Railway"]
+checked = false
+
+[chicago-milwaukee-st-paul-pacific-railroad]
+name    = "Chicago, Milwaukee, St. Paul & Pacific Railroad"
+kind    = "company"
+printed = ["Chicago, Milwaukee, St. Paul & Pacific Railroad"]
+checked = false
+
+[chicago-rock-island-pacific-railway]
+name    = "Chicago, Rock Island & Pacific Railway"
+kind    = "company"
+printed = ["Chicago, Rock Island & Pacific Railway"]
+checked = false
+
+[chickasha-cotton-oil]
+name    = "Chickasha Cotton Oil Company"
+kind    = "company"
+printed = ["Chickasha Cotton Oil Company", "Chickasha Cotton Oil"]
+checked = false
+
+[childs]
+name    = "Childs Company"
+kind    = "company"
+printed = ["Childs Company"]
+checked = false
+
+[chile-copper]
+name    = "Chile Copper Company"
+kind    = "company"
+printed = ["Chile Copper Company", "Chile Copper"]
+checked = false
+
+[city-ice-fuel]
+name    = "City Ice & Fuel Company"
+kind    = "company"
+printed = ["City Ice & Fuel Company", "City Ice & Fuel"]
+checked = false
+
+[city-stores]
+name    = "City Stores Company"
+kind    = "company"
+printed = ["City Stores Company", "City Stores"]
+checked = false
+
+[clark-equipment]
+name    = "Clark Equipment Company"
+kind    = "company"
+printed = ["Clark Equipment Company", "Clark Equipment"]
+checked = false
+
+[cleveland-pittsburgh-railroad]
+name    = "Cleveland & Pittsburgh Railroad"
+kind    = "company"
+printed = ["Cleveland & Pittsburgh Railroad"]
+checked = false
+
+[cleveland-cincinnati-chicago-st-louis-railway]
+name    = "Cleveland, Cincinnati, Chicago & St. Louis Railway"
+kind    = "company"
+printed = ["Cleveland, Cincinnati, Chicago & St. Louis Railway"]
+checked = false
+
+[cluett-peabody]
+name    = "Cluett, Peabody & Co."
+kind    = "company"
+printed = ["Cluett, Peabody & Co."]
+checked = false
+
+[collins-aikman]
+name    = "Collins & Aikman Corporation"
+kind    = "company"
+printed = ["Collins & Aikman Corporation", "Collins & Aikman"]
+checked = false
+
+[colorado-southern-railway]
+name    = "Colorado & Southern Railway"
+kind    = "company"
+printed = ["Colorado & Southern Railway"]
+checked = false
+
+[colorado-fuel-iron]
+name    = "Colorado Fuel & Iron Company"
+kind    = "company"
+printed = ["Colorado Fuel & Iron Company", "Colorado Fuel & Iron"]
+checked = false
+
+[columbia-gas-electric]
+name    = "Columbia Gas & Electric Corporation"
+kind    = "company"
+printed = ["Columbia Gas & Electric Corporation", "Columbia Gas & Electric"]
+checked = false
+
+[columbia-graphophone]
+name    = "Columbia Graphophone Company"
+kind    = "company"
+printed = ["Columbia Graphophone Company", "Columbia Graphophone"]
+checked = false
+
+[columbian-carbon]
+name    = "Columbian Carbon Company"
+kind    = "company"
+printed = ["Columbian Carbon Company", "Columbian Carbon"]
+checked = false
+
+[commercial-credit]
+name    = "Commercial Credit Company"
+kind    = "company"
+printed = ["Commercial Credit Company", "Commercial Credit"]
+checked = false
+
+[commercial-investment-trust]
+name    = "Commercial Investment Trust Corporation"
+kind    = "company"
+printed = ["Commercial Investment Trust Corporation", "Commercial Investment Trust"]
+checked = false
+
+[commercial-solvents]
+name    = "Commercial Solvents Corporation"
+kind    = "company"
+printed = ["Commercial Solvents Corporation", "Commercial Solvents"]
+checked = false
+
+[commonwealth-southern]
+name    = "Commonwealth & Southern Corporation"
+kind    = "company"
+printed = ["Commonwealth & Southern Corporation", "Commonwealth & Southern"]
+checked = false
+
+[commonwealth-power]
+name    = "Commonwealth Power Corporation"
+kind    = "company"
+printed = ["Commonwealth Power Corporation", "Commonwealth Power"]
+checked = false
+
+[cond-nast-publications]
+name    = "Condé Nast Publications"
+kind    = "company"
+printed = ["Condé Nast Publications"]
+checked = false
+
+[congoleum-nairn]
+name    = "Congoleum-Nairn, Inc."
+kind    = "company"
+printed = ["Congoleum-Nairn, Inc."]
+checked = false
+
+[congress-cigar]
+name    = "Congress Cigar Company"
+kind    = "company"
+printed = ["Congress Cigar Company", "Congress Cigar"]
+checked = false
+
+[conley-tin-foil]
+name    = "Conley Tin Foil Corporation"
+kind    = "company"
+printed = ["Conley Tin Foil Corporation", "Conley Tin Foil"]
+checked = false
+
+[connecticut-railway-lighting]
+name    = "Connecticut Railway & Lighting Company"
+kind    = "company"
+printed = ["Connecticut Railway & Lighting Company", "Connecticut Railway & Lighting"]
+checked = false
+
+[consolidated-cigar]
+name    = "Consolidated Cigar Corporation"
+kind    = "company"
+printed = ["Consolidated Cigar Corporation", "Consolidated Cigar"]
+checked = false
+
+[consolidated-film-industries]
+name    = "Consolidated Film Industries"
+kind    = "company"
+printed = ["Consolidated Film Industries"]
+checked = false
+
+[consolidated-railroads-of-cuba]
+name    = "Consolidated Railroads of Cuba"
+kind    = "company"
+printed = ["Consolidated Railroads of Cuba"]
+checked = false
+
+[consolidated-textile]
+name    = "Consolidated Textile Corporation"
+kind    = "company"
+printed = ["Consolidated Textile Corporation", "Consolidated Textile"]
+checked = false
+
+[container-corporation-of-america]
+name    = "Container Corporation of America"
+kind    = "company"
+printed = ["Container Corporation of America"]
+checked = false
+
+[continental-baking]
+name    = "Continental Baking Corporation"
+kind    = "company"
+printed = ["Continental Baking Corporation", "Continental Baking"]
+checked = false
+
+[continental-bank-trust-company-of-new-york]
+name    = "Continental Bank & Trust Company of New York"
+kind    = "company"
+printed = ["Continental Bank & Trust Company of New York"]
+checked = false
+
+[continental-can]
+name    = "Continental Can Company"
+kind    = "company"
+printed = ["Continental Can Company", "Continental Can"]
+checked = false
+
+[continental-insurance]
+name    = "Continental Insurance Company"
+kind    = "company"
+printed = ["Continental Insurance Company", "Continental Insurance"]
+checked = false
+
+[continental-motors]
+name    = "Continental Motors Corporation"
+kind    = "company"
+printed = ["Continental Motors Corporation", "Continental Motors"]
+checked = false
+
+[continental-oil-company-delaware]
+name    = "Continental Oil Company (Delaware)"
+kind    = "company"
+printed = ["Continental Oil Company (Delaware)"]
+checked = false
+
+[corn-products-refining]
+name    = "Corn Products Refining Company"
+kind    = "company"
+printed = ["Corn Products Refining Company", "Corn Products Refining"]
+checked = false
+
+[coty]
+name    = "Coty, Inc."
+kind    = "company"
+printed = ["Coty, Inc."]
+checked = false
+
+[crex-carpet]
+name    = "Crex Carpet Company"
+kind    = "company"
+printed = ["Crex Carpet Company", "Crex Carpet"]
+checked = false
+
+[crosley-radio]
+name    = "Crosley Radio Corporation"
+kind    = "company"
+printed = ["Crosley Radio Corporation", "Crosley Radio"]
+checked = false
+
+[crown-cork-seal]
+name    = "Crown Cork & Seal Company"
+kind    = "company"
+printed = ["Crown Cork & Seal Company", "Crown Cork & Seal"]
+checked = false
+
+[crown-willamette-paper]
+name    = "Crown Willamette Paper Company"
+kind    = "company"
+printed = ["Crown Willamette Paper Company", "Crown Willamette Paper"]
+checked = false
+
+[crown-zellerbach]
+name    = "Crown Zellerbach Corporation"
+kind    = "company"
+printed = ["Crown Zellerbach Corporation", "Crown Zellerbach"]
+checked = false
+
+[crucible-steel-company-of-america]
+name    = "Crucible Steel Company of America"
+kind    = "company"
+printed = ["Crucible Steel Company of America"]
+checked = false
+
+[cuba-cane-sugar]
+name    = "Cuba Cane Sugar Corporation"
+kind    = "company"
+printed = ["Cuba Cane Sugar Corporation", "Cuba Cane Sugar"]
+checked = false
+
+[cuba]
+name    = "Cuba Company"
+kind    = "company"
+printed = ["Cuba Company"]
+checked = false
+
+[cuba-railroad]
+name    = "Cuba Railroad Company"
+kind    = "company"
+printed = ["Cuba Railroad Company", "Cuba Railroad"]
+checked = false
+
+[cuban-dominican-sugar]
+name    = "Cuban Dominican Sugar Corporation"
+kind    = "company"
+printed = ["Cuban Dominican Sugar Corporation", "Cuban Dominican Sugar"]
+checked = false
+
+[cuban-american-sugar]
+name    = "Cuban-American Sugar Company"
+kind    = "company"
+printed = ["Cuban-American Sugar Company", "Cuban-American Sugar"]
+checked = false
+
+[cudahy-packing]
+name    = "Cudahy Packing Company"
+kind    = "company"
+printed = ["Cudahy Packing Company", "Cudahy Packing"]
+checked = false
+
+[curtis-publishing]
+name    = "Curtis Publishing Company"
+kind    = "company"
+printed = ["Curtis Publishing Company", "Curtis Publishing"]
+checked = false
+
+[curtiss-wright]
+name    = "Curtiss-Wright Corporation"
+kind    = "company"
+printed = ["Curtiss-Wright Corporation"]
+checked = false
+
+[cushmans-sons]
+name    = "Cushman's Sons, Inc."
+kind    = "company"
+printed = ["Cushman's Sons, Inc.", "Cushman's Sons"]
+checked = false
+
+[cutler-hammer]
+name    = "Cutler-Hammer, Inc."
+kind    = "company"
+printed = ["Cutler-Hammer, Inc."]
+checked = false
+
+[cuyamel-fruit]
+name    = "Cuyamel Fruit Company"
+kind    = "company"
+printed = ["Cuyamel Fruit Company", "Cuyamel Fruit"]
+checked = false
+
+[davison-chemical]
+name    = "Davison Chemical Company"
+kind    = "company"
+printed = ["Davison Chemical Company", "Davison Chemical"]
+checked = false
+
+[debenhams-securities]
+name    = "Debenhams Securities"
+kind    = "company"
+printed = ["Debenhams Securities"]
+checked = false
+
+[deere]
+name    = "Deere & Company"
+kind    = "company"
+printed = ["Deere & Company"]
+checked = false
+
+[delaware-hudson]
+name    = "Delaware & Hudson Company"
+kind    = "company"
+printed = ["Delaware & Hudson Company", "Delaware & Hudson"]
+checked = false
+
+[delaware-lackawanna-western-railroad]
+name    = "Delaware, Lackawanna & Western Railroad"
+kind    = "company"
+printed = ["Delaware, Lackawanna & Western Railroad"]
+checked = false
+
+[denver-rio-grande-western-railroad]
+name    = "Denver & Rio Grande Western Railroad"
+kind    = "company"
+printed = ["Denver & Rio Grande Western Railroad"]
+checked = false
+
+[detroit-mackinac-railway]
+name    = "Detroit & Mackinac Railway"
+kind    = "company"
+printed = ["Detroit & Mackinac Railway"]
+checked = false
+
+[detroit-edison]
+name    = "Detroit Edison Company"
+kind    = "company"
+printed = ["Detroit Edison Company", "Detroit Edison"]
+checked = false
+
+[devoe-raynolds]
+name    = "Devoe & Raynolds Company"
+kind    = "company"
+printed = ["Devoe & Raynolds Company", "Devoe & Raynolds"]
+checked = false
+
+[diamond-match]
+name    = "Diamond Match Company"
+kind    = "company"
+printed = ["Diamond Match Company", "Diamond Match"]
+checked = false
+
+[dome-mines]
+name    = "Dome Mines, Ltd."
+kind    = "company"
+printed = ["Dome Mines, Ltd.", "Dome Mines"]
+checked = false
+
+[dominion-stores]
+name    = "Dominion Stores, Ltd."
+kind    = "company"
+printed = ["Dominion Stores, Ltd.", "Dominion Stores"]
+checked = false
+
+[drug]
+name    = "Drug, Inc."
+kind    = "company"
+printed = ["Drug, Inc."]
+checked = false
+
+[duluth-south-shore-atlantic-railway]
+name    = "Duluth, South Shore & Atlantic Railway"
+kind    = "company"
+printed = ["Duluth, South Shore & Atlantic Railway"]
+checked = false
+
+[dunhill-international]
+name    = "Dunhill International"
+kind    = "company"
+printed = ["Dunhill International"]
+checked = false
+
+[duplan-silk]
+name    = "Duplan Silk Corporation"
+kind    = "company"
+printed = ["Duplan Silk Corporation", "Duplan Silk"]
+checked = false
+
+[duquesne-light]
+name    = "Duquesne Light Company"
+kind    = "company"
+printed = ["Duquesne Light Company", "Duquesne Light"]
+checked = false
+
+[durham-hosiery-mills]
+name    = "Durham Hosiery Mills"
+kind    = "company"
+printed = ["Durham Hosiery Mills"]
+checked = false
+
+[eastern-rolling-mill]
+name    = "Eastern Rolling Mill Company"
+kind    = "company"
+printed = ["Eastern Rolling Mill Company", "Eastern Rolling Mill"]
+checked = false
+
+[eastman-kodak]
+name    = "Eastman Kodak Company"
+kind    = "company"
+printed = ["Eastman Kodak Company", "Eastman Kodak"]
+checked = false
+
+[eaton-axle-spring]
+name    = "Eaton Axle & Spring Company"
+kind    = "company"
+printed = ["Eaton Axle & Spring Company", "Eaton Axle & Spring"]
+checked = false
+
+[edward-g-budd-manufacturing]
+name    = "Edward G. Budd Manufacturing Company"
+kind    = "company"
+printed = ["Edward G. Budd Manufacturing Company", "Edward G. Budd Manufacturing"]
+checked = false
+
+[eitingon-schild]
+name    = "Eitingon Schild Company"
+kind    = "company"
+printed = ["Eitingon Schild Company", "Eitingon Schild"]
+checked = false
+
+[electric-auto-lite]
+name    = "Electric Auto-Lite Company"
+kind    = "company"
+printed = ["Electric Auto-Lite Company", "Electric Auto-Lite"]
+checked = false
+
+[electric-boat]
+name    = "Electric Boat Company"
+kind    = "company"
+printed = ["Electric Boat Company", "Electric Boat"]
+checked = false
+
+[electric-power-light]
+name    = "Electric Power & Light Corporation"
+kind    = "company"
+printed = ["Electric Power & Light Corporation", "Electric Power & Light"]
+checked = false
+
+[electric-storage-battery]
+name    = "Electric Storage Battery Company"
+kind    = "company"
+printed = ["Electric Storage Battery Company", "Electric Storage Battery"]
+checked = false
+
+[elk-horn-coal]
+name    = "Elk Horn Coal Corporation"
+kind    = "company"
+printed = ["Elk Horn Coal Corporation", "Elk Horn Coal"]
+checked = false
+
+[emerson-brantingham]
+name    = "Emerson-Brantingham Corporation"
+kind    = "company"
+printed = ["Emerson-Brantingham Corporation"]
+checked = false
+
+[emporium-capwell]
+name    = "Emporium Capwell Corporation"
+kind    = "company"
+printed = ["Emporium Capwell Corporation", "Emporium Capwell"]
+checked = false
+
+[endicott-johnson]
+name    = "Endicott-Johnson Corporation"
+kind    = "company"
+printed = ["Endicott-Johnson Corporation"]
+checked = false
+
+[engineers-public-service]
+name    = "Engineers Public Service Company"
+kind    = "company"
+printed = ["Engineers Public Service Company", "Engineers Public Service"]
+checked = false
+
+[equitable-office-building]
+name    = "Equitable Office Building Corporation"
+kind    = "company"
+printed = ["Equitable Office Building Corporation", "Equitable Office Building"]
+checked = false
+
+[erie-railroad]
+name    = "Erie Railroad"
+kind    = "company"
+printed = ["Erie Railroad"]
+checked = false
+
+[eureka-vacuum-cleaner]
+name    = "Eureka Vacuum Cleaner Company"
+kind    = "company"
+printed = ["Eureka Vacuum Cleaner Company", "Eureka Vacuum Cleaner"]
+checked = false
+
+[evans-auto-loading]
+name    = "Evans Auto Loading Company"
+kind    = "company"
+printed = ["Evans Auto Loading Company", "Evans Auto Loading"]
+checked = false
+
+[exchange-buffet]
+name    = "Exchange Buffet Corporation"
+kind    = "company"
+printed = ["Exchange Buffet Corporation", "Exchange Buffet"]
+checked = false
+
+[f-e-myers-bro]
+name    = "F. E. Myers & Bro. Company"
+kind    = "company"
+printed = ["F. E. Myers & Bro. Company", "F. E. Myers & Bro."]
+checked = false
+
+[f-w-woolworth]
+name    = "F. W. Woolworth Company"
+kind    = "company"
+printed = ["F. W. Woolworth Company", "F. W. Woolworth"]
+checked = false
+
+[fairbanks]
+name    = "Fairbanks Company"
+kind    = "company"
+printed = ["Fairbanks Company"]
+checked = false
+
+[fairbanks-morse]
+name    = "Fairbanks, Morse & Co."
+kind    = "company"
+printed = ["Fairbanks, Morse & Co."]
+checked = false
+
+[fashion-park-associates]
+name    = "Fashion Park Associates"
+kind    = "company"
+printed = ["Fashion Park Associates"]
+checked = false
+
+[federal-light-traction]
+name    = "Federal Light & Traction Company"
+kind    = "company"
+printed = ["Federal Light & Traction Company", "Federal Light & Traction"]
+checked = false
+
+[federal-mining-smelting]
+name    = "Federal Mining & Smelting Company"
+kind    = "company"
+printed = ["Federal Mining & Smelting Company", "Federal Mining & Smelting"]
+checked = false
+
+[federal-motor-truck]
+name    = "Federal Motor Truck Company"
+kind    = "company"
+printed = ["Federal Motor Truck Company", "Federal Motor Truck"]
+checked = false
+
+[federal-water-service]
+name    = "Federal Water Service Corporation"
+kind    = "company"
+printed = ["Federal Water Service Corporation", "Federal Water Service"]
+checked = false
+
+[fidelity-phenix-fire-insurance]
+name    = "Fidelity-Phenix Fire Insurance Company"
+kind    = "company"
+printed = ["Fidelity-Phenix Fire Insurance Company", "Fidelity-Phenix Fire Insurance"]
+checked = false
+
+[fifth-avenue-bus-securities]
+name    = "Fifth Avenue Bus Securities Corporation"
+kind    = "company"
+printed = ["Fifth Avenue Bus Securities Corporation", "Fifth Avenue Bus Securities"]
+checked = false
+
+[first-national-stores]
+name    = "First National Stores, Inc."
+kind    = "company"
+printed = ["First National Stores, Inc.", "First National Stores"]
+checked = false
+
+[fisk-rubber]
+name    = "Fisk Rubber Company"
+kind    = "company"
+printed = ["Fisk Rubber Company", "Fisk Rubber"]
+checked = false
+
+[florsheim-shoe]
+name    = "Florsheim Shoe Company"
+kind    = "company"
+printed = ["Florsheim Shoe Company", "Florsheim Shoe"]
+checked = false
+
+[follansbee-brothers]
+name    = "Follansbee Brothers Company"
+kind    = "company"
+printed = ["Follansbee Brothers Company", "Follansbee Brothers"]
+checked = false
+
+[foster-wheeler]
+name    = "Foster Wheeler Corporation"
+kind    = "company"
+printed = ["Foster Wheeler Corporation", "Foster Wheeler"]
+checked = false
+
+[foundation]
+name    = "Foundation Company"
+kind    = "company"
+printed = ["Foundation Company"]
+checked = false
+
+[fox-film]
+name    = "Fox Film Corporation"
+kind    = "company"
+printed = ["Fox Film Corporation", "Fox Film"]
+checked = false
+
+[frank-g-shattuck]
+name    = "Frank G. Shattuck Company"
+kind    = "company"
+printed = ["Frank G. Shattuck Company", "Frank G. Shattuck"]
+checked = false
+
+[franklin-simon]
+name    = "Franklin Simon & Co."
+kind    = "company"
+printed = ["Franklin Simon & Co."]
+checked = false
+
+[freeport-texas]
+name    = "Freeport Texas Company"
+kind    = "company"
+printed = ["Freeport Texas Company", "Freeport Texas"]
+checked = false
+
+[fuller]
+name    = "Fuller Company"
+kind    = "company"
+printed = ["Fuller Company"]
+checked = false
+
+[g-r-kinney]
+name    = "G. R. Kinney Company"
+kind    = "company"
+printed = ["G. R. Kinney Company", "G. R. Kinney"]
+checked = false
+
+[gabriel-snubber-manufacturing]
+name    = "Gabriel Snubber Manufacturing Company"
+kind    = "company"
+printed = ["Gabriel Snubber Manufacturing Company", "Gabriel Snubber Manufacturing"]
+checked = false
+
+[gamewell]
+name    = "Gamewell Company"
+kind    = "company"
+printed = ["Gamewell Company"]
+checked = false
+
+[gardner-motor]
+name    = "Gardner Motor Company"
+kind    = "company"
+printed = ["Gardner Motor Company", "Gardner Motor"]
+checked = false
+
+[general-american-tank-car]
+name    = "General American Tank Car Corporation"
+kind    = "company"
+printed = ["General American Tank Car Corporation", "General American Tank Car"]
+checked = false
+
+[general-asphalt]
+name    = "General Asphalt Company"
+kind    = "company"
+printed = ["General Asphalt Company", "General Asphalt"]
+checked = false
+
+[general-baking]
+name    = "General Baking Company"
+kind    = "company"
+printed = ["General Baking Company", "General Baking"]
+checked = false
+
+[general-bronze]
+name    = "General Bronze Corporation"
+kind    = "company"
+printed = ["General Bronze Corporation", "General Bronze"]
+checked = false
+
+[general-cable]
+name    = "General Cable Corporation"
+kind    = "company"
+printed = ["General Cable Corporation", "General Cable"]
+checked = false
+
+[general-cigar]
+name    = "General Cigar Company"
+kind    = "company"
+printed = ["General Cigar Company", "General Cigar"]
+checked = false
+
+[general-foods]
+name    = "General Foods Corporation"
+kind    = "company"
+printed = ["General Foods Corporation", "General Foods"]
+checked = false
+
+[general-gas-electric]
+name    = "General Gas & Electric Corporation"
+kind    = "company"
+printed = ["General Gas & Electric Corporation", "General Gas & Electric"]
+checked = false
+
+[general-mills]
+name    = "General Mills, Inc."
+kind    = "company"
+printed = ["General Mills, Inc.", "General Mills"]
+checked = false
+
+[general-outdoor-advertising]
+name    = "General Outdoor Advertising Company"
+kind    = "company"
+printed = ["General Outdoor Advertising Company", "General Outdoor Advertising"]
+checked = false
+
+[general-public-service]
+name    = "General Public Service Corporation"
+kind    = "company"
+printed = ["General Public Service Corporation", "General Public Service"]
+checked = false
+
+[general-railway-signal]
+name    = "General Railway Signal Company"
+kind    = "company"
+printed = ["General Railway Signal Company", "General Railway Signal"]
+checked = false
+
+[general-refractories]
+name    = "General Refractories Company"
+kind    = "company"
+printed = ["General Refractories Company", "General Refractories"]
+checked = false
+
+[george-w-helme]
+name    = "George W. Helme Company"
+kind    = "company"
+printed = ["George W. Helme Company", "George W. Helme"]
+checked = false
+
+[gillette-safety-razor]
+name    = "Gillette Safety Razor Company"
+kind    = "company"
+printed = ["Gillette Safety Razor Company", "Gillette Safety Razor"]
+checked = false
+
+[gimbel-brothers]
+name    = "Gimbel Brothers"
+kind    = "company"
+printed = ["Gimbel Brothers"]
+checked = false
+
+[gold-stock-telegraph]
+name    = "Gold & Stock Telegraph Company"
+kind    = "company"
+printed = ["Gold & Stock Telegraph Company", "Gold & Stock Telegraph"]
+checked = false
+
+[gold-dust]
+name    = "Gold Dust Corporation"
+kind    = "company"
+printed = ["Gold Dust Corporation", "Gold Dust"]
+checked = false
+
+[gotham-silk-hosiery]
+name    = "Gotham Silk Hosiery Company"
+kind    = "company"
+printed = ["Gotham Silk Hosiery Company", "Gotham Silk Hosiery"]
+checked = false
+
+[gould-coupler]
+name    = "Gould Coupler Company"
+kind    = "company"
+printed = ["Gould Coupler Company", "Gould Coupler"]
+checked = false
+
+[graham-paige-motors]
+name    = "Graham-Paige Motors Corporation"
+kind    = "company"
+printed = ["Graham-Paige Motors Corporation", "Graham-Paige Motors"]
+checked = false
+
+[granby-consolidated-mining-smelting-power]
+name    = "Granby Consolidated Mining, Smelting & Power Company"
+kind    = "company"
+printed = ["Granby Consolidated Mining, Smelting & Power Company", "Granby Consolidated Mining, Smelting & Power"]
+checked = false
+
+[grand-stores]
+name    = "Grand Stores Corporation"
+kind    = "company"
+printed = ["Grand Stores Corporation", "Grand Stores"]
+checked = false
+
+[grand-union]
+name    = "Grand Union Company"
+kind    = "company"
+printed = ["Grand Union Company", "Grand Union"]
+checked = false
+
+[granite-city-steel]
+name    = "Granite City Steel Company"
+kind    = "company"
+printed = ["Granite City Steel Company", "Granite City Steel"]
+checked = false
+
+[great-northern-iron-ore-properties]
+name    = "Great Northern Iron Ore Properties"
+kind    = "company"
+printed = ["Great Northern Iron Ore Properties"]
+checked = false
+
+[great-northern-railway]
+name    = "Great Northern Railway"
+kind    = "company"
+printed = ["Great Northern Railway"]
+checked = false
+
+[great-western-sugar]
+name    = "Great Western Sugar Company"
+kind    = "company"
+printed = ["Great Western Sugar Company", "Great Western Sugar"]
+checked = false
+
+[greene-cananea-copper]
+name    = "Greene Cananea Copper Company"
+kind    = "company"
+printed = ["Greene Cananea Copper Company", "Greene Cananea Copper"]
+checked = false
+
+[grigsby-grunow]
+name    = "Grigsby-Grunow Company"
+kind    = "company"
+printed = ["Grigsby-Grunow Company"]
+checked = false
+
+[guantanamo-sugar]
+name    = "Guantanamo Sugar Company"
+kind    = "company"
+printed = ["Guantanamo Sugar Company", "Guantanamo Sugar"]
+checked = false
+
+[gulf-states-steel]
+name    = "Gulf States Steel Company"
+kind    = "company"
+printed = ["Gulf States Steel Company", "Gulf States Steel"]
+checked = false
+
+[gulf-mobile-northern-railroad]
+name    = "Gulf, Mobile & Northern Railroad"
+kind    = "company"
+printed = ["Gulf, Mobile & Northern Railroad"]
+checked = false
+
+[h-r-mallinson]
+name    = "H. R. Mallinson & Co."
+kind    = "company"
+printed = ["H. R. Mallinson & Co."]
+checked = false
+
+[hackensack-water]
+name    = "Hackensack Water Company"
+kind    = "company"
+printed = ["Hackensack Water Company", "Hackensack Water"]
+checked = false
+
+[hahn-department-stores]
+name    = "Hahn Department Stores, Inc."
+kind    = "company"
+printed = ["Hahn Department Stores, Inc.", "Hahn Department Stores"]
+checked = false
+
+[hamilton-watch]
+name    = "Hamilton Watch Company"
+kind    = "company"
+printed = ["Hamilton Watch Company", "Hamilton Watch"]
+checked = false
+
+[harbison-walker-refractories]
+name    = "Harbison-Walker Refractories Company"
+kind    = "company"
+printed = ["Harbison-Walker Refractories Company", "Harbison-Walker Refractories"]
+checked = false
+
+[hartman]
+name    = "Hartman Corporation"
+kind    = "company"
+printed = ["Hartman Corporation"]
+checked = false
+
+[havana-electric-railway]
+name    = "Havana Electric Railway Company"
+kind    = "company"
+printed = ["Havana Electric Railway Company", "Havana Electric Railway"]
+checked = false
+
+[havana-electric-railway-light-power]
+name    = "Havana Electric Railway, Light & Power Company"
+kind    = "company"
+printed = ["Havana Electric Railway, Light & Power Company", "Havana Electric Railway, Light & Power"]
+checked = false
+
+[hawaiian-pineapple]
+name    = "Hawaiian Pineapple Company"
+kind    = "company"
+printed = ["Hawaiian Pineapple Company", "Hawaiian Pineapple"]
+checked = false
+
+[hayes-body]
+name    = "Hayes Body Corporation"
+kind    = "company"
+printed = ["Hayes Body Corporation", "Hayes Body"]
+checked = false
+
+[hercules-motors]
+name    = "Hercules Motors Corporation"
+kind    = "company"
+printed = ["Hercules Motors Corporation", "Hercules Motors"]
+checked = false
+
+[hercules-powder]
+name    = "Hercules Powder Company"
+kind    = "company"
+printed = ["Hercules Powder Company", "Hercules Powder"]
+checked = false
+
+[hocking-valley-railway]
+name    = "Hocking Valley Railway"
+kind    = "company"
+printed = ["Hocking Valley Railway"]
+checked = false
+
+[holland-furnace]
+name    = "Holland Furnace Company"
+kind    = "company"
+printed = ["Holland Furnace Company", "Holland Furnace"]
+checked = false
+
+[homestake-mining]
+name    = "Homestake Mining Company"
+kind    = "company"
+printed = ["Homestake Mining Company", "Homestake Mining"]
+checked = false
+
+[houdaille-hershey]
+name    = "Houdaille-Hershey Corporation"
+kind    = "company"
+printed = ["Houdaille-Hershey Corporation"]
+checked = false
+
+[household-finance]
+name    = "Household Finance Corporation"
+kind    = "company"
+printed = ["Household Finance Corporation", "Household Finance"]
+checked = false
+
+[household-products]
+name    = "Household Products, Inc."
+kind    = "company"
+printed = ["Household Products, Inc.", "Household Products"]
+checked = false
+
+[houston-oil-company-of-texas]
+name    = "Houston Oil Company of Texas"
+kind    = "company"
+printed = ["Houston Oil Company of Texas"]
+checked = false
+
+[howe-sound]
+name    = "Howe Sound Company"
+kind    = "company"
+printed = ["Howe Sound Company", "Howe Sound"]
+checked = false
+
+[hudson-manhattan-railroad]
+name    = "Hudson & Manhattan Railroad"
+kind    = "company"
+printed = ["Hudson & Manhattan Railroad"]
+checked = false
+
+[hudson-motor-car]
+name    = "Hudson Motor Car Company"
+kind    = "company"
+printed = ["Hudson Motor Car Company", "Hudson Motor Car"]
+checked = false
+
+[hupp-motor-car]
+name    = "Hupp Motor Car Corporation"
+kind    = "company"
+printed = ["Hupp Motor Car Corporation", "Hupp Motor Car"]
+checked = false
+
+[illinois-central-railroad]
+name    = "Illinois Central Railroad"
+kind    = "company"
+printed = ["Illinois Central Railroad"]
+checked = false
+
+[independent-oil-gas]
+name    = "Independent Oil & Gas Company"
+kind    = "company"
+printed = ["Independent Oil & Gas Company", "Independent Oil & Gas"]
+checked = false
+
+[indian-motocycle]
+name    = "Indian Motocycle Company"
+kind    = "company"
+printed = ["Indian Motocycle Company", "Indian Motocycle"]
+checked = false
+
+[indian-refining]
+name    = "Indian Refining Company"
+kind    = "company"
+printed = ["Indian Refining Company", "Indian Refining"]
+checked = false
+
+[industrial-rayon]
+name    = "Industrial Rayon Corporation"
+kind    = "company"
+printed = ["Industrial Rayon Corporation", "Industrial Rayon"]
+checked = false
+
+[ingersoll-rand]
+name    = "Ingersoll-Rand Company"
+kind    = "company"
+printed = ["Ingersoll-Rand Company"]
+checked = false
+
+[inland-steel]
+name    = "Inland Steel Company"
+kind    = "company"
+printed = ["Inland Steel Company", "Inland Steel"]
+checked = false
+
+[inspiration-consolidated-copper]
+name    = "Inspiration Consolidated Copper Company"
+kind    = "company"
+printed = ["Inspiration Consolidated Copper Company", "Inspiration Consolidated Copper"]
+checked = false
+
+[interborough-rapid-transit]
+name    = "Interborough Rapid Transit Company"
+kind    = "company"
+printed = ["Interborough Rapid Transit Company", "Interborough Rapid Transit"]
+checked = false
+
+[intercontinental-rubber]
+name    = "Intercontinental Rubber Company"
+kind    = "company"
+printed = ["Intercontinental Rubber Company", "Intercontinental Rubber"]
+checked = false
+
+[international-agricultural]
+name    = "International Agricultural Corporation"
+kind    = "company"
+printed = ["International Agricultural Corporation", "International Agricultural"]
+checked = false
+
+[international-cement]
+name    = "International Cement Corporation"
+kind    = "company"
+printed = ["International Cement Corporation", "International Cement"]
+checked = false
+
+[international-combustion-engineering]
+name    = "International Combustion Engineering Corporation"
+kind    = "company"
+printed = ["International Combustion Engineering Corporation", "International Combustion Engineering"]
+checked = false
+
+[international-hydro-electric-system]
+name    = "International Hydro-Electric System"
+kind    = "company"
+printed = ["International Hydro-Electric System"]
+checked = false
+
+[international-match]
+name    = "International Match Corporation"
+kind    = "company"
+printed = ["International Match Corporation", "International Match"]
+checked = false
+
+[international-mercantile-marine]
+name    = "International Mercantile Marine Company"
+kind    = "company"
+printed = ["International Mercantile Marine Company", "International Mercantile Marine"]
+checked = false
+
+[international-paper-power]
+name    = "International Paper & Power Company"
+kind    = "company"
+printed = ["International Paper & Power Company", "International Paper & Power"]
+checked = false
+
+[international-paper]
+name    = "International Paper Company"
+kind    = "company"
+printed = ["International Paper Company", "International Paper"]
+checked = false
+
+[international-printing-ink]
+name    = "International Printing Ink Corporation"
+kind    = "company"
+printed = ["International Printing Ink Corporation", "International Printing Ink"]
+checked = false
+
+[international-railways-of-central-america]
+name    = "International Railways of Central America"
+kind    = "company"
+printed = ["International Railways of Central America"]
+checked = false
+
+[international-salt]
+name    = "International Salt Company"
+kind    = "company"
+printed = ["International Salt Company", "International Salt"]
+checked = false
+
+[international-shoe]
+name    = "International Shoe Company"
+kind    = "company"
+printed = ["International Shoe Company", "International Shoe"]
+checked = false
+
+[international-silver]
+name    = "International Silver Company"
+kind    = "company"
+printed = ["International Silver Company", "International Silver"]
+checked = false
+
+[interstate-department-stores]
+name    = "Interstate Department Stores, Inc."
+kind    = "company"
+printed = ["Interstate Department Stores, Inc.", "Interstate Department Stores"]
+checked = false
+
+[intertype]
+name    = "Intertype Corporation"
+kind    = "company"
+printed = ["Intertype Corporation"]
+checked = false
+
+[investors-equity]
+name    = "Investors Equity Company"
+kind    = "company"
+printed = ["Investors Equity Company", "Investors Equity"]
+checked = false
+
+[island-creek-coal]
+name    = "Island Creek Coal Company"
+kind    = "company"
+printed = ["Island Creek Coal Company", "Island Creek Coal"]
+checked = false
+
+[j-c-penney]
+name    = "J. C. Penney Company"
+kind    = "company"
+printed = ["J. C. Penney Company", "J. C. Penney"]
+checked = false
+
+[j-i-case]
+name    = "J. I. Case Company"
+kind    = "company"
+printed = ["J. I. Case Company", "J. I. Case"]
+checked = false
+
+[j-i-case-threshing-machine]
+name    = "J. I. Case Threshing Machine Company"
+kind    = "company"
+printed = ["J. I. Case Threshing Machine Company", "J. I. Case Threshing Machine"]
+checked = false
+
+[jewel-tea]
+name    = "Jewel Tea Company"
+kind    = "company"
+printed = ["Jewel Tea Company", "Jewel Tea"]
+checked = false
+
+[john-morrell]
+name    = "John Morrell & Co."
+kind    = "company"
+printed = ["John Morrell & Co."]
+checked = false
+
+[john-r-thompson]
+name    = "John R. Thompson Company"
+kind    = "company"
+printed = ["John R. Thompson Company", "John R. Thompson"]
+checked = false
+
+[johns-manville]
+name    = "Johns-Manville Corporation"
+kind    = "company"
+printed = ["Johns-Manville Corporation"]
+checked = false
+
+[jones-laughlin-steel]
+name    = "Jones & Laughlin Steel Corporation"
+kind    = "company"
+printed = ["Jones & Laughlin Steel Corporation", "Jones & Laughlin Steel"]
+checked = false
+
+[jordan-motor-car]
+name    = "Jordan Motor Car Company"
+kind    = "company"
+printed = ["Jordan Motor Car Company", "Jordan Motor Car"]
+checked = false
+
+[julius-kayser]
+name    = "Julius Kayser & Co."
+kind    = "company"
+printed = ["Julius Kayser & Co."]
+checked = false
+
+[kansas-city-southern-railway]
+name    = "Kansas City Southern Railway"
+kind    = "company"
+printed = ["Kansas City Southern Railway"]
+checked = false
+
+[kaufmann-department-stores]
+name    = "Kaufmann Department Stores"
+kind    = "company"
+printed = ["Kaufmann Department Stores"]
+checked = false
+
+[keith-albee-orpheum]
+name    = "Keith-Albee-Orpheum Corporation"
+kind    = "company"
+printed = ["Keith-Albee-Orpheum Corporation"]
+checked = false
+
+[kelly-springfield-tire]
+name    = "Kelly-Springfield Tire Company"
+kind    = "company"
+printed = ["Kelly-Springfield Tire Company", "Kelly-Springfield Tire"]
+checked = false
+
+[kelsey-hayes-wheel]
+name    = "Kelsey-Hayes Wheel Corporation"
+kind    = "company"
+printed = ["Kelsey-Hayes Wheel Corporation", "Kelsey-Hayes Wheel"]
+checked = false
+
+[kelvinator]
+name    = "Kelvinator Corporation"
+kind    = "company"
+printed = ["Kelvinator Corporation"]
+checked = false
+
+[kendall]
+name    = "Kendall Company"
+kind    = "company"
+printed = ["Kendall Company"]
+checked = false
+
+[kimberly-clark]
+name    = "Kimberly-Clark Corporation"
+kind    = "company"
+printed = ["Kimberly-Clark Corporation"]
+checked = false
+
+[kolster-radio]
+name    = "Kolster Radio Corporation"
+kind    = "company"
+printed = ["Kolster Radio Corporation", "Kolster Radio"]
+checked = false
+
+[kraft-phenix-cheese]
+name    = "Kraft-Phenix Cheese Corporation"
+kind    = "company"
+printed = ["Kraft-Phenix Cheese Corporation", "Kraft-Phenix Cheese"]
+checked = false
+
+[kresge-department-stores]
+name    = "Kresge Department Stores"
+kind    = "company"
+printed = ["Kresge Department Stores"]
+checked = false
+
+[kroger-grocery-baking]
+name    = "Kroger Grocery & Baking Company"
+kind    = "company"
+printed = ["Kroger Grocery & Baking Company", "Kroger Grocery & Baking"]
+checked = false
+
+[l-a-young-spring-wire]
+name    = "L. A. Young Spring & Wire Corporation"
+kind    = "company"
+printed = ["L. A. Young Spring & Wire Corporation", "L. A. Young Spring & Wire"]
+checked = false
+
+[l-bamberger]
+name    = "L. Bamberger & Co."
+kind    = "company"
+printed = ["L. Bamberger & Co."]
+checked = false
+
+[l-s-starrett]
+name    = "L. S. Starrett Company"
+kind    = "company"
+printed = ["L. S. Starrett Company", "L. S. Starrett"]
+checked = false
+
+[laclede-gas-light]
+name    = "Laclede Gas Light Company"
+kind    = "company"
+printed = ["Laclede Gas Light Company", "Laclede Gas Light"]
+checked = false
+
+[lago-oil-transport]
+name    = "Lago Oil & Transport Corporation"
+kind    = "company"
+printed = ["Lago Oil & Transport Corporation", "Lago Oil & Transport"]
+checked = false
+
+[lee-rubber-tire]
+name    = "Lee Rubber & Tire Corporation"
+kind    = "company"
+printed = ["Lee Rubber & Tire Corporation", "Lee Rubber & Tire"]
+checked = false
+
+[lehigh-portland-cement]
+name    = "Lehigh Portland Cement Company"
+kind    = "company"
+printed = ["Lehigh Portland Cement Company", "Lehigh Portland Cement"]
+checked = false
+
+[lehigh-valley-coal]
+name    = "Lehigh Valley Coal Corporation"
+kind    = "company"
+printed = ["Lehigh Valley Coal Corporation", "Lehigh Valley Coal"]
+checked = false
+
+[lehigh-valley-railroad]
+name    = "Lehigh Valley Railroad"
+kind    = "company"
+printed = ["Lehigh Valley Railroad"]
+checked = false
+
+[lehn-fink-products]
+name    = "Lehn & Fink Products Company"
+kind    = "company"
+printed = ["Lehn & Fink Products Company", "Lehn & Fink Products"]
+checked = false
+
+[libbey-owens-glass]
+name    = "Libbey-Owens Glass Company"
+kind    = "company"
+printed = ["Libbey-Owens Glass Company", "Libbey-Owens Glass"]
+checked = false
+
+[liggett-myers-tobacco]
+name    = "Liggett & Myers Tobacco Company"
+kind    = "company"
+printed = ["Liggett & Myers Tobacco Company", "Liggett & Myers Tobacco"]
+checked = false
+
+[lima-locomotive-works]
+name    = "Lima Locomotive Works"
+kind    = "company"
+printed = ["Lima Locomotive Works"]
+checked = false
+
+[link-belt]
+name    = "Link-Belt Company"
+kind    = "company"
+printed = ["Link-Belt Company"]
+checked = false
+
+[liquid-carbonic]
+name    = "Liquid Carbonic Corporation"
+kind    = "company"
+printed = ["Liquid Carbonic Corporation", "Liquid Carbonic"]
+checked = false
+
+[loews]
+name    = "Loew's, Inc."
+kind    = "company"
+printed = ["Loew's, Inc."]
+checked = false
+
+[loft]
+name    = "Loft, Inc."
+kind    = "company"
+printed = ["Loft, Inc."]
+checked = false
+
+[long-bell-lumber]
+name    = "Long-Bell Lumber Company"
+kind    = "company"
+printed = ["Long-Bell Lumber Company", "Long-Bell Lumber"]
+checked = false
+
+[loose-wiles-biscuit]
+name    = "Loose-Wiles Biscuit Company"
+kind    = "company"
+printed = ["Loose-Wiles Biscuit Company", "Loose-Wiles Biscuit"]
+checked = false
+
+[louisiana-oil-refining]
+name    = "Louisiana Oil Refining Corporation"
+kind    = "company"
+printed = ["Louisiana Oil Refining Corporation", "Louisiana Oil Refining"]
+checked = false
+
+[louisville-nashville-railroad]
+name    = "Louisville & Nashville Railroad"
+kind    = "company"
+printed = ["Louisville & Nashville Railroad"]
+checked = false
+
+[louisville-gas-electric]
+name    = "Louisville Gas & Electric Company"
+kind    = "company"
+printed = ["Louisville Gas & Electric Company", "Louisville Gas & Electric"]
+checked = false
+
+[ludlum-steel]
+name    = "Ludlum Steel Company"
+kind    = "company"
+printed = ["Ludlum Steel Company", "Ludlum Steel"]
+checked = false
+
+[m-a-hanna]
+name    = "M. A. Hanna Company"
+kind    = "company"
+printed = ["M. A. Hanna Company", "M. A. Hanna"]
+checked = false
+
+[macandrews-forbes]
+name    = "MacAndrews & Forbes Company"
+kind    = "company"
+printed = ["MacAndrews & Forbes Company", "MacAndrews & Forbes"]
+checked = false
+
+[mack-trucks]
+name    = "Mack Trucks, Inc."
+kind    = "company"
+printed = ["Mack Trucks, Inc.", "Mack Trucks"]
+checked = false
+
+[mackay-companies]
+name    = "Mackay Companies"
+kind    = "company"
+printed = ["Mackay Companies"]
+checked = false
+
+[madison-square-garden]
+name    = "Madison Square Garden Corporation"
+kind    = "company"
+printed = ["Madison Square Garden Corporation", "Madison Square Garden"]
+checked = false
+
+[magma-copper]
+name    = "Magma Copper Company"
+kind    = "company"
+printed = ["Magma Copper Company", "Magma Copper"]
+checked = false
+
+[manati-sugar]
+name    = "Manati Sugar Company"
+kind    = "company"
+printed = ["Manati Sugar Company", "Manati Sugar"]
+checked = false
+
+[mandel-brothers]
+name    = "Mandel Brothers"
+kind    = "company"
+printed = ["Mandel Brothers"]
+checked = false
+
+[manhattan-electrical-supply]
+name    = "Manhattan Electrical Supply Company"
+kind    = "company"
+printed = ["Manhattan Electrical Supply Company", "Manhattan Electrical Supply"]
+checked = false
+
+[manhattan-railway-elevated]
+name    = "Manhattan Railway (elevated)"
+kind    = "company"
+printed = ["Manhattan Railway (elevated)"]
+checked = false
+
+[manhattan-shirt]
+name    = "Manhattan Shirt Company"
+kind    = "company"
+printed = ["Manhattan Shirt Company", "Manhattan Shirt"]
+checked = false
+
+[maracaibo-oil-exploration]
+name    = "Maracaibo Oil Exploration Corporation"
+kind    = "company"
+printed = ["Maracaibo Oil Exploration Corporation", "Maracaibo Oil Exploration"]
+checked = false
+
+[market-street-railway]
+name    = "Market Street Railway"
+kind    = "company"
+printed = ["Market Street Railway"]
+checked = false
+
+[marlin-rockwell]
+name    = "Marlin-Rockwell Corporation"
+kind    = "company"
+printed = ["Marlin-Rockwell Corporation"]
+checked = false
+
+[marmon-motor-car]
+name    = "Marmon Motor Car Company"
+kind    = "company"
+printed = ["Marmon Motor Car Company", "Marmon Motor Car"]
+checked = false
+
+[martin-parry]
+name    = "Martin-Parry Corporation"
+kind    = "company"
+printed = ["Martin-Parry Corporation"]
+checked = false
+
+[mathieson-alkali-works]
+name    = "Mathieson Alkali Works"
+kind    = "company"
+printed = ["Mathieson Alkali Works"]
+checked = false
+
+[may-department-stores]
+name    = "May Department Stores Company"
+kind    = "company"
+printed = ["May Department Stores Company", "May Department Stores"]
+checked = false
+
+[mccall]
+name    = "McCall Corporation"
+kind    = "company"
+printed = ["McCall Corporation"]
+checked = false
+
+[mccrory-stores]
+name    = "McCrory Stores Corporation"
+kind    = "company"
+printed = ["McCrory Stores Corporation", "McCrory Stores"]
+checked = false
+
+[mcgraw-hill-publishing]
+name    = "McGraw-Hill Publishing Company"
+kind    = "company"
+printed = ["McGraw-Hill Publishing Company", "McGraw-Hill Publishing"]
+checked = false
+
+[mckeesport-tin-plate]
+name    = "McKeesport Tin Plate Company"
+kind    = "company"
+printed = ["McKeesport Tin Plate Company", "McKeesport Tin Plate"]
+checked = false
+
+[mckesson-robbins]
+name    = "McKesson & Robbins"
+kind    = "company"
+printed = ["McKesson & Robbins"]
+checked = false
+
+[mclellan-stores]
+name    = "McLellan Stores Company"
+kind    = "company"
+printed = ["McLellan Stores Company", "McLellan Stores"]
+checked = false
+
+[melville-shoe]
+name    = "Melville Shoe Corporation"
+kind    = "company"
+printed = ["Melville Shoe Corporation", "Melville Shoe"]
+checked = false
+
+[metro-goldwyn-pictures]
+name    = "Metro-Goldwyn Pictures Corporation"
+kind    = "company"
+printed = ["Metro-Goldwyn Pictures Corporation", "Metro-Goldwyn Pictures"]
+checked = false
+
+[mexican-petroleum]
+name    = "Mexican Petroleum Company"
+kind    = "company"
+printed = ["Mexican Petroleum Company", "Mexican Petroleum"]
+checked = false
+
+[mexican-seaboard-oil]
+name    = "Mexican Seaboard Oil Company"
+kind    = "company"
+printed = ["Mexican Seaboard Oil Company", "Mexican Seaboard Oil"]
+checked = false
+
+[miami-copper]
+name    = "Miami Copper Company"
+kind    = "company"
+printed = ["Miami Copper Company", "Miami Copper"]
+checked = false
+
+[michigan-steel]
+name    = "Michigan Steel Corporation"
+kind    = "company"
+printed = ["Michigan Steel Corporation", "Michigan Steel"]
+checked = false
+
+[mid-continent-petroleum]
+name    = "Mid-Continent Petroleum Corporation"
+kind    = "company"
+printed = ["Mid-Continent Petroleum Corporation", "Mid-Continent Petroleum"]
+checked = false
+
+[middle-states-oil]
+name    = "Middle States Oil Corporation"
+kind    = "company"
+printed = ["Middle States Oil Corporation", "Middle States Oil"]
+checked = false
+
+[midland-steel-products]
+name    = "Midland Steel Products Company"
+kind    = "company"
+printed = ["Midland Steel Products Company", "Midland Steel Products"]
+checked = false
+
+[miller-rubber]
+name    = "Miller Rubber Company"
+kind    = "company"
+printed = ["Miller Rubber Company", "Miller Rubber"]
+checked = false
+
+[milwaukee-electric-railway-light]
+name    = "Milwaukee Electric Railway & Light Company"
+kind    = "company"
+printed = ["Milwaukee Electric Railway & Light Company", "Milwaukee Electric Railway & Light"]
+checked = false
+
+[minneapolis-st-louis-railroad]
+name    = "Minneapolis & St. Louis Railroad"
+kind    = "company"
+printed = ["Minneapolis & St. Louis Railroad"]
+checked = false
+
+[minneapolis-st-paul-sault-ste-marie-railway]
+name    = "Minneapolis, St. Paul & Sault Ste. Marie Railway"
+kind    = "company"
+printed = ["Minneapolis, St. Paul & Sault Ste. Marie Railway"]
+checked = false
+
+[minneapolis-honeywell-regulator]
+name    = "Minneapolis-Honeywell Regulator Company"
+kind    = "company"
+printed = ["Minneapolis-Honeywell Regulator Company", "Minneapolis-Honeywell Regulator"]
+checked = false
+
+[minneapolis-moline-power-implement]
+name    = "Minneapolis-Moline Power Implement Company"
+kind    = "company"
+printed = ["Minneapolis-Moline Power Implement Company", "Minneapolis-Moline Power Implement"]
+checked = false
+
+[missouri-pacific-railroad]
+name    = "Missouri Pacific Railroad"
+kind    = "company"
+printed = ["Missouri Pacific Railroad"]
+checked = false
+
+[missouri-kansas-texas-railroad]
+name    = "Missouri-Kansas-Texas Railroad"
+kind    = "company"
+printed = ["Missouri-Kansas-Texas Railroad"]
+checked = false
+
+[mohawk-carpet-mills]
+name    = "Mohawk Carpet Mills"
+kind    = "company"
+printed = ["Mohawk Carpet Mills"]
+checked = false
+
+[monsanto-chemical-works]
+name    = "Monsanto Chemical Works"
+kind    = "company"
+printed = ["Monsanto Chemical Works"]
+checked = false
+
+[moon-motor-car]
+name    = "Moon Motor Car Company"
+kind    = "company"
+printed = ["Moon Motor Car Company", "Moon Motor Car"]
+checked = false
+
+[morris-essex-railroad]
+name    = "Morris & Essex Railroad"
+kind    = "company"
+printed = ["Morris & Essex Railroad"]
+checked = false
+
+[mother-lode-coalition-mines]
+name    = "Mother Lode Coalition Mines Company"
+kind    = "company"
+printed = ["Mother Lode Coalition Mines Company", "Mother Lode Coalition Mines"]
+checked = false
+
+[motion-picture-capital]
+name    = "Motion Picture Capital Corporation"
+kind    = "company"
+printed = ["Motion Picture Capital Corporation", "Motion Picture Capital"]
+checked = false
+
+[moto-meter-gauge-equipment]
+name    = "Moto Meter Gauge & Equipment Corporation"
+kind    = "company"
+printed = ["Moto Meter Gauge & Equipment Corporation", "Moto Meter Gauge & Equipment"]
+checked = false
+
+[motor-meter-gauge-equipment]
+name    = "Motor Meter Gauge & Equipment Corporation"
+kind    = "company"
+printed = ["Motor Meter Gauge & Equipment Corporation", "Motor Meter Gauge & Equipment"]
+checked = false
+
+[motor-products]
+name    = "Motor Products Corporation"
+kind    = "company"
+printed = ["Motor Products Corporation", "Motor Products"]
+checked = false
+
+[motor-wheel]
+name    = "Motor Wheel Corporation"
+kind    = "company"
+printed = ["Motor Wheel Corporation", "Motor Wheel"]
+checked = false
+
+[mullins-manufacturing]
+name    = "Mullins Manufacturing Corporation"
+kind    = "company"
+printed = ["Mullins Manufacturing Corporation", "Mullins Manufacturing"]
+checked = false
+
+[munsingwear]
+name    = "Munsingwear, Inc."
+kind    = "company"
+printed = ["Munsingwear, Inc."]
+checked = false
+
+[murray-corporation-of-america]
+name    = "Murray Corporation of America"
+kind    = "company"
+printed = ["Murray Corporation of America"]
+checked = false
+
+[nashville-chattanooga-st-louis-railway]
+name    = "Nashville, Chattanooga & St. Louis Railway"
+kind    = "company"
+printed = ["Nashville, Chattanooga & St. Louis Railway"]
+checked = false
+
+[national-acme]
+name    = "National Acme Company"
+kind    = "company"
+printed = ["National Acme Company", "National Acme"]
+checked = false
+
+[national-air-transport]
+name    = "National Air Transport, Inc."
+kind    = "company"
+printed = ["National Air Transport, Inc.", "National Air Transport"]
+checked = false
+
+[national-bellas-hess]
+name    = "National Bellas Hess Company"
+kind    = "company"
+printed = ["National Bellas Hess Company", "National Bellas Hess"]
+checked = false
+
+[national-biscuit]
+name    = "National Biscuit Company"
+kind    = "company"
+printed = ["National Biscuit Company", "National Biscuit"]
+checked = false
+
+[national-cash-register]
+name    = "National Cash Register Company"
+kind    = "company"
+printed = ["National Cash Register Company", "National Cash Register"]
+checked = false
+
+[national-dairy-products]
+name    = "National Dairy Products Corporation"
+kind    = "company"
+printed = ["National Dairy Products Corporation", "National Dairy Products"]
+checked = false
+
+[national-department-stores]
+name    = "National Department Stores"
+kind    = "company"
+printed = ["National Department Stores"]
+checked = false
+
+[national-distillers-products]
+name    = "National Distillers Products Corporation"
+kind    = "company"
+printed = ["National Distillers Products Corporation", "National Distillers Products"]
+checked = false
+
+[national-enameling-stamping]
+name    = "National Enameling & Stamping Company"
+kind    = "company"
+printed = ["National Enameling & Stamping Company", "National Enameling & Stamping"]
+checked = false
+
+[national-lead]
+name    = "National Lead Company"
+kind    = "company"
+printed = ["National Lead Company", "National Lead"]
+checked = false
+
+[national-power-light]
+name    = "National Power & Light Company"
+kind    = "company"
+printed = ["National Power & Light Company", "National Power & Light"]
+checked = false
+
+[national-radiator]
+name    = "National Radiator Corporation"
+kind    = "company"
+printed = ["National Radiator Corporation", "National Radiator"]
+checked = false
+
+[national-railways-of-mexico]
+name    = "National Railways of Mexico"
+kind    = "company"
+printed = ["National Railways of Mexico"]
+checked = false
+
+[national-supply]
+name    = "National Supply Company"
+kind    = "company"
+printed = ["National Supply Company", "National Supply"]
+checked = false
+
+[national-surety]
+name    = "National Surety Company"
+kind    = "company"
+printed = ["National Surety Company", "National Surety"]
+checked = false
+
+[national-tea]
+name    = "National Tea Company"
+kind    = "company"
+printed = ["National Tea Company", "National Tea"]
+checked = false
+
+[neisner-brothers]
+name    = "Neisner Brothers"
+kind    = "company"
+printed = ["Neisner Brothers"]
+checked = false
+
+[nevada-consolidated-copper]
+name    = "Nevada Consolidated Copper Company"
+kind    = "company"
+printed = ["Nevada Consolidated Copper Company", "Nevada Consolidated Copper"]
+checked = false
+
+[new-orleans-texas-mexico-railway]
+name    = "New Orleans, Texas & Mexico Railway"
+kind    = "company"
+printed = ["New Orleans, Texas & Mexico Railway"]
+checked = false
+
+[new-york-harlem-railroad]
+name    = "New York & Harlem Railroad"
+kind    = "company"
+printed = ["New York & Harlem Railroad"]
+checked = false
+
+[new-york-air-brake]
+name    = "New York Air Brake Company"
+kind    = "company"
+printed = ["New York Air Brake Company", "New York Air Brake"]
+checked = false
+
+[new-york-dock]
+name    = "New York Dock Company"
+kind    = "company"
+printed = ["New York Dock Company", "New York Dock"]
+checked = false
+
+[new-york-railways]
+name    = "New York Railways"
+kind    = "company"
+printed = ["New York Railways"]
+checked = false
+
+[new-york-state-railways]
+name    = "New York State Railways"
+kind    = "company"
+printed = ["New York State Railways"]
+checked = false
+
+[new-york-steam]
+name    = "New York Steam Corporation"
+kind    = "company"
+printed = ["New York Steam Corporation", "New York Steam"]
+checked = false
+
+[new-york-chicago-st-louis-railroad]
+name    = "New York, Chicago & St. Louis Railroad"
+kind    = "company"
+printed = ["New York, Chicago & St. Louis Railroad"]
+checked = false
+
+[new-york-lackawanna-western-railway]
+name    = "New York, Lackawanna & Western Railway"
+kind    = "company"
+printed = ["New York, Lackawanna & Western Railway"]
+checked = false
+
+[new-york-new-haven-hartford-railroad]
+name    = "New York, New Haven & Hartford Railroad"
+kind    = "company"
+printed = ["New York, New Haven & Hartford Railroad"]
+checked = false
+
+[new-york-ontario-western-railway]
+name    = "New York, Ontario & Western Railway"
+kind    = "company"
+printed = ["New York, Ontario & Western Railway"]
+checked = false
+
+[newport]
+name    = "Newport Company"
+kind    = "company"
+printed = ["Newport Company"]
+checked = false
+
+[newton-steel]
+name    = "Newton Steel Company"
+kind    = "company"
+printed = ["Newton Steel Company", "Newton Steel"]
+checked = false
+
+[norfolk-western-railway]
+name    = "Norfolk & Western Railway"
+kind    = "company"
+printed = ["Norfolk & Western Railway"]
+checked = false
+
+[norfolk-southern-railroad]
+name    = "Norfolk Southern Railroad"
+kind    = "company"
+printed = ["Norfolk Southern Railroad"]
+checked = false
+
+[north-american-edison]
+name    = "North American Edison Company"
+kind    = "company"
+printed = ["North American Edison Company", "North American Edison"]
+checked = false
+
+[north-german-lloyd]
+name    = "North German Lloyd"
+kind    = "company"
+printed = ["North German Lloyd"]
+checked = false
+
+[northern-central-railway]
+name    = "Northern Central Railway"
+kind    = "company"
+printed = ["Northern Central Railway"]
+checked = false
+
+[norwalk-tire-rubber]
+name    = "Norwalk Tire & Rubber Company"
+kind    = "company"
+printed = ["Norwalk Tire & Rubber Company", "Norwalk Tire & Rubber"]
+checked = false
+
+[oil-well-supply]
+name    = "Oil Well Supply Company"
+kind    = "company"
+printed = ["Oil Well Supply Company", "Oil Well Supply"]
+checked = false
+
+[oliver-farm-equipment]
+name    = "Oliver Farm Equipment Company"
+kind    = "company"
+printed = ["Oliver Farm Equipment Company", "Oliver Farm Equipment"]
+checked = false
+
+[omnibus]
+name    = "Omnibus Corporation"
+kind    = "company"
+printed = ["Omnibus Corporation"]
+checked = false
+
+[oppenheim-collins]
+name    = "Oppenheim, Collins & Co."
+kind    = "company"
+printed = ["Oppenheim, Collins & Co."]
+checked = false
+
+[orpheum-circuit]
+name    = "Orpheum Circuit, Inc."
+kind    = "company"
+printed = ["Orpheum Circuit, Inc.", "Orpheum Circuit"]
+checked = false
+
+[otis-elevator]
+name    = "Otis Elevator Company"
+kind    = "company"
+printed = ["Otis Elevator Company", "Otis Elevator"]
+checked = false
+
+[otis-steel]
+name    = "Otis Steel Company"
+kind    = "company"
+printed = ["Otis Steel Company", "Otis Steel"]
+checked = false
+
+[outlet]
+name    = "Outlet Company"
+kind    = "company"
+printed = ["Outlet Company"]
+checked = false
+
+[owens-illinois-glass]
+name    = "Owens-Illinois Glass Company"
+kind    = "company"
+printed = ["Owens-Illinois Glass Company", "Owens-Illinois Glass"]
+checked = false
+
+[p-lorillard]
+name    = "P. Lorillard Company"
+kind    = "company"
+printed = ["P. Lorillard Company", "P. Lorillard", "Lorillard Company"]
+checked = false
+
+[pacific-coast]
+name    = "Pacific Coast Company"
+kind    = "company"
+printed = ["Pacific Coast Company"]
+checked = false
+
+[pacific-gas-electric]
+name    = "Pacific Gas & Electric Company"
+kind    = "company"
+printed = ["Pacific Gas & Electric Company", "Pacific Gas & Electric"]
+checked = false
+
+[pacific-lighting]
+name    = "Pacific Lighting Corporation"
+kind    = "company"
+printed = ["Pacific Lighting Corporation", "Pacific Lighting"]
+checked = false
+
+[pacific-mills]
+name    = "Pacific Mills"
+kind    = "company"
+printed = ["Pacific Mills"]
+checked = false
+
+[pacific-oil]
+name    = "Pacific Oil Company"
+kind    = "company"
+printed = ["Pacific Oil Company", "Pacific Oil"]
+checked = false
+
+[pacific-telephone-telegraph]
+name    = "Pacific Telephone & Telegraph Company"
+kind    = "company"
+printed = ["Pacific Telephone & Telegraph Company", "Pacific Telephone & Telegraph"]
+checked = false
+
+[pan-american-petroleum-transport]
+name    = "Pan American Petroleum & Transport Company"
+kind    = "company"
+printed = ["Pan American Petroleum & Transport Company", "Pan American Petroleum & Transport"]
+checked = false
+
+[panhandle-producing-refining]
+name    = "Panhandle Producing & Refining Company"
+kind    = "company"
+printed = ["Panhandle Producing & Refining Company", "Panhandle Producing & Refining"]
+checked = false
+
+[paramount-famous-lasky]
+name    = "Paramount Famous Lasky Corporation"
+kind    = "company"
+printed = ["Paramount Famous Lasky Corporation", "Paramount Famous Lasky"]
+checked = false
+
+[park-tilford]
+name    = "Park & Tilford, Inc."
+kind    = "company"
+printed = ["Park & Tilford, Inc.", "Park & Tilford"]
+checked = false
+
+[park-utah-consolidated-mines]
+name    = "Park Utah Consolidated Mines Company"
+kind    = "company"
+printed = ["Park Utah Consolidated Mines Company", "Park Utah Consolidated Mines"]
+checked = false
+
+[path-exchange]
+name    = "Pathé Exchange, Inc."
+kind    = "company"
+printed = ["Pathé Exchange, Inc.", "Pathé Exchange"]
+checked = false
+
+[pati-o-mines-enterprises-consolidated]
+name    = "Patiño Mines & Enterprises Consolidated"
+kind    = "company"
+printed = ["Patiño Mines & Enterprises Consolidated"]
+checked = false
+
+[peerless-motor-car]
+name    = "Peerless Motor Car Company"
+kind    = "company"
+printed = ["Peerless Motor Car Company", "Peerless Motor Car"]
+checked = false
+
+[penick-ford]
+name    = "Penick & Ford, Ltd."
+kind    = "company"
+printed = ["Penick & Ford, Ltd.", "Penick & Ford"]
+checked = false
+
+[pennsylvania-coal-coke]
+name    = "Pennsylvania Coal & Coke Corporation"
+kind    = "company"
+printed = ["Pennsylvania Coal & Coke Corporation", "Pennsylvania Coal & Coke"]
+checked = false
+
+[pennsylvania-dixie-cement]
+name    = "Pennsylvania-Dixie Cement Corporation"
+kind    = "company"
+printed = ["Pennsylvania-Dixie Cement Corporation", "Pennsylvania-Dixie Cement"]
+checked = false
+
+[peoples-gas-light-coke-company-chicago]
+name    = "Peoples Gas Light & Coke Company (Chicago)"
+kind    = "company"
+printed = ["Peoples Gas Light & Coke Company (Chicago)"]
+checked = false
+
+[peoria-eastern-railway]
+name    = "Peoria & Eastern Railway"
+kind    = "company"
+printed = ["Peoria & Eastern Railway"]
+checked = false
+
+[pere-marquette-railway]
+name    = "Pere Marquette Railway"
+kind    = "company"
+printed = ["Pere Marquette Railway"]
+checked = false
+
+[pet-milk]
+name    = "Pet Milk Company"
+kind    = "company"
+printed = ["Pet Milk Company", "Pet Milk"]
+checked = false
+
+[phelps-dodge]
+name    = "Phelps Dodge Corporation"
+kind    = "company"
+printed = ["Phelps Dodge Corporation", "Phelps Dodge"]
+checked = false
+
+[philadelphia-reading-coal-iron]
+name    = "Philadelphia & Reading Coal & Iron Corporation"
+kind    = "company"
+printed = ["Philadelphia & Reading Coal & Iron Corporation", "Philadelphia & Reading Coal & Iron"]
+checked = false
+
+[philadelphia]
+name    = "Philadelphia Company"
+kind    = "company"
+printed = ["Philadelphia Company"]
+checked = false
+
+[philadelphia-rapid-transit]
+name    = "Philadelphia Rapid Transit Company"
+kind    = "company"
+printed = ["Philadelphia Rapid Transit Company", "Philadelphia Rapid Transit"]
+checked = false
+
+[philip-morris-co]
+name    = "Philip Morris & Co., Ltd."
+kind    = "company"
+printed = ["Philip Morris & Co., Ltd.", "Philip Morris & Co."]
+checked = false
+
+[phillips-petroleum]
+name    = "Phillips Petroleum Company"
+kind    = "company"
+printed = ["Phillips Petroleum Company", "Phillips Petroleum"]
+checked = false
+
+[phillips-jones]
+name    = "Phillips-Jones Corporation"
+kind    = "company"
+printed = ["Phillips-Jones Corporation"]
+checked = false
+
+[phoenix-hosiery]
+name    = "Phoenix Hosiery Company"
+kind    = "company"
+printed = ["Phoenix Hosiery Company", "Phoenix Hosiery"]
+checked = false
+
+[pierce-oil]
+name    = "Pierce Oil Corporation"
+kind    = "company"
+printed = ["Pierce Oil Corporation", "Pierce Oil"]
+checked = false
+
+[pierce-petroleum]
+name    = "Pierce Petroleum Corporation"
+kind    = "company"
+printed = ["Pierce Petroleum Corporation", "Pierce Petroleum"]
+checked = false
+
+[pierce-arrow-motor-car]
+name    = "Pierce-Arrow Motor Car Company"
+kind    = "company"
+printed = ["Pierce-Arrow Motor Car Company", "Pierce-Arrow Motor Car"]
+checked = false
+
+[pillsbury-flour-mills]
+name    = "Pillsbury Flour Mills Company"
+kind    = "company"
+printed = ["Pillsbury Flour Mills Company", "Pillsbury Flour Mills"]
+checked = false
+
+[pirelli-company-of-italy]
+name    = "Pirelli Company of Italy"
+kind    = "company"
+printed = ["Pirelli Company of Italy"]
+checked = false
+
+[pittsburgh-west-virginia-railway]
+name    = "Pittsburgh & West Virginia Railway"
+kind    = "company"
+printed = ["Pittsburgh & West Virginia Railway"]
+checked = false
+
+[pittsburgh-coal]
+name    = "Pittsburgh Coal Company"
+kind    = "company"
+printed = ["Pittsburgh Coal Company", "Pittsburgh Coal"]
+checked = false
+
+[pittsburgh-screw-bolt]
+name    = "Pittsburgh Screw & Bolt Corporation"
+kind    = "company"
+printed = ["Pittsburgh Screw & Bolt Corporation", "Pittsburgh Screw & Bolt"]
+checked = false
+
+[pittsburgh-steel]
+name    = "Pittsburgh Steel Company"
+kind    = "company"
+printed = ["Pittsburgh Steel Company", "Pittsburgh Steel"]
+checked = false
+
+[pittsburgh-terminal-coal]
+name    = "Pittsburgh Terminal Coal Corporation"
+kind    = "company"
+printed = ["Pittsburgh Terminal Coal Corporation", "Pittsburgh Terminal Coal"]
+checked = false
+
+[poor]
+name    = "Poor & Company"
+kind    = "company"
+printed = ["Poor & Company"]
+checked = false
+
+[porto-rican-american-tobacco]
+name    = "Porto Rican-American Tobacco Company"
+kind    = "company"
+printed = ["Porto Rican-American Tobacco Company", "Porto Rican-American Tobacco"]
+checked = false
+
+[postal-telegraph-cable]
+name    = "Postal Telegraph & Cable Corporation"
+kind    = "company"
+printed = ["Postal Telegraph & Cable Corporation", "Postal Telegraph & Cable"]
+checked = false
+
+[prairie-oil-gas]
+name    = "Prairie Oil & Gas Company"
+kind    = "company"
+printed = ["Prairie Oil & Gas Company", "Prairie Oil & Gas"]
+checked = false
+
+[prairie-pipe-line]
+name    = "Prairie Pipe Line Company"
+kind    = "company"
+printed = ["Prairie Pipe Line Company", "Prairie Pipe Line"]
+checked = false
+
+[pressed-steel-car]
+name    = "Pressed Steel Car Company"
+kind    = "company"
+printed = ["Pressed Steel Car Company", "Pressed Steel Car"]
+checked = false
+
+[producers-refiners]
+name    = "Producers & Refiners Corporation"
+kind    = "company"
+printed = ["Producers & Refiners Corporation", "Producers & Refiners"]
+checked = false
+
+[prophylactic-brush]
+name    = "Prophylactic Brush Company"
+kind    = "company"
+printed = ["Prophylactic Brush Company", "Prophylactic Brush"]
+checked = false
+
+[public-service-corporation-of-new-jersey]
+name    = "Public Service Corporation of New Jersey"
+kind    = "company"
+printed = ["Public Service Corporation of New Jersey"]
+checked = false
+
+[public-service-electric-gas]
+name    = "Public Service Electric & Gas Company"
+kind    = "company"
+printed = ["Public Service Electric & Gas Company", "Public Service Electric & Gas"]
+checked = false
+
+[pullman]
+name    = "Pullman Incorporated"
+kind    = "company"
+printed = ["Pullman Incorporated"]
+checked = false
+
+[punta-alegre-sugar]
+name    = "Punta Alegre Sugar Company"
+kind    = "company"
+printed = ["Punta Alegre Sugar Company", "Punta Alegre Sugar"]
+checked = false
+
+[pure-oil]
+name    = "Pure Oil Company"
+kind    = "company"
+printed = ["Pure Oil Company", "Pure Oil"]
+checked = false
+
+[purity-bakeries]
+name    = "Purity Bakeries Corporation"
+kind    = "company"
+printed = ["Purity Bakeries Corporation", "Purity Bakeries"]
+checked = false
+
+[r-h-macy]
+name    = "R. H. Macy & Co."
+kind    = "company"
+printed = ["R. H. Macy & Co."]
+checked = false
+
+[r-hoe]
+name    = "R. Hoe & Co."
+kind    = "company"
+printed = ["R. Hoe & Co."]
+checked = false
+
+[r-j-reynolds-tobacco]
+name    = "R. J. Reynolds Tobacco Company"
+kind    = "company"
+printed = ["R. J. Reynolds Tobacco Company", "R. J. Reynolds Tobacco"]
+checked = false
+
+[radio-keith-orpheum]
+name    = "Radio-Keith-Orpheum Corporation"
+kind    = "company"
+printed = ["Radio-Keith-Orpheum Corporation"]
+checked = false
+
+[railroad-securities]
+name    = "Railroad Securities Company"
+kind    = "company"
+printed = ["Railroad Securities Company"]
+checked = false
+
+[railway-express-agency]
+name    = "Railway Express Agency"
+kind    = "company"
+printed = ["Railway Express Agency"]
+checked = false
+
+[rand-mines]
+name    = "Rand Mines, Ltd."
+kind    = "company"
+printed = ["Rand Mines, Ltd.", "Rand Mines"]
+checked = false
+
+[raybestos-manhattan]
+name    = "Raybestos-Manhattan, Inc."
+kind    = "company"
+printed = ["Raybestos-Manhattan, Inc."]
+checked = false
+
+[reading]
+name    = "Reading Company"
+kind    = "company"
+printed = ["Reading Company"]
+checked = false
+
+[real-silk-hosiery-mills]
+name    = "Real Silk Hosiery Mills"
+kind    = "company"
+printed = ["Real Silk Hosiery Mills"]
+checked = false
+
+[remington-rand]
+name    = "Remington Rand, Inc."
+kind    = "company"
+printed = ["Remington Rand, Inc."]
+checked = false
+
+[reo-motor-car]
+name    = "Reo Motor Car Company"
+kind    = "company"
+printed = ["Reo Motor Car Company", "Reo Motor Car"]
+checked = false
+
+[republic-brass]
+name    = "Republic Brass Corporation"
+kind    = "company"
+printed = ["Republic Brass Corporation", "Republic Brass"]
+checked = false
+
+[republic-iron-steel]
+name    = "Republic Iron & Steel Company"
+kind    = "company"
+printed = ["Republic Iron & Steel Company", "Republic Iron & Steel"]
+checked = false
+
+[reynolds-spring]
+name    = "Reynolds Spring Company"
+kind    = "company"
+printed = ["Reynolds Spring Company", "Reynolds Spring"]
+checked = false
+
+[rhine-westphalia-electric-power]
+name    = "Rhine-Westphalia Electric Power Corporation"
+kind    = "company"
+printed = ["Rhine-Westphalia Electric Power Corporation", "Rhine-Westphalia Electric Power"]
+checked = false
+
+[richfield-oil-company-of-california]
+name    = "Richfield Oil Company of California"
+kind    = "company"
+printed = ["Richfield Oil Company of California"]
+checked = false
+
+[rio-grande-oil]
+name    = "Rio Grande Oil Company"
+kind    = "company"
+printed = ["Rio Grande Oil Company", "Rio Grande Oil"]
+checked = false
+
+[ritter-dental-manufacturing]
+name    = "Ritter Dental Manufacturing Company"
+kind    = "company"
+printed = ["Ritter Dental Manufacturing Company", "Ritter Dental Manufacturing"]
+checked = false
+
+[robert-reis]
+name    = "Robert Reis & Company"
+kind    = "company"
+printed = ["Robert Reis & Company"]
+checked = false
+
+[rossia-insurance-company-of-america]
+name    = "Rossia Insurance Company of America"
+kind    = "company"
+printed = ["Rossia Insurance Company of America"]
+checked = false
+
+[royal-baking-powder]
+name    = "Royal Baking Powder Company"
+kind    = "company"
+printed = ["Royal Baking Powder Company", "Royal Baking Powder"]
+checked = false
+
+[royal-dutch-petroleum]
+name    = "Royal Dutch Petroleum Company"
+kind    = "company"
+printed = ["Royal Dutch Petroleum Company", "Royal Dutch Petroleum"]
+checked = false
+
+[rutland-railroad]
+name    = "Rutland Railroad"
+kind    = "company"
+printed = ["Rutland Railroad"]
+checked = false
+
+[s-h-kress]
+name    = "S. H. Kress & Co."
+kind    = "company"
+printed = ["S. H. Kress & Co."]
+checked = false
+
+[s-s-kresge]
+name    = "S. S. Kresge Company"
+kind    = "company"
+printed = ["S. S. Kresge Company", "S. S. Kresge"]
+checked = false
+
+[safeway-stores]
+name    = "Safeway Stores, Inc."
+kind    = "company"
+printed = ["Safeway Stores, Inc.", "Safeway Stores"]
+checked = false
+
+[savage-arms]
+name    = "Savage Arms Corporation"
+kind    = "company"
+printed = ["Savage Arms Corporation", "Savage Arms"]
+checked = false
+
+[schulte-retail-stores]
+name    = "Schulte Retail Stores Corporation"
+kind    = "company"
+printed = ["Schulte Retail Stores Corporation", "Schulte Retail Stores"]
+checked = false
+
+[seaboard-air-line-railway]
+name    = "Seaboard Air Line Railway"
+kind    = "company"
+printed = ["Seaboard Air Line Railway"]
+checked = false
+
+[seagrave]
+name    = "Seagrave Corporation"
+kind    = "company"
+printed = ["Seagrave Corporation"]
+checked = false
+
+[sears-roebuck-2]
+name    = "Sears, Roebuck & Co."
+kind    = "company"
+printed = ["Sears, Roebuck & Co."]
+checked = false
+
+[second-national-investors]
+name    = "Second National Investors Corporation"
+kind    = "company"
+printed = ["Second National Investors Corporation", "Second National Investors"]
+checked = false
+
+[seneca-copper]
+name    = "Seneca Copper Corporation"
+kind    = "company"
+printed = ["Seneca Copper Corporation", "Seneca Copper"]
+checked = false
+
+[servel]
+name    = "Servel, Inc."
+kind    = "company"
+printed = ["Servel, Inc."]
+checked = false
+
+[sharon-steel-hoop]
+name    = "Sharon Steel Hoop Company"
+kind    = "company"
+printed = ["Sharon Steel Hoop Company", "Sharon Steel Hoop"]
+checked = false
+
+[sharp-dohme]
+name    = "Sharp & Dohme, Inc."
+kind    = "company"
+printed = ["Sharp & Dohme, Inc.", "Sharp & Dohme"]
+checked = false
+
+[shell-union-oil]
+name    = "Shell Union Oil Corporation"
+kind    = "company"
+printed = ["Shell Union Oil Corporation", "Shell Union Oil"]
+checked = false
+
+[shubert-theatre]
+name    = "Shubert Theatre Corporation"
+kind    = "company"
+printed = ["Shubert Theatre Corporation", "Shubert Theatre"]
+checked = false
+
+[sidney-blumenthal]
+name    = "Sidney Blumenthal & Co."
+kind    = "company"
+printed = ["Sidney Blumenthal & Co."]
+checked = false
+
+[simmons]
+name    = "Simmons Company"
+kind    = "company"
+printed = ["Simmons Company"]
+checked = false
+
+[simms-petroleum]
+name    = "Simms Petroleum Company"
+kind    = "company"
+printed = ["Simms Petroleum Company", "Simms Petroleum"]
+checked = false
+
+[sinclair-consolidated-oil]
+name    = "Sinclair Consolidated Oil Corporation"
+kind    = "company"
+printed = ["Sinclair Consolidated Oil Corporation", "Sinclair Consolidated Oil"]
+checked = false
+
+[skelly-oil]
+name    = "Skelly Oil Company"
+kind    = "company"
+printed = ["Skelly Oil Company", "Skelly Oil"]
+checked = false
+
+[sloss-sheffield-steel-iron]
+name    = "Sloss-Sheffield Steel & Iron Company"
+kind    = "company"
+printed = ["Sloss-Sheffield Steel & Iron Company", "Sloss-Sheffield Steel & Iron"]
+checked = false
+
+[snider-packing]
+name    = "Snider Packing Corporation"
+kind    = "company"
+printed = ["Snider Packing Corporation", "Snider Packing"]
+checked = false
+
+[solvay-american-investment]
+name    = "Solvay American Investment Corporation"
+kind    = "company"
+printed = ["Solvay American Investment Corporation", "Solvay American Investment"]
+checked = false
+
+[south-porto-rico-sugar]
+name    = "South Porto Rico Sugar Company"
+kind    = "company"
+printed = ["South Porto Rico Sugar Company", "South Porto Rico Sugar"]
+checked = false
+
+[southern-california-edison]
+name    = "Southern California Edison Company"
+kind    = "company"
+printed = ["Southern California Edison Company", "Southern California Edison"]
+checked = false
+
+[southern-dairies]
+name    = "Southern Dairies, Inc."
+kind    = "company"
+printed = ["Southern Dairies, Inc.", "Southern Dairies"]
+checked = false
+
+[southern-pacific]
+name    = "Southern Pacific Company"
+kind    = "company"
+printed = ["Southern Pacific Company", "Southern Pacific"]
+checked = false
+
+[southern-railway]
+name    = "Southern Railway"
+kind    = "company"
+printed = ["Southern Railway"]
+checked = false
+
+[spang-chalfant]
+name    = "Spang, Chalfant & Co."
+kind    = "company"
+printed = ["Spang, Chalfant & Co."]
+checked = false
+
+[sparks-withington]
+name    = "Sparks-Withington Company"
+kind    = "company"
+printed = ["Sparks-Withington Company"]
+checked = false
+
+[spear]
+name    = "Spear & Company"
+kind    = "company"
+printed = ["Spear & Company"]
+checked = false
+
+[spencer-kellogg-sons]
+name    = "Spencer Kellogg & Sons, Inc."
+kind    = "company"
+printed = ["Spencer Kellogg & Sons, Inc.", "Spencer Kellogg & Sons"]
+checked = false
+
+[spicer-manufacturing]
+name    = "Spicer Manufacturing Corporation"
+kind    = "company"
+printed = ["Spicer Manufacturing Corporation", "Spicer Manufacturing"]
+checked = false
+
+[spiegel-may-stern]
+name    = "Spiegel, May, Stern Company"
+kind    = "company"
+printed = ["Spiegel, May, Stern Company", "Spiegel, May, Stern"]
+checked = false
+
+[st-joseph-lead]
+name    = "St. Joseph Lead Company"
+kind    = "company"
+printed = ["St. Joseph Lead Company", "St. Joseph Lead"]
+checked = false
+
+[st-louis-southwestern-railway]
+name    = "St. Louis Southwestern Railway"
+kind    = "company"
+printed = ["St. Louis Southwestern Railway"]
+checked = false
+
+[st-louis-san-francisco-railway]
+name    = "St. Louis-San Francisco Railway"
+kind    = "company"
+printed = ["St. Louis-San Francisco Railway"]
+checked = false
+
+[standard-brands]
+name    = "Standard Brands, Inc."
+kind    = "company"
+printed = ["Standard Brands, Inc.", "Standard Brands"]
+checked = false
+
+[standard-commercial-tobacco]
+name    = "Standard Commercial Tobacco Company"
+kind    = "company"
+printed = ["Standard Commercial Tobacco Company", "Standard Commercial Tobacco"]
+checked = false
+
+[standard-gas-electric]
+name    = "Standard Gas & Electric Company"
+kind    = "company"
+printed = ["Standard Gas & Electric Company", "Standard Gas & Electric"]
+checked = false
+
+[standard-investing]
+name    = "Standard Investing Corporation"
+kind    = "company"
+printed = ["Standard Investing Corporation", "Standard Investing"]
+checked = false
+
+[standard-oil-company-of-california]
+name    = "Standard Oil Company of California"
+kind    = "company"
+printed = ["Standard Oil Company of California"]
+checked = false
+
+[standard-oil-company-of-new-jersey]
+name    = "Standard Oil Company of New Jersey"
+kind    = "company"
+printed = ["Standard Oil Company of New Jersey"]
+checked = false
+
+[standard-oil-company-of-new-york]
+name    = "Standard Oil Company of New York"
+kind    = "company"
+printed = ["Standard Oil Company of New York"]
+checked = false
+
+[standard-plate-glass]
+name    = "Standard Plate Glass Company"
+kind    = "company"
+printed = ["Standard Plate Glass Company", "Standard Plate Glass"]
+checked = false
+
+[stanley-company-of-america]
+name    = "Stanley Company of America"
+kind    = "company"
+printed = ["Stanley Company of America"]
+checked = false
+
+[sterling-securities]
+name    = "Sterling Securities Corporation"
+kind    = "company"
+printed = ["Sterling Securities Corporation", "Sterling Securities"]
+checked = false
+
+[stewart-warner-speedometer]
+name    = "Stewart-Warner Speedometer Corporation"
+kind    = "company"
+printed = ["Stewart-Warner Speedometer Corporation", "Stewart-Warner Speedometer"]
+checked = false
+
+[stone-webster]
+name    = "Stone & Webster, Inc."
+kind    = "company"
+printed = ["Stone & Webster, Inc.", "Stone & Webster"]
+checked = false
+
+[studebaker]
+name    = "Studebaker Corporation"
+kind    = "company"
+printed = ["Studebaker Corporation"]
+checked = false
+
+[submarine-boat]
+name    = "Submarine Boat Corporation"
+kind    = "company"
+printed = ["Submarine Boat Corporation", "Submarine Boat"]
+checked = false
+
+[sun-oil]
+name    = "Sun Oil Company"
+kind    = "company"
+printed = ["Sun Oil Company", "Sun Oil"]
+checked = false
+
+[superior-oil]
+name    = "Superior Oil Corporation"
+kind    = "company"
+printed = ["Superior Oil Corporation", "Superior Oil"]
+checked = false
+
+[superior-steel]
+name    = "Superior Steel Corporation"
+kind    = "company"
+printed = ["Superior Steel Corporation", "Superior Steel"]
+checked = false
+
+[sweets-company-of-america]
+name    = "Sweets Company of America"
+kind    = "company"
+printed = ["Sweets Company of America"]
+checked = false
+
+[symington]
+name    = "Symington Company"
+kind    = "company"
+printed = ["Symington Company"]
+checked = false
+
+[telautograph]
+name    = "Telautograph Corporation"
+kind    = "company"
+printed = ["Telautograph Corporation"]
+checked = false
+
+[tennessee-copper-chemical]
+name    = "Tennessee Copper & Chemical Corporation"
+kind    = "company"
+printed = ["Tennessee Copper & Chemical Corporation", "Tennessee Copper & Chemical"]
+checked = false
+
+[texas-pacific-railway]
+name    = "Texas & Pacific Railway"
+kind    = "company"
+printed = ["Texas & Pacific Railway"]
+checked = false
+
+[texas-gulf-sulphur]
+name    = "Texas Gulf Sulphur Company"
+kind    = "company"
+printed = ["Texas Gulf Sulphur Company", "Texas Gulf Sulphur"]
+checked = false
+
+[texas-pacific-coal-oil]
+name    = "Texas Pacific Coal & Oil Company"
+kind    = "company"
+printed = ["Texas Pacific Coal & Oil Company", "Texas Pacific Coal & Oil"]
+checked = false
+
+[texas-pacific-land-trust]
+name    = "Texas Pacific Land Trust"
+kind    = "company"
+printed = ["Texas Pacific Land Trust"]
+checked = false
+
+[thatcher-manufacturing]
+name    = "Thatcher Manufacturing Company"
+kind    = "company"
+printed = ["Thatcher Manufacturing Company", "Thatcher Manufacturing"]
+checked = false
+
+[american-tobacco]
+name    = "The American Tobacco Company"
+kind    = "company"
+printed = ["The American Tobacco Company", "American Tobacco Company", "American Tobacco"]
+checked = false
+
+[borden]
+name    = "The Borden Company"
+kind    = "company"
+printed = ["The Borden Company", "Borden Company"]
+checked = false
+
+[celotex]
+name    = "The Celotex Company"
+kind    = "company"
+printed = ["The Celotex Company", "Celotex Company"]
+checked = false
+
+[coca-cola]
+name    = "The Coca-Cola Company"
+kind    = "company"
+printed = ["The Coca-Cola Company", "Coca-Cola Company"]
+checked = false
+
+[fair]
+name    = "The Fair"
+kind    = "company"
+printed = []
+checked = false
+
+[glidden]
+name    = "The Glidden Company"
+kind    = "company"
+printed = ["The Glidden Company", "Glidden Company"]
+checked = false
+
+[lambert]
+name    = "The Lambert Company"
+kind    = "company"
+printed = ["The Lambert Company", "Lambert Company"]
+checked = false
+
+[maytag]
+name    = "The Maytag Company"
+kind    = "company"
+printed = ["The Maytag Company", "Maytag Company"]
+checked = false
+
+[mengel]
+name    = "The Mengel Company"
+kind    = "company"
+printed = ["The Mengel Company", "Mengel Company"]
+checked = false
+
+[north-american]
+name    = "The North American Company"
+kind    = "company"
+printed = ["The North American Company", "North American Company"]
+checked = false
+
+[procter-gamble]
+name    = "The Procter & Gamble Company"
+kind    = "company"
+printed = ["The Procter & Gamble Company", "Procter & Gamble Company", "Procter & Gamble"]
+checked = false
+
+[texas]
+name    = "The Texas Corporation"
+kind    = "company"
+printed = ["The Texas Corporation", "Texas Corporation"]
+checked = false
+
+[third-avenue-railway]
+name    = "Third Avenue Railway"
+kind    = "company"
+printed = ["Third Avenue Railway"]
+checked = false
+
+[tide-water-associated-oil]
+name    = "Tide Water Associated Oil Company"
+kind    = "company"
+printed = ["Tide Water Associated Oil Company", "Tide Water Associated Oil"]
+checked = false
+
+[tide-water-oil]
+name    = "Tide Water Oil Company"
+kind    = "company"
+printed = ["Tide Water Oil Company", "Tide Water Oil"]
+checked = false
+
+[timken-roller-bearing]
+name    = "Timken Roller Bearing Company"
+kind    = "company"
+printed = ["Timken Roller Bearing Company", "Timken Roller Bearing"]
+checked = false
+
+[timken-detroit-axle]
+name    = "Timken-Detroit Axle Company"
+kind    = "company"
+printed = ["Timken-Detroit Axle Company", "Timken-Detroit Axle"]
+checked = false
+
+[tobacco-products]
+name    = "Tobacco Products Corporation"
+kind    = "company"
+printed = ["Tobacco Products Corporation", "Tobacco Products"]
+checked = false
+
+[transcontinental-oil]
+name    = "Transcontinental Oil Company"
+kind    = "company"
+printed = ["Transcontinental Oil Company", "Transcontinental Oil"]
+checked = false
+
+[transue-williams-steel-forging]
+name    = "Transue & Williams Steel Forging Corporation"
+kind    = "company"
+printed = ["Transue & Williams Steel Forging Corporation", "Transue & Williams Steel Forging"]
+checked = false
+
+[trico-products]
+name    = "Trico Products Corporation"
+kind    = "company"
+printed = ["Trico Products Corporation", "Trico Products"]
+checked = false
+
+[truax-traer-coal]
+name    = "Truax-Traer Coal Company"
+kind    = "company"
+printed = ["Truax-Traer Coal Company", "Truax-Traer Coal"]
+checked = false
+
+[truscon-steel]
+name    = "Truscon Steel Company"
+kind    = "company"
+printed = ["Truscon Steel Company", "Truscon Steel"]
+checked = false
+
+[twin-city-rapid-transit]
+name    = "Twin City Rapid Transit Company"
+kind    = "company"
+printed = ["Twin City Rapid Transit Company", "Twin City Rapid Transit"]
+checked = false
+
+[u-s-foreign-securities]
+name    = "U. S. & Foreign Securities Corporation"
+kind    = "company"
+printed = ["U. S. & Foreign Securities Corporation", "U. S. & Foreign Securities"]
+checked = false
+
+[u-s-distributing]
+name    = "U. S. Distributing Corporation"
+kind    = "company"
+printed = ["U. S. Distributing Corporation", "U. S. Distributing"]
+checked = false
+
+[u-s-freight]
+name    = "U. S. Freight Company"
+kind    = "company"
+printed = ["U. S. Freight Company", "U. S. Freight"]
+checked = false
+
+[u-s-hoffman-machinery]
+name    = "U. S. Hoffman Machinery Corporation"
+kind    = "company"
+printed = ["U. S. Hoffman Machinery Corporation", "U. S. Hoffman Machinery"]
+checked = false
+
+[u-s-industrial-alcohol]
+name    = "U. S. Industrial Alcohol Company"
+kind    = "company"
+printed = ["U. S. Industrial Alcohol Company", "U. S. Industrial Alcohol"]
+checked = false
+
+[u-s-realty-improvement]
+name    = "U. S. Realty & Improvement Company"
+kind    = "company"
+printed = ["U. S. Realty & Improvement Company", "U. S. Realty & Improvement"]
+checked = false
+
+[underwood-elliott-fisher]
+name    = "Underwood Elliott Fisher Company"
+kind    = "company"
+printed = ["Underwood Elliott Fisher Company", "Underwood Elliott Fisher"]
+checked = false
+
+[union-bag-paper]
+name    = "Union Bag & Paper Corporation"
+kind    = "company"
+printed = ["Union Bag & Paper Corporation", "Union Bag & Paper"]
+checked = false
+
+[union-carbide-carbon]
+name    = "Union Carbide & Carbon Corporation"
+kind    = "company"
+printed = ["Union Carbide & Carbon Corporation", "Union Carbide & Carbon"]
+checked = false
+
+[union-oil-company-of-california]
+name    = "Union Oil Company of California"
+kind    = "company"
+printed = ["Union Oil Company of California"]
+checked = false
+
+[union-pacific-railroad]
+name    = "Union Pacific Railroad"
+kind    = "company"
+printed = ["Union Pacific Railroad"]
+checked = false
+
+[union-tank-car]
+name    = "Union Tank Car Company"
+kind    = "company"
+printed = ["Union Tank Car Company", "Union Tank Car"]
+checked = false
+
+[united-aircraft-transport]
+name    = "United Aircraft & Transport Corporation"
+kind    = "company"
+printed = ["United Aircraft & Transport Corporation", "United Aircraft & Transport"]
+checked = false
+
+[united-biscuit-company-of-america]
+name    = "United Biscuit Company of America"
+kind    = "company"
+printed = ["United Biscuit Company of America"]
+checked = false
+
+[united-carbon]
+name    = "United Carbon Company"
+kind    = "company"
+printed = ["United Carbon Company", "United Carbon"]
+checked = false
+
+[united-cigar-stores-company-of-america]
+name    = "United Cigar Stores Company of America"
+kind    = "company"
+printed = ["United Cigar Stores Company of America"]
+checked = false
+
+[united]
+name    = "United Corporation"
+kind    = "company"
+printed = ["United Corporation"]
+checked = false
+
+[united-dyewood]
+name    = "United Dyewood Corporation"
+kind    = "company"
+printed = ["United Dyewood Corporation", "United Dyewood"]
+checked = false
+
+[united-electric-coal-companies]
+name    = "United Electric Coal Companies"
+kind    = "company"
+printed = ["United Electric Coal Companies"]
+checked = false
+
+[united-fruit]
+name    = "United Fruit Company"
+kind    = "company"
+printed = ["United Fruit Company", "United Fruit"]
+checked = false
+
+[united-gas-improvement]
+name    = "United Gas Improvement Company"
+kind    = "company"
+printed = ["United Gas Improvement Company", "United Gas Improvement"]
+checked = false
+
+[united-paperboard]
+name    = "United Paperboard Company"
+kind    = "company"
+printed = ["United Paperboard Company", "United Paperboard"]
+checked = false
+
+[united-piece-dye-works]
+name    = "United Piece Dye Works"
+kind    = "company"
+printed = ["United Piece Dye Works"]
+checked = false
+
+[united-states-express]
+name    = "United States Express Company"
+kind    = "company"
+printed = ["United States Express Company", "United States Express"]
+checked = false
+
+[united-states-leather]
+name    = "United States Leather Company"
+kind    = "company"
+printed = ["United States Leather Company", "United States Leather"]
+checked = false
+
+[united-states-pipe-foundry]
+name    = "United States Pipe & Foundry Company"
+kind    = "company"
+printed = ["United States Pipe & Foundry Company", "United States Pipe & Foundry"]
+checked = false
+
+[united-states-rubber]
+name    = "United States Rubber Company"
+kind    = "company"
+printed = ["United States Rubber Company", "United States Rubber"]
+checked = false
+
+[united-states-smelting-refining-mining]
+name    = "United States Smelting, Refining & Mining Company"
+kind    = "company"
+printed = ["United States Smelting, Refining & Mining Company", "United States Smelting, Refining & Mining"]
+checked = false
+
+[united-states-steel]
+name    = "United States Steel Corporation"
+kind    = "company"
+printed = ["United States Steel Corporation", "United States Steel"]
+checked = false
+
+[united-states-tobacco]
+name    = "United States Tobacco Company"
+kind    = "company"
+printed = ["United States Tobacco Company", "United States Tobacco"]
+checked = false
+
+[united-stores]
+name    = "United Stores Corporation"
+kind    = "company"
+printed = ["United Stores Corporation", "United Stores"]
+checked = false
+
+[universal-leaf-tobacco]
+name    = "Universal Leaf Tobacco Company"
+kind    = "company"
+printed = ["Universal Leaf Tobacco Company", "Universal Leaf Tobacco"]
+checked = false
+
+[universal-pictures]
+name    = "Universal Pictures Company"
+kind    = "company"
+printed = ["Universal Pictures Company", "Universal Pictures"]
+checked = false
+
+[universal-pipe-radiator]
+name    = "Universal Pipe & Radiator Company"
+kind    = "company"
+printed = ["Universal Pipe & Radiator Company", "Universal Pipe & Radiator"]
+checked = false
+
+[utilities-power-light]
+name    = "Utilities Power & Light Corporation"
+kind    = "company"
+printed = ["Utilities Power & Light Corporation", "Utilities Power & Light"]
+checked = false
+
+[vadsco-sales]
+name    = "Vadsco Sales Corporation"
+kind    = "company"
+printed = ["Vadsco Sales Corporation", "Vadsco Sales"]
+checked = false
+
+[van-raalte]
+name    = "Van Raalte Company"
+kind    = "company"
+printed = ["Van Raalte Company", "Van Raalte"]
+checked = false
+
+[vanadium-corporation-of-america]
+name    = "Vanadium Corporation of America"
+kind    = "company"
+printed = ["Vanadium Corporation of America"]
+checked = false
+
+[vick-chemical]
+name    = "Vick Chemical Company"
+kind    = "company"
+printed = ["Vick Chemical Company", "Vick Chemical"]
+checked = false
+
+[vicksburg-shreveport-pacific-railway]
+name    = "Vicksburg, Shreveport & Pacific Railway"
+kind    = "company"
+printed = ["Vicksburg, Shreveport & Pacific Railway"]
+checked = false
+
+[virginia-electric-power]
+name    = "Virginia Electric & Power Company"
+kind    = "company"
+printed = ["Virginia Electric & Power Company", "Virginia Electric & Power"]
+checked = false
+
+[virginia-iron-coal-coke]
+name    = "Virginia Iron, Coal & Coke Company"
+kind    = "company"
+printed = ["Virginia Iron, Coal & Coke Company", "Virginia Iron, Coal & Coke"]
+checked = false
+
+[virginia-carolina-chemical]
+name    = "Virginia-Carolina Chemical Corporation"
+kind    = "company"
+printed = ["Virginia-Carolina Chemical Corporation", "Virginia-Carolina Chemical"]
+checked = false
+
+[vulcan-detinning]
+name    = "Vulcan Detinning Company"
+kind    = "company"
+printed = ["Vulcan Detinning Company", "Vulcan Detinning"]
+checked = false
+
+[w-t-grant]
+name    = "W. T. Grant Company"
+kind    = "company"
+printed = ["W. T. Grant Company", "W. T. Grant"]
+checked = false
+
+[wabash-railway]
+name    = "Wabash Railway"
+kind    = "company"
+printed = ["Wabash Railway"]
+checked = false
+
+[waldorf-system]
+name    = "Waldorf System, Inc."
+kind    = "company"
+printed = ["Waldorf System, Inc.", "Waldorf System"]
+checked = false
+
+[walgreen]
+name    = "Walgreen Company"
+kind    = "company"
+printed = ["Walgreen Company"]
+checked = false
+
+[walworth]
+name    = "Walworth Company"
+kind    = "company"
+printed = ["Walworth Company"]
+checked = false
+
+[ward-baking]
+name    = "Ward Baking Corporation"
+kind    = "company"
+printed = ["Ward Baking Corporation", "Ward Baking"]
+checked = false
+
+[warner-bros-pictures]
+name    = "Warner Bros. Pictures, Inc."
+kind    = "company"
+printed = ["Warner Bros. Pictures, Inc.", "Warner Bros. Pictures"]
+checked = false
+
+[warner-quinlan]
+name    = "Warner-Quinlan Company"
+kind    = "company"
+printed = ["Warner-Quinlan Company"]
+checked = false
+
+[warren-brothers]
+name    = "Warren Brothers Company"
+kind    = "company"
+printed = ["Warren Brothers Company", "Warren Brothers"]
+checked = false
+
+[warren-foundry-pipe]
+name    = "Warren Foundry & Pipe Corporation"
+kind    = "company"
+printed = ["Warren Foundry & Pipe Corporation", "Warren Foundry & Pipe"]
+checked = false
+
+[webster-eisenlohr]
+name    = "Webster Eisenlohr, Inc."
+kind    = "company"
+printed = ["Webster Eisenlohr, Inc.", "Webster Eisenlohr"]
+checked = false
+
+[webster-eisenlohr-2]
+name    = "Webster-Eisenlohr, Inc."
+kind    = "company"
+printed = ["Webster-Eisenlohr, Inc."]
+checked = false
+
+[wesson-oil-snowdrift]
+name    = "Wesson Oil & Snowdrift Company"
+kind    = "company"
+printed = ["Wesson Oil & Snowdrift Company", "Wesson Oil & Snowdrift"]
+checked = false
+
+[west-penn-electric]
+name    = "West Penn Electric Company"
+kind    = "company"
+printed = ["West Penn Electric Company", "West Penn Electric"]
+checked = false
+
+[west-penn-power]
+name    = "West Penn Power Company"
+kind    = "company"
+printed = ["West Penn Power Company", "West Penn Power"]
+checked = false
+
+[westark-radio-stores]
+name    = "Westark Radio Stores"
+kind    = "company"
+printed = ["Westark Radio Stores"]
+checked = false
+
+[western-dairy-products]
+name    = "Western Dairy Products Company"
+kind    = "company"
+printed = ["Western Dairy Products Company", "Western Dairy Products"]
+checked = false
+
+[western-maryland-railway]
+name    = "Western Maryland Railway"
+kind    = "company"
+printed = ["Western Maryland Railway"]
+checked = false
+
+[western-pacific-railroad]
+name    = "Western Pacific Railroad"
+kind    = "company"
+printed = ["Western Pacific Railroad"]
+checked = false
+
+[western-union-telegraph]
+name    = "Western Union Telegraph Company"
+kind    = "company"
+printed = ["Western Union Telegraph Company", "Western Union Telegraph"]
+checked = false
+
+[westinghouse-air-brake]
+name    = "Westinghouse Air Brake Company"
+kind    = "company"
+printed = ["Westinghouse Air Brake Company", "Westinghouse Air Brake"]
+checked = false
+
+[westinghouse-electric-manufacturing]
+name    = "Westinghouse Electric & Manufacturing Company"
+kind    = "company"
+printed = ["Westinghouse Electric & Manufacturing Company", "Westinghouse Electric & Manufacturing"]
+checked = false
+
+[weston-electrical-instrument]
+name    = "Weston Electrical Instrument Corporation"
+kind    = "company"
+printed = ["Weston Electrical Instrument Corporation", "Weston Electrical Instrument"]
+checked = false
+
+[westvaco-chlorine-products]
+name    = "Westvaco Chlorine Products Corporation"
+kind    = "company"
+printed = ["Westvaco Chlorine Products Corporation", "Westvaco Chlorine Products"]
+checked = false
+
+[wextark-radio-stores]
+name    = "Wextark Radio Stores, Inc."
+kind    = "company"
+printed = ["Wextark Radio Stores, Inc.", "Wextark Radio Stores"]
+checked = false
+
+[wheeling-lake-erie-railway]
+name    = "Wheeling & Lake Erie Railway"
+kind    = "company"
+printed = ["Wheeling & Lake Erie Railway"]
+checked = false
+
+[white-eagle-oil-refining]
+name    = "White Eagle Oil & Refining Company"
+kind    = "company"
+printed = ["White Eagle Oil & Refining Company", "White Eagle Oil & Refining"]
+checked = false
+
+[white-motor]
+name    = "White Motor Company"
+kind    = "company"
+printed = ["White Motor Company", "White Motor"]
+checked = false
+
+[white-rock-mineral-springs]
+name    = "White Rock Mineral Springs Company"
+kind    = "company"
+printed = ["White Rock Mineral Springs Company", "White Rock Mineral Springs"]
+checked = false
+
+[white-sewing-machine]
+name    = "White Sewing Machine Corporation"
+kind    = "company"
+printed = ["White Sewing Machine Corporation", "White Sewing Machine"]
+checked = false
+
+[wilcox-oil-gas]
+name    = "Wilcox Oil & Gas Company"
+kind    = "company"
+printed = ["Wilcox Oil & Gas Company", "Wilcox Oil & Gas"]
+checked = false
+
+[wilcox-rich]
+name    = "Wilcox-Rich Corporation"
+kind    = "company"
+printed = ["Wilcox-Rich Corporation"]
+checked = false
+
+[william-filenes-sons]
+name    = "William Filene's Sons Company"
+kind    = "company"
+printed = ["William Filene's Sons Company", "William Filene's Sons"]
+checked = false
+
+[willys-overland]
+name    = "Willys-Overland Company"
+kind    = "company"
+printed = ["Willys-Overland Company"]
+checked = false
+
+[wilson-co]
+name    = "Wilson & Co., Inc."
+kind    = "company"
+printed = ["Wilson & Co., Inc.", "Wilson & Co."]
+checked = false
+
+[wm-wrigley-jr]
+name    = "Wm. Wrigley Jr. Company"
+kind    = "company"
+printed = ["Wm. Wrigley Jr. Company", "Wm. Wrigley Jr."]
+checked = false
+
+[worthington-pump-machinery]
+name    = "Worthington Pump & Machinery Corporation"
+kind    = "company"
+printed = ["Worthington Pump & Machinery Corporation", "Worthington Pump & Machinery"]
+checked = false
+
+[yale-towne-manufacturing]
+name    = "Yale & Towne Manufacturing Company"
+kind    = "company"
+printed = ["Yale & Towne Manufacturing Company", "Yale & Towne Manufacturing"]
+checked = false
+
+[yellow-truck-coach-manufacturing]
+name    = "Yellow Truck & Coach Manufacturing Company"
+kind    = "company"
+printed = ["Yellow Truck & Coach Manufacturing Company", "Yellow Truck & Coach Manufacturing"]
+checked = false
+
+[youngstown-sheet-tube]
+name    = "Youngstown Sheet & Tube Company"
+kind    = "company"
+printed = ["Youngstown Sheet & Tube Company", "Youngstown Sheet & Tube"]
+checked = false
+
+[zenith-radio]
+name    = "Zenith Radio Corporation"
+kind    = "company"
+printed = ["Zenith Radio Corporation", "Zenith Radio"]
+checked = false

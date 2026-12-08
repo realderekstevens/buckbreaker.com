@@ -25,6 +25,7 @@ usage:
       crops come from the page turned upright (skew measured once, --skew DEG to set it)
   generator verify [<article.md> ...]        check transcribed tables (price order, sales, [?] cells)
   generator verify --quotes                  check quotes across days and papers (Net vs previous close)
+  generator verify --names [<article.md> ...]   company names in the text that names.toml does not cover
   generator jumps [--date YYYY-MM-DD] [--paper P]   stories still ending "Continued on Page N"
   generator quotes <security-id> [--year Y] [--paper P] [--csv]   one security's quotes (securities.toml)
   generator quotes --search <text>           find a security id
@@ -74,7 +75,14 @@ main :: proc() {
 	case "crop":
 		ok = crop_page(cfg, args[1:])
 	case "verify":
-		ok = verify_quotes(cfg) if has_flag(args[1:], "--quotes") else verify_articles(cfg, args[1:])
+		switch {
+		case has_flag(args[1:], "--quotes"):
+			ok = verify_quotes(cfg)
+		case has_flag(args[1:], "--names"):
+			ok = verify_names(cfg, args[2:])
+		case:
+			ok = verify_articles(cfg, args[1:])
+		}
 	case "quotes":
 		ok = quotes_command(cfg, args[1:])
 	case "jumps":

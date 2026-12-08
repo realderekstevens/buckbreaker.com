@@ -30,6 +30,7 @@ odin build generator -out:build-tools/generator     # build the CLI
 ./build-tools/generator crop <page> --to-scan x,y,w,h   # box on the upright crops -> article box on the scan
 ./build-tools/generator crop <page> --tally [--reset]   # tiles and megapixels read, for the commit message
 ./build-tools/generator verify [<article.md>]       # check tables, box overlaps, coverage per page
+./build-tools/generator verify --names [<article.md>]   # company names in the text not covered by names.toml
 ./build-tools/generator jumps [--date YYYY-MM-DD]   # stories still ending "Continued on Page N"
 python3 -m http.server 8765 -d build/site           # preview at http://localhost:8765
 VPS_HOST=buckbreaker.com deploy/deploy.sh           # main only: tests, build, link check, upload, nginx reload (owner asks)

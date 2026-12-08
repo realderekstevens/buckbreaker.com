@@ -280,3 +280,9 @@ The site links every appearance to `/names/<id>/`. Add an entry only when the id
 certain; leave unknown abbreviations alone. A printed form can belong to one entry only, and forms
 match as whole words, case-sensitively — so add a common word like "Walker" only if every use in the
 archive means the same person.
+
+Companies: after transcribing, run `generator verify --names` on the new articles. It lists
+company-like phrases ("Guaranty Trust Company", "Kuhn, Loeb & Co.") that no entry covers. Add the
+form to the right entry, or a new entry when the company is certain (`notes` saying who it is when
+the name alone does not). Entries drafted from the stock tables carry `checked = false` until the
+owner reviews them.

@@ -289,6 +289,22 @@ figure sits slightly below its row: assign it to the row above. Start strips ~0.
 `2 7/16` (parse_price reads them). Rights go in a separate table with a `Rights | Expire` header,
 like the NYSE article, so they are not quotes.
 
+### Companies benchmark (October 1929)
+
+Goal (owner, 2026-12-08): every company named in a transcribed article is tagged, and the archive
+holds a list of the companies that existed in 1929, with the papers themselves as the evidence.
+Tagging is `names.toml`: an article mentions a company when one of its printed forms appears in
+the text, so tagging means adding entries and forms, not editing articles. One commit per milestone.
+
+| # | Milestone | Passes when |
+|---|---|---|
+| C1 | NYSE companies | one `names.toml` company per issuer in `securities.toml`, every security linked by `company`; drafted entries `checked = false`; the full name and, when safe, the name without "Company"/"Corporation" as printed forms (done 2026-12-08: 763 new companies + 27 existing, all 1,165 securities linked; short forms that read as ordinary words dropped: "Fair", "North American", "Pacific Coast", "American International", "Railroad Securities") |
+| C2 | Check | `generator verify --names` lists phrases in article text that look like a company (capitalised words ending in Company, Corporation, Co., Inc., Bank, Trust, Railroad, Railway; "of <Name>" taken in) and that no printed form covers, most frequent first; table rows and headline decks (capitals or title case) are skipped; `names_verify_test.odin` (done 2026-12-08: 157 phrases in 426 articles, 64 covered, 78 distinct left after adding the Oct 24 pool banks, the Bank for International Settlements, Kuhn, Loeb and the Stock Clearing Corporation) |
+| C3 | October covered | `verify --names` reports nothing for 1929-10 articles: each phrase gets an entry or a form, or the detector is fixed so it is no longer reported (a phrase that is not a company) |
+| C4 | Curb | Curb Exchange companies (F11) added the same way, from the Curb tables of Oct 28–29 |
+| C5 | Unlisted | banks, brokers, private firms and advertisers named in October articles have entries with `notes` saying where the paper names them, since no listing proves them |
+| C6 | Reviewed | the owner reviews drafted companies (`checked = true`), highest-volume securities first; every company in an October front-page story is reviewed |
+
 ### Transcription benchmark (front pages and jumps)
 
 Baseline (2026-12-04, NYT Oct 1–7 front pages): 48 crop tiles a page on average, 16–21 articles,
