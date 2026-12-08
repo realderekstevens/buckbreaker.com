@@ -29,7 +29,11 @@ The loop that works, one page at a time:
 ### Front pages (NYT, October 1929)
 
 Seven front pages (Oct 1–7) took about 48 crop tiles each and gave 16–21 articles at 80–82%.
-What the layout always holds, so a page can be planned from the overview in one look:
+What the layout always holds, so a page can be planned from the overview in one look.
+Start with `crop <page> --plan`: it lists the commands for every column and the weather ear and
+the total (about 33 tiles, 30 MP), a budget against the T5 target of 35. Adjust it from the overview
+for banners and boxed items, and add nothing else unless a tile is unreadable.
+
 
 - **Eight columns**, left edges ≈ 0.030, 0.148, 0.263, 0.378, 0.493, 0.608, 0.723, 0.840 (each page's
   own edges, ±0.015 of these, are in `columns.txt` once a column has been cropped).
@@ -37,24 +41,29 @@ What the layout always holds, so a page can be planned from the overview in one 
   its decks and body run down column 8. Give it two boxes: the spanning headline, then the column.
   The second story is in column 1, often with a two-column headline (cols 1–2).
 - **Boxed items in italic heads** (two columns wide) sit at the top of columns 2–4 and at the foot
-  of the page across columns 2–3, 5–6 or 6–7. Crop them with `--box x,y,0.240,h --tile 1250x1000`.
+  of the page across columns 2–3, 5–6 or 6–7. Crop them with `--column 2-3 --from Y --to Y` (the
+  strip lies on the page's own gutters; tiles get shorter as the strip widens, to stay readable).
   Check their y-extent before cropping the columns beside them, so no column crop runs into them.
 - **A reading notice at the foot of every column** ("...—Advt."), 5–8 per page. The same advertisers
   recur (Murray Anderson's Almanac, Abbott's Bitters, Yellow Taxi, Knickerbocker hats, "Whoopee",
   Eatmor, Whiting): reuse the earlier file's title and tags, and read the text again, since it changes.
-- **Weather ear:** `--box 0.790,0.045,0.170,0.060 --tile 910x330 --zoom 2`, using whichever of the two
-  tiles shows the whole box. The page number for the forecast is small: mark it `[?]` unless sharp.
+- **Weather ear:** `crop <page> --weather` gives the whole box in one enlarged tile. The page number for the forecast is small: mark it `[?]` unless sharp.
 - **Skew is taken out for you.** Every crop (and the overview) comes from the page turned upright:
   the first crop of a page measures its skew and keeps it in `skew.txt` in the crops folder. Fractions
   you give and the tool prints are on the upright page; each tile also prints its `scan box`. Article
-  `boxes` are on the scan: take them from the `scan box` lines, or convert a box you read off the
-  overview with `crop <page> --to-scan x,y,w,h`. (Front pages lean 0–0.6°, so the two differ by under
+  `boxes` are on the scan. For an item in whole columns use
+  `crop <page> --to-scan A-B,Y0,Y1` (columns A to B, or one column N, from Y0 to Y1 on the upright page):
+  the sides sit just inside the gutters and the box is the one *inside* the leaning outline, so boxes
+  in neighbouring columns never overlap and need no trimming. For any other box,
+  `--to-scan x,y,w,h` (add `--snap` to move sides near a gutter onto it). (Front pages lean 0–0.6°, so the two differ by under
   0.003 there; table pages lean 3–4°, where it matters.)
   Some microfilm frames are **sheared**, not turned: the columns lean but the text lines stay level
   (1929-10-25 p4: columns −3.76°, lines 0°). The measurement checks the lines separately and then
   keeps two angles, `COLS,LINES`, in `skew.txt` ("note: page is sheared" is printed). A plain turn
   would leave such a page's lines tilted and its columns drifting sideways down the tile. To set it by
   hand: `--skew COLS,LINES` (or `--skew DEG` for a plain turn); the value is kept for later crops.
+- **Tiles overlap by 60 px** (a line and a half) and the last tile of a column is only as long as
+  what is left, so skip just the first line of each tile when joining.
 - **Crop columns with `--column N`**: the page's own nine gutters are found (kept in `columns.txt`), so
   the crop is exactly one column, never clipped, in tiles one column wide and up to 1560 px tall —
   4 tiles for a full column, about 32 for a page. Start it at the foot of the item above
@@ -112,7 +121,7 @@ A zoom above 1.0 on a full column splits it into left and right half-tiles that 
 keep 1.0 and narrow the box instead. If a tile's text runs off its left or right side, the box
 straddles two columns: move x to the column rule and re-crop.
 
-Tiles overlap by 40 px; skip the repeated rows at the top of each tile. If a tile clips the right
+Tiles overlap by 60 px; skip the repeated rows at the top of each tile. If a tile clips the right
 edge of a column (net-change fractions), widen the box. Never read small print from the overview.
 
 ## 3. Write what is printed

@@ -3,11 +3,19 @@ package generator
 // crop: cuts readable pieces out of a page's full.jpg for transcription (see TRANSCRIBING.md).
 //
 //   generator crop <page> --overview             1000 px wide view with a 5% grid, for drawing boxes
+//   generator crop <page> --plan [--from Y]      the tiles a whole page needs (every column, the
+//                                                weather ear), with the commands and the total
 //   generator crop <page> --column N             column N (1-8, NYT news layout) in tall tiles;
-//                                                --from Y / --to Y limit it (default 0.04 to 1)
+//                                                --from Y / --to Y limit it (default 0.04 to 1);
+//                                                --column A-B cuts columns A to B as one wide
+//                                                strip (a banner, a two-column measure)
+//   generator crop <page> --weather              the front-page weather ear, enlarged, in one tile
 //   generator crop <page> --box x,y,w,h          that box (fractions 0–1) at full resolution,
 //                                                in overlapping tiles no larger than --tile WxH
-//   generator crop <page> --to-scan x,y,w,h      a box read off the crops, as a box on the scan
+//   generator crop <page> --to-scan x,y,w,h      a box read off the crops, as a box on the scan;
+//                                                with --snap its sides go to the nearest gutters
+//   generator crop <page> --to-scan A-B,Y0,Y1    the article box for columns A to B (or N) from
+//                                                Y0 to Y1, sides on the gutters
 //   generator crop <page> --tally [--reset]      tiles and megapixels cut for this page so far
 //   options: --tile 1200x640 (default; 640x1560 with --column)  --zoom 2 (enlarge each tile)
 //            --skew DEG or COLS,LINES (default: measured once and kept in skew.txt; 0 = as scanned;
@@ -27,7 +35,10 @@ import "core:strings"
 
 import "../archive"
 
-CROP_OVERLAP :: 40 // pixels shared by neighbouring tiles, so no line is cut in half unseen
+CROP_OVERLAP :: 60 // pixels shared by neighbouring tiles (a line and a half), so no line is cut unseen
+TILE_PIXELS :: 1_150_000 // what a model reads at full size; wide strips get shorter tiles to stay under it
+WEATHER_EAR :: [4]f64{0.780, 0.045, 0.150, 0.050} // NYT front page, 1929, on the upright page
+FRONT_NEWS_TOP :: 0.095 // below the front-page masthead and ears
 
 // Where the nine gutters of the NYT news layout (front and news pages, 1929) usually are, as
 // fractions of the page width: left of column 1, between each pair, right of column 8. Each page's
@@ -39,7 +50,7 @@ COLUMN_TILE :: [2]int{640, 1560} // one column wide; tall, but under the ~1568 p
 
 crop_page :: proc(cfg: archive.Config, args: []string) -> bool {
 	if len(args) == 0 || strings.has_prefix(args[0], "--") {
-		fmt.eprintln("usage: generator crop <page> --overview | --column N | --box x,y,w,h | --to-scan x,y,w,h | --tally [options]")
+		fmt.eprintln("usage: generator crop <page> --overview | --plan | --column N|A-B | --weather | --box x,y,w,h | --to-scan x,y,w,h|A-B,Y0,Y1 | --tally [options]")
 		return false
 	}
 	stem := strings.trim_suffix(args[0], ".pdf")
@@ -59,14 +70,44 @@ crop_page :: proc(cfg: archive.Config, args: []string) -> bool {
 	if !iok do return false
 	sk := page_skew(src, out, flag_value(args, "--skew")) or_return
 
+	img := straight_image(src, out, sk) or_return
+
 	if b := flag_value(args, "--to-scan"); b != "" {
+		parts := strings.split(b, ",")
+		if len(parts) == 3 {
+			// Columns A-B from Y0 to Y1: sides just inside the gutters, so boxes in neighbouring
+			// columns never overlap, and the inner box on the scan, so a lean does not widen it.
+			a, z := parse_columns(parts[0], "--to-scan") or_return
+			y0 := parse_fraction(parts[1], "--to-scan") or_return
+			y1 := parse_fraction(parts[2], "--to-scan") or_return
+			if y1 <= y0 {
+				fmt.eprintln("--to-scan A-B,Y0,Y1: Y1 must be below Y0")
+				return false
+			}
+			edges := page_columns(img, out, sk) or_return
+			f := [4]f64{edges[a - 1] + COLUMN_PAD, y0, edges[z] - edges[a - 1] - 2 * COLUMN_PAD, y1 - y0}
+			fmt.printfln("scan box %s  (columns %d-%d, skew %s)", format_box(box_to_scan_inner(f, sk, pw, ph)), a, z, skew_string(sk))
+			return true
+		}
 		f := parse_box(b, "--to-scan") or_return
+		if has_flag(args, "--snap") {
+			edges := page_columns(img, out, sk) or_return
+			f = snap_box(f, edges[:])
+			fmt.printfln("scan box %s  (snapped to gutters, skew %s)", format_box(box_to_scan_inner(f, sk, pw, ph)), skew_string(sk))
+			return true
+		}
 		fmt.printfln("scan box %s  (skew %s)", format_box(box_to_scan(f, sk, pw, ph)), skew_string(sk))
 		return true
 	}
 
-	img := straight_image(src, out, sk) or_return
 	fmt.printfln("page upright (skew %s taken out; fractions below are on the upright page)", skew_string(sk))
+
+	if has_flag(args, "--plan") {
+		y0 := FRONT_NEWS_TOP if strings.has_suffix(stem, "_p01") else 0.04
+		if v := flag_value(args, "--from"); v != "" do y0 = parse_fraction(v, "--from") or_return
+		edges := page_columns(img, out, sk) or_return
+		return print_plan(stem, edges, y0, pw, ph)
+	}
 
 	if has_flag(args, "--overview") {
 		dst := join_path(out, "overview.jpg")
@@ -98,13 +139,12 @@ crop_page :: proc(cfg: archive.Config, args: []string) -> bool {
 	f: [4]f64
 	tw, th := 1200, 640
 	column := false
-	if c := flag_value(args, "--column"); c != "" {
+	if has_flag(args, "--weather") {
+		f = WEATHER_EAR
+		tw, th = 4000, 4000 // one tile; --zoom 2 below unless given
+	} else if c := flag_value(args, "--column"); c != "" {
 		column = true
-		n, nok := parse_int(c)
-		if !nok || n < 1 || n > 8 {
-			fmt.eprintln("--column needs a column number from 1 to 8")
-			return false
-		}
+		n, z := parse_columns(c, "--column") or_return
 		y0, y1 := 0.04, 1.0
 		if v := flag_value(args, "--from"); v != "" do y0 = parse_fraction(v, "--from") or_return
 		if v := flag_value(args, "--to"); v != "" do y1 = parse_fraction(v, "--to") or_return
@@ -114,7 +154,7 @@ crop_page :: proc(cfg: archive.Config, args: []string) -> bool {
 		}
 		edges := page_columns(img, out, sk) or_return
 		x0 := max(edges[n - 1] - COLUMN_PAD, 0)
-		f = {x0, y0, min(edges[n] + COLUMN_PAD, 1) - x0, y1 - y0}
+		f = {x0, y0, min(edges[z] + COLUMN_PAD, 1) - x0, y1 - y0}
 		tw, th = COLUMN_TILE[0], COLUMN_TILE[1]
 	} else if box := flag_value(args, "--box"); box != "" {
 		f = parse_box(box, "--box") or_return
@@ -138,7 +178,7 @@ crop_page :: proc(cfg: archive.Config, args: []string) -> bool {
 		tw, th = w, hh
 	}
 
-	zoom := 1.0
+	zoom := 2.0 if has_flag(args, "--weather") else 1.0
 	if z := flag_value(args, "--zoom"); z != "" {
 		zv, zok := strconv.parse_f64(z)
 		if !zok || zv < 1 || zv > 4 {
@@ -156,7 +196,10 @@ crop_page :: proc(cfg: archive.Config, args: []string) -> bool {
 		fmt.eprintln("the box is empty or off the page")
 		return false
 	}
-	if column && flag_value(args, "--tile") == "" do tw = bw // one tile across a column, however wide
+	if column && flag_value(args, "--tile") == "" {
+		tw = bw // one tile across the column or columns, however wide
+		th = clamp(TILE_PIXELS / bw, 400, COLUMN_TILE[1]) // a wide strip gets shorter tiles
+	}
 	cols := tiles_needed(bw, tw)
 	rows := tiles_needed(bh, th)
 	n := 0
@@ -280,13 +323,70 @@ tiles_needed :: proc(length, tile: int) -> int {
 	return (length - CROP_OVERLAP + step - 1) / step
 }
 
-// Start and length of tile i of n covering [start, start+length), overlapping by CROP_OVERLAP.
+// Start and length of tile i of n covering [start, start+length): each tile starts CROP_OVERLAP
+// before the last one ended, and the last tile is only as long as what is left, so no text is
+// read twice beyond the overlap.
 tile_span :: proc(start, length, tile, n, i: int) -> (int, int) {
 	if n == 1 do return start, length
-	step := (length - tile) / (n - 1)
-	s := start + i * step
-	if i == n - 1 do s = start + length - tile
-	return s, tile
+	s := start + i * (tile - CROP_OVERLAP)
+	return s, min(tile, start + length - s)
+}
+
+// "N" or "A-B": columns of the NYT news layout, 1 to 8.
+parse_columns :: proc(s, flag: string) -> (a, b: int, ok: bool) {
+	parts := strings.split(strings.trim_space(s), "-")
+	aok, bok := false, false
+	a, aok = parse_int(parts[0])
+	b, bok = a, aok
+	if len(parts) == 2 do b, bok = parse_int(parts[1])
+	if len(parts) > 2 || !aok || !bok || a < 1 || b > 8 || b < a {
+		fmt.eprintfln("%s needs a column from 1 to 8, or a range such as 2-3", flag)
+		return 0, 0, false
+	}
+	return a, b, true
+}
+
+// Moves each side of a box on the upright page to just inside the nearest gutter (within 0.02).
+snap_box :: proc(f: [4]f64, edges: []f64) -> [4]f64 {
+	near :: proc(x: f64, edges: []f64) -> (int, bool) {
+		best, d := -1, 0.02
+		for e, i in edges do if abs(e - x) < d {best, d = i, abs(e - x)}
+		return best, best >= 0
+	}
+	x0, x1 := f[0], f[0] + f[2]
+	if i, ok := near(x0, edges); ok do x0 = edges[i] + COLUMN_PAD
+	if i, ok := near(x1, edges); ok do x1 = edges[i] - COLUMN_PAD
+	return {x0, f[1], x1 - x0, f[3]}
+}
+
+// The tiles cutting every column from y0 to the foot of the page would take, plus the weather
+// ear on a front page: a budget to read the page by (T5: 35 tiles), and the commands.
+print_plan :: proc(stem: string, edges: [9]f64, y0: f64, pw, ph: int) -> bool {
+	front := strings.has_suffix(stem, "_p01")
+	fmt.printfln("plan for %s: news from y %.3f, tiles overlapping by %d px", stem, y0, CROP_OVERLAP)
+	n, pixels := 0, 0
+	if front {
+		e := WEATHER_EAR
+		w, h := int(e[2] * f64(pw) * 2 + 0.5), int(e[3] * f64(ph) * 2 + 0.5)
+		n += 1
+		pixels += w * h
+		fmt.printfln("  weather ear  1 tile    crop %s --weather", stem)
+	}
+	bh := int((1 - y0) * f64(ph) + 0.5)
+	for c in 1 ..= 8 {
+		bw := int((edges[c] - edges[c - 1] + 2 * COLUMN_PAD) * f64(pw) + 0.5)
+		k := tiles_needed(bh, COLUMN_TILE[1])
+		for i in 0 ..< k {
+			_, l := tile_span(0, bh, COLUMN_TILE[1], k, i)
+			pixels += bw * l
+		}
+		n += k
+		fmt.printfln("  column %d     %d tiles   crop %s --column %d --from %.3f", c, k, stem, c, y0)
+	}
+	fmt.printfln("total %d tiles, %.1f megapixels", n, f64(pixels) / 1e6)
+	fmt.println("A banner or a two-column measure: cut that stretch once with --column A-B --from Y --to Y,")
+	fmt.println("then start the single columns below it with --from. Article boxes: --to-scan A-B,Y0,Y1.")
+	return true
 }
 
 image_size :: proc(path: string) -> (w, h: int, ok: bool) {

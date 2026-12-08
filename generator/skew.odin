@@ -232,6 +232,18 @@ box_to_scan :: proc(b: [4]f64, s: Skew, pw, ph: int) -> [4]f64 {
 	return {lo.x, lo.y, hi.x - lo.x, hi.y - lo.y}
 }
 
+// The largest box on the scan inside a box drawn on the straightened image (its tilted outline):
+// the inner of each pair of corners. Two boxes that do not overlap upright do not overlap here.
+box_to_scan_inner :: proc(b: [4]f64, s: Skew, pw, ph: int) -> [4]f64 {
+	x00, y00 := straight_to_scan(b[0], b[1], s, pw, ph)
+	x10, y10 := straight_to_scan(b[0] + b[2], b[1], s, pw, ph)
+	x01, y01 := straight_to_scan(b[0], b[1] + b[3], s, pw, ph)
+	x11, y11 := straight_to_scan(b[0] + b[2], b[1] + b[3], s, pw, ph)
+	lo := [2]f64{clamp(max(x00, x01), 0, 1), clamp(max(y00, y10), 0, 1)}
+	hi := [2]f64{clamp(min(x10, x11), 0, 1), clamp(min(y01, y11), 0, 1)}
+	return {lo.x, lo.y, max(hi.x - lo.x, 0), max(hi.y - lo.y, 0)}
+}
+
 format_box :: proc(b: [4]f64) -> string {
 	return fmt.aprintf("%.3f,%.3f,%.3f,%.3f", b[0], b[1], b[2], b[3])
 }

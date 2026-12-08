@@ -18,9 +18,13 @@ usage:
   generator build                  write the static site to build/site, then check its links
   generator check                  check every internal link in build/site
   generator crop <page> --overview           page view with a 5% grid, for drawing article boxes
-  generator crop <page> --column N [--from Y] [--to Y]   column N (1-8) in tall tiles, one wide
+  generator crop <page> --plan [--from Y]    tiles a whole page needs, with the commands
+  generator crop <page> --column N [--from Y] [--to Y]   column N (1-8) in tall tiles, one wide;
+      --column A-B for a banner or two-column measure as one strip
+  generator crop <page> --weather            the front-page weather ear in one enlarged tile
   generator crop <page> --box x,y,w,h        that box at full resolution, in tiles (--tile 1200x640)
   generator crop <page> --to-scan x,y,w,h    a box read off the crops, as an article box on the scan
+      (--snap: sides to the gutters); --to-scan A-B,Y0,Y1 for columns A-B from Y0 to Y1
   generator crop <page> --tally [--reset]    tiles and megapixels cut for the page so far
       crops come from the page turned upright (skew measured once, --skew DEG or COLS,LINES to set it)
   generator verify [<article.md> ...]        check transcribed tables (price order, sales, [?] cells)
