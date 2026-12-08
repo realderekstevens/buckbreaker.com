@@ -35,7 +35,7 @@ printed = ["Consol Gas", "Consolidated Gas Company of New York"]
 [du-pont]
 name    = "E. I. du Pont de Nemours & Company"
 kind    = "company"
-printed = ["Du Pont d Nem", "E. I. du Pont de Nemours & Company"]
+printed = ["Du Pont d Nem", "E. I. du Pont de Nemours & Company", "E. I. du Pont de Nemours & Co. Inc."]
 
 [federal-reserve]
 name    = "Federal Reserve System"
@@ -336,6 +336,34 @@ kind    = "company"
 printed = ["E. W. Gillet Company"]
 notes   = "Toronto maker of baking powder and lye; a unit of Standard Brands."
 
+[goodyear-zeppelin]
+name    = "Goodyear-Zeppelin Corporation"
+kind    = "company"
+printed = ["Goodyear Zeppelin Corporation of America", "Goodyear Zeppelin Company"]
+notes   = "Akron airship builder, formed 1924 by Goodyear Tire & Rubber and Luftschiffbau Zeppelin."
+
+[pacific-zeppelin-transport]
+name    = "Pacific Zeppelin Transport Company, Ltd."
+kind    = "company"
+printed = ["Pacific Zeppelin Transport Company"]
+notes   = "Formed October 1929 to fly airships between California and Hawaii."
+
+[international-zeppelin-transport]
+name    = "International Zeppelin Transport Corporation"
+kind    = "company"
+printed = ["International Zeppelin Transport Corporation"]
+notes   = "Formed October 1929 for a transatlantic airship service."
+
+[lehman-brothers]
+name    = "Lehman Brothers"
+kind    = "company"
+printed = ["Lehman Brothers"]
+
+[w-a-harriman]
+name    = "W. A. Harriman & Co."
+kind    = "company"
+printed = ["W. A. Harriman & Co."]
+
 # ---- Companies listed on the New York Stock Exchange in October 1929 --------------------------
 # Drafted from securities.toml (one entry per issuer, every security linked by `company`).
 # The listing is the evidence the company existed in 1929. `checked = false`: the full name was
@@ -446,7 +474,7 @@ checked = false
 [allied-chemical-dye]
 name    = "Allied Chemical & Dye Corporation"
 kind    = "company"
-printed = ["Allied Chemical & Dye Corporation", "Allied Chemical & Dye"]
+printed = ["Allied Chemical & Dye Corporation", "Allied Chemical & Dye", "Allied Chemical and Dye Corporation"]
 checked = false
 
 [allis-chalmers-manufacturing]
@@ -4460,7 +4488,7 @@ checked = false
 [union-carbide-carbon]
 name    = "Union Carbide & Carbon Corporation"
 kind    = "company"
-printed = ["Union Carbide & Carbon Corporation", "Union Carbide & Carbon"]
+printed = ["Union Carbide & Carbon Corporation", "Union Carbide & Carbon", "Union Carbide and Carbon Corporation"]
 checked = false
 
 [union-oil-company-of-california]
