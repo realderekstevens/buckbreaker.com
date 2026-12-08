@@ -3,7 +3,7 @@ title          = "Pounds Package He Picks Up; Explosion Jars Neighborhood"
 summary        = "A plumber working in a vacant house at 122 Tattnall Street is knocked unconscious when he strikes a newspaper-wrapped package of dynamite with a chisel."
 kind           = "story"
 tags           = ["atlanta", "explosions", "dynamite"]
-boxes          = [{page = 25, x = 0.645, y = 0.705, w = 0.100, h = 0.175}]
+boxes          = [{page = 25, x = 0.645, y = 0.705, w = 0.100, h = 0.175}, {page = 35, x = 0.150, y = 0.290, w = 0.120, h = 0.195}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"
 +++
@@ -21,3 +21,5 @@ The explosion created a great deal of excitement in the neighborhood, most of th
 The injured man was taken to Grady Hospital.
 
 *The plumber is not named.*
+
+*Also in the Home edition, page 35, which omits the last sentence about Grady Hospital.*
