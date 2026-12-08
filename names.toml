@@ -364,6 +364,41 @@ name    = "W. A. Harriman & Co."
 kind    = "company"
 printed = ["W. A. Harriman & Co."]
 
+[arthur-e-frank-co]
+name    = "Arthur E. Frank & Co."
+kind    = "company"
+printed = ["Arthur E. Frank & Co.", "A. E. Frank & Co."]
+notes   = "Brokers, 100 Broadway."
+
+[crescent-arms]
+name    = "Crescent Arms Company"
+kind    = "company"
+printed = ["Crescent Arms Company"]
+notes   = "Connecticut shotgun maker."
+
+[davis-warner-arms]
+name    = "Davis-Warner Arms Corporation"
+kind    = "company"
+printed = ["Davis & Warner company"]
+notes   = "Connecticut arms maker; printed \"the Davis & Warner company\" in 1929."
+
+[fidelity-and-deposit-maryland]
+name    = "Fidelity and Deposit Company of Maryland"
+kind    = "company"
+printed = ["Fidelity and Deposit Company of Maryland"]
+
+[united-states-fidelity-and-casualty]
+name    = "United States Fidelity and Casualty Company"
+kind    = "company"
+printed = ["United States Fidelity and Casualty Company"]
+notes   = "As printed on 1929-10-22 (an insurer at 16 Liberty Street); not yet matched to a known company."
+
+[new-york-edison]
+name    = "The New York Edison Company"
+kind    = "company"
+printed = ["New York Edison Company"]
+notes   = "Manhattan electric utility, a Consolidated Gas subsidiary."
+
 # ---- Companies listed on the New York Stock Exchange in October 1929 --------------------------
 # Drafted from securities.toml (one entry per issuer, every security linked by `company`).
 # The listing is the evidence the company existed in 1929. `checked = false`: the full name was
@@ -3936,7 +3971,7 @@ checked = false
 [savage-arms]
 name    = "Savage Arms Corporation"
 kind    = "company"
-printed = ["Savage Arms Corporation", "Savage Arms"]
+printed = ["Savage Arms Corporation", "Savage Arms", "Savage Arms Company"]
 checked = false
 
 [schulte-retail-stores]
