@@ -235,6 +235,11 @@ What worked, and what to do differently:
   spellings to `securities.toml` (match each unmapped row to the previous day's by 1929
   High/Low and Last − Net, a script can draft this), then run `generator verify --quotes`.
   Each line is a cell to look up on one of the two pages: a ⅜/⅞ misreading usually.
+- **Settling the flags without crops** (owner's choice, 2026-12-08): the type is often worn, so
+  zooming in rarely settles a cell. Run `python3 -I scripts/settle-quotes.py . q.txt <file>.md` on
+  the `verify --quotes` output. For 1929 High/Low, the reading the other days agree on wins and is
+  marked `[?]` (a tie marks both). For Last/Net, the cells are only marked. Crop a cell only when
+  a tie matters.
 
 ### Event tags
 
