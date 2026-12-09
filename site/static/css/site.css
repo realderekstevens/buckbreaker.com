@@ -294,6 +294,8 @@ table.quotes td.num { text-align: right; font-variant-numeric: tabular-nums; }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline; font: 12px var(--mono); color: var(--dim); margin: 10px 0 14px; }
 .tag { display: inline-block; font: 12px var(--mono); letter-spacing: .04em; padding: 3px 9px; border: 1px solid var(--rule); background: var(--panel-2); color: var(--accent); }
 .tag:hover { border-color: var(--accent); text-decoration: none; }
+.edit-link { font: 12px var(--mono); margin: 14px 0 0; padding-top: 10px; border-top: 1px solid var(--rule); }
+.edit-link a::before { content: "\270E\00a0"; }
 .tag span { color: var(--dim); margin-left: 3px; }
 .event-tag { padding: 18px 0 6px; border-bottom: 1px solid var(--panel-2); scroll-margin-top: 12px; }
 .event-tag h2 { margin: 0 0 6px; }

@@ -239,6 +239,15 @@ walk_md :: proc(root, rel: string, out: ^[dynamic]string) {
 
 article_url :: proc(iss: ^Issue, a: ^archive.Article) -> string {return fmt.aprintf("%s%s/", issue_url(iss), a.slug)}
 
+// edit_url fills site.edit_link for an article, like hugo-book's BookEditLink:
+// "https://github.com/<user>/<repo>/edit/main/{path}" -> ".../edit/main/articles/1929/10/28/nyt/slug.md".
+edit_url :: proc(s: ^Site, a: ^archive.Article) -> string {
+	if s.cfg.edit_link == "" do return ""
+	path := strings.concatenate({"articles/", a.path})
+	url, _ := strings.replace_all(s.cfg.edit_link, "{path}", path)
+	return url
+}
+
 article_on_page :: proc(a: ^archive.Article, page: int) -> bool {
 	if len(a.boxes) == 0 do return a.page == page
 	for bx in a.boxes do if bx.page == page do return true
@@ -663,6 +672,9 @@ write_article :: proc(s: ^Site, iss: ^Issue, a: ^archive.Article) -> bool {
 	}
 	if len(a.tags) > 0 {
 		fmt.sbprintf(&b, `<p class="meta">Tags: %s</p>`, esc(strings.join(a.tags, ", ")))
+	}
+	if edit := edit_url(s, a); edit != "" {
+		fmt.sbprintfln(&b, `<p class="edit-link"><a href="%s" target="_blank" rel="noopener edit">Edit this page</a></p>`, esc(edit))
 	}
 	fmt.sbprintln(&b, `</article>`)
 

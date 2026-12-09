@@ -18,6 +18,7 @@ Config :: struct {
 	out:       string, // absolute output folder for the site
 	feature:   string, // "YYYY-MM": the month the home page features; "" for none
 	feature_intro: string, // the home page's opening paragraph for that month
+	edit_link: string, // article "Edit this page" link; {path} is the file's path from the repo root; "" for none
 }
 
 // Finds newsarchive.toml in the current folder or a parent and loads it.
@@ -50,6 +51,7 @@ config_load :: proc(allocator := context.allocator) -> (cfg: Config, ok: bool) {
 			cfg.base_url = strings.trim_right(toml_string(t, "site.base_url", "https://buckbreaker.com"), "/")
 			cfg.feature = toml_string(t, "site.feature")
 			cfg.feature_intro = toml_string(t, "site.feature_intro")
+			cfg.edit_link = toml_string(t, "site.edit_link")
 			out := toml_string(t, "site.out", "build/site")
 			cfg.out = out if strings.has_prefix(out, "/") else strings.concatenate({dir, "/", out})
 			if cfg.jobs <= 0 do cfg.jobs = os.get_processor_core_count()
