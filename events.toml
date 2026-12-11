@@ -193,3 +193,34 @@ id    = "frank-lynching"
 label = "The Lynching"
 dates = [1915-08-17, 1915-08-18]
 about = "A band of men took Frank from the state prison farm at Milledgeville on the night of August 16, 1915, and hanged him near Marietta the next morning."
+
+[[event]]
+id    = "world-war-ii"
+title = "World War II"
+span  = "1939–1945"
+intro = "The Second World War as The Evening Star of Washington reported it on its biggest days: the invasion of Poland, Britain's declaration of war, Pearl Harbor as the markets took it, and D-Day."
+also  = ["world war ii"]
+
+[[event.tag]]
+id    = "invasion-of-poland"
+label = "Invasion of Poland"
+dates = [1939-09-01, 1939-09-02]
+about = "Germany invaded Poland at dawn on Friday, September 1, 1939, and bombed Warsaw; Britain and France gave Hitler a last warning."
+
+[[event.tag]]
+id    = "britain-declares-war"
+label = "Britain Goes to War"
+dates = [1939-09-03]
+about = "Britain's ultimatum expired at 11 a.m. on Sunday, September 3, 1939, and Chamberlain told the nation it was at war; France followed that afternoon."
+
+[[event.tag]]
+id    = "pearl-harbor"
+label = "Pearl Harbor"
+dates = [1941-12-08, 1941-12-09, 1941-12-10, 1941-12-11]
+about = "Japan attacked Pearl Harbor on Sunday, December 7, 1941. Congress declared war the next day, and Germany and Italy declared war on the United States on December 11."
+
+[[event.tag]]
+id    = "d-day"
+label = "D-Day"
+dates = [1944-06-06]
+about = "Tuesday, June 6, 1944: Allied troops landed on the Normandy coast, two days after the fall of Rome."
