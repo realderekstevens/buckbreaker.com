@@ -182,7 +182,13 @@ The phone app reads it and the WebP images, caching read issues for offline use.
 
 ## Delivery
 
-nginx on a new VPS (OS not chosen yet: Debian or Arch; set up together when it exists). The old
+nginx on a Cloudzy VPS, set up 2026-12-10: Arch Linux, 1 vCPU / 1 GB / 45 GB, 1 TB transfer a
+month, 172.86.118.73 and 2602:fa59:2:96ef::1 (host `arch-utah-1gb`). SSH is key only (root by key
+for maintenance; `deploy` owns /var/www/buckbreaker and may sudo only the four commands deploy.sh
+runs, see /etc/sudoers.d/deploy). nftables lets in 22, 80, 443 and ping only. /etc/nginx/nginx.conf
+is a short file that includes conf.d/*.conf; conf.d/00-bootstrap.conf is a temporary port-80
+server for the first certbot run and is deleted once the certificate exists. Arch is rolling:
+`pacman -Syu` every week or two, reboot after a kernel update. The old
 Hugo site and its URLs are gone: no old-URL redirects. `deploy/buckbreaker.conf` (versioned) does
 http -> https, www -> buckbreaker.com and trailing-slash redirects, holds the HTTPS lines itself
 (certbot only issues and renews the certificate via a webroot), `try_files $uri $uri/ =404`, gzip
