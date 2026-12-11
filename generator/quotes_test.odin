@@ -324,7 +324,7 @@ test_quote_marks :: proc(t: ^testing.T) {
 		{"Grigsby Grun. x rts.", .Ex_Rights},
 		{"Reynolds Spring ex rts.", .Ex_Rights},
 		{"Am. Ice pf. s. 10 d.", .Sellers_Option},
-		{"M'Graw H. Pub. s 7d.", .Sellers_Option},
+		{"M'Graw H. Pub. s 7d.", .Sellers_Option}, {"Colum. Carb. s-15-days", .Sellers_Option},
 		{"Seaboard Air L., cash", .Cash},
 		{"Nat. Cash Reg., A", .None},
 		{"Alg. Corp. pf. x w", .None},

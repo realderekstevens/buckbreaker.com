@@ -4981,3 +4981,21 @@ name    = "Zenith Radio Corporation"
 kind    = "company"
 printed = ["Zenith Radio Corporation", "Zenith Radio"]
 checked = false
+
+[alabama-vicksburg-railway]
+name    = "Alabama & Vicksburg Railway"
+kind    = "company"
+printed = ["Alabama & Vicksburg"]
+checked = false
+
+[pittsburgh-youngstown-ashtabula-railway]
+name    = "Pittsburgh, Youngstown & Ashtabula Railway"
+kind    = "company"
+printed = ["Pittsburgh, Youngstown & Ashtabula"]
+checked = false
+
+[wright-aeronautical]
+name    = "Wright Aeronautical Corporation"
+kind    = "company"
+printed = ["Wright Aeronautical"]
+checked = false

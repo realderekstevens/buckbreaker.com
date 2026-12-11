@@ -178,8 +178,8 @@ quote_mark :: proc(name: string) -> Quote_Mark {
 		if w == "xd" || ((w == "x" || w == "ex") && next == "d") do return .Ex_Dividend
 		if (w == "x" || w == "ex") && (next == "rts" || next == "rights") do return .Ex_Rights
 		if w == "s" && len(next) > 0 && next[0] >= '0' && next[0] <= '9' {
-			// "s. 10 d." or "s 7d."
-			if i + 2 < len(words) && words[i + 2] == "d" do return .Sellers_Option
+			// "s. 10 d.", "s-15-days" or "s 7d."
+			if i + 2 < len(words) && (words[i + 2] == "d" || words[i + 2] == "days") do return .Sellers_Option
 			if strings.has_suffix(next, "d") && strings.trim_left(next[:len(next) - 1], "0123456789") == "" do return .Sellers_Option
 		}
 	}
