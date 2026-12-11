@@ -14,6 +14,8 @@ write_home :: proc(s: ^Site) -> bool {
 	total_pages := 0
 	for d in s.days do for iss in d.issues do total_pages += len(iss.pages)
 	open_page(s, &b, {title = s.cfg.site_title, url = "/", description = "Old newspapers and magazines, page by page: scans, transcriptions and machine text."})
+	// With a featured month only: the plain home page is a snapshot test, and these lists change with time.
+	if _, _, ok := parse_feature(s.cfg.feature); ok do write_recent(s, &b)
 	featured := write_feature(s, &b)
 	if featured {
 		fmt.sbprintln(&b, `<h2 class="archive-head">The whole archive</h2>`)

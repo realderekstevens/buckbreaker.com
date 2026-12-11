@@ -18,6 +18,7 @@ import "core:fmt"
 import "core:os"
 import "core:slice"
 import "core:strings"
+import "core:time"
 
 import "../archive"
 
@@ -31,6 +32,7 @@ Issue :: struct {
 	code:      string,
 	pages:     [dynamic]archive.Scan_Page,
 	articles:  [dynamic]^archive.Article,
+	added:     i64, // unix seconds: when the newest of its page scans entered the archive (file birth time)
 }
 
 Day :: struct {
@@ -164,6 +166,10 @@ load_scans :: proc(s: ^Site) -> bool {
 			append(&paper.issues, iss)
 		}
 		append(&iss.pages, pg)
+		if fi, err := os.stat(join_path(s.cfg.scans, name), context.temp_allocator); err == nil {
+			born := fi.creation_time if time.to_unix_nanoseconds(fi.creation_time) > 0 else fi.modification_time
+			iss.added = max(iss.added, time.to_unix_seconds(born))
+		}
 	}
 
 	slice.sort_by(s.days[:], proc(a, b: ^Day) -> bool {return a.date.raw < b.date.raw})
