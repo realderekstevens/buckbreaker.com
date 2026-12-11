@@ -224,3 +224,16 @@ id    = "d-day"
 label = "D-Day"
 dates = [1944-06-06]
 about = "Tuesday, June 6, 1944: Allied troops landed on the Normandy coast, two days after the fall of Rome."
+
+[[event]]
+id    = "hindenburg-disaster"
+title = "Hindenburg Disaster"
+span  = "May 1937"
+intro = "The German airship Hindenburg burst into flames while landing at the Lakehurst naval air station in New Jersey on the evening of May 6, 1937. The Evening Star's front page the next day."
+also  = ["hindenburg"]
+
+[[event.tag]]
+id    = "lakehurst"
+label = "The Crash at Lakehurst"
+dates = [1937-05-07]
+about = "Thursday, May 6, 1937, about 7:25 p.m.: the Hindenburg caught fire at the mooring mast and was destroyed in seconds; 36 people died."
