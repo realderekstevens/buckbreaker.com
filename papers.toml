@@ -223,3 +223,9 @@ name = "Boston American"
 kind = "newspaper"
 place = "Boston"
 ocr_lang = "eng"
+
+[papers.jeffersonian]
+name = "The Jeffersonian"
+kind = "newspaper"
+place = "Thomson, Georgia"
+ocr_lang = "eng"

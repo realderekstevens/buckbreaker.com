@@ -49,10 +49,12 @@ declare -A moved   # inbox file -> page-name prefix (YYYY-MM-DD_code)
 for f in "${pending[@]}"; do
 	name=$(basename "$f")
 	if [[ $name =~ ^sim_(.+)_([0-9]{4}-[0-9]{2}-[0-9]{2})_.*\.pdf$ ]]; then
-		code=$(paper_code "${BASH_REMATCH[1]}")
+		# Newer archive.org names repeat the title: sim_new-york-times_the-new-york-times_<date>_...
+		pub=${BASH_REMATCH[1]%%_*}
+		code=$(paper_code "$pub")
 		date=${BASH_REMATCH[2]}
 		if [ -z "$code" ]; then
-			say "skip $name: unknown paper '${BASH_REMATCH[1]}' (add it to paper_code in this script)"
+			say "skip $name: unknown paper '$pub' (add it to paper_code in this script)"
 			continue
 		fi
 	elif [[ $name =~ ^([0-9]{4}-[0-9]{2}-[0-9]{2})-([a-z0-9-]+)\.pdf$ ]]; then
