@@ -15,6 +15,9 @@ package generator
 //                                            # date (old stock before a split, when the new stock
 //                                            # later trades under the same name); later quotes
 //                                            # fall through to the entry that lists the form plainly
+//   misprinted = ["1929-10-23|Con. Cigar pr. pf.|2800"]   # optional: single rows the paper printed
+//                                            # under another security's name (date|name|sales);
+//                                            # the article keeps the name as printed
 //   checked  = false                         # true once the owner has reviewed the entry
 //
 // Commands:
@@ -42,6 +45,7 @@ Securities :: struct {
 	any_paper: map[string]string, // printed form -> id
 	per_paper: map[string]string, // "<paper>|<printed form>" -> id
 	dated:     map[string][dynamic]string, // printed form -> ids of entries with `until`
+	misprint:  map[string]string, // "<date>|<printed form>|<sales>" -> id
 }
 
 load_securities :: proc(root: string, names: map[string]^Name = nil) -> (secs: Securities, ok: bool) {
@@ -109,6 +113,14 @@ load_securities :: proc(root: string, names: map[string]^Name = nil) -> (secs: S
 					}
 					secs.any_paper[p] = id
 				}
+			} else if key == "misprinted" {
+				for m in strings_of(val) {
+					if other, dup := secs.misprint[m]; dup {
+						fmt.eprintfln("securities.toml: misprinted %q is listed under both [%s] and [%s]", m, other, id)
+						ok = false
+					}
+					secs.misprint[m] = id
+				}
 			} else if strings.has_prefix(key, "printed_") {
 				paper := key[len("printed_"):]
 				forms := strings_of(val)
@@ -138,6 +150,12 @@ map_quote :: proc(secs: ^Securities, q: ^Quote) {
 	div := strings.trim_right(strings.trim_space(q.div), "*")
 	names := [2]string{fmt.tprintf("%s %s", q.resolved, div) if div != "" else "", q.resolved}
 	date := iso_date(q.trade_date)
+	if len(secs.misprint) > 0 && q.cells[.Sales].has {
+		if id, has := secs.misprint[fmt.tprintf("%s|%s|%v", date, q.resolved, q.cells[.Sales].value)]; has {
+			q.security = id
+			return
+		}
+	}
 	for name in names {
 		if name == "" do continue
 		if ids, has := secs.dated[name]; has && q.date_found {
