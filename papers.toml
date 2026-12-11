@@ -188,6 +188,12 @@ kind = "magazine"
 place = "New York"
 ocr_lang = "eng"
 
+[papers.twin-falls-times-news]
+name = "Times-News"
+kind = "newspaper"
+place = "Twin Falls, Idaho"
+ocr_lang = "eng"
+
 [papers.washington-post]
 name = "The Washington Post"
 kind = "newspaper"
