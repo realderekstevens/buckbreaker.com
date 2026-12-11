@@ -27,6 +27,12 @@ name    = "Chrysler Corporation"
 kind    = "company"
 printed = ["Chrysler Corp", "Chrysler Corporation"]
 
+[columbus-hocking-valley-toledo-railway]
+name    = "Columbus, Hocking Valley & Toledo Railway"
+kind    = "company"
+printed = ["Columbus, Hocking Valley & Toledo Railway"]
+checked = false
+
 [consolidated-gas-new-york]
 name    = "Consolidated Gas Company of New York"
 kind    = "company"
