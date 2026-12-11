@@ -76,6 +76,8 @@ build_site :: proc(cfg: archive.Config) -> bool {
 
 	quotes := site_quotes(&s)
 	write_home(&s) or_return
+	write_blog(&s) or_return
+	write_about(&s) or_return
 	for y in s.years do write_year(&s, y) or_return
 	for d in s.days {
 		write_day(&s, d, quotes) or_return
@@ -369,7 +371,7 @@ open_page :: proc(s: ^Site, b: ^strings.Builder, h: Page_Head) {
 	fmt.sbprintln(b, MICROFILM_FILTER)
 	fmt.sbprintln(b, `<header class="site-header"><div class="inner">`)
 	fmt.sbprintfln(b, `<a class="brand" href="/">%s</a>`, esc(s.cfg.site_title))
-	fmt.sbprintln(b, `<nav class="nav"><a href="/#dates">Dates</a><a href="/papers/">Papers</a><a href="/events/">Events</a><a href="/names/">Names</a></nav>`)
+	fmt.sbprintln(b, `<nav class="nav"><a href="/#dates">Dates</a><a href="/papers/">Papers</a><a href="/events/">Events</a><a href="/names/">Names</a><a href="/blog/">Blog</a><a href="/about/">About</a></nav>`)
 	fmt.sbprintln(b, `</div></header>`)
 	fmt.sbprintln(b, `<main>`)
 	if len(h.crumbs) > 0 {

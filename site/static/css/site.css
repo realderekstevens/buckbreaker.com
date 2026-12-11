@@ -312,3 +312,18 @@ table.quotes td.num { text-align: right; font-variant-numeric: tabular-nums; }
 .recent-list a { color: var(--head); }
 .recent-list a:hover { color: var(--accent); }
 .recent-list .meta { display: block; font-size: 12px; margin-top: 2px; }
+
+/* Home: a rule between the recent lists and the featured month */
+.recent + .recent, .recent + .feature { border-top: 1px solid var(--rule); padding-top: 28px; margin-top: 8px; }
+.recent { margin-bottom: 28px; }
+
+/* Blog */
+.posts { list-style: none; margin: 24px 0 0; padding: 0; max-width: 760px; }
+.posts li { padding: 18px 0; border-bottom: 1px solid var(--panel-2); }
+.posts li:first-child { border-top: 1px solid var(--panel-2); }
+.posts .meta { margin: 0 0 4px; font-size: 12px; }
+.posts h2 { font-size: 22px; margin: 0 0 6px; }
+.posts h2 a { color: var(--head); }
+.posts h2 a:hover { color: var(--accent); }
+.posts p { margin: 0; }
+.posts h2 { border: 0; padding: 0; }
