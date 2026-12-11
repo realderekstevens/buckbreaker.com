@@ -151,7 +151,7 @@ Quote_Mark :: enum {
 	Ex_Dividend, // "x d", "xd", "ex d": first day without the dividend
 	Ex_Rights, // "x rts", "ex rts"
 	Sellers_Option, // "s. 10 d.", "s 30 d": delivery at the seller's option within N days
-	Cash, // ", cash": delivery the same day, beside the regular-way row
+	Cash, // ", cash" (or " cash"): delivery the same day, beside the regular-way row
 }
 
 // A row outside the regular market (seller's option, cash): it sits beside the stock's regular row
@@ -161,7 +161,7 @@ special_delivery :: proc(m: Quote_Mark) -> bool {return m == .Sellers_Option || 
 // The trading mark printed after a stock's name, if any. "x w" (without warrants) names a
 // separate security, not a day's event, so it is no mark here.
 quote_mark :: proc(name: string) -> Quote_Mark {
-	if strings.has_suffix(strings.to_lower(strings.trim_space(name), context.temp_allocator), ", cash") do return .Cash
+	if strings.has_suffix(strings.to_lower(strings.trim_space(name), context.temp_allocator), " cash") do return .Cash
 	words := make([dynamic]string, context.temp_allocator)
 	start := -1
 	for i in 0 ..= len(name) {

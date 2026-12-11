@@ -326,6 +326,7 @@ test_quote_marks :: proc(t: ^testing.T) {
 		{"Am. Ice pf. s. 10 d.", .Sellers_Option},
 		{"M'Graw H. Pub. s 7d.", .Sellers_Option}, {"Colum. Carb. s-15-days", .Sellers_Option},
 		{"Seaboard Air L., cash", .Cash},
+		{"Tobacco Pr., A cash", .Cash},
 		{"Nat. Cash Reg., A", .None},
 		{"Alg. Corp. pf. x w", .None},
 		{"Federal Screw Works", .None},

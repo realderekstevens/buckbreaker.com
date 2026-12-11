@@ -7434,7 +7434,7 @@ name     = "Tobacco Products Corporation"
 company  = "tobacco-products"
 class    = "class-a"
 exchange = "NYSE"
-printed  = ["Tobacco Pr., A"]
+printed  = ["Tobacco Pr., A", "Tobacco Pr., A cash"]
 checked  = false
 
 [tobacco-products-a-ctfs]
@@ -8911,6 +8911,14 @@ company  = "ingersoll-rand"
 class    = "preferred"
 exchange = "NYSE"
 printed  = ["Ingersoll Rand pf."]
+checked  = false
+
+[international-paper]
+name     = "International Paper Company"
+company  = "international-paper"
+class    = "common"
+exchange = "NYSE"
+printed  = ["Int. Paper"]
 checked  = false
 
 [international-paper-pf]
