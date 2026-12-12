@@ -148,17 +148,27 @@ quote_table :: proc(b: ^strings.Builder, quotes: []Quote, daily: bool) {
 	fmt.sbprintln(b, `</tbody></table></div>`)
 }
 
-// Low–high bar per day, a tick left for the first price and right for the last, the latest
-// 1929 range as dashed lines, sales as bars underneath. Rows with an unsure cell are dashed.
+// One candle per trading day, spaced evenly (a dotted line marks days with no figures): the wick
+// runs low to high, the body first to last, green when the stock rose on the day and red when it
+// fell. The scale fits the days shown, with the 1929 range in the corner (and as dashed lines
+// when it falls inside the scale). The closing prices are joined by a faint line, sales are in a
+// panel underneath, and each day has a tooltip with its figures. Days with an unsure cell are faded.
 security_chart :: proc(b: ^strings.Builder, quotes: []Quote, weekly: bool) {
-	W, H, VH :: 640.0, 220.0, 50.0
-	L, R, T :: 56.0, 12.0, 12.0
+	W, L, R, T :: 720.0, 56.0, 16.0, 26.0
+	PB, VT, VB :: 236.0, 250.0, 300.0 // price panel bottom, sales panel top and bottom
+	H :: VB + 26
+
+	// One quote per date: when two papers printed the same day, the first is drawn.
+	days := make([dynamic]Quote)
+	for q in quotes {
+		if len(days) > 0 && iso_date(days[len(days) - 1].trade_date) == iso_date(q.trade_date) do continue
+		append(&days, q)
+	}
 	lo, hi := math.INF_F64, -math.INF_F64
 	max_sales := 0.0
 	yr_hi, yr_lo := 0.0, 0.0
-	first_day, last_day := max(int), min(int)
-	for q in quotes {
-		for f in ([]Quote_Field{.Low, .High, .Last, .Open, .Year_High, .Year_Low}) {
+	for q in days {
+		for f in ([]Quote_Field{.Low, .High, .Last, .Open}) {
 			if q.cells[f].has {
 				lo = min(lo, q.cells[f].value)
 				hi = max(hi, q.cells[f].value)
@@ -167,59 +177,121 @@ security_chart :: proc(b: ^strings.Builder, quotes: []Quote, weekly: bool) {
 		if q.cells[.Year_High].has do yr_hi = q.cells[.Year_High].value
 		if q.cells[.Year_Low].has do yr_lo = q.cells[.Year_Low].value
 		if q.cells[.Sales].has do max_sales = max(max_sales, q.cells[.Sales].value)
-		d := day_number(q.trade_date)
-		first_day, last_day = min(first_day, d), max(last_day, d)
 	}
 	if lo > hi do return // no prices
-	if hi - lo < 1 {
-		lo -= 0.5
-		hi += 0.5
+
+	// A scale with round gridlines a little outside the day's prices.
+	pad := max((hi - lo) * 0.08, 0.25)
+	step := 0.125
+	for s in ([]f64{0.125, 0.25, 0.5, 1, 2, 2.5, 5, 10, 20, 25, 50, 100}) {
+		step = s
+		if (hi - lo + 2 * pad) / s <= 5 do break
 	}
-	span := max(last_day - first_day, 1)
-	plot_w := W - L - R
-	// One day: in the middle. Otherwise first and last day 24 px in from the edges.
-	x_of :: proc(d, first, span: int, l, w: f64, only_one: bool) -> f64 {
-		if only_one do return l + w / 2
-		return l + 24 + (w - 48) * f64(d - first) / f64(span)
+	axis_lo := math.floor((lo - pad) / step) * step
+	axis_hi := math.ceil((hi + pad) / step) * step
+	if axis_lo < 0 do axis_lo = 0
+	y_of :: proc(v, lo, hi: f64) -> f64 {return T + (PB - T) * (hi - v) / (hi - lo)}
+
+	n := len(days)
+	slot := (W - L - R) / f64(n)
+	cw := clamp(slot * 0.55, 3, 16) // candle width
+	x_of :: proc(i: int, slot: f64) -> f64 {return L + slot * (f64(i) + 0.5)}
+
+	fmt.sbprintfln(b, `<figure class="chart"><svg viewBox="0 0 %d %d" role="img" aria-label="%s prices">`, int(W), int(H), "weekly" if weekly else "daily")
+	// Gridlines and price labels.
+	for v := axis_lo; v <= axis_hi + step / 2; v += step {
+		y := y_of(v, axis_lo, axis_hi)
+		fmt.sbprintfln(b, `<line class="grid" x1="%d" x2="%d" y1="%.1f" y2="%.1f"/><text class="axis" x="%d" y="%.1f" text-anchor="end">%s</text>`, int(L), int(W - R), y, y, int(L - 6), y + 4, price_text(v))
 	}
-	y_of :: proc(v, lo, hi, t, h: f64) -> f64 {return t + (h - t) * (hi - v) / (hi - lo)}
-	only_one := first_day == last_day
-	fmt.sbprintfln(b, `<figure class="chart"><svg viewBox="0 0 %d %d" role="img" aria-label="%s prices">`, int(W), int(H + VH + 24), "weekly" if weekly else "daily")
-	// Price axis labels and the 1929 range.
-	fmt.sbprintfln(b, `<text class="axis" x="%d" y="%.1f" text-anchor="end">%s</text>`, int(L - 6), T + 4, quote_number(hi))
-	fmt.sbprintfln(b, `<text class="axis" x="%d" y="%.1f" text-anchor="end">%s</text>`, int(L - 6), H, quote_number(lo))
-	if yr_hi > 0 {
-		y := y_of(yr_hi, lo, hi, T, H)
-		fmt.sbprintfln(b, `<line class="range" x1="%d" x2="%d" y1="%.1f" y2="%.1f"/><text class="axis" x="%d" y="%.1f" text-anchor="end">1929 high %s</text>`, int(L), int(W - R), y, y, int(W - R - 4), y + 13, quote_number(yr_hi))
+	// The 1929 range: in the corner, and as dashed lines where it is inside the scale.
+	if yr_hi > 0 && yr_lo > 0 {
+		fmt.sbprintfln(b, `<text class="axis dim" x="%d" y="16" text-anchor="end">1929 range %s – %s</text>`, int(W - R), price_text(yr_lo), price_text(yr_hi))
 	}
-	if yr_lo > 0 {
-		y := y_of(yr_lo, lo, hi, T, H)
-		fmt.sbprintfln(b, `<line class="range" x1="%d" x2="%d" y1="%.1f" y2="%.1f"/><text class="axis" x="%d" y="%.1f" text-anchor="end">1929 low %s</text>`, int(L), int(W - R), y, y, int(W - R - 4), y - 4, quote_number(yr_lo))
+	for v, i in ([]f64{yr_hi, yr_lo}) {
+		if v <= 0 || v < axis_lo || v > axis_hi do continue
+		y := y_of(v, axis_lo, axis_hi)
+		fmt.sbprintfln(b, `<line class="range" x1="%d" x2="%d" y1="%.1f" y2="%.1f"/><text class="axis dim" x="%d" y="%.1f" text-anchor="end">1929 %s</text>`, int(L), int(W - R), y, y, int(W - R - 4), y - 4, "high" if i == 0 else "low")
 	}
-	for q in quotes {
-		x := x_of(day_number(q.trade_date), first_day, span, L, plot_w, only_one)
+	// Dotted lines where trading days are missing. Weekdays and Saturday traded; 1970-01-01 was a Thursday.
+	for i in 1 ..< n {
+		a, c := day_number(days[i - 1].trade_date), day_number(days[i].trade_date)
+		saturday := ((a + 4) % 7 + 7) % 7 == 6 // day numbers before 1970 are negative
+		gap := c - a > 2 || (c - a == 2 && !saturday)
+		if weekly do gap = c - a > 7
+		if !gap do continue
+		x := L + slot * f64(i)
+		fmt.sbprintfln(b, `<line class="gap" x1="%.1f" x2="%.1f" y1="%d" y2="%d"><title>no figures for %s to %s</title></line>`, x, x, int(T), int(VB), iso_date(days[i - 1].trade_date), iso_date(days[i].trade_date))
+	}
+	// Closing prices joined.
+	{
+		pts := strings.builder_make()
+		count := 0
+		for q, i in days {
+			if !q.cells[.Last].has do continue
+			fmt.sbprintf(&pts, "%.1f,%.1f ", x_of(i, slot), y_of(q.cells[.Last].value, axis_lo, axis_hi))
+			count += 1
+		}
+		if count > 1 do fmt.sbprintfln(b, `<polyline class="close" points="%s"/>`, strings.trim_space(strings.to_string(pts)))
+	}
+	// The days.
+	label_every := max(1, int(math.ceil(40 / slot)))
+	for q, i in days {
+		x := x_of(i, slot)
+		c := q.cells
+		dir := "flat"
+		if c[.Net].has && c[.Net].value != 0 {
+			dir = "up" if c[.Net].value > 0 else "down"
+		} else if c[.Open].has && c[.Last].has && c[.Open].value != c[.Last].value {
+			dir = "up" if c[.Last].value > c[.Open].value else "down"
+		}
 		unsure := false
-		for f in Quote_Field do if q.cells[f].unsure do unsure = true
-		cls := "bar unsure" if unsure else "bar"
-		if q.cells[.Low].has && q.cells[.High].has {
-			fmt.sbprintfln(b, `<line class="%s" x1="%.1f" x2="%.1f" y1="%.1f" y2="%.1f"/>`, cls, x, x, y_of(q.cells[.High].value, lo, hi, T, H), y_of(q.cells[.Low].value, lo, hi, T, H))
+		for f in Quote_Field do if c[f].unsure do unsure = true
+		fmt.sbprintf(b, `<g class="day %s%s"><title>%s`, dir, " unsure" if unsure else "", iso_date(q.trade_date))
+		tip_names := [?]string{"First", "High", "Low", "Last", "Net", "Sales"}
+		for f, fi in ([]Quote_Field{.Open, .High, .Low, .Last, .Net, .Sales}) {
+			if c[f].text == "" do continue
+			fmt.sbprintf(b, "\n%s %s", tip_names[fi], esc(c[f].text))
 		}
-		if q.cells[.Open].has {
-			y := y_of(q.cells[.Open].value, lo, hi, T, H)
-			fmt.sbprintfln(b, `<line class="%s" x1="%.1f" x2="%.1f" y1="%.1f" y2="%.1f"/>`, cls, x - 4, x, y, y)
+		if unsure do fmt.sbprint(b, "\n[?] hard to read on the scan")
+		fmt.sbprintfln(b, `</title><rect class="hit" x="%.1f" y="%d" width="%.1f" height="%d"/>`, x - slot / 2, int(T), slot, int(VB - T))
+		if c[.Low].has && c[.High].has {
+			fmt.sbprintfln(b, `<line class="wick" x1="%.1f" x2="%.1f" y1="%.1f" y2="%.1f"/>`, x, x, y_of(c[.High].value, axis_lo, axis_hi), y_of(c[.Low].value, axis_lo, axis_hi))
 		}
-		if q.cells[.Last].has {
-			y := y_of(q.cells[.Last].value, lo, hi, T, H)
-			fmt.sbprintfln(b, `<line class="%s" x1="%.1f" x2="%.1f" y1="%.1f" y2="%.1f"/>`, cls, x, x + 4, y, y)
+		if c[.Open].has && c[.Last].has {
+			y1, y2 := y_of(c[.Open].value, axis_lo, axis_hi), y_of(c[.Last].value, axis_lo, axis_hi)
+			top, h := min(y1, y2), max(abs(y1 - y2), 1.5)
+			fmt.sbprintfln(b, `<rect class="body" x="%.1f" y="%.1f" width="%.1f" height="%.1f"/>`, x - cw / 2, top, cw, h)
+		} else if c[.Last].has {
+			y := y_of(c[.Last].value, axis_lo, axis_hi)
+			fmt.sbprintfln(b, `<line class="wick" x1="%.1f" x2="%.1f" y1="%.1f" y2="%.1f"/>`, x, x + cw / 2, y, y)
 		}
-		if max_sales > 0 && q.cells[.Sales].has {
-			h := (VH - 6) * q.cells[.Sales].value / max_sales
-			fmt.sbprintfln(b, `<rect class="sales" x="%.1f" y="%.1f" width="5" height="%.1f"/>`, x - 2.5, H + VH - h, h)
+		if max_sales > 0 && c[.Sales].has {
+			h := max((VB - VT) * c[.Sales].value / max_sales, 1)
+			fmt.sbprintfln(b, `<rect class="vol" x="%.1f" y="%.1f" width="%.1f" height="%.1f"/>`, x - cw / 2, VB - h, cw, h)
+		}
+		fmt.sbprintln(b, `</g>`)
+		if i % label_every == 0 || (i == n - 1 && (n - 1) % label_every >= label_every / 2 + 1) {
+			fmt.sbprintfln(b, `<text class="axis" x="%.1f" y="%d" text-anchor="middle">%d/%d</text>`, x, int(VB + 16), q.trade_date.month, q.trade_date.day)
 		}
 	}
-	fmt.sbprintfln(b, `<text class="axis" x="%d" y="%d">%s</text>`, int(L), int(H + VH + 18), iso_date(quotes[0].trade_date))
-	if !only_one do fmt.sbprintfln(b, `<text class="axis" x="%d" y="%d" text-anchor="end">%s</text>`, int(W - R), int(H + VH + 18), iso_date(quotes[len(quotes) - 1].trade_date))
-	if max_sales > 0 do fmt.sbprintfln(b, `<text class="axis" x="%d" y="%d" text-anchor="end">sales</text>`, int(L - 6), int(H + VH))
+	if max_sales > 0 {
+		fmt.sbprintfln(b, `<line class="grid" x1="%d" x2="%d" y1="%d" y2="%d"/>`, int(L), int(W - R), int(VB), int(VB))
+		fmt.sbprintfln(b, `<text class="axis" x="%d" y="%d" text-anchor="end">%s</text><text class="axis dim" x="%d" y="%d" text-anchor="end">sales</text>`, int(L - 6), int(VT + 14), thousands(int(max_sales)), int(L - 6), int(VB))
+	}
 	fmt.sbprintln(b, `</svg>`)
-	fmt.sbprintfln(b, `<figcaption>%s: low to high, with a tick for the first price (left) and the last (right); sales below. Dashed: a figure on that day is uncertain.</figcaption></figure>`, "Weekly figures" if weekly else "Daily figures")
+	fmt.sbprintfln(b, `<figcaption>%s: each candle runs low to high, its body from the first price to the last; green rose on the day, red fell. The line joins the closing prices; sales are underneath. Faded: a figure that day is uncertain. Dotted line: days with no transcribed figures. Hover a day for its numbers.</figcaption></figure>`, "Weekly figures" if weekly else "Daily figures")
+}
+
+// A price as the papers print it: 261.75 -> "261¾"; anything finer than eighths as a decimal.
+price_text :: proc(v: f64) -> string {
+	whole := math.floor(v)
+	eighths := int(math.round((v - whole) * 8))
+	if math.abs((v - whole) * 8 - f64(eighths)) > 1e-6 do return quote_number(v)
+	if eighths == 8 {
+		whole += 1
+		eighths = 0
+	}
+	FRAC := [8]string{"", "⅛", "¼", "⅜", "½", "⅝", "¾", "⅞"}
+	if whole == 0 && eighths > 0 do return FRAC[eighths]
+	return fmt.aprintf("%d%s", int(whole), FRAC[eighths])
 }

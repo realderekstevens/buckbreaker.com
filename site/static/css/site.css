@@ -225,13 +225,25 @@ h3#dates, .archive-head ~ h3 { font: 500 13px var(--mono); letter-spacing: .14em
 }
 
 /* Security pages: price chart and quote tables. */
-.chart { margin: 1em 0 1.5em; max-width: 680px; }
+.chart { margin: 1em 0 1.5em; max-width: 760px; }
 .chart svg { width: 100%; height: auto; background: var(--panel); border: 1px solid var(--rule); }
-.chart .bar { stroke: var(--accent); stroke-width: 2; }
-.chart .bar.unsure { stroke-dasharray: 3 2; stroke: var(--dim); }
-.chart .range { stroke: var(--dim); stroke-dasharray: 4 4; }
-.chart .sales { fill: var(--dim); }
 .chart .axis { fill: var(--text); font: 11px var(--mono); }
+.chart .axis.dim { fill: var(--dim); }
+.chart .grid { stroke: var(--rule); stroke-width: 1; opacity: .55; }
+.chart .range { stroke: var(--dim); stroke-dasharray: 4 4; }
+.chart .gap { stroke: var(--dim); stroke-dasharray: 1 4; opacity: .7; }
+.chart .close { fill: none; stroke: var(--text); stroke-width: 1.2; opacity: .35; }
+.chart .day .wick { stroke-width: 1.5; }
+.chart .day.up .wick { stroke: var(--up); }
+.chart .day.up .body, .chart .day.up .vol { fill: var(--up); }
+.chart .day.down .wick { stroke: var(--down); }
+.chart .day.down .body, .chart .day.down .vol { fill: var(--down); }
+.chart .day.flat .wick { stroke: var(--accent); }
+.chart .day.flat .body, .chart .day.flat .vol { fill: var(--accent); }
+.chart .day .vol { opacity: .55; }
+.chart .day.unsure { opacity: .45; }
+.chart .day .hit { fill: transparent; }
+.chart .day:hover .hit { fill: var(--panel-2); }
 .chart figcaption { font-size: 13px; color: var(--dim); margin-top: 4px; }
 table.quotes { border-collapse: collapse; font: 14px/1.5 var(--mono); }
 table.quotes th, table.quotes td { padding: 3px 10px; border-bottom: 1px solid var(--rule); text-align: right; white-space: nowrap; }
