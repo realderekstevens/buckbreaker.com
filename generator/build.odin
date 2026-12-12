@@ -369,7 +369,11 @@ open_page :: proc(s: ^Site, b: ^strings.Builder, h: Page_Head) {
 	if s.cfg.analytics != "" {
 		id := esc(s.cfg.analytics)
 		fmt.sbprintfln(b, `<script async src="https://www.googletagmanager.com/gtag/js?id=%s"></script>`, id)
-		fmt.sbprintfln(b, `<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','%s');</script>`, id)
+		// Written without a format string: fmt reads the JavaScript braces as argument
+		// placeholders and garbles the snippet (a syntax error, so nothing is ever sent).
+		strings.write_string(b, `<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','`)
+		strings.write_string(b, id)
+		strings.write_string(b, "');</script>\n")
 	}
 	fmt.sbprintln(b, `</head>`)
 	fmt.sbprintln(b, `<body>`)
