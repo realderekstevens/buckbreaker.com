@@ -24,7 +24,7 @@ odin build generator -out:build-tools/generator || fail "generator did not compi
 
 echo "== upload $(git rev-parse --short HEAD) to $REMOTE"
 # -H keeps hard links (images are linked, not copied).
-rsync -aH --delete --info=progress2 build/site/ "$REMOTE:/var/www/buckbreaker/site/"
+rsync -aH --delete --itemize-changes --info=progress2 build/site/ "$REMOTE:/var/www/buckbreaker/site/"
 rsync -a deploy/buckbreaker.conf "$REMOTE:/tmp/"
 ssh "$REMOTE" 'sudo install -m 644 /tmp/buckbreaker.conf /etc/nginx/conf.d/buckbreaker.conf &&
 	sudo rm -f /etc/nginx/buckbreaker-redirects.map &&
