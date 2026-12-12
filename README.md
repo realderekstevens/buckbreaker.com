@@ -3,7 +3,7 @@
 **Historic newspapers, page by page, with every story transcribed.**
 Live at **[buckbreaker.com](https://buckbreaker.com)**
 
-![October 1929 on the BuckBreaker home page](docs/home.png)
+![Scrolling the BuckBreaker home page: recent uploads, new transcriptions and the October 1929 front pages](docs/home-scroll.webp)
 
 BuckBreaker is an archive of original newspaper scans, from the Titanic in 1912 to Dallas in 1963.
 Each scanned page sits beside a full transcription that breaks out every story, table and notice as
@@ -14,10 +14,10 @@ the full New York Stock Exchange table for each trading day.
 
 | | |
 |---|---|
-| Page scans | 3,836, from 37 publications |
-| Transcribed articles | 523 |
-| NYSE daily quote rows, October 1929 | 7,430, every row linked to its security |
-| People, companies and places | 836 |
+| Page scans | 6,467, from 38 publications |
+| Transcribed articles | 677 |
+| NYSE daily stock tables, October 1929 | 10 trading days, 8,400+ quote rows, every row linked to its security |
+| People, companies and places | 840 |
 | Years covered | 1912 – 1963 |
 
 ## On the site
@@ -26,6 +26,7 @@ the full New York Stock Exchange table for each trading day.
 - **[Events](https://buckbreaker.com/events/)**: the American Great Crash, the JFK assassination,
   and the Leo Frank case, told through the stories that covered them.
 - **Stock tables** that you can filter, sort and resize, with the original page scan below.
+  Each one can be downloaded as CSV.
 - **Names**: every printed spelling of a person or company points to one page.
 - **The original scan of every page** at full size, never re-compressed.
 
@@ -40,12 +41,26 @@ the full New York Stock Exchange table for each trading day.
 </tr>
 </table>
 
-## Corrections welcome
+## Help proofread
 
-Every article page has an **Edit this page** link to its Markdown file here. A cell marked `[?]`
-could not be settled from the scan, and each article shows whether it is an unverified AI
-transcription or has been corrected by a person. Fixes go in as pull requests.
-[TRANSCRIBING.md](TRANSCRIBING.md) describes the format.
+Every transcription starts as an AI reading of the scan, and every one needs a human eye. So far
+**4 of 677 articles** have been corrected by a person, and **2,793 cells** across 71 articles are
+marked `[?]`: figures the machine couldn't settle from the print.
+
+![The October 28, 1929 NYSE table, row by row, with its unsettled cells marked [?]](docs/nyse-scroll.webp)
+
+You don't need to install anything:
+
+1. Open any article on [buckbreaker.com](https://buckbreaker.com). The page scan is beside the text;
+   click it to open the page and zoom into the print.
+2. Look for `[?]` marks first, or read the text against the scan line by line.
+3. Click **Edit this page** at the bottom of the article. It opens the article's Markdown file
+   here on GitHub. Fix what's wrong, remove each `[?]` you settle, and change `status = "ocr"` to
+   `status = "corrected"`.
+4. Propose the change. GitHub turns it into a pull request, and it goes live once it's merged.
+
+Keep the paper's own spelling and mistakes: transcribe what was printed, not what should have been.
+[TRANSCRIBING.md](TRANSCRIBING.md) has the full format, including how tables and notes are written.
 
 ## How it is built
 

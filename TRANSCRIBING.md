@@ -3,6 +3,9 @@
 Claude Code transcribes in a session (reading crops of the scan itself); a person proofreads on the
 site. Every item on a page becomes its own article file — stories, tables, ads, notices, weather.
 
+> **Here to proofread?** You only need [section 6](#6-proofread-a-person) and
+> [section 3](#3-write-what-is-printed). The rest of this file is the transcription workflow.
+
 ## Session workflow
 
 The loop that works, one page at a time:
@@ -283,6 +286,24 @@ shows what is left.
 
 Compare text and scan side by side on the site, starting with `[?]` cells. Remove each `[?]` once
 settled, then raise `status` to `corrected` (fixed by a person) or `proofread` (checked in full).
+
+From the site, no setup needed:
+
+1. On an article page, click the page scan beside the text to open the page, and zoom in on the
+   lines you're checking.
+2. Click **Edit this page** at the bottom of the article. GitHub opens its Markdown file (you'll be
+   asked to fork the repository the first time; that's normal).
+3. Edit the text below the `+++` block. Only change `status` in the block above it: `"corrected"`
+   if you fixed some things, `"proofread"` if you checked the whole article against the scan.
+4. Choose **Propose changes**, then **Create pull request**. Say in a line what you checked
+   ("Fixed 12 prices in the A–C rows", "Read the whole story against the scan").
+
+Rules of thumb:
+
+- Write what was printed, including the paper's own misspellings. If something is clearly a
+  printing error, keep it and add a note at the end: `*"Goverment" as printed.*`
+- Keep fractions as single characters (`½`, `⅜`) and table columns lined up with `|`.
+- If you can't settle a figure from the scan either, leave its `[?]`. That's useful information too.
 
 ## Names
 
