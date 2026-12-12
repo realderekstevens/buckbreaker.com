@@ -222,10 +222,13 @@ test_securities_benchmark :: proc(t: ^testing.T) {
 		"1929-10-26|Hershey Chocolate pr pf" = "hershey-chocolate-prior-pf",
 	}
 	seen := 0
+	seen_key := make(map[string]bool)
 	for q in quotes {
-		id, has := want[fmt.tprintf("%s|%s", iso_date(q.trade_date), q.resolved)]
+		key := fmt.tprintf("%s|%s", iso_date(q.trade_date), q.resolved)
+		id, has := want[key]
 		if !has do continue
-		seen += 1
+		if !seen_key[key] do seen += 1
+		seen_key[strings.clone(key)] = true
 		testing.expectf(t, q.security == id, "%s %s mapped to %q, want %q", iso_date(q.trade_date), q.resolved, q.security, id)
 	}
 	testing.expectf(t, seen == len(want), "found %d of %d Hershey rows", seen, len(want))
@@ -255,7 +258,7 @@ test_security_page_parts :: proc(t: ^testing.T) {
 	security_chart(&b, daily[:], false)
 	quote_table(&b, daily[:], true)
 	html := strings.to_string(b)
-	testing.expect(t, strings.contains(html, "<svg") && strings.contains(html, `class="bar"`), "no chart")
+	testing.expect(t, strings.contains(html, "<svg") && strings.contains(html, `class="day `), "no chart")
 	testing.expect(t, strings.contains(html, ">1929-10-28</a>") && strings.contains(html, "<td>114⅞</td>") && strings.contains(html, "<td>3,700</td>"), "no Oct 28 row")
 }
 
