@@ -14,6 +14,8 @@ cache = "~/newsarchive-data/cache"
 [site]
 title = "BuckBreaker"
 base_url = "https://buckbreaker.com"
+# Google Analytics measurement ID; leave out for no analytics.
+analytics = "G-DMP00GW1RZ"
 # Output folder for `generator build`, relative to this file.
 out = "build/site"
 # The month the home page features (YYYY-MM), with its opening paragraph. Leave out for a plain home page.

@@ -366,6 +366,11 @@ open_page :: proc(s: ^Site, b: ^strings.Builder, h: Page_Head) {
 	fmt.sbprintln(b, `<link rel="preload" href="/fonts/IBMPlexSerif-Regular-Latin1.woff2" as="font" type="font/woff2" crossorigin>`)
 	fmt.sbprintln(b, `<link rel="stylesheet" href="/css/site.css">`)
 	fmt.sbprintln(b, `<script src="/js/site.js" defer></script>`)
+	if s.cfg.analytics != "" {
+		id := esc(s.cfg.analytics)
+		fmt.sbprintfln(b, `<script async src="https://www.googletagmanager.com/gtag/js?id=%s"></script>`, id)
+		fmt.sbprintfln(b, `<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','%s');</script>`, id)
+	}
 	fmt.sbprintln(b, `</head>`)
 	fmt.sbprintln(b, `<body>`)
 	fmt.sbprintln(b, MICROFILM_FILTER)
