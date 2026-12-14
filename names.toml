@@ -3716,6 +3716,12 @@ kind    = "company"
 printed = ["Pittsburgh Screw & Bolt Corporation", "Pittsburgh Screw & Bolt"]
 checked = false
 
+[pittsburgh-fort-wayne-chicago]
+name    = "Pittsburgh, Fort Wayne & Chicago Railway Company"
+kind    = "company"
+printed = ["Pittsburgh, Fort Wayne & Chicago Railway Company", "Pittsburgh, Fort Wayne & Chicago"]
+checked = false
+
 [pittsburgh-steel]
 name    = "Pittsburgh Steel Company"
 kind    = "company"
