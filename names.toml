@@ -1946,6 +1946,12 @@ kind    = "company"
 printed = ["Erie Railroad"]
 checked = false
 
+[erie-pittsburgh-railroad]
+name    = "Erie & Pittsburgh Railroad Company"
+kind    = "company"
+printed = ["Erie & Pittsburgh Railroad Company", "Erie & Pittsburgh"]
+checked = false
+
 [eureka-vacuum-cleaner]
 name    = "Eureka Vacuum Cleaner Company"
 kind    = "company"
