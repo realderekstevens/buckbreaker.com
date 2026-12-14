@@ -26,6 +26,10 @@
 	color-scheme: dark;
 }
 
+/* Colour modes, picked in the header and remembered: blue (the default), green phosphor, black. */
+html[data-mode="green"] { --bg: #07110e; --panel: #0d1c17; --panel-2: #12271f; --rule: #1e3b31; --text: #cfe8dc; --head: #e9fff4; --accent: #7fe0b0; --accent-2: #5fcf9a; --dim: #6fa88c; --ocr: #3f6b58; --corrected: #5fcf9a; --proofread: #b8f0d4; --select: #1c3d30; --tape: #030806; }
+html[data-mode="black"] { --bg: #050708; --panel: #0e1215; --panel-2: #151b1f; --rule: #20282d; --text: #d9e1e6; --head: #ffffff; --accent: #a9dcf5; --accent-2: #8ccbe8; --dim: #7f8d96; --ocr: #4f5b62; --corrected: #8ccbe8; --proofread: #e6eaec; --select: #22303a; --tape: #000000; }
+
 * { box-sizing: border-box; }
 html { background: var(--bg); color: var(--text); }
 body { margin: 0; font: 17px/1.6 var(--serif); }
@@ -45,6 +49,26 @@ img { display: block; max-width: 100%; height: auto; }
 .nav a { color: var(--dim); }
 .nav a:hover { color: var(--accent); }
 main { padding-top: 28px; padding-bottom: 60px; }
+/* colour switch: needs the script, so it shows only with it */
+.modes { display: none; margin-left: auto; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; font: 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+html.js .modes { display: flex; }
+.modes button { background: none; border: 0; color: var(--dim); font: inherit; letter-spacing: inherit; text-transform: inherit; padding: 6px 11px; cursor: pointer; }
+.modes button:hover { color: var(--accent); }
+.modes button[aria-pressed="true"] { background: var(--panel-2); color: var(--head); }
+
+/* stock tape: the day's 50 most active stocks, scrolling; still for reduced motion */
+.tape { display: flex; background: var(--tape, #050a0d); border-bottom: 1px solid var(--rule); font: 14px var(--mono); overflow: hidden; }
+.tape-label { flex: none; padding: 8px 16px; background: var(--accent); color: var(--bg); font-weight: 500; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+.tape-label:hover { text-decoration: none; color: var(--bg); background: var(--head); }
+.tape-run { flex: 1; overflow: hidden; }
+.tape-track { display: flex; width: max-content; animation: tape 180s linear infinite; }
+.tape:hover .tape-track, .tape:focus-within .tape-track { animation-play-state: paused; }
+.tape-track a { padding: 8px 16px; white-space: nowrap; color: var(--text); text-transform: uppercase; }
+.tape-track b { font-weight: 500; color: var(--head); }
+.tape-track small { font-size: 12px; color: var(--dim); }
+@keyframes tape { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .tape-track { animation: none; } .tape-run { overflow-x: auto; } }
+
 .site-footer { border-top: 1px solid var(--rule); font: 12px/1.7 var(--mono); color: var(--dim); }
 .site-footer .inner { padding-top: 18px; padding-bottom: 28px; }
 
@@ -92,6 +116,8 @@ h3 { font-size: 16px; margin: 0; }
 /* ---- microfilm mode: ink becomes pale blue on dark film */
 .scan { background: var(--panel-2); }
 html.mf .scan img, html.mf .thumb img, html.mf .zoom img, html.mf .clip img { filter: url(#microfilm); }
+html.mf[data-mode="green"] :is(.scan, .thumb, .zoom, .clip) img { filter: url(#microfilm-green); }
+html.mf[data-mode="black"] :is(.scan, .thumb, .zoom, .clip) img { filter: url(#microfilm-black); }
 
 /* ---- page view */
 .page-view { display: grid; grid-template-columns: minmax(0, 3fr) minmax(280px, 2fr); gap: 32px; align-items: start; }

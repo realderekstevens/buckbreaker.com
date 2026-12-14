@@ -139,6 +139,12 @@ Dark only. Colour roles (from `/usr/share/omarchy/themes/lumon/colors.toml`):
 - Type (self-hosted): IBM Plex Mono for UI; IBM Plex Serif for article text;
   headlines Plex Serif bold, uppercase, letter-spaced.
 - Scans: microfilm mode by default (CSS invert + blue tint), toggle to original paper, remembered.
+- Colour modes, switched in the header and remembered: **Blue** (default, the palette above), **Green**
+  (phosphor microfilm) and **Black** (near-black, grey film). Never a white or light background.
+- Stock tape under the header on an issue's pages (issue, page, article, markets): that issue's own
+  NYSE daily list, the 50 stocks with the most shares traded, each linked to its security page; only
+  rows mapped to a security. No tape when the issue has no daily list. Pure CSS scroll; pauses on
+  hover and stays still for reduced motion.
 - Wide screens: scan left, text right. Phones: stacked. No fake-vintage textures or fonts.
 - The desktop and phone apps use the same palette and type.
 

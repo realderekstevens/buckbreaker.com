@@ -85,8 +85,9 @@ build_site :: proc(cfg: archive.Config) -> bool {
 			m, has_markets := issue_markets(iss, quotes)
 			write_issue(&s, iss, &m if has_markets else nil) or_return
 			if has_markets do write_markets(&s, iss, &m) or_return
-			for p, i in iss.pages do write_page(&s, iss, i) or_return
-			for a in iss.articles do write_article(&s, iss, a) or_return
+			tape := issue_tape(&s, iss, &m) if has_markets else ""
+			for p, i in iss.pages do write_page(&s, iss, i, tape) or_return
+			for a in iss.articles do write_article(&s, iss, a, tape) or_return
 		}
 	}
 	write_papers(&s) or_return
@@ -339,13 +340,14 @@ Page_Head :: struct {
 	url:         string, // path, e.g. /1929/10/29/
 	image:       string, // path to an Open Graph image, optional
 	crumbs:      []Crumb,
+	tape:        string, // the day's stock tape under the header (issue_tape), optional
 }
 
 Crumb :: struct {
 	label, url: string,
 }
 
-MICROFILM_FILTER :: `<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="microfilm" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues="0.706 0.063"/><feFuncG type="table" tableValues="0.894 0.106"/><feFuncB type="table" tableValues="0.965 0.129"/></feComponentTransfer></filter></svg>`
+MICROFILM_FILTER :: `<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="microfilm" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues="0.706 0.063"/><feFuncG type="table" tableValues="0.894 0.106"/><feFuncB type="table" tableValues="0.965 0.129"/></feComponentTransfer></filter><filter id="microfilm-green" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues="0.722 0.027"/><feFuncG type="table" tableValues="0.941 0.067"/><feFuncB type="table" tableValues="0.831 0.055"/></feComponentTransfer></filter><filter id="microfilm-black" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues="0.902 0.020"/><feFuncG type="table" tableValues="0.918 0.027"/><feFuncB type="table" tableValues="0.925 0.031"/></feComponentTransfer></filter></svg>`
 
 open_page :: proc(s: ^Site, b: ^strings.Builder, h: Page_Head) {
 	full_title := h.title if h.title == s.cfg.site_title else fmt.aprintf("%s — %s", h.title, s.cfg.site_title)
@@ -365,6 +367,8 @@ open_page :: proc(s: ^Site, b: ^strings.Builder, h: Page_Head) {
 	fmt.sbprintln(b, `<link rel="icon" href="/favicon.svg" type="image/svg+xml">`)
 	fmt.sbprintln(b, `<link rel="preload" href="/fonts/IBMPlexSerif-Regular-Latin1.woff2" as="font" type="font/woff2" crossorigin>`)
 	fmt.sbprintln(b, `<link rel="stylesheet" href="/css/site.css">`)
+	// The colour mode is set before the first paint, so a green or black page never flashes blue.
+	strings.write_string(b, `<script>try{var m=localStorage.getItem("mode");if(m)document.documentElement.setAttribute("data-mode",m)}catch(e){}</script>`+"\n")
 	fmt.sbprintln(b, `<script src="/js/site.js" defer></script>`)
 	if s.cfg.analytics != "" {
 		id := esc(s.cfg.analytics)
@@ -381,7 +385,9 @@ open_page :: proc(s: ^Site, b: ^strings.Builder, h: Page_Head) {
 	fmt.sbprintln(b, `<header class="site-header"><div class="inner">`)
 	fmt.sbprintfln(b, `<a class="brand" href="/">%s</a>`, esc(s.cfg.site_title))
 	fmt.sbprintln(b, `<nav class="nav"><a href="/#dates">Dates</a><a href="/papers/">Papers</a><a href="/events/">Events</a><a href="/names/">Names</a><a href="/blog/">Blog</a><a href="/about/">About</a></nav>`)
+	fmt.sbprintln(b, `<div class="modes" role="group" aria-label="Colour"><button type="button" data-mode="blue">Blue</button><button type="button" data-mode="green">Green</button><button type="button" data-mode="black">Black</button></div>`)
 	fmt.sbprintln(b, `</div></header>`)
+	if h.tape != "" do strings.write_string(b, h.tape)
 	fmt.sbprintln(b, `<main>`)
 	if len(h.crumbs) > 0 {
 		fmt.sbprint(b, `<p class="crumbs">`)
@@ -543,7 +549,7 @@ write_issue :: proc(s: ^Site, iss: ^Issue, markets: ^Issue_Markets = nil) -> boo
 	title := fmt.aprintf("%s, %s", name, short_date(iss.date))
 	og := ""
 	if len(iss.pages) > 0 do og = publish_image(s, iss.pages[0].stem, "t300.webp")
-	open_page(s, &b, {title = title, url = url, image = og, description = fmt.aprintf("%s, %s — %s.", name, long_date(iss.date), page_summary(iss)), crumbs = {{"Home", "/"}, {fmt.aprintf("%d", iss.date.year), fmt.aprintf("/%d/", iss.date.year)}, {short_date(iss.date), day_url(iss.date)}, {name, ""}}})
+	open_page(s, &b, {title = title, url = url, image = og, description = fmt.aprintf("%s, %s — %s.", name, long_date(iss.date), page_summary(iss)), crumbs = {{"Home", "/"}, {fmt.aprintf("%d", iss.date.year), fmt.aprintf("/%d/", iss.date.year)}, {short_date(iss.date), day_url(iss.date)}, {name, ""}}, tape = issue_tape(s, iss, markets) if markets != nil else ""})
 	fmt.sbprintfln(&b, `<h1>%s</h1>`, esc(name))
 	fmt.sbprintfln(&b, `<p class="meta">%s · %s</p>`, esc(long_date(iss.date)), page_summary(iss))
 	if markets != nil do write_markets_panel(s, &b, iss, markets)
@@ -561,7 +567,7 @@ write_issue :: proc(s: ^Site, iss: ^Issue, markets: ^Issue_Markets = nil) -> boo
 	return emit(s, url, &b)
 }
 
-write_page :: proc(s: ^Site, iss: ^Issue, idx: int) -> bool {
+write_page :: proc(s: ^Site, iss: ^Issue, idx: int, tape := "") -> bool {
 	p := iss.pages[idx]
 	b := strings.builder_make()
 	url := page_url(iss, p.page)
@@ -583,7 +589,7 @@ write_page :: proc(s: ^Site, iss: ^Issue, idx: int) -> bool {
 		description = fmt.aprintf("%s %s…", description, snippet)
 	}
 
-	open_page(s, &b, {title = title, url = url, image = small, description = description, crumbs = {{"Home", "/"}, {fmt.aprintf("%d", iss.date.year), fmt.aprintf("/%d/", iss.date.year)}, {short_date(iss.date), day_url(iss.date)}, {name, issue_url(iss)}, {fmt.aprintf("Page %d", p.page), ""}}})
+	open_page(s, &b, {title = title, url = url, image = small, description = description, crumbs = {{"Home", "/"}, {fmt.aprintf("%d", iss.date.year), fmt.aprintf("/%d/", iss.date.year)}, {short_date(iss.date), day_url(iss.date)}, {name, issue_url(iss)}, {fmt.aprintf("Page %d", p.page), ""}}, tape = tape})
 
 	fmt.sbprintln(&b, `<div class="page-view">`)
 	fmt.sbprintln(&b, `<div>`)
@@ -655,7 +661,7 @@ write_page :: proc(s: ^Site, iss: ^Issue, idx: int) -> bool {
 	return emit(s, url, &b)
 }
 
-write_article :: proc(s: ^Site, iss: ^Issue, a: ^archive.Article) -> bool {
+write_article :: proc(s: ^Site, iss: ^Issue, a: ^archive.Article, tape := "") -> bool {
 	b := strings.builder_make()
 	url := article_url(iss, a)
 	name := paper_name(s, iss.code)
@@ -663,7 +669,7 @@ write_article :: proc(s: ^Site, iss: ^Issue, a: ^archive.Article) -> bool {
 	for p in iss.pages do if p.page == a.page do stem = p.stem
 	og := publish_image(s, stem, "t300.webp") if stem != "" else ""
 	desc := a.summary if a.summary != "" else fmt.aprintf("%s, %s, page %d.", name, long_date(iss.date), a.page)
-	open_page(s, &b, {title = a.title, url = url, image = og, description = desc, crumbs = {{"Home", "/"}, {fmt.aprintf("%d", iss.date.year), fmt.aprintf("/%d/", iss.date.year)}, {short_date(iss.date), day_url(iss.date)}, {name, issue_url(iss)}, {fmt.aprintf("Page %d", a.page), page_url(iss, a.page)}}})
+	open_page(s, &b, {title = a.title, url = url, image = og, description = desc, crumbs = {{"Home", "/"}, {fmt.aprintf("%d", iss.date.year), fmt.aprintf("/%d/", iss.date.year)}, {short_date(iss.date), day_url(iss.date)}, {name, issue_url(iss)}, {fmt.aprintf("Page %d", a.page), page_url(iss, a.page)}}, tape = tape})
 
 	// schema.org data for search engines
 	fmt.sbprintf(&b, `<script type="application/ld+json">{{"@context":"https://schema.org","@type":"NewsArticle","headline":%s,"datePublished":"%s","isPartOf":{{"@type":"PublicationIssue","datePublished":"%s","isPartOf":{{"@type":"Periodical","name":%s}}}}`, json_str(a.title), iss.date.raw, iss.date.raw, json_str(name))

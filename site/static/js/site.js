@@ -12,6 +12,14 @@
 		});
 	});
 
+	// Colour mode: blue, green or black, remembered (applied before paint by the head script).
+	var modes = document.querySelectorAll(".modes button");
+	function mark() { modes.forEach(function (x) { x.setAttribute("aria-pressed", x.dataset.mode === (root.dataset.mode || "blue")); }); }
+	modes.forEach(function (b) {
+		b.addEventListener("click", function () { root.dataset.mode = b.dataset.mode; localStorage.setItem("mode", b.dataset.mode); mark(); });
+	});
+	mark();
+
 	// Left/right arrow keys follow the page's prev/next links.
 	document.addEventListener("keydown", function (e) {
 		if (e.altKey || e.ctrlKey || e.metaKey || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;

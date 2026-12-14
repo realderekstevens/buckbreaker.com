@@ -315,7 +315,7 @@ write_markets :: proc(s: ^Site, iss: ^Issue, m: ^Issue_Markets) -> bool {
 	url := markets_url(iss)
 	name := paper_name(s, iss.code)
 	title := fmt.aprintf("Markets: %s, %s", name, short_date(iss.date))
-	open_page(s, &b, {title = title, url = url, description = fmt.aprintf("The financial pages of %s, %s: stock, bond and commodity tables as printed.", name, long_date(iss.date)), crumbs = {{"Home", "/"}, {fmt.aprintf("%d", iss.date.year), fmt.aprintf("/%d/", iss.date.year)}, {short_date(iss.date), day_url(iss.date)}, {name, issue_url(iss)}, {"Markets", ""}}})
+	open_page(s, &b, {title = title, url = url, description = fmt.aprintf("The financial pages of %s, %s: stock, bond and commodity tables as printed.", name, long_date(iss.date)), crumbs = {{"Home", "/"}, {fmt.aprintf("%d", iss.date.year), fmt.aprintf("/%d/", iss.date.year)}, {short_date(iss.date), day_url(iss.date)}, {name, issue_url(iss)}, {"Markets", ""}}, tape = issue_tape(s, iss, m)})
 	fmt.sbprintln(&b, `<div class="markets">`)
 	fmt.sbprintln(&b, `<p class="kicker">Markets</p>`)
 	fmt.sbprintfln(&b, `<h1>%s</h1>`, esc(long_date(iss.date)))
@@ -383,4 +383,37 @@ write_markets :: proc(s: ^Site, iss: ^Issue, m: ^Issue_Markets) -> bool {
 	fmt.sbprintln(&b, `</div>`)
 	close_page(s, &b)
 	return emit(s, url, &b)
+}
+
+// The stock tape under the header of an issue's pages: the day's New York Stock Exchange list,
+// the 50 issues that traded the most shares, each linked to its security page. Only rows mapped
+// to a security are shown, so every name on the tape opens a page. "" when the issue has no list.
+TAPE_SIZE :: 50
+
+issue_tape :: proc(s: ^Site, iss: ^Issue, m: ^Issue_Markets) -> string {
+	for &d in m.days {
+		if d.exchange != "NYSE" do continue
+		mapped := make([dynamic]Quote, context.temp_allocator)
+		for q in d.rows do if q.security != "" && q.security in s.securities.by_id do append(&mapped, q)
+		rows := top_rows(mapped[:], TAPE_SIZE, by_sales)
+		if len(rows) == 0 do return ""
+		label := fmt.aprintf("NYSE · %s %s", WEEKDAYS[weekday(d.trade.year, d.trade.month, d.trade.day)][:3], short_date(d.trade))
+		b := strings.builder_make()
+		fmt.sbprintfln(&b, `<div class="tape" role="region" aria-label="Most active stocks, New York Stock Exchange, %s">`, long_date(d.trade))
+		fmt.sbprintfln(&b, `<a class="tape-label" href="%s#%s">%s · most active</a><div class="tape-run"><div class="tape-track">`, markets_url(iss), d.key, esc(label))
+		// Twice over, so the loop has no seam; the copy is hidden from screen readers and the tab order.
+		for copy in 0 ..< 2 {
+			attrs := "" if copy == 0 else ` aria-hidden="true" tabindex="-1"`
+			for q in rows {
+				net := q.cells[.Net]
+				cls := "up" if net.has && net.value > 0 else "down" if net.has && net.value < 0 else ""
+				text := net.text if net.has else ".."
+				if net.has && net.value > 0 && !strings.has_prefix(text, "+") do text = fmt.aprintf("+%s", text)
+				fmt.sbprintf(&b, `<a href="%s"%s>%s <b>%s</b> <span class="%s">%s</span> <small>%s</small></a>`, security_url(q.security), attrs, esc(q.resolved), esc(q.cells[.Last].text), cls, esc(text), esc(q.cells[.Sales].text))
+			}
+		}
+		fmt.sbprintln(&b, `</div></div></div>`)
+		return strings.to_string(b)
+	}
+	return ""
 }

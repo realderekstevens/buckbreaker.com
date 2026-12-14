@@ -13,13 +13,15 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/IBMPlexSerif-Regular-Latin1.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/site.css">
+<script>try{var m=localStorage.getItem("mode");if(m)document.documentElement.setAttribute("data-mode",m)}catch(e){}</script>
 <script src="/js/site.js" defer></script>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="microfilm" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues="0.706 0.063"/><feFuncG type="table" tableValues="0.894 0.106"/><feFuncB type="table" tableValues="0.965 0.129"/></feComponentTransfer></filter></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="microfilm" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues="0.706 0.063"/><feFuncG type="table" tableValues="0.894 0.106"/><feFuncB type="table" tableValues="0.965 0.129"/></feComponentTransfer></filter><filter id="microfilm-green" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues="0.722 0.027"/><feFuncG type="table" tableValues="0.941 0.067"/><feFuncB type="table" tableValues="0.831 0.055"/></feComponentTransfer></filter><filter id="microfilm-black" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues="0.902 0.020"/><feFuncG type="table" tableValues="0.918 0.027"/><feFuncB type="table" tableValues="0.925 0.031"/></feComponentTransfer></filter></svg>
 <header class="site-header"><div class="inner">
 <a class="brand" href="/">BuckBreaker</a>
 <nav class="nav"><a href="/#dates">Dates</a><a href="/papers/">Papers</a><a href="/events/">Events</a><a href="/names/">Names</a><a href="/blog/">Blog</a><a href="/about/">About</a></nav>
+<div class="modes" role="group" aria-label="Colour"><button type="button" data-mode="blue">Blue</button><button type="button" data-mode="green">Green</button><button type="button" data-mode="black">Black</button></div>
 </div></header>
 <main>
 <p class="crumbs"><span><a href="/">Home</a></span><span><a href="/papers/">Publications</a></span><span>Printers' Ink</span></p>
