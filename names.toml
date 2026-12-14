@@ -1712,6 +1712,12 @@ kind    = "company"
 printed = ["Curtis Publishing Company", "Curtis Publishing"]
 checked = false
 
+[curtiss-aeroplane-motor]
+name    = "Curtiss Aeroplane & Motor Company"
+kind    = "company"
+printed = ["Curtiss Aeroplane & Motor Company", "Curtiss Aeroplane & Motor"]
+checked = false
+
 [curtiss-wright]
 name    = "Curtiss-Wright Corporation"
 kind    = "company"
@@ -3126,6 +3132,12 @@ checked = false
 name    = "Missouri-Kansas-Texas Railroad"
 kind    = "company"
 printed = ["Missouri-Kansas-Texas Railroad"]
+checked = false
+
+[mobile-birmingham-railroad]
+name    = "Mobile & Birmingham Railroad Company"
+kind    = "company"
+printed = ["Mobile & Birmingham Railroad Company", "Mobile & Birmingham"]
 checked = false
 
 [mohawk-carpet-mills]
