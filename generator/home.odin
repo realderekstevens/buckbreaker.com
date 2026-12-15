@@ -1,9 +1,12 @@
 package generator
 
-// Home page ("/"): the featured month (site.feature in newsarchive.toml) with its calendar and
-// a card per transcribed front page, then the whole archive (years, publications).
+// Home page ("/"): the feature (site.feature in newsarchive.toml), then the whole archive (years,
+// publications). The feature is either a month ("1929-10": its calendar and a card per transcribed
+// front page) or an event id from events.toml ("great-crash": the event, its tags, and the front
+// page of each of its key dates).
 
 import "core:fmt"
+import "core:slice"
 import "core:strconv"
 import "core:strings"
 
@@ -15,8 +18,16 @@ write_home :: proc(s: ^Site) -> bool {
 	for d in s.days do for iss in d.issues do total_pages += len(iss.pages)
 	open_page(s, &b, {title = s.cfg.site_title, url = "/", description = "Old newspapers and magazines, page by page: scans, transcriptions and machine text."})
 	// With a featured month only: the plain home page is a snapshot test, and these lists change with time.
-	if _, _, ok := parse_feature(s.cfg.feature); ok do write_recent(s, &b)
-	featured := write_feature(s, &b)
+	event := find_event(s, s.cfg.feature)
+	featured := false
+	if event != nil {
+		// An event leads the page; the recent lists follow it.
+		featured = write_feature_event(s, &b, event)
+		write_recent(s, &b)
+	} else {
+		if _, _, ok := parse_feature(s.cfg.feature); ok do write_recent(s, &b)
+		featured = write_feature(s, &b)
+	}
 	if featured {
 		fmt.sbprintln(&b, `<h2 class="archive-head">The whole archive</h2>`)
 	} else {
@@ -113,6 +124,92 @@ write_feature :: proc(s: ^Site, b: ^strings.Builder) -> bool {
 		}
 		fmt.sbprintfln(b, `<h3><a href="%s">%s</a></h3>`, article_url(iss, lead), esc(lead.title))
 		fmt.sbprintln(b, `</article>`)
+	}
+	fmt.sbprintln(b, `</div></div></section>`)
+	return true
+}
+
+find_event :: proc(s: ^Site, id: string) -> ^Event {
+	if id == "" do return nil
+	for e in s.events do if e.id == id do return e
+	return nil
+}
+
+date_before :: proc(a, b: archive.Date) -> bool {
+	if a.year != b.year do return a.year < b.year
+	if a.month != b.month do return a.month < b.month
+	return a.day < b.day
+}
+
+// Writes the featured event: its title and intro, its tags, a calendar of the month with the most
+// key dates, and the front page of every key date that has scans, labelled with that day's tags.
+// Returns false (and writes nothing) when none of its key dates has scans.
+write_feature_event :: proc(s: ^Site, b: ^strings.Builder, e: ^Event) -> bool {
+	keys := make([dynamic]archive.Date) // key dates with scans, by date, once each
+	for tag in e.tags do for k in tag.dates {
+		if find_day(s, k) == nil do continue
+		dup := false
+		for o in keys do if same_day(o, k) do dup = true
+		if !dup do append(&keys, k)
+	}
+	if len(keys) == 0 do return false
+	slice.sort_by(keys[:], date_before)
+
+	// The calendar shows the month holding the most key dates (the earliest such month on a tie).
+	year, month, most := 0, 0, 0
+	for k in keys {
+		n := 0
+		for o in keys do if o.year == k.year && o.month == k.month do n += 1
+		if n > most do year, month, most = k.year, k.month, n
+	}
+	scanned := make(map[int]bool)
+	marked := make(map[int]bool)
+	for d in s.days do if d.date.year == year && d.date.month == month do scanned[d.date.day] = true
+	for k in keys do if k.year == year && k.month == month do marked[k.day] = true
+
+	fmt.sbprintln(b, `<section class="feature">`)
+	kicker := "Featured event"
+	if e.span != "" do kicker = fmt.aprintf("Featured event · %s", e.span)
+	fmt.sbprintfln(b, `<p class="kicker">%s</p>`, esc(kicker))
+	fmt.sbprintfln(b, `<h1><a href="%s">%s</a></h1>`, event_url(e), esc(e.title))
+	intro := s.cfg.feature_intro if s.cfg.feature_intro != "" else e.intro
+	if intro != "" do fmt.sbprintfln(b, `<p class="lede">%s</p>`, esc(intro))
+	fmt.sbprintf(b, `<p class="meta">%s · %s transcribed · <a href="%s">the whole event</a>`, plural(len(keys), "key day", "key days"), plural(len(e.hits), "article", "articles"), event_url(e))
+	if len(s.securities.by_id) > 0 do fmt.sbprint(b, ` · <a href="/securities/">stock prices</a>`)
+	fmt.sbprintln(b, `</p>`)
+	write_tag_chips(b, e)
+
+	fmt.sbprintln(b, `<div class="feature-body">`)
+	fmt.sbprintln(b, `<div class="feature-cal">`)
+	write_month_cal(b, year, month, scanned, marked)
+	fmt.sbprintfln(b, `<p class="meta legend"><span class="key t"></span> key date <span class="key"></span> scans</p>`)
+	fmt.sbprintfln(b, `<p class="meta"><a href="/%d/">every scanned day of %d</a></p>`, year, year)
+	fmt.sbprintln(b, `</div>`)
+
+	fmt.sbprintln(b, `<div class="fronts">`)
+	for k in keys {
+		day := find_day(s, k)
+		labels := make([dynamic]string)
+		for tag in day_event_tags(s, k) do if tag.event == e {
+			dup := false
+			for l in labels do if l == tag.label do dup = true
+			if !dup do append(&labels, tag.label)
+		}
+		for iss in day.issues {
+			stem := ""
+			for p in iss.pages do if p.page == 1 do stem = p.stem
+			if stem == "" do continue
+			name := paper_name(s, iss.code)
+			fmt.sbprintln(b, `<article class="front">`)
+			thumb(s, b, page_url(iss, 1), stem, fmt.aprintf("%s %s", WEEKDAYS[weekday(k.year, k.month, k.day)][:3], short_date(k)), fmt.aprintf("%s, %s, front page", name, short_date(k)))
+			fmt.sbprintfln(b, `<p class="meta">%s</p>`, esc(strings.join(labels[:], " · ")))
+			if lead := lead_story(iss); lead != nil {
+				fmt.sbprintfln(b, `<h3><a href="%s">%s</a></h3>`, article_url(iss, lead), esc(lead.title))
+			} else {
+				fmt.sbprintfln(b, `<h3><a href="%s">%s</a></h3>`, issue_url(iss), esc(name))
+			}
+			fmt.sbprintln(b, `</article>`)
+		}
 	}
 	fmt.sbprintln(b, `</div></div></section>`)
 	return true

@@ -106,9 +106,12 @@ that day. Code: `generator/events.odin`.
 
 ## URLs
 
-- `/` — the featured month (`site.feature = "1929-10"` in `newsarchive.toml`, with `site.feature_intro`): its
-  calendar (transcribed days marked) and a card per transcribed front page with its lead story, then
-  the whole archive (years, publications). Without `site.feature` the home page is the archive alone.
+- `/` — the feature (`site.feature` in `newsarchive.toml`), then the recent lists, then the whole
+  archive (years, publications). The feature is an event id from `events.toml` (now `"great-crash"`):
+  its title, intro (or `site.feature_intro`), tags, a calendar of the month with the most key dates,
+  and the front page of every paper on each key date, labelled with that day's tags. It can instead
+  be a month (`"1929-10"`): its calendar and a card per transcribed front page. Without
+  `site.feature` the home page is the archive alone.
 - `/1929/10/29/` — all papers that day
 - `/1929/10/29/wsj/1/` — a page (scan + its articles + collapsed raw OCR)
 - `/1929/10/29/wsj/<slug>/` — an article

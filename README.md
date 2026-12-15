@@ -9,7 +9,7 @@ BuckBreaker is an archive of original newspaper scans, from the Titanic in 1912 
 Each scanned page sits beside a full transcription that breaks out every story, table and notice as
 its own article. Names are linked, so a company or a person can be followed from one day to the next.
 
-The featured month is **October 1929**: the Great Crash as *The New York Times* printed it, including
+The featured event is the **American Great Crash**: October 1929 as *The New York Times* and other papers printed it, including
 the full New York Stock Exchange table for each trading day.
 
 | | |

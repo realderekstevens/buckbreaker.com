@@ -13,10 +13,11 @@
 	});
 
 	// Colour mode: blue, green or black, remembered (applied before paint by the head script).
+	// Picking one also turns the scan tint back on.
 	var modes = document.querySelectorAll(".modes button");
 	function mark() { modes.forEach(function (x) { x.setAttribute("aria-pressed", x.dataset.mode === (root.dataset.mode || "blue")); }); }
 	modes.forEach(function (b) {
-		b.addEventListener("click", function () { root.dataset.mode = b.dataset.mode; localStorage.setItem("mode", b.dataset.mode); mark(); });
+		b.addEventListener("click", function () { root.dataset.mode = b.dataset.mode; localStorage.setItem("mode", b.dataset.mode); root.classList.add("mf"); localStorage.setItem("film", "on"); mark(); });
 	});
 	mark();
 
