@@ -5029,3 +5029,15 @@ name    = "Wright Aeronautical Corporation"
 kind    = "company"
 printed = ["Wright Aeronautical"]
 checked = false
+
+[pan-american-western-petroleum]
+name    = "Pan American Western Petroleum Company"
+kind    = "company"
+printed = ["Pan American Western Petroleum Company"]
+checked = false
+
+[standard-milling]
+name    = "Standard Milling Company"
+kind    = "company"
+printed = ["Standard Milling Company"]
+checked = false
