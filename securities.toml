@@ -794,7 +794,15 @@ checked  = false
 [commercial-investment-trust]
 name     = "Commercial Investment Trust Corporation"
 company  = "commercial-investment-trust"
-class    = "common"
+class    = "common (old)"
+exchange = "NYSE"
+printed  = ["Coml. Inv. Trust (‡4)"]
+checked  = false
+
+[commercial-investment-trust-new]
+name     = "Commercial Investment Trust Corporation"
+company  = "commercial-investment-trust"
+class    = "common (new)"
 exchange = "NYSE"
 printed  = ["Coml. Inv. Trust", "Coml. Inv. Trust, new"]
 checked  = false
