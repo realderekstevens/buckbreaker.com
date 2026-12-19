@@ -5041,3 +5041,9 @@ name    = "Standard Milling Company"
 kind    = "company"
 printed = ["Standard Milling Company"]
 checked = false
+
+[green-bay-western-railroad]
+name    = "Green Bay & Western Railroad"
+kind    = "company"
+printed = ["Green Bay & Western Railroad"]
+checked = false
