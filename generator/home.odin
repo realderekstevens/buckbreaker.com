@@ -21,9 +21,10 @@ write_home :: proc(s: ^Site) -> bool {
 	event := find_event(s, s.cfg.feature)
 	featured := false
 	if event != nil {
-		// An event leads the page; the recent lists follow it.
-		featured = write_feature_event(s, &b, event)
+		// The recent lists lead the page, then a welcome, then the event.
 		write_recent(s, &b)
+		write_welcome(&b)
+		featured = write_feature_event(s, &b, event)
 	} else {
 		if _, _, ok := parse_feature(s.cfg.feature); ok do write_recent(s, &b)
 		featured = write_feature(s, &b)
@@ -229,4 +230,13 @@ write_month_cal :: proc(b: ^strings.Builder, year, month: int, linked: map[int]b
 		}
 	}
 	fmt.sbprintln(b, `</div></section>`)
+}
+
+// A short overview of the site, after the recent lists (the About page has the full story).
+write_welcome :: proc(b: ^strings.Builder) {
+	fmt.sbprintln(b, `<section class="welcome">`)
+	fmt.sbprintln(b, `<p class="kicker">Welcome</p>`)
+	fmt.sbprintln(b, `<p>BuckBreaker is an archive of old newspapers and magazines, page by page. Every page is a full scan you can zoom into, with the machine-read text beside it, and more and more of the stories, tables and notices are transcribed in full and linked to the people, companies and events they mention.</p>`)
+	fmt.sbprintln(b, `<p>It started with October 1929, the month of the Great Crash, as The New York Times printed it: the front pages, the market news and the complete daily stock tables, which feed a price history on the <a href="/securities/">stock prices</a> pages. No ads, no trackers, no cookies. <a href="/about/">More about the archive</a>.</p>`)
+	fmt.sbprintln(b, `</section>`)
 }

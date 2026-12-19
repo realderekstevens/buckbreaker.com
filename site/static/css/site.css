@@ -368,3 +368,7 @@ table.quotes td.num { text-align: right; font-variant-numeric: tabular-nums; }
 .posts h2 a:hover { color: var(--accent); }
 .posts p { margin: 0; }
 .posts h2 { border: 0; padding: 0; }
+
+/* Home: welcome, between the recent lists and the featured event */
+.welcome { max-width: 46rem; margin: 2rem 0; }
+.welcome p:not(.kicker) { margin: 0.6rem 0; line-height: 1.55; }
