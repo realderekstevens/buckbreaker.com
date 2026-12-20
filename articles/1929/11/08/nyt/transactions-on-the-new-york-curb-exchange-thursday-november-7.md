@@ -3,7 +3,7 @@ title          = "Transactions on the New York Curb Exchange, Thursday, November
 summary        = "The Curb's full stock list for Thursday, November 7, 1929, a session cut short to close at 1 P. M.: 2,380,100 shares, led by Niagara Hudson Power (67,100), Transamerica (62,200) and Standard Oil of Indiana (57,800), plus rights and the first domestic bonds, each with the year's high and low, the day's prices, closing bid and ask, and sales."
 kind           = "table"
 tags           = ["great-crash", "New York Curb Exchange", "stock quotations", "trading volume"]
-boxes          = [{page = 42, x = 0.298, y = 0.020, w = 0.682, h = 0.965}]
+boxes          = [{page = 42, x = 0.298, y = 0.020, w = 0.682, h = 0.965}, {page = 43, x = 0.035, y = 0.265, w = 0.250, h = 0.140}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"
 +++
@@ -719,7 +719,35 @@ Thursday, November 7, 1929.
 | 90¼ | 79 | Cent. States El. 5s, '48 | 80 | 80 | 80 | 80 | -1 | .. | .. | 17,000 |
 | 100⅜ | 80 | Cent. Sts. El., C, 5½s, '54 | 81⅛ | 81⅛ | 80 | 80⅞ | -3⅛ | 80 | 82 | 40,000 |
 | 113 | 101½ | Chic. N. W. 4¾s, '49 | 101¾ | 102 | 101½ | 102 | .. | 101 | 102⅛ | 62,000 |
+| 100 | 81 | Col. Riv. Bldg. 6½s, '53 | 81 | 81 | 81 | 81 | -½ | 81 | 83 | 2,000 |
+| 90 | 74 | Com. Larabee 6s, '41 | 76½ | 76½ | 76½ | 76½ | .. | 76 | 78 | 2,000 |
+| 96 | 75 | Consol. Textile 8s, '41 | 80 | 80 | 80 | 80 | .. | 80 | 82 | 3,000 |
+| 91½ | 82 | Cont. G. & E. 5s, '58 | 84½ | 84½ | 84½ | 84½ | -½ | 84½ | 85½ | 22,000 |
+| 96¼ | 91¾ | Cont. Oil 5½s, '37 | 92½ | 92½ | 92½ | 92½ | +¼ | 92 | 93 | 1,000 |
+| 101½ | 96½ | Cudahy Packing 5s, '46 | 100⅛ | 100⅛ | 100⅛ | 100⅛ | +⅝ | 100 | 100½ | 2,000 |
+| 99¾ | 93½ | Cudahy Pack. 5½s, '37 | 96 | 96 | 96 | 96 | .. | .. | .. | 15,000 |
+| 94½ | 88 | Firestone Cot. M. 5s, '48 | 90½ | 90½ | 90½ | 90½ | +¼ | .. | .. | 5,000 |
+| 95¼ | 90½ | Firestone T. & R. 5s, '42 | 93 | 93 | 93 | 93 | +½ | 93 | 95 | 11,000 |
+| 93¾ | 78 | Florida Pow. & L. 5s, '54 | 83 | 83 | 83 | 83 | .. | 83 | 84 | 15,000 |
+| 97½ | 92 [?] | Gatineau Power 5s, '56 | 92 | 92¼ | 92 | 92¼ | .. | 92 | 92½ | 5,000 |
+| 87⅛ | 79¾ | Gen. Am. I. 5s, A, '52, x w. | 80⅞ | 80⅞ | 80⅞ | 80⅞ | -⅛ | 80 | 82 | 7,000 |
+| 106 | 90 | Gen. Ind. Alc. 6½s, '44 | 90 | 90 | 90 | 90 | -3 | 90 | 95 | 5,000 |
+| 175 | 99 | Gen. Theatre Eq. 6s, '44 | 114½ | 114½ | 110 | 110 | -5 | 110 | 114 | 49,000 |
+| 98½ | 94 | Georgia Power 5s, '67 | 97 | 97 | 96¾ | 96¾ | -¼ | 96½ | 97½ | 24,000 |
+| 108 | 103 | Grand Trunk 6½s, '36 | 104¼ | 104¼ | 104¼ | 104¼ | -¼ | 104 | 105 | 26,000 |
+| 99 [?] | 88 | Guardian Invest. 5s, A, 1948, seller 7 days | 99¼ | 99¼ | 99¼ | 99¼ | .. | .. | .. | 2,000 |
+| 101½ | 97¾ | Gulf Oil of Penn 5s, '37 | 98⅝ | 98⅝ | 98⅝ | 98⅝ | .. | 98⅝ | 99¼ | 2,000 |
+| 102 | 99 | Gulf Oil of Penn 5s, '47 | 100 | 100⅞ | 100 | 100⅞ | +¼ | 100 | 101 | 50,000 |
+| 99¼ | 92⅛ | Gulf Sts. Util. 5s, A, '56 | 94¼ | 94½ | 94¼ | 94½ | +1 | .. | .. | 10,000 |
+| 92⅞ | 68 | Hood Rubber 5½s, 1936 | 80 | 80⅞ | 80 | 80⅞ | +⅞ | 80 | 82 | 14,000 |
+| 121¼ | 98½ | Indep. Oil & Gas 6s, '39 | 100 | 100⅜ | 100 | 100⅜ | -⅛ | 100 | 101½ | 23,000 |
+| 96½ | 83¾ | Interstate Pow. 5s, 1957 | 87 | 87 | 87 | 87 | .. | 86½ | 90 | 7,000 |
+| 97 | 83 | Interstate Pow. 6s, 1952 | 86 | 86 | 86 | 86 | -⅝ | .. | .. | 10,000 |
+| 79½ | 67 | Kelvinator 6s, '36, x w. | 69 | 69 | 68¼ | 69 | -2 | 70 | 71 | 6,000 |
+| 106 | 98 | Lehg. Pow. Sec. 6s, 2026 | 101⅞ | 101½ [?] | 101¼ | 101½ | -⅛ | 101 | 102½ | 6,000 |
+| 104½ | 99½ | Mass. Gas 5½s, 1946 | 104 | 104 | 102⅛ | 102⅛ | -¼ | 102 | 104½ | 69,000 |
+| 119½ | 98 | Miss. River F. C. 6s, '44 | 102 | 102 | 101⅛ | 101⅛ | -1⅝ | 101 | 104 | 18,000 |
 
 Dividend rates in dollars based on last quarterly or semi-annual payment. \*Ex dividend. †Partly extra. ‡Plus extra in stock. a Payable in cash or stock. b Payable in stock. d Payable in preferred stock.
 
-*Continued on the following page (the rest of the domestic bonds, foreign bonds). Wednesday and Thursday were short sessions: the exchange closed at 1 P. M. to let brokers' offices catch up on the crash's paperwork. Stock names and dividend marks are as printed; "Div" holds the dividend rate in parentheses. ".." means no change, or no bid or ask. Lefcourt Realty's last price is printed with an asterisk (ex dividend). Bond sales are in dollars of par value. Cells marked [?] were hard to read on the scan or break the table's own arithmetic and should be checked against the page. The listed stock and rights sales add up to 2,061,930 shares, 318,170 short of the printed day's total; the Monday and Oct. 28 tables fall short of their totals in the same way, so the total evidently counts trading not itemized here.*
+*The domestic bonds continue on page 43 from Col. Riv. Bldg.; the rows from Narragansett on, and the foreign bonds, are not yet transcribed. Wednesday and Thursday were short sessions: the exchange closed at 1 P. M. to let brokers' offices catch up on the crash's paperwork. Stock names and dividend marks are as printed; "Div" holds the dividend rate in parentheses. ".." means no change, or no bid or ask. Lefcourt Realty's last price is printed with an asterisk (ex dividend). Gatineau Power's 1929 low is printed with a mark before it. Bond sales are in dollars of par value. Cells marked [?] were hard to read on the scan or break the table's own arithmetic and should be checked against the page. The listed stock and rights sales add up to 2,061,930 shares, 318,170 short of the printed day's total; the Monday and Oct. 28 tables fall short of their totals in the same way, so the total evidently counts trading not itemized here.*
