@@ -21,6 +21,11 @@ out = "build/site"
 # What the home page features: an event id from events.toml ("great-crash") or a month (YYYY-MM).
 # feature_intro replaces the event's own intro on the home page. Leave both out for a plain home page.
 feature = "great-crash"
+# The home page opens with a hero: a line, a paragraph, and the card of one issue (YYYY-MM-DD) with
+# that day's market figures. Leave hero_title out for no hero.
+hero_title = "Read the crash of 1929 the way it was printed, one day at a time."
+hero_lede = "Full page scans of The New York Times, with the articles transcribed and every day's stock table checked line by line."
+hero_issue = "1929-10-29"
 # "Edit this page" link under each article; {path} becomes e.g. articles/1929/10/28/nyt/slug.md.
 # Leave it out to hide the link.
 edit_link = "https://github.com/realderekstevens/buckbreaker.com/edit/main/{path}"

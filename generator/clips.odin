@@ -12,9 +12,14 @@ import "core:strings"
 import "../archive"
 
 CLIP_WIDTH :: 640 // px; narrower boxes (a single column is ~600 px) keep their full resolution
+// A clip is cut with this margin around its box (fractions of the page): boxes are drawn tight to
+// the column rules, and on a page that leans they are the upright box inside the tilted column, so
+// without it the clip loses the ends of the widest lines.
+CLIP_PAD_X :: 0.008
+CLIP_PAD_Y :: 0.003
 
 clip_file :: proc(bx: archive.Box) -> string {
-	return fmt.aprintf("clips/%.3f-%.3f-%.3f-%.3f.webp", bx.x, bx.y, bx.w, bx.h)
+	return fmt.aprintf("clips/m%.0f-%.3f-%.3f-%.3f-%.3f.webp", CLIP_PAD_X * 1000, bx.x, bx.y, bx.w, bx.h)
 }
 
 // Makes the clips that are not cached yet. Pages without a full.jpg are skipped (no clip, the
@@ -40,10 +45,10 @@ make_clips :: proc(s: ^Site) -> bool {
 		cmd := make([dynamic]string, context.temp_allocator)
 		append(&cmd, "magick", src)
 		for bx in need {
-			x0 := clamp(int(bx.x * f64(pw)), 0, pw - 1)
-			y0 := clamp(int(bx.y * f64(ph)), 0, ph - 1)
-			w := clamp(int(bx.w * f64(pw) + 0.5), 1, pw - x0)
-			h := clamp(int(bx.h * f64(ph) + 0.5), 1, ph - y0)
+			x0 := clamp(int((bx.x - CLIP_PAD_X) * f64(pw)), 0, pw - 1)
+			y0 := clamp(int((bx.y - CLIP_PAD_Y) * f64(ph)), 0, ph - 1)
+			w := clamp(int((bx.w + 2 * CLIP_PAD_X) * f64(pw) + 0.5), 1, pw - x0)
+			h := clamp(int((bx.h + 2 * CLIP_PAD_Y) * f64(ph) + 0.5), 1, ph - y0)
 			geom := fmt.aprintf("%dx%d+%d+%d", w, h, x0, y0)
 			append(&cmd, "(", "+clone", "-crop", geom, "+repage", "-resize", fmt.aprintf("%dx>", CLIP_WIDTH), "-quality", "70", "-write", join_path(dir, clip_file(bx)), "+delete", ")")
 		}

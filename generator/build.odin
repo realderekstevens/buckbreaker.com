@@ -75,7 +75,7 @@ build_site :: proc(cfg: archive.Config) -> bool {
 	copy_tree(join_path(cfg.root, "site", "static"), cfg.out) or_return
 
 	quotes := site_quotes(&s)
-	write_home(&s) or_return
+	write_home(&s, quotes) or_return
 	write_blog(&s) or_return
 	write_about(&s) or_return
 	for y in s.years do write_year(&s, y) or_return
@@ -686,7 +686,9 @@ write_article :: proc(s: ^Site, iss: ^Issue, a: ^archive.Article, tape := "") ->
 	if a.byline != "" do fmt.sbprintfln(&b, `<p class="byline">%s</p>`, esc(a.byline))
 	fmt.sbprintfln(&b, `<p><span class="status %s">%s</span></p>`, a.status, status_label(a))
 	fmt.sbprintln(&b, `<div class="article-body">`)
-	fmt.sbprint(&b, add_table_csvs(s, url, a.slug, a.body, archive.markdown_to_html(a.body)))
+	html := archive.markdown_to_html(a.body)
+	if a.kind != "table" do html = style_decks(html)
+	fmt.sbprint(&b, add_table_csvs(s, url, a.slug, a.body, html))
 	fmt.sbprintln(&b, `</div>`)
 	if links := article_event_links(s, a); len(links) > 0 {
 		fmt.sbprint(&b, `<p class="tags">`)
@@ -731,6 +733,61 @@ write_article :: proc(s: ^Site, iss: ^Issue, a: ^archive.Article, tape := "") ->
 	fmt.sbprintln(&b, `</div>`)
 	close_page(s, &b)
 	return emit(s, url, &b)
+}
+
+// A story's deck, the bold paragraphs that open its body (the headline's lower banks), becomes one
+// centred block, its all-capitals banks set apart; later bold-only paragraphs are subheads.
+style_decks :: proc(html: string) -> string {
+	OPEN :: "<p><strong>"
+	CLOSE :: "</strong></p>"
+	// The text of a bold-only paragraph at the start of rest, and its length in rest.
+	bold_para :: proc(rest: string) -> (text: string, n: int, ok: bool) {
+		if !strings.has_prefix(rest, OPEN) do return
+		end := strings.index(rest, "</p>")
+		if end < 0 do return
+		inner := rest[len(OPEN):end + len("</p>") - len(CLOSE)]
+		if !strings.has_suffix(rest[:end + len("</p>")], CLOSE) || strings.contains(inner, "<strong>") || strings.contains(inner, "</strong>") do return
+		return inner, end + len("</p>"), true
+	}
+	caps :: proc(text: string) -> bool {
+		in_entity := false // &amp; and the like are not lower-case words
+		for r in text {
+			if r == '&' do in_entity = true
+			if r == ';' do in_entity = false
+			if !in_entity && r >= 'a' && r <= 'z' do return false
+		}
+		return true
+	}
+	b := strings.builder_make()
+	rest := html
+	in_deck := false
+	for {
+		rest = strings.trim_left(rest, "\n")
+		text, n, ok := bold_para(rest)
+		if !ok do break
+		if !in_deck do strings.write_string(&b, `<div class="deck">`)
+		in_deck = true
+		fmt.sbprintf(&b, `<p class="caps">%s</p>` if caps(text) else `<p>%s</p>`, text)
+		rest = rest[n:]
+	}
+	if in_deck do strings.write_string(&b, "</div>\n")
+	for len(rest) > 0 {
+		i := strings.index(rest, OPEN)
+		if i < 0 {
+			strings.write_string(&b, rest)
+			break
+		}
+		strings.write_string(&b, rest[:i])
+		rest = rest[i:]
+		if text, n, ok := bold_para(rest); ok {
+			fmt.sbprintf(&b, `<p class="sub">%s</p>`, text)
+			rest = rest[n:]
+		} else {
+			strings.write_string(&b, OPEN)
+			rest = rest[len(OPEN):]
+		}
+	}
+	return strings.to_string(b)
 }
 
 json_str :: proc(text: string) -> string {

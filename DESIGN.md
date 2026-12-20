@@ -83,8 +83,12 @@ page           = 1                     # only needed when there are no boxes yet
 
 - Articles can span pages/columns via several boxes.
 - The article page shows the original beside the text: each box cropped from `full.jpg` (≤ 640 px wide,
-  WebP), grouped by page, in a scrolling panel. Clips are cached in `cache/pages/<stem>/clips/`, named by the
-  box, so a moved box gets a fresh clip; one ImageMagick run per page makes the missing ones.
+  WebP), grouped by page, in a scrolling panel. Each clip is cut with a small margin around its box
+  (boxes sit tight to the column rules, and on a leaning page inside the tilted column), so the ends of
+  the widest lines are not lost. Clips are cached in `cache/pages/<stem>/clips/`, named by the margin and
+  the box, so a moved box gets a fresh clip; one ImageMagick run per page makes the missing ones.
+- A story's deck (the bold paragraphs that open its body) is set as one centred block under the
+  headline, its all-capitals banks in the accent colour; later bold-only paragraphs are subheads.
 - `kind` = story | table | ad | notice | weather | photo | other. Every item on a page gets an article;
   the page view shows how much of the page the boxes cover. Workflow in `TRANSCRIBING.md`.
 - `names.toml`: printed spellings -> full names; the site lists every appearance on `/names/<id>/`.
@@ -106,7 +110,10 @@ that day. Code: `generator/events.odin`.
 
 ## URLs
 
-- `/` — the feature (`site.feature` in `newsarchive.toml`), then the recent lists, then the whole
+- `/` — the hero (`site.hero_title`, `site.hero_lede`, and the card of `site.hero_issue` with its front
+  page, lead story and that day's NYSE figures; the welcome sits under its buttons), then the recent
+  lists (recent uploads; recent transcriptions as a card per page, its lead story first, and a card per
+  stock table), then the feature (`site.feature` in `newsarchive.toml`), then the whole
   archive (years, publications). The feature is an event id from `events.toml` (now `"great-crash"`):
   its title, intro (or `site.feature_intro`), tags, a calendar of the month with the most key dates,
   and the front page of every paper on each key date, labelled with that day's tags. It can instead

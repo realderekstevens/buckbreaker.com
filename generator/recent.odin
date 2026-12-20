@@ -17,7 +17,8 @@ import "core:time/timezone"
 import "../archive"
 
 RECENT_ISSUES :: 6
-RECENT_ARTICLES :: 12
+RECENT_GROUPS :: 6 // cards of recent transcriptions: pages and tables
+GROUP_HEADLINES :: 6 // headlines on a page's card
 
 // Article path (relative to articles/) -> unix seconds of the commit that first added it.
 article_add_times :: proc(root: string) -> map[string]i64 {
@@ -97,12 +98,71 @@ write_recent :: proc(s: ^Site, b: ^strings.Builder) {
 		if x.iss.date.raw != y.iss.date.raw do return x.iss.date.raw > y.iss.date.raw
 		return x.a.page < y.a.page
 	})
+	// Grouped: one card per page of an issue (its stories, newest page first), and one per table.
+	Group :: struct {
+		iss:   ^Issue,
+		page:  int,
+		table: ^archive.Article, // a table gets a card of its own
+	}
+	groups := make([dynamic]Group)
+	for r in recent {
+		if len(groups) >= RECENT_GROUPS do break
+		g := Group{r.iss, r.a.page, r.a if r.a.kind == "table" else nil}
+		dup := false
+		for o in groups do if o.iss == g.iss && o.page == g.page && o.table == g.table do dup = true
+		if !dup do append(&groups, g)
+	}
 	fmt.sbprintln(b, `<section class="recent">`)
 	fmt.sbprintln(b, `<p class="kicker">Recent transcriptions</p>`)
-	fmt.sbprintln(b, `<ul class="recent-list">`)
-	for r in recent[:min(len(recent), RECENT_ARTICLES)] {
-		fmt.sbprintfln(b, `<li><a href="%s">%s</a> <span class="meta">%s, %s, page %d · added %s</span></li>`,
-			article_url(r.iss, r.a), esc(r.a.title), esc(paper_name(s, r.iss.code)), short_date(r.iss.date), r.a.page, added_date(r.added))
+	fmt.sbprintln(b, `<div class="transcribed">`)
+	for g in groups {
+		name := paper_name(s, g.iss.code)
+		if g.table != nil {
+			pages := make([dynamic]string, context.temp_allocator)
+			for bx in g.table.boxes {
+				p := fmt.aprintf("%d", bx.page)
+				dup := false
+				for o in pages do if o == p do dup = true
+				if !dup do append(&pages, p)
+			}
+			fmt.sbprintfln(b, `<a class="card table-card" href="%s">`, article_url(g.iss, g.table))
+			fmt.sbprintfln(b, `<span class="kicker">Stock table · %s %s</span>`, "Pages" if len(pages) > 1 else "Page", strings.join(pages[:], ", "))
+			fmt.sbprintfln(b, `<span class="title">%s</span>`, esc(g.table.title))
+			fmt.sbprintfln(b, `<span class="meta">%s, %s</span>`, esc(name), short_date(g.iss.date))
+			fmt.sbprintln(b, `</a>`)
+			continue
+		}
+		// The front page's lead story first, then stories in reading order (column, then height on
+		// the page), then weather and ads.
+		lead := lead_story(g.iss) if g.page == 1 else nil
+		Placed :: struct {
+			a:       ^archive.Article,
+			rank:    int,
+			col, y:  f64,
+		}
+		placed := make([dynamic]Placed, context.temp_allocator)
+		for a in g.iss.articles {
+			if a.page != g.page || a.kind == "table" do continue
+			p := Placed{a, -1 if a == lead else (0 if a.kind == "story" else 1), 9, 9}
+			for bx in a.boxes do if bx.page == g.page && (bx.x < p.col - 0.05 || (bx.x < p.col + 0.05 && bx.y < p.y)) do p.col, p.y = bx.x, bx.y
+			append(&placed, p)
+		}
+		slice.sort_by(placed[:], proc(x, y: Placed) -> bool {
+			if x.rank != y.rank do return x.rank < y.rank
+			if abs(x.col - y.col) > 0.05 do return x.col < y.col
+			return x.y < y.y
+		})
+		on_page := make([dynamic]^archive.Article, context.temp_allocator)
+		for p in placed do append(&on_page, p.a)
+		fmt.sbprintln(b, `<div class="card page-card">`)
+		fmt.sbprintfln(b, `<p class="meta">%s · %s · <a href="%s">page %d</a></p>`, esc(name), esc(long_date(g.iss.date)), page_url(g.iss, g.page), g.page)
+		fmt.sbprintln(b, `<ul>`)
+		for a in on_page[:min(len(on_page), GROUP_HEADLINES)] do fmt.sbprintfln(b, `<li><a href="%s">%s</a></li>`, article_url(g.iss, a), esc(a.title))
+		fmt.sbprintln(b, `</ul>`)
+		if more := len(on_page) - GROUP_HEADLINES; more > 0 {
+			fmt.sbprintfln(b, `<a class="more" href="%s">+ %d more from this page</a>`, page_url(g.iss, g.page), more)
+		}
+		fmt.sbprintln(b, `</div>`)
 	}
-	fmt.sbprintln(b, `</ul></section>`)
+	fmt.sbprintln(b, `</div></section>`)
 }

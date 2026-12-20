@@ -12,7 +12,7 @@ import "core:strings"
 
 import "../archive"
 
-write_home :: proc(s: ^Site) -> bool {
+write_home :: proc(s: ^Site, quotes: []Quote = nil) -> bool {
 	b := strings.builder_make()
 	total_pages := 0
 	for d in s.days do for iss in d.issues do total_pages += len(iss.pages)
@@ -21,8 +21,8 @@ write_home :: proc(s: ^Site) -> bool {
 	event := find_event(s, s.cfg.feature)
 	featured := false
 	if event != nil {
-		// A welcome leads the page, then the recent lists, then the event.
-		write_welcome(s, &b)
+		// The hero (holding the welcome) leads the page, then the recent lists, then the event.
+		if !write_hero(s, &b, quotes) do write_welcome(s, &b)
 		write_recent(s, &b)
 		featured = write_feature_event(s, &b, event)
 	} else {
@@ -242,4 +242,63 @@ write_welcome :: proc(s: ^Site, b: ^strings.Builder) {
 		fmt.sbprintfln(b, `<p><strong>Help us get it right.</strong> Every transcription lives as a plain text file in the <a href="%s">archive on GitHub</a>. When you read an article, check it against the scan: if it matches, let us know it is confirmed; if a word, figure or name is wrong, use the article's "Edit this page" link or <a href="%s/issues">open an issue</a> on GitHub and we will fix it.</p>`, repo, repo)
 	}
 	fmt.sbprintln(b, `</section>`)
+}
+
+// The hero at the top of the home page: hero_title and hero_lede, a button to the hero issue and one
+// to the dates, the welcome, and the hero issue's card with its front page and the day's market
+// figures. Returns false (and writes nothing) when hero_title is not set.
+write_hero :: proc(s: ^Site, b: ^strings.Builder, quotes: []Quote) -> bool {
+	if s.cfg.hero_title == "" do return false
+	iss: ^Issue
+	if d, ok := archive.parse_date_prefix(s.cfg.hero_issue); ok {
+		if day := find_day(s, d); day != nil && len(day.issues) > 0 do iss = day.issues[0]
+	}
+	fmt.sbprintln(b, `<section class="hero">`)
+	fmt.sbprintln(b, `<div class="hero-text">`)
+	fmt.sbprintln(b, `<p class="kicker">A newspaper archive</p>`)
+	fmt.sbprintfln(b, `<h1>%s</h1>`, esc(s.cfg.hero_title))
+	if s.cfg.hero_lede != "" do fmt.sbprintfln(b, `<p class="lede">%s</p>`, esc(s.cfg.hero_lede))
+	fmt.sbprint(b, `<p class="actions">`)
+	if iss != nil do fmt.sbprintf(b, `<a class="cta" href="%s">Start at %s %d, %d</a>`, issue_url(iss), MONTHS[iss.date.month - 1], iss.date.day, iss.date.year)
+	fmt.sbprintln(b, `<a class="cta ghost" href="#dates">Browse by date</a></p>`)
+	write_welcome(s, b)
+	fmt.sbprintln(b, `</div>`)
+	if iss != nil do write_hero_card(s, b, iss, quotes)
+	fmt.sbprintln(b, `</section>`)
+	return true
+}
+
+write_hero_card :: proc(s: ^Site, b: ^strings.Builder, iss: ^Issue, quotes: []Quote) {
+	name := paper_name(s, iss.code)
+	stem := ""
+	for p in iss.pages do if p.page == 1 do stem = p.stem
+	fmt.sbprintln(b, `<div class="hero-card">`)
+	fmt.sbprintln(b, `<div class="hero-issue">`)
+	if t := publish_image(s, stem, "t300.webp") if stem != "" else ""; t != "" {
+		fmt.sbprintfln(b, `<a class="thumb" href="%s"><img src="%s" alt="%s, %s, front page" width="300" height="400"></a>`, page_url(iss, 1), t, esc(name), short_date(iss.date))
+	}
+	fmt.sbprintln(b, `<div>`)
+	fmt.sbprintln(b, `<p class="kicker">Featured issue</p>`)
+	fmt.sbprintfln(b, `<h2><a href="%s">%s</a></h2>`, issue_url(iss), esc(long_date(iss.date)))
+	fmt.sbprintfln(b, `<p class="meta">%s · %s</p>`, esc(name), plural(len(iss.pages), "page", "pages"))
+	labels := make([dynamic]string, context.temp_allocator)
+	for tag in day_event_tags(s, iss.date) {
+		dup := false
+		for l in labels do if l == tag.label do dup = true
+		if !dup do append(&labels, tag.label)
+	}
+	if len(labels) > 0 do fmt.sbprintfln(b, `<p class="tags">%s</p>`, esc(strings.join(labels[:], " · ")))
+	if lead := lead_story(iss); lead != nil do fmt.sbprintfln(b, `<p class="lead"><a href="%s">%s</a></p>`, article_url(iss, lead), esc(lead.title))
+	fmt.sbprintln(b, `</div></div>`)
+	if m, ok := issue_markets(iss, quotes); ok && len(m.days) > 0 && len(m.days[0].rows) > 0 {
+		d := &m.days[0]
+		shares := d.printed if d.printed != "" else thousands(int(d.shares))
+		fmt.sbprintfln(b, `<p class="meta"><a href="%s">%s, %s, %s %d</a></p>`, markets_url(iss), esc(d.name), WEEKDAYS[weekday(d.trade.year, d.trade.month, d.trade.day)], MONTHS[d.trade.month - 1][:3], d.trade.day)
+		fmt.sbprintln(b, `<div class="hero-figures">`)
+		fmt.sbprintfln(b, `<div><span class="v">%s</span><span class="k">shares traded</span></div>`, esc(shares))
+		fmt.sbprintfln(b, `<div><span class="v down">%d</span><span class="k">declined</span></div>`, d.down)
+		fmt.sbprintfln(b, `<div><span class="v up">%d</span><span class="k">advanced</span></div>`, d.up)
+		fmt.sbprintln(b, `</div>`)
+	}
+	fmt.sbprintln(b, `</div>`)
 }

@@ -18,6 +18,9 @@ Config :: struct {
 	out:       string, // absolute output folder for the site
 	feature:   string, // "YYYY-MM": the month the home page features; "" for none
 	feature_intro: string, // the home page's opening paragraph for that month
+	hero_title: string, // home page: the big opening line; "" for no hero
+	hero_lede:  string, // home page: the paragraph under it
+	hero_issue: string, // home page: "YYYY-MM-DD", the issue on the hero's card and its first button
 	analytics: string, // Google Analytics measurement ID (G-...); "" for none
 	edit_link: string, // article "Edit this page" link; {path} is the file's path from the repo root; "" for none
 }
@@ -52,6 +55,9 @@ config_load :: proc(allocator := context.allocator) -> (cfg: Config, ok: bool) {
 			cfg.base_url = strings.trim_right(toml_string(t, "site.base_url", "https://buckbreaker.com"), "/")
 			cfg.feature = toml_string(t, "site.feature")
 			cfg.feature_intro = toml_string(t, "site.feature_intro")
+			cfg.hero_title = toml_string(t, "site.hero_title")
+			cfg.hero_lede = toml_string(t, "site.hero_lede")
+			cfg.hero_issue = toml_string(t, "site.hero_issue")
 			cfg.edit_link = toml_string(t, "site.edit_link")
 			cfg.analytics = toml_string(t, "site.analytics")
 			out := toml_string(t, "site.out", "build/site")

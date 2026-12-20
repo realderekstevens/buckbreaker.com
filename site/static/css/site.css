@@ -8,8 +8,8 @@
 @font-face { font-family: "Plex Mono"; src: url(/fonts/IBMPlexMono-Medium-Latin1.woff2) format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
 
 :root {
-	--bg: #101b21;
-	--panel: #16242d;
+	--bg: #0c151a;
+	--panel: #152530;
 	--panel-2: #1b2d40;
 	--rule: #304860;
 	--text: #d6e2ee;
@@ -372,3 +372,62 @@ table.quotes td.num { text-align: right; font-variant-numeric: tabular-nums; }
 /* Home: welcome, at the top of the page */
 .welcome { max-width: 46rem; margin: 0 0 2rem; }
 .welcome p:not(.kicker) { margin: 0.6rem 0; line-height: 1.55; }
+
+/* Home: the hero, holding the welcome, and the featured issue's card */
+.hero { display: grid; grid-template-columns: minmax(0, 7fr) minmax(320px, 5fr); gap: 48px; align-items: center; padding: 0 0 44px; margin-bottom: 36px; border-bottom: 1px solid var(--rule); }
+.hero h1 { font-size: 46px; line-height: 1.1; font-weight: 600; letter-spacing: 0; text-transform: none; margin: 6px 0 18px; text-wrap: balance; }
+.hero .lede { font-size: 20px; line-height: 1.6; color: var(--text); margin: 0 0 22px; max-width: 34em; }
+.hero .actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 22px; }
+.cta { display: inline-block; font: 500 14px var(--mono); letter-spacing: .04em; padding: 12px 20px; border-radius: 6px; background: var(--accent); color: var(--bg); border: 1px solid var(--accent); }
+.cta:hover { text-decoration: none; background: var(--head); border-color: var(--head); }
+.cta.ghost { background: none; color: var(--text); border-color: var(--rule); }
+.cta.ghost:hover { border-color: var(--accent); color: var(--accent); }
+.hero .welcome { margin: 0; max-width: 40em; font-size: 15px; color: var(--text); border-left: 2px solid var(--rule); padding-left: 16px; }
+.hero .welcome .kicker { display: none; }
+.hero .welcome p { margin: 0; }
+.hero-card { background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+.hero-issue { display: flex; gap: 18px; align-items: flex-start; }
+.hero-issue .thumb { flex: none; width: 150px; padding: 0; border-radius: 3px; overflow: hidden; }
+.hero-issue h2 { font-size: 22px; line-height: 1.25; text-transform: none; letter-spacing: 0; border: 0; padding: 0; margin: 2px 0 6px; }
+.hero-issue h2 a { color: var(--head); }
+.hero-issue .meta, .hero-card > .meta { margin: 0; }
+.hero-issue .tags { margin: 8px 0 0; display: block; color: var(--accent); }
+.hero-issue .lead { margin: 10px 0 0; font-size: 15px; line-height: 1.45; }
+.hero-issue .lead a { color: var(--head); }
+.hero-figures { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr); gap: 10px; border-top: 1px solid var(--rule); padding-top: 14px; }
+.hero-figures .v { display: block; font: 500 clamp(16px, 4.4vw, 22px)/1.2 var(--mono); color: var(--head); font-variant-numeric: tabular-nums; }
+.hero-figures .k { font: 12px var(--mono); color: var(--dim); }
+.hero-figures .v.up { color: var(--up); }
+.hero-figures .v.down { color: var(--down); }
+
+/* Home: recent transcriptions, a card per page or table */
+.transcribed { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 20px; align-items: start; }
+.card { display: block; background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; padding: 18px 22px; }
+.page-card > .meta { margin: 0 0 6px; }
+.page-card ul { list-style: none; margin: 0; padding: 0; }
+.page-card li { padding: 8px 0; border-bottom: 1px solid var(--panel-2); line-height: 1.4; }
+.page-card li:last-child { border-bottom: 0; }
+.page-card li a { color: var(--head); }
+.page-card li a:hover { color: var(--accent); }
+.page-card .more { display: inline-block; margin-top: 6px; font: 13px var(--mono); }
+.table-card { color: var(--text); }
+.table-card:hover { border-color: var(--accent); text-decoration: none; }
+.table-card .kicker { display: block; margin-bottom: 8px; }
+.table-card .title { display: block; font-size: 19px; font-weight: 600; line-height: 1.3; color: var(--head); margin-bottom: 6px; }
+.table-card .meta { display: block; }
+
+/* Article: the deck (the headline's lower banks), centred under the headline; subheads */
+.article-body .deck { display: flex; flex-direction: column; align-items: center; text-align: center; margin: 4px 0 30px; color: var(--text); }
+.article-body .deck p { margin: 0; font-size: 18px; line-height: 1.45; font-weight: 600; max-width: 30em; }
+.article-body .deck p + p { margin-top: 14px; }
+.article-body .deck p + p::before { content: ""; display: block; width: 48px; height: 1px; background: var(--rule); margin: 0 auto 14px; }
+.article-body .deck p.caps { font: 500 14px/1.5 var(--mono); letter-spacing: .14em; color: var(--accent); }
+.article-body p.sub { font: 500 14px/1.5 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin: 1.8em 0 .7em; }
+
+@media (max-width: 860px) {
+	.hero { grid-template-columns: 1fr; gap: 28px; padding-top: 8px; }
+	.hero h1 { font-size: 32px; }
+	.hero .lede { font-size: 17px; }
+	.hero-issue .thumb { width: 110px; }
+	.transcribed { grid-template-columns: 1fr; }
+}
