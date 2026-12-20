@@ -115,6 +115,12 @@ id    = "new-deal"
 label = "New Deal"
 about = "Roosevelt's recovery programs from 1933."
 
+[[event.tag]]
+id    = "repeal"
+label = "Repeal of Prohibition"
+dates = [1933-12-05]
+about = "Tuesday, December 5, 1933: Pennsylvania, Ohio and Utah ratified the Twenty-first Amendment, ending national prohibition, with liquor taxes counted on as revenue for recovery."
+
 [[event]]
 id    = "jfk-assassination"
 title = "JFK Assassination"
