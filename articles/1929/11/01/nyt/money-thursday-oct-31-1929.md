@@ -38,11 +38,11 @@ Rate on all classes of rediscountable paper, 6 per cent. Rate effective Aug. 9, 
 
 Prime bankers' acceptances, eligible for purchase or rediscount by Federal Reserve Banks. Rates quoted are for discount at purchase:
 
-| | Bid | Asked |
+| | Bid, % | Asked, % |
 |---|---|---|
-| 30 days | 4⅝ [?] | 4½ [?] |
-| 60 days | 4⅝ [?] | 4½ [?] |
-| 90 days | 4⅝ [?] | 4½ [?] |
+| 30 days | 4¾ [?] | 4⅝ [?] |
+| 60 days | 4¾ [?] | 4⅝ [?] |
+| 90 days | 4¾ [?] | 4⅝ [?] |
 | Four months | 4⅞ [?] | 4¾ [?] |
 | Five months | 5 | 4⅞ [?] |
 | Six months | 5 | 4⅞ [?] |
@@ -57,4 +57,4 @@ Gold bullion up ½d at 84s 11½d. The Bank of England sold £1,700 in bar gold a
 
 Exchanges at the New York Clearing House, $3,853,000,000; balance, $378,000,000; Federal Reserve credit balance, $292,000,000 [?]; exchanges this day a year ago, $1,900,000,000.
 
-*The rate tables are smudged; fractions marked [?] are uncertain. The paragraph on the rediscount rate is the standing one, printed before the cut to 5 per cent took effect.*
+*The rate tables are smudged; fractions marked [?] are uncertain. The acceptance rates are read with the help of the sharper Nov. 2 issue, which prints the same rates the day after acceptances were reported unchanged. The paragraph on the rediscount rate is the standing one, printed before the cut to 5 per cent took effect.*

@@ -14,14 +14,14 @@ Range for 1929:
 
 | | Highest | | Lowest | |
 |---|---|---|---|---|
-| London | 26 3/16d [?] | Jan. 7 [?] | 22 11/16d [?] | Oct. 30 [?] |
-| New York | 57 7/8c [?] | Jan. 10 | 48 7/8c [?] | Oct. 1 [?] |
+| London | 26 3/16d | Jan. 7 | 22 11/16d [?] | Oct. 30 [?] |
+| New York | 57⅞c | Jan. 10 | 48 7/8c [?] | Oct. 1 [?] |
 
 Range for 1928:
 
 | | Highest | | Lowest | |
 |---|---|---|---|---|
-| London | 28 3/4d [?] | May 24 | 25 3/16d [?] | Jan. 10 [?] |
-| New York | 63 [?] | May 24 | 56 [?] | Jan. 10 [?] |
+| London | 28¾d | May 24 | 26 1/16d [?] | Jan. 19 |
+| New York | 63⅝c | May 24 | 56⅝c [?] | Jan. 19 |
 
-*The range figures are badly smudged in the scan; those marked [?] are uncertain.*
+*The range figures are badly smudged in this scan. The highs and the 1928 dates are confirmed from the sharper Nov. 2 issue; the 1929 lows remain uncertain.*
