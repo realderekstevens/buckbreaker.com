@@ -20,7 +20,7 @@ transcribed_by = "claude-opus-5-5"
 
 | | High | Low | Last | Net Chge. |
 |---|---|---|---|---|
-| Oct. 31 | 219.66 | 196.00 | 217.33 | +17.66 [?] |
+| Oct. 31 | 219.66 | 196.00 | 217.33 | +17.66 |
 | Oct. 30 | 215.49 | 183.50 | 199.67 | −24.66 |
 | Oct. 29 | 250.30 | 222.57 | 224.33 | −29.22 |
 | Oct. 28 | 257.02 | 251.96 | 253.55 | −2.63 |
@@ -40,15 +40,15 @@ transcribed_by = "claude-opus-5-5"
 
 | | High | Date | Low | Date | Last |
 |---|---|---|---|---|---|
-| *1929 | 158.71 [?] | Sep. 3 | 119.44 | Oct. 29 | 132.88 |
-| †1928 | 132.80 [?] | Nov. 27 | 112.94 [?] | Feb. 20 | 130.00 [?] |
+| *1929 | 158.71 | Sep. 3 | 119.44 | Oct. 29 | 132.88 |
+| †1928 | 132.80 | Nov. 27 | 112.84 | Feb. 20 | 130.00 |
 
 **YEARLY RANGE OF 25 INDUSTRIALS.**
 
 | | High | Date | Low | Date | Last |
 |---|---|---|---|---|---|
-| *1929 | 469.49 [?] | Sep. 19 | 247.66 [?] | Oct. 29 | 327.12 |
-| †1928 | 332.58 [?] | Dec. 31 [?] | 222.43 [?] | Feb. 20 | 331.05 [?] |
+| *1929 | 469.49 | Sep. 19 | 247.56 | Oct. 29 | 327.12 |
+| †1928 | 332.58 | Dec. 31 | 233.42 | Feb. 20 | 331.05 |
 
 **YEARLY RANGE OF 50 STOCKS.**
 
@@ -61,11 +61,11 @@ transcribed_by = "claude-opus-5-5"
 
 | | High | Date | Low | Date | Last |
 |---|---|---|---|---|---|
-| 1928 | 231.45 [?] | Dec. 31 | 173.13 | Feb. 20 | 230.52 [?] |
-| 1927 | 185.47 | Oct. 4 | 135.82 [?] | Jan. 27 [?] | 181.96 [?] |
-| 1926 | 142.35 | Dec. 20 [?] | 109.62 [?] | Mar. 30 | 139.83 [?] |
-| 1925 | 138.21 [?] | Dec. 25 [?] | 101.16 | Mar. 20 [?] | 137.46 [?] |
-| 1924 | 107.23 | Dec. 31 | 82.36 [?] | Apr. 22 [?] | 106.72 |
+| 1928 | 231.45 | Dec. 31 | 173.13 | Feb. 20 | 230.52 |
+| 1927 | 185.47 | Oct. 4 | 135.82 | Jan. 27 | 181.96 |
+| 1926 | 142.35 | Dec. 20 | 109.63 | Mar. 30 | 139.53 |
+| 1925 | 138.21 | Dec. 28 | 101.16 | Mar. 30 | 137.46 |
+| 1924 | 107.23 | Dec. 31 | 82.26 | Apr. 22 | 106.72 |
 
 **DOMESTIC BONDS.**
 
@@ -88,24 +88,24 @@ transcribed_by = "claude-opus-5-5"
 
 | | High | Date | Low | Date | Last |
 |---|---|---|---|---|---|
-| *1929 | 90.35 [?] | Jan. 5 [?] | 84.16 | Oct. 30 | 84.48 |
-| †1928 | 93.60 [?] | May 3 [?] | 89.24 [?] | Aug. 14 | 90.78 [?] |
+| *1929 | 90.35 | Jan. 5 | 84.16 | Oct. 30 | 84.48 |
+| †1928 | 93.60 | May 3 | 89.24 | Aug. 14 | 90.78 [?] |
 
 **FULL YEARS.**
 
 | | High | Date | Low | Date | Last |
 |---|---|---|---|---|---|
-| 1928 | 93.60 [?] | May 3 | 89.24 [?] | Aug. 14 | 89.91 [?] |
-| 1927 | 92.96 [?] | Dec. 1 [?] | 89.47 [?] | Jan. 3 | 92.90 [?] |
-| 1926 | 89.75 [?] | Dec. 30 [?] | 85.52 [?] | Jan. 4 | 89.42 [?] |
-| 1925 | 85.44 | Dec. 31 | 81.99 [?] | Jan. 5 [?] | 85.44 |
-| 1924 | 82.46 [?] | Dec. 4 [?] | 76.95 [?] | Jan. 2 | 81.90 [?] |
+| 1928 | 93.60 | May 3 | 89.24 | Aug. 14 | 89.91 |
+| 1927 | 92.98 | Dec. 1 | 89.47 | Jan. 3 | 92.90 |
+| 1926 | 89.75 | Dec. 30 | 85.52 | Jan. 4 | 89.49 |
+| 1925 | 85.44 | Dec. 31 | 81.99 | Jan. 5 | 85.44 |
+| 1924 | 82.46 | Dec. 4 | 76.95 | Jan. 2 | 81.90 |
 
 **FOREIGN BONDS.**
 
 | | | Net Change Day | Month | Year |
 |---|---|---|---|---|
-| 16 [?] Govt. issues | 103.65 | +.08 | −1.01 | −2.24 [?] |
+| 10 Govt. issues | 103.65 | +.08 | −1.01 | −2.24 [?] |
 
 **DAILY RANGE OF FOREIGN BONDS.**
 
@@ -122,19 +122,19 @@ transcribed_by = "claude-opus-5-5"
 
 | | High | Date | Low | Date | Last |
 |---|---|---|---|---|---|
-| *1929 | 105.96 [?] | Feb. 4 | 103.57 | Oct. 30 | 103.65 |
-| †1928 | 107.42 | Apr. 5 | 105.51 [?] | June 12 | 105.89 [?] |
+| *1929 | 105.96 | Feb. 4 | 103.57 | Oct. 30 | 103.65 |
+| †1928 | 107.42 | Apr. 5 | 105.51 | June 13 | 105.89 [?] |
 
 **FULL YEARS.**
 
 | | High | Date | Low | Date | Last |
 |---|---|---|---|---|---|
-| 1928 | 107.42 | Apr. 5 | 105.10 [?] | Dec. 31 | 105.40 [?] |
-| 1927 | 106.72 | Oct. 3 | 104.32 [?] | Jan. 5 | 106.59 [?] |
-| 1926 | 105.07 | Dec. 23 | 102.00 [?] | Mar. 31 | 105.02 [?] |
-| 1925 | 103.80 [?] | Nov. 16 [?] | 101.04 | Jan. 2 | 103.26 [?] |
-| 1924 | 102.05 [?] | Nov. 26 [?] | 97.71 | Jan. 5 [?] | 101.30 [?] |
+| 1928 | 107.42 | Apr. 5 | 105.10 | Dec. 21 | 105.49 |
+| 1927 | 106.72 | Oct. 3 | 104.92 | Jan. 5 | 106.50 |
+| 1926 | 105.07 | Dec. 13 | 102.60 | Mar. 31 | 105.02 |
+| 1925 | 103.80 | Nov. 16 | 101.04 | Jan. 2 | 103.26 |
+| 1924 | 102.05 | Nov. 26 | 97.71 | Jan. 5 | 101.10 |
 
 *To date. †To corresponding date last year.
 
-*The daily-range rows appear to run one trading day behind their dates. The "Oct. 31" stock row's Last, 217.33, is the previous close implied by yesterday's 230.00 and +12.67, and the yearly tables date the lows of 183.50 (stocks) and 84.16 and 103.57 (bonds) to Oct. 29 and Oct. 30. The Net changes within each daily table agree with one another. The yearly figures for earlier years are blurred, and readings marked [?] are uncertain.*
+*The daily-range rows are mis-dated as printed: the rows headed "Oct. 31", "Oct. 30", "Oct. 29" and "Oct. 28" hold the figures for Oct. 30, 29, 28 and 26 (Saturday), as the Nov. 5 issue's reprint of the same rows shows; the bond rows are shifted the same way. Yearly and full-year figures for earlier years are confirmed from the sharper Nov. 5 issue, which repeats them; the monthly range and the 1928 "Last" figures, which change with the date, keep their [?] marks.*
