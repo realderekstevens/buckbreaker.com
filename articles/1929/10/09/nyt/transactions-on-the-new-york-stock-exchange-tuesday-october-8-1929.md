@@ -141,7 +141,7 @@ Same period:
 | 104⅜ | 62⅛ | Bendix Aviation | (2) | 69⅜ | 69½ | 68⅛ | 69½ | +½ | 69 | 69½ | 7,000 |
 | 60⅞ | 53⅛ | Best & Co. |  | 58¼ | 60⅞ | 57⅜ | 58⅛ | +⅜ | 58 | 60 | 10,100 |
 | 140¾ | 82½ | Bethlehem Steel | (6) | 116⅜ | 116⅜ | 114¼ | 115 | -1¾ | 115 | 115½ | 18,800 |
-| 128 | 116⅝ | Bethlehem Steel pf. | (7) | 125⅛ | 125¼ | 125⅛ | 125¼[?] | ..[?] | 125⅛ | 125½ | 800 |
+| 128 | 116⅝ | Bethlehem Steel pf. | (7) | 125⅛ | 125¼ | 125⅛ | 125⅛ | .. | 125⅛ | 125½ | 800 |
 | 136¾ | 104¼ | Bohn Al. & Brass | (†5) | 109 | 114 | 109 | 112¼ | +4¼ | 112¾ | 113⅝ | 1,700 |
 | 11¾ | 5¼ | Booth Fisheries |  | 5⅝ | 5⅝ | 5¼ | 5¼ | -¼ | 5 | 5½ | 600 |
 | 100½ | 83 | Borden Co. | (3) | 85 | 85 | 83½ | 83½ | -1⅝ | 83¼ | 84 | 4,900 |
@@ -361,7 +361,7 @@ Same period:
 | 144⅝ | 114½ | Grant (W. T.) | (1) | 132½ | 133 | 132¼ | 132¼ | +⅛ | 132 | 133¼ | 700 |
 | 128¼ | 101 | Great Northern pf. | (5) | 117 | 117½ | 116½ | 117½ | +½ | 117 | 117½ | 2,300 |
 | 122¼ | 100 | G. Northern pf. ctfs. | (5) | 111½ | 112 | 111¼ | 112 | +1 | 112 | 112½ | 1,400 |
-| 39¼ | 25¼ | G. No. ctfs., Ore. P. | (a1¼) | 29½ | 29⅞ | 29¼ | 29⅜[?] | -⅛[?] | 29½ | 29¾ | 2,100 |
+| 39¼ | 25¼ | G. No. ctfs., Ore. P. | (a1¼) | 29½ | 29⅞ | 29¼ | 29¾ | -⅛[?] | 29½ | 29¾ | 2,100 |
 | 44 | 32¾ | Gt. Western Sug. | (2.80) | 36⅝ | 36¾ | 36⅝ | 36⅝ | +⅜ | 36⅝ | 36¾ | 300 |
 | 119½ | 112½ | Gt. West. Sug. pf. | (7)* | 115 | 115 | 115 | 115 | -1¾ | 115 | 116 | 10 |
 | 70 | 55⅝ | Grigsby-Grunow | (2) | 66¾ | 66¾ | 64⅝ | 65¼ | -1 | 65 | 65¼ | 5,600 |
@@ -397,8 +397,8 @@ Same period:
 | 216 | 120 | Ingersoll-Rand | (†5½) | 216 | 216 | 210 | 210 | -5 | 205 | 210 | 1,000 |
 | 113 | 78½ | Inland Steel | (3½) | 100 | 100 | 100 | 100 | .. | 98 | 101 | 1,300 |
 | 66¾ | 37 | Inspiration Copper | (4) | 41⅞ | 42 | 41⅞ | 42 | +¼ | 41¼ | 42 | 700 |
-| 58⅜ | 19⅝ | Interboro Rap. Transit |  | 29¼ | 30 | 28½ | 29⅜[?] | -1½ | 28½ | 30 | 1,100 |
-| 14¼ | 8⅛ | Intercontinent. Rubber |  | 9¼ | 9⅞ | 9¼ | 9⅜[?] | +1¼ | 9⅝ | 9¾ | 1,000 |
+| 58⅜ | 19⅝ | Interboro Rap. Transit |  | 29¼ | 30 | 28½ | 29⅞ | -1 | 28½ | 30 | 1,100 |
+| 14¼ | 8⅛ | Intercontinent. Rubber |  | 9¼ | 9⅞ | 9¼ | 9⅝[?] | +1¼ | 9⅝ | 9¾ | 1,000 |
 | 17⅞ | 6½ | Int. Agricultural |  | 7 | 7⅜ | 7 | 7⅜ | +⅜ | 7 | 7½ | 400 |
 | 246½ | 149⅜ | Int. Business Mach. | (5) | 237¼ | 243¾ | 237¼ | 240[?] | +7 | 240 | 242 | 2,300 |
 | 103½ | 33 | Int. Comb. Eng. | (2) | 40⅞ | 40⅞ | 33½ | 36¼[?] | -5⅝ | 36⅛ | 36⅝ | 87,300 |
@@ -630,7 +630,7 @@ Same period:
 | 137¾ | 75 | Public Svc., N. J. | (2.60) | 120¼ | 122¾ | 120 | 120 | +⅛ | 120 | 121 | 32,700 |
 | 151 | 145 | Pub. Svc., N. J. pf. | (8) | 148⅝ | 148⅝ | 148⅝ | 148⅝ | .. | 148¼ | 150 | 100 |
 | 108⅛ | 103½ | Pub. Svc., N. J., pf. | (6) | 106⅜ | 106⅞ | 106¼ | 106¼ | -⅜ | 106¼ | 106½ | 1,400 |
-| 99¼ | 78 | Pullman Corp. | (4) | 97⅜ | 97⅞ | 95¾ | 95¾[?] | -1[?] | 95¼ | 96¼ | 26,600 |
+| 99¼ | 78 | Pullman Corp. | (4) | 97⅜ | 97⅞ | 95⅜[?] | 95⅜ | -1⅜ | 95¼ | 96¼ | 26,600 |
 | 21½ | 14¼ | Punta Alegre Sugar |  | 15½ | 15½ | 15½ | 15½ | +⅜ | 15¼ | 15¾ | 100 |
 | 30¾ | 23¼ | Pure Oil | (1½) | 26¾ | 27¼ | 26⅝ | 27 | +⅝ | 26¾ | 27 | 11,000 |
 | 115½ | 110½ | Pure Oil pf. | (8)* | 112 | 112 | 112 | 112 | .. | 111½ | 112 | 10 |
@@ -861,4 +861,4 @@ Same period:
 
 Dividend rates as given in the above table are the annual cash payments based on the latest quarterly or half-yearly declarations. ‡Plus 4% in stock. §Plus $3 in preferred stock. ¶Plus 1-25 in stock. a Paid this year—no regular rate. b Payable in stock. c Plus 5% in stock. d Payable when earned. e Payable in cash or stock. f Plus 10% in stock. g Plus 6% in stock. h Plus 2% in stock. j Plus 8% in stock. k Plus 3% in stock. m Plus 1% in stock. n Plus 50c in special preferred stock.
 
-*The table is on page 39 and is continued on page 44 (Texas Gulf Sulphur to Zenith Radio, and the rights). Stock names and dividend marks are as printed; "Div" holds the dividend rate in parentheses and the * for odd-lot units. ".." means no change, or no bid or ask. The Sales column as transcribed adds to 3,771,250 shares for the stocks and 385,100 for the rights, against the printed day's sales of 3,758,090. The left edge of the second column of page 39 is clipped in the scan, so some 1929 highs there were read from the earlier days' tables. Most fractions were read with Monday's close as a check. Cells marked [?] were hard to read, or broke the table's own arithmetic (Low ≤ First, Last ≤ High; the year's range includes the day's); they should be checked against the page.*
+*The table is on page 39 and is continued on page 44 (Texas Gulf Sulphur to Zenith Radio, and the rights). Stock names and dividend marks are as printed; "Div" holds the dividend rate in parentheses and the * for odd-lot units. ".." means no change, or no bid or ask. The Sales column adds to 3,771,250 shares for the stocks and 385,100 for the rights, against the printed day's sales of 3,758,090; every Sales figure was checked a second time against the scan, so the difference is in the printed table. The left edge of the second column of page 39 is clipped in the scan, so some 1929 highs there were read from the earlier days' tables. Most fractions were read with Monday's close as a check. Cells marked [?] were hard to read, or broke the table's own arithmetic (Low ≤ First, Last ≤ High; the year's range includes the day's); they should be checked against the page.*
