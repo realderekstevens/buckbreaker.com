@@ -7,7 +7,7 @@ import sys, re, glob, tomllib, collections
 root, qfile, target = sys.argv[1], sys.argv[2], sys.argv[3]
 sec = tomllib.load(open(f"{root}/securities.toml", "rb"))
 name2id = {p: k for k, v in sec.items() for key in v if key.startswith("printed") for p in v[key]}
-files = sorted(glob.glob("articles/1929/10/*/nyt/transactions-on-the-new-york-stock-exchange-*.md", root_dir=root))
+files = sorted(glob.glob("articles/*/*/*/nyt/transactions-on-the-new-york-stock-exchange-*.md", root_dir=root))
 text = {f: open(f"{root}/{f}").read().split('\n') for f in files}
 hdrs = {}
 def header(f, ln):
