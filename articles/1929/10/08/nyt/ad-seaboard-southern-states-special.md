@@ -8,4 +8,4 @@ status         = "ocr"
 transcribed_by = "claude-opus-5-5"
 +++
 
-"SOUTHERN STATES SPECIAL," only morning train to Florida. Lvs. 10:10 A. M. SEABOARD, 8 W. 40th St. Phone Penn. 3283[?].—Advt.
+"SOUTHERN STATES SPECIAL," only morning train to Florida. Lvs. 10:10 A. M. SEABOARD, 8 W. 40th St. Phone Penn. 3283.—Advt.
