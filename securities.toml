@@ -3654,7 +3654,7 @@ name     = "Chicago, Rock Island & Pacific Railway"
 company  = "chicago-rock-island-pacific-railway"
 class    = "preferred"
 exchange = "NYSE"
-printed  = ["C., R. I. & P. pf. (7)", "Chi., R. I. & P. pf. (7)"]
+printed  = ["C., R. I. & P. pf. (7)", "Chi., R. I. & P. pf. (7)", "C., R. I. & P. pf. seller 15 days"]
 checked  = false
 
 [chicago-yellow-cab]
@@ -7232,7 +7232,7 @@ name     = "Sterling Securities Corporation"
 company  = "sterling-securities"
 class    = "class-a"
 exchange = "NYSE"
-printed  = ["Sterling Sec., A", "Sterling Sec. A", "Sterling Sec A."]
+printed  = ["Sterling Sec., A", "Sterling Sec. A", "Sterling Sec A.", "Sterling Sec., A s. 15 d."]
 checked  = false
 
 [sterling-securities-cv-pf]
@@ -7248,7 +7248,7 @@ name     = "Sterling Securities Corporation"
 company  = "sterling-securities"
 class    = "preferred"
 exchange = "NYSE"
-printed  = ["Sterling Sec. pf.", "Sterling Sec. pf", "Sterling Sec pf."]
+printed  = ["Sterling Sec. pf.", "Sterling Sec. pf", "Sterling Sec pf.", "Sterling Sec. pf. s. 15 d."]
 checked  = false
 
 [stewart-warner-speedometer]
@@ -9313,6 +9313,15 @@ exchange = "NYSE"
 printed  = ["Coml. Solvents (h8)", "Com. Solvents"]
 checked  = false
 
+[allis-chalmers-manufacturing-old]
+name     = "Allis-Chalmers Manufacturing Company"
+company  = "allis-chalmers-manufacturing"
+class    = "common (before the 1929 split)"
+exchange = "NYSE"
+until    = "1929-09-03"
+printed  = ["Allis-Chalmers Mfg."]
+checked  = false
+
 [w-t-grant-old]
 name     = "W. T. Grant Company"
 company  = "w-t-grant"
@@ -9871,4 +9880,46 @@ name     = "Shell Transport & Trading Company"
 class    = "American shares"
 exchange = "NYSE"
 printed  = ["Shell Transport"]
+checked  = false
+
+# Drafted from the Sep 3 table (Sep 4 NYT): names that appear there only.
+
+[packard-old]
+name     = "Packard Motor Car Company"
+company  = "packard"
+class    = "common (before the 1929 split)"
+exchange = "NYSE"
+until    = "1929-09-03"
+printed  = ["Packard Mot. Car"]
+checked  = false
+
+[fleischmann-company]
+name     = "The Fleischmann Company"
+company  = "fleischmann-company"
+class    = "common"
+exchange = "NYSE"
+printed  = ["Fleischmann Co."]
+checked  = false
+
+[fleischmann-company-ctfs]
+name     = "The Fleischmann Company"
+company  = "fleischmann-company"
+class    = "certificates"
+exchange = "NYSE"
+printed  = ["Fleischmann ctfs."]
+checked  = false
+
+[royal-baking-powder-ctfs]
+name     = "Royal Baking Powder Company"
+company  = "royal-baking-powder"
+class    = "certificates"
+exchange = "NYSE"
+printed  = ["Roy. Bak. P. ctf."]
+checked  = false
+
+[de-beers-consolidated-mines]
+name     = "De Beers Consolidated Mines"
+class    = "American shares"
+exchange = "NYSE"
+printed  = ["De Beers Mines"]
 checked  = false
