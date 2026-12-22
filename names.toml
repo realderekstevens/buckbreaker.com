@@ -3577,6 +3577,11 @@ name    = "Utah Copper Company"
 kind    = "company"
 printed = ["Utah Copper Company", "Utah Copper"]
 
+[davidson-chemical]
+name    = "Davidson Chemical Company"
+kind    = "company"
+printed = ["Davidson Chemical Company", "Davidson Chemical"]
+
 [park-utah-consolidated-mines]
 name    = "Park Utah Consolidated Mines Company"
 kind    = "company"
