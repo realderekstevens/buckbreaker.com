@@ -16,7 +16,7 @@ import "core:time/timezone"
 
 import "../archive"
 
-RECENT_ISSUES :: 6
+RECENT_ISSUES :: 8
 RECENT_CARDS :: 20 // cards in each list of recent transcriptions (stock tables, articles)
 
 // Article path (relative to articles/) -> unix seconds of the commit that first added it.

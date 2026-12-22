@@ -509,3 +509,22 @@ table.quotes td.num { text-align: right; font-variant-numeric: tabular-nums; }
 	.site-header .nav::-webkit-scrollbar { display: none; }
 	.hero-front { max-width: none; }
 }
+
+/* ---- Polish (2026-12-22): one voice for labels, one set of shapes ----
+   Monospace is kept for figures, section labels and buttons; dates, paper names and other
+   small print are set in the serif. Panels share one radius, small controls another. */
+:root { --radius: 10px; --radius-s: 4px; }
+.meta, .label { font: 14px/1.5 var(--serif); }
+.kicker { font-size: 11.5px; letter-spacing: .16em; }
+.chip { text-transform: none; letter-spacing: .02em; border-radius: var(--radius-s); }
+.years a, .thumb, .month, .fp-table, .hero-scan { border-radius: var(--radius-s); }
+.card, .featured-panel, .market-strip, .company-securities .card { border-radius: var(--radius); }
+.card:hover, .featured-panel:hover { border-color: var(--accent); }
+.front h3, .uploads h3 { font: 600 15px/1.35 var(--serif); letter-spacing: 0; text-transform: none; }
+.uploads { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); }
+.thumb .label { font: 12px var(--mono); }
+.tcard .meta, .front .meta, .uploads .meta { font-size: 13px; }
+/* Numbers stay monospace wherever they sit among serif text. */
+.ms-counts, .market-strip .more, .fp-links, .hero-figures .k { font-family: var(--mono); }
+.tcard .meta, .fp-stories .meta, .company-securities .meta, .featured-panel > .meta { font-family: var(--serif); font-size: 13.5px; }
+div.table { overflow-x: auto; max-width: 100%; }
