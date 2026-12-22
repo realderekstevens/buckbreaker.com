@@ -156,7 +156,12 @@ write_company :: proc(s: ^Site, c: ^Company) -> bool {
 	name := c.name.name if c.name != nil else c.id
 	url := company_url(c.id)
 	b := strings.builder_make()
-	open_page(s, &b, {title = name, url = url, description = fmt.aprintf("%s: its securities in 1929 side by side, and its reports.", name), crumbs = {{"Home", "/"}, {"Securities", "/securities/"}, {name, ""}}})
+	labels := make([dynamic]string, context.temp_allocator)
+	for sec in c.securities do append(&labels, strings.to_lower(class_label(sec.class), context.temp_allocator))
+	desc := fmt.aprintf("%s in 1929: its %s stock side by side, day by day, as the newspapers printed them.", name, strings.join(labels[:], ", ", context.temp_allocator))
+	if len(c.filings) > 0 do desc = fmt.aprintf("%s Also its reports, with net sales, net income and earnings per share.", desc)
+	ld := fmt.aprintf(`{{"@context":"https://schema.org","@type":"Organization","name":%s,"url":"%s%s","description":%s}}`, json_str(name), s.cfg.base_url, url, json_str(desc))
+	open_page(s, &b, {title = name, full_title = fmt.aprintf("%s: all its stocks in 1929 and its reports — %s", name, s.cfg.site_title), url = url, description = desc, jsonld = ld, crumbs = {{"Home", "/"}, {"Securities", "/securities/"}, {name, ""}}})
 	fmt.sbprintfln(&b, `<h1>%s</h1>`, esc(name))
 	if c.name != nil do fmt.sbprintfln(&b, `<p class="meta"><a href="%s">Every mention in the papers →</a></p>`, name_url(c.name))
 

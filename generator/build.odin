@@ -344,6 +344,8 @@ Page_Head :: struct {
 	image:       string, // path to an Open Graph image, optional
 	crumbs:      []Crumb,
 	tape:        string, // the day's stock tape under the header (issue_tape), optional
+	full_title:  string, // the whole <title>, instead of "<title> — <site title>"; optional
+	jsonld:      string, // a schema.org JSON-LD object for the head, optional
 }
 
 Crumb :: struct {
@@ -354,6 +356,7 @@ MICROFILM_FILTER :: `<svg width="0" height="0" style="position:absolute" aria-hi
 
 open_page :: proc(s: ^Site, b: ^strings.Builder, h: Page_Head) {
 	full_title := h.title if h.title == s.cfg.site_title else fmt.aprintf("%s — %s", h.title, s.cfg.site_title)
+	if h.full_title != "" do full_title = h.full_title
 	fmt.sbprintln(b, `<!DOCTYPE html>`)
 	fmt.sbprintln(b, `<html lang="en" class="mf">`)
 	fmt.sbprintln(b, `<head>`)
@@ -365,7 +368,19 @@ open_page :: proc(s: ^Site, b: ^strings.Builder, h: Page_Head) {
 	fmt.sbprintfln(b, `<meta property="og:title" content="%s">`, esc(h.title))
 	fmt.sbprintfln(b, `<meta property="og:url" content="%s%s">`, s.cfg.base_url, h.url)
 	fmt.sbprintfln(b, `<meta property="og:site_name" content="%s">`, esc(s.cfg.site_title))
+	if h.description != "" do fmt.sbprintfln(b, `<meta property="og:description" content="%s">`, esc(h.description))
+	fmt.sbprintln(b, `<meta property="og:type" content="website">`)
 	if h.image != "" do fmt.sbprintfln(b, `<meta property="og:image" content="%s%s">`, s.cfg.base_url, h.image)
+	// Link previews on X/Twitter and the apps that read its tags.
+	fmt.sbprintfln(b, `<meta name="twitter:card" content="%s">`, "summary_large_image" if h.image != "" else "summary")
+	fmt.sbprintfln(b, `<meta name="twitter:title" content="%s">`, esc(h.title))
+	if h.description != "" do fmt.sbprintfln(b, `<meta name="twitter:description" content="%s">`, esc(h.description))
+	if h.image != "" do fmt.sbprintfln(b, `<meta name="twitter:image" content="%s%s">`, s.cfg.base_url, h.image)
+	if h.jsonld != "" {
+		strings.write_string(b, `<script type="application/ld+json">`)
+		strings.write_string(b, h.jsonld)
+		strings.write_string(b, "</script>\n")
+	}
 	fmt.sbprintln(b, `<meta name="theme-color" content="#16242d">`)
 	fmt.sbprintln(b, `<link rel="icon" href="/favicon.svg" type="image/svg+xml">`)
 	fmt.sbprintln(b, `<link rel="preload" href="/fonts/IBMPlexSerif-Regular-Latin1.woff2" as="font" type="font/woff2" crossorigin>`)
@@ -585,12 +600,9 @@ write_page :: proc(s: ^Site, iss: ^Issue, idx: int, tape := "") -> bool {
 	if data, err := os.read_entire_file(join_path(s.cfg.cache, "pages", p.stem, "ocr.txt"), context.allocator); err == nil {
 		ocr_text = strings.trim_space(string(data))
 	}
-	description := fmt.aprintf("%s, %s, page %d.", name, long_date(iss.date), p.page)
-	if ocr_text != "" {
-		snippet := strings.join(strings.fields(ocr_text), " ")
-		if len(snippet) > 150 do snippet = snippet[:150]
-		description = fmt.aprintf("%s %s…", description, snippet)
-	}
+	// The OCR text is too garbled to show in search results: the description names the page and
+	// the transcribed articles on it.
+	description := page_description(iss, name, p.page)
 
 	open_page(s, &b, {title = title, url = url, image = small, description = description, crumbs = {{"Home", "/"}, {fmt.aprintf("%d", iss.date.year), fmt.aprintf("/%d/", iss.date.year)}, {short_date(iss.date), day_url(iss.date)}, {name, issue_url(iss)}, {fmt.aprintf("Page %d", p.page), ""}}, tape = tape})
 
@@ -904,4 +916,28 @@ parent_dir :: proc(path: string) -> string {
 
 plural :: proc(n: int, one, many: string) -> string {
 	return fmt.aprintf("%d %s", n, one if n == 1 else many)
+}
+
+// "The New York Times, Tuesday, October 29, 1929, page 3: Title; Title; Title." for a page with
+// transcribed articles (stories first), else a plain line saying what the page is.
+page_description :: proc(iss: ^Issue, name: string, page: int) -> string {
+	titles := make([dynamic]string, context.temp_allocator)
+	if page == 1 {
+		if lead := lead_story(iss); lead != nil && lead.title != "" do append(&titles, lead.title)
+	}
+	for pass in 0 ..< 2 {
+		for a in iss.articles {
+			if !article_on_page(a, page) || a.title == "" do continue
+			if (pass == 0) != (a.kind == "story") do continue
+			if !slice.contains(titles[:], a.title) do append(&titles, a.title)
+		}
+	}
+	head := fmt.aprintf("%s, %s, page %d", name, long_date(iss.date), page)
+	if len(titles) == 0 do return fmt.aprintf("%s: the full page as printed, scanned at full size. Zoom into the print and read the machine text.", head)
+	text := fmt.aprintf("%s: %s", head, strings.join(titles[:], "; "))
+	if len(text) > 300 {
+		cut := strings.last_index(text[:297], "; ")
+		text = fmt.aprintf("%s; …", text[:cut]) if cut > 0 else fmt.aprintf("%s…", text[:297])
+	}
+	return fmt.aprintf("%s.", text) if !strings.has_suffix(text, "…") else text
 }

@@ -103,7 +103,7 @@ write_security :: proc(s: ^Site, sec: ^Security, quotes: []Quote, company: ^Comp
 
 	b := strings.builder_make()
 	crumbs := []Crumb{{"Home", "/"}, {"Securities", "/securities/"}, {title, ""}}
-	open_page(s, &b, {title = title, url = url, description = fmt.aprintf("%s: %s from the archive's quotation tables.", title, plural(len(quotes), "printed quote", "printed quotes")), crumbs = crumbs})
+	open_page(s, &b, security_head(s, sec, title, url, quotes, daily[:], crumbs))
 	fmt.sbprintfln(&b, `<h1>%s</h1>`, esc(title))
 	if company != nil do company_bar(&b, company, sec.id)
 	div := ""
@@ -309,4 +309,27 @@ price_text :: proc(v: f64) -> string {
 	FRAC := [8]string{"", "⅛", "¼", "⅜", "½", "⅝", "¾", "⅞"}
 	if whole == 0 && eighths > 0 do return FRAC[eighths]
 	return fmt.aprintf("%d%s", int(whole), FRAC[eighths])
+}
+
+// The head of a security page: a title that says what the page answers, a description with the
+// figures, the scan of the last stock table as the preview image, and schema.org Dataset data.
+security_head :: proc(s: ^Site, sec: ^Security, title, url: string, quotes, daily: []Quote, crumbs: []Crumb) -> Page_Head {
+	h := Page_Head{title = title, url = url, crumbs = crumbs}
+	year := "1929"
+	if len(quotes) > 0 do year = fmt.aprintf("%d", quotes[len(quotes) - 1].trade_date.year)
+	kind := "stock" if sec.class == "" || sec.class == "common" else fmt.aprintf("%s stock", strings.join(strings.split(sec.class, "-", context.temp_allocator), " ", context.temp_allocator))
+	h.full_title = fmt.aprintf("%s %s in %s: daily prices and chart — %s", sec.name, kind, year, s.cfg.site_title)
+	h.description = fmt.aprintf("%s: %s from the archive's quotation tables.", title, plural(len(quotes), "printed quote", "printed quotes"))
+	if q, ok := last_printed_close(daily); ok {
+		first := iso_date(daily[0].trade_date)
+		h.description = fmt.aprintf("%s %s in %s as the newspapers printed it: %s trading days from %s to %s, last close %s on %s. Daily prices, chart and the same in today's dollars.", sec.name, kind, year, thousands(len(daily)), first, iso_date(q.trade_date), q.cells[.Last].text, iso_date(q.trade_date))
+		// The scan of the page that printed the last quote.
+		if day := find_day(s, q.pub_date); day != nil {
+			for iss in day.issues do if iss.code == q.paper do for p in iss.pages do if p.page == q.page do h.image = publish_image(s, p.stem, "t300.webp")
+		}
+	}
+	span := ""
+	if len(quotes) > 0 do span = fmt.aprintf(`,"temporalCoverage":"%s/%s"`, iso_date(quotes[0].trade_date), iso_date(quotes[len(quotes) - 1].trade_date))
+	h.jsonld = fmt.aprintf(`{{"@context":"https://schema.org","@type":"Dataset","name":%s,"description":%s,"url":"%s%s"%s,"creator":{{"@type":"Organization","name":%s,"url":"%s/"}},"isAccessibleForFree":true,"distribution":{{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"%s/data/quotes.csv"}}}}`, json_str(h.full_title), json_str(h.description), s.cfg.base_url, url, span, json_str(s.cfg.site_title), s.cfg.base_url, s.cfg.base_url)
+	return h
 }

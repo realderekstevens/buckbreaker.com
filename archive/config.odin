@@ -19,6 +19,7 @@ Config :: struct {
 	feature:   string, // "YYYY-MM": the month the home page features; "" for none
 	feature_intro: string, // the home page's opening paragraph for that month
 	hero_title: string, // home page: the big opening line; "" for no hero
+	home_title: string, // home page: the whole <title> and the description's lead; "" for the site title
 	hero_lede:  string, // home page: the paragraph under it
 	hero_issue: string, // home page: "YYYY-MM-DD", the issue on the hero's card and its first button
 	analytics: string, // Google Analytics measurement ID (G-...); "" for none
@@ -57,6 +58,7 @@ config_load :: proc(allocator := context.allocator) -> (cfg: Config, ok: bool) {
 			cfg.feature = toml_string(t, "site.feature")
 			cfg.feature_intro = toml_string(t, "site.feature_intro")
 			cfg.hero_title = toml_string(t, "site.hero_title")
+			cfg.home_title = toml_string(t, "site.home_title")
 			cfg.hero_lede = toml_string(t, "site.hero_lede")
 			cfg.hero_issue = toml_string(t, "site.hero_issue")
 			cfg.edit_link = toml_string(t, "site.edit_link")

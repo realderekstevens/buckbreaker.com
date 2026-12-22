@@ -16,7 +16,18 @@ write_home :: proc(s: ^Site, quotes: []Quote = nil) -> bool {
 	b := strings.builder_make()
 	total_pages := 0
 	for d in s.days do for iss in d.issues do total_pages += len(iss.pages)
-	open_page(s, &b, {title = s.cfg.site_title, url = "/", description = "Old newspapers and magazines, page by page: scans, transcriptions and machine text."})
+	head := Page_Head{title = s.cfg.site_title, url = "/", description = "Old newspapers and magazines, page by page: scans, transcriptions and machine text."}
+	if s.cfg.home_title != "" {
+		head.full_title = s.cfg.home_title
+		if s.cfg.hero_lede != "" do head.description = s.cfg.hero_lede
+		if d, ok := archive.parse_date_prefix(s.cfg.hero_issue); ok {
+			if day := find_day(s, d); day != nil && len(day.issues) > 0 {
+				for p in day.issues[0].pages do if p.page == 1 do head.image = publish_image(s, p.stem, "r1600.webp")
+			}
+		}
+		head.jsonld = fmt.aprintf(`{{"@context":"https://schema.org","@type":"WebSite","name":%s,"url":"%s/","description":%s}}`, json_str(s.cfg.site_title), s.cfg.base_url, json_str(head.description))
+	}
+	open_page(s, &b, head)
 	// With a featured month only: the plain home page is a snapshot test, and these lists change with time.
 	event := find_event(s, s.cfg.feature)
 	featured := false

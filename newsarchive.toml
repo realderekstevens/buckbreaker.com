@@ -13,6 +13,8 @@ cache = "~/newsarchive-data/cache"
 
 [site]
 title = "BuckBreaker"
+# The home page's <title>, as search results show it. Leave it out for just the site title.
+home_title = "BuckBreaker: the 1929 stock market crash, day by day in the newspapers"
 base_url = "https://buckbreaker.com"
 # Google Analytics measurement ID; leave out for no analytics.
 analytics = "G-DMP00GW1RZ"
