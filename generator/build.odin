@@ -51,6 +51,8 @@ Site :: struct {
 	urls:      [dynamic]string, // for the sitemap
 	written:   int,
 	no_images: int,
+	cpi:       Cpi, // market-data/cpi-u.csv, for prices in today's dollars
+	has_cpi:   bool,
 }
 
 MONTHS := [12]string{"January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"}
@@ -66,6 +68,7 @@ build_site :: proc(cfg: archive.Config) -> bool {
 	load_names(&s) or_return
 	load_events(&s) or_return
 	s.securities = load_securities(cfg.root, s.names) or_return
+	s.cpi, s.has_cpi = load_cpi(cfg.root)
 	find_mentions(&s)
 	find_event_hits(&s)
 	make_clips(&s) or_return

@@ -7,6 +7,7 @@ package generator
 
 import "core:fmt"
 import "core:math"
+import "core:os"
 import "core:slice"
 import "core:strings"
 
@@ -59,6 +60,13 @@ write_securities :: proc(s: ^Site, quotes: []Quote) -> bool {
 	close_page(s, &b)
 	emit(s, "/securities/", &b) or_return
 
+	if s.has_cpi {
+		// Linked from every security page's table in today's dollars.
+		dir := join_path(s.cfg.out, "data", "market")
+		ensure_dir(dir) or_return
+		data, err := os.read_entire_file(join_path(s.cfg.root, CPI_FILE), context.allocator)
+		if err == nil do write_text(join_path(dir, "cpi-u.csv"), string(data)) or_return
+	}
 	for id in ids {
 		write_security(s, s.securities.by_id[id], by_sec[id][:]) or_return
 	}
@@ -113,6 +121,7 @@ write_security :: proc(s: ^Site, sec: ^Security, quotes: []Quote) -> bool {
 	if len(daily) > 0 {
 		fmt.sbprintln(&b, `<h2>Daily</h2>`)
 		quote_table(&b, daily[:], true)
+		if s.has_cpi do quote_table_real(&b, daily[:], s.cpi)
 	}
 	if len(weekly) > 0 {
 		fmt.sbprintln(&b, `<h2>Weekly</h2>`)

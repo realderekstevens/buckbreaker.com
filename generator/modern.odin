@@ -211,3 +211,42 @@ write_modern :: proc(s: ^Site, b: ^strings.Builder, sec: ^Security, daily: []Quo
 	fmt.sbprintln(b, ` Dividends are not counted. Real values use consumer prices only; other measures of inflation give other numbers.</p>`)
 	return true
 }
+
+// The daily table again with every price brought to today's dollars: each figure times
+// CPI-U(latest month) / CPI-U(month of the trading day). Sales are shares, so they are left out.
+quote_table_real :: proc(b: ^strings.Builder, quotes: []Quote, cpi: Cpi) {
+	cols := [?]Quote_Field{.Open, .High, .Low, .Last, .Net, .Bid, .Ask, .Year_High, .Year_Low}
+	heads := [?]string{"First", "High", "Low", "Last", "Net", "Bid", "Ask", "1929 High", "1929 Low"}
+	show: [len(cols)]bool
+	for q in quotes do for f, i in cols do if q.cells[f].has do show[i] = true
+	base := cpi.by_month[cpi.last_month]
+	year := cpi.last_month[:4]
+	fmt.sbprintfln(b, `<h2>Daily, in %s dollars</h2>`, year)
+	fmt.sbprintfln(b, `<p>The same figures with inflation added: each one times CPI-U for %s divided by CPI-U for the month it was printed (U.S. Bureau of Labor Statistics, all items, not seasonally adjusted; <a href="/data/market/cpi-u.csv">cpi-u.csv</a>).</p>`, cpi.last_month)
+	fmt.sbprintln(b, `<div class="table"><table class="quotes"><thead><tr><th>Date</th><th>Paper</th><th>CPI-U</th><th>Multiplier</th>`)
+	for h, i in heads do if show[i] do fmt.sbprintf(b, `<th>%s</th>`, h)
+	fmt.sbprintln(b, `</tr></thead><tbody>`)
+	for q in quotes {
+		date := iso_date(q.trade_date)
+		c, _ := cpi_at(cpi, date)
+		mult := base / c
+		fmt.sbprintf(b, `<tr><td><a href="%s">%s</a></td><td>%s p. %d</td><td>%.3f</td><td>× %.2f</td>`, quote_article_url(q), date, esc(q.paper), q.page, c, mult)
+		for f, i in cols {
+			if !show[i] do continue
+			cell := q.cells[f]
+			if !cell.has {
+				fmt.sbprintf(b, `<td>%s</td>`, esc(cell.text))
+				continue
+			}
+			v := cell.value * mult
+			text := dollars(v)
+			if f == .Net {
+				if v > 0 do text = fmt.aprintf("+%s", dollars(v))
+				if v < 0 do text = fmt.aprintf("−%s", dollars(-v))
+			}
+			fmt.sbprintf(b, `<td%s>%s</td>`, ` class="unsure"` if cell.unsure else "", text)
+		}
+		fmt.sbprintln(b, `</tr>`)
+	}
+	fmt.sbprintln(b, `</tbody></table></div>`)
+}
