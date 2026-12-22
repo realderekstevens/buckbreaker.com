@@ -5057,3 +5057,9 @@ name    = "Green Bay & Western Railroad"
 kind    = "company"
 printed = ["Green Bay & Western Railroad"]
 checked = false
+
+[karstadt-rudolph]
+name    = "Rudolph Karstadt, Inc."
+kind    = "company"
+printed = ["Rudolph Karstadt", "Karstadt"]
+checked = false
