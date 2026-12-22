@@ -23,6 +23,7 @@ Config :: struct {
 	hero_issue: string, // home page: "YYYY-MM-DD", the issue on the hero's card and its first button
 	analytics: string, // Google Analytics measurement ID (G-...); "" for none
 	edit_link: string, // article "Edit this page" link; {path} is the file's path from the repo root; "" for none
+	featured_security: string, // home page: a securities.toml id shown as the "Featured security"; "" for none
 }
 
 // Finds newsarchive.toml in the current folder or a parent and loads it.
@@ -60,6 +61,7 @@ config_load :: proc(allocator := context.allocator) -> (cfg: Config, ok: bool) {
 			cfg.hero_issue = toml_string(t, "site.hero_issue")
 			cfg.edit_link = toml_string(t, "site.edit_link")
 			cfg.analytics = toml_string(t, "site.analytics")
+			cfg.featured_security = toml_string(t, "site.featured_security")
 			out := toml_string(t, "site.out", "build/site")
 			cfg.out = out if strings.has_prefix(out, "/") else strings.concatenate({dir, "/", out})
 			if cfg.jobs <= 0 do cfg.jobs = os.get_processor_core_count()

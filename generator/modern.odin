@@ -250,3 +250,42 @@ quote_table_real :: proc(b: ^strings.Builder, quotes: []Quote, cpi: Cpi) {
 	}
 	fmt.sbprintln(b, `</tbody></table></div>`)
 }
+
+// Home page panel for `site.featured_security`: the stock's 1929 figures as printed and in today's
+// dollars, and, with a price file, today's close and what one 1929 share became.
+write_featured_security :: proc(s: ^Site, b: ^strings.Builder, quotes: []Quote) {
+	sec, has := s.securities.by_id[s.cfg.featured_security]
+	if !has || !s.has_cpi do return
+	daily := make([dynamic]Quote)
+	for q in quotes do if q.security == sec.id && q.period == "day" do append(&daily, q)
+	slice.stable_sort_by(daily[:], proc(x, y: Quote) -> bool {return iso_date(x.trade_date) < iso_date(y.trade_date)})
+	q29, ok := last_printed_close(daily[:])
+	if !ok do return
+	date29 := iso_date(q29.trade_date)
+	c29, _ := cpi_at(s.cpi, date29)
+	mult := s.cpi.by_month[s.cpi.last_month] / c29
+	year := s.cpi.last_month[:4]
+	title := security_title(sec)
+
+	fmt.sbprintln(b, `<section class="featured-security">`)
+	fmt.sbprintln(b, `<p class="kicker">Featured security</p>`)
+	fmt.sbprintfln(b, `<h2><a href="%s">%s</a></h2>`, security_url(sec.id), esc(title))
+	meta := sec.exchange
+	if sec.ticker != "" do meta = fmt.aprintf("%s in 1929 · %s today", sec.exchange, sec.ticker)
+	fmt.sbprintfln(b, `<p class="meta">%s · %s transcribed trading days</p>`, esc(meta), thousands(len(daily)))
+	fmt.sbprintln(b, `<div class="hero-figures">`)
+	hi := q29.cells[.Year_High]
+	if hi.has do fmt.sbprintfln(b, `<div><span class="v">%s</span><span class="k">1929 high, printed %s</span></div>`, dollars(hi.value * mult), esc(hi.text))
+	fmt.sbprintfln(b, `<div><span class="v">%s</span><span class="k">close %s, printed %s</span></div>`, dollars(q29.cells[.Last].value * mult), date29, esc(q29.cells[.Last].text))
+	if sec.prices != "" {
+		if days, pok := load_price_csv(join_path(s.cfg.root, sec.prices)); pok {
+			last := days[len(days) - 1]
+			shares := split_factor(sec.splits, date29, last.date)
+			fmt.sbprintfln(b, `<div><span class="v">%s</span><span class="k">%s close %s</span></div>`, dollars(last.close), esc(sec.ticker), last.date)
+			if shares != 1 do fmt.sbprintfln(b, `<div><span class="v up">%s%s</span><span class="k">one 1929 share today (%s shares)</span></div>`, "" if sec.splits_complete else "≥ ", dollars(last.close * shares), quote_number(shares))
+		}
+	}
+	fmt.sbprintln(b, `</div>`)
+	fmt.sbprintfln(b, `<p class="note">1929 figures in %s dollars (CPI-U). <a href="%s">Every day's prices, then and now →</a></p>`, year, security_url(sec.id))
+	fmt.sbprintln(b, `</section>`)
+}

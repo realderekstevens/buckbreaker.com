@@ -232,11 +232,11 @@ market_tiles :: proc(b: ^strings.Builder, m: ^Exchange_Day) {
 		fmt.sbprintfln(b, `<div class="tile"><span class="v">%s</span><span class="k">shares traded (sum of the table)</span></div>`, thousands(int(m.shares)))
 	}
 	fmt.sbprintfln(b, `<div class="tile"><span class="v">%d</span><span class="k">issues traded</span></div>`, n)
-	fmt.sbprintfln(b, `<div class="tile"><span class="v up">%d</span><span class="k">advanced</span></div>`, m.up)
+	fmt.sbprintfln(b, `<div class="tile"><span class="v up">%d</span><span class="k">gained</span></div>`, m.up)
 	fmt.sbprintfln(b, `<div class="tile"><span class="v down">%d</span><span class="k">declined</span></div>`, m.down)
 	fmt.sbprintfln(b, `<div class="tile"><span class="v">%d</span><span class="k">unchanged</span></div>`, m.flat)
 	fmt.sbprintln(b, `</div>`)
-	fmt.sbprintfln(b, `<div class="breadth" role="img" aria-label="%d advanced, %d declined, %d unchanged"><span class="up" style="flex:%d"></span><span class="flat" style="flex:%d"></span><span class="down" style="flex:%d"></span></div>`, m.up, m.down, m.flat, m.up, m.flat, m.down)
+	fmt.sbprintfln(b, `<div class="breadth" role="img" aria-label="%d gained, %d declined, %d unchanged"><span class="up" style="flex:%d"></span><span class="flat" style="flex:%d"></span><span class="down" style="flex:%d"></span></div>`, m.up, m.down, m.flat, m.up, m.flat, m.down)
 }
 
 // Histogram of percent changes, 1-point bins from -40% to +20%, as SVG.

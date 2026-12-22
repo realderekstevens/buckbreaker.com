@@ -24,6 +24,7 @@ write_home :: proc(s: ^Site, quotes: []Quote = nil) -> bool {
 		// The hero (holding the welcome) leads the page, then the recent lists, then the event.
 		if !write_hero(s, &b, quotes) do write_welcome(s, &b)
 		write_recent(s, &b)
+		write_featured_security(s, &b, quotes)
 		featured = write_feature_event(s, &b, event)
 	} else {
 		if _, _, ok := parse_feature(s.cfg.feature); ok do write_recent(s, &b)
@@ -297,7 +298,7 @@ write_hero_card :: proc(s: ^Site, b: ^strings.Builder, iss: ^Issue, quotes: []Qu
 		fmt.sbprintln(b, `<div class="hero-figures">`)
 		fmt.sbprintfln(b, `<div><span class="v">%s</span><span class="k">shares traded</span></div>`, esc(shares))
 		fmt.sbprintfln(b, `<div><span class="v down">%d</span><span class="k">declined</span></div>`, d.down)
-		fmt.sbprintfln(b, `<div><span class="v up">%d</span><span class="k">advanced</span></div>`, d.up)
+		fmt.sbprintfln(b, `<div><span class="v up">%d</span><span class="k">gained</span></div>`, d.up)
 		fmt.sbprintln(b, `</div>`)
 	}
 	fmt.sbprintln(b, `</div>`)

@@ -26,6 +26,9 @@ feature = "great-crash"
 hero_title = "Read the crash of 1929 the way it was printed, one day at a time."
 hero_lede = "Full page scans of The New York Times, with the articles transcribed and every day's stock table checked line by line."
 hero_issue = "1929-10-29"
+# A securities.toml id shown on the home page as the "Featured security": its 1929 prices, the same
+# in today's dollars, and today's price when it has a market-data file. Leave it out for none.
+featured_security = "hershey-chocolate"
 # "Edit this page" link under each article; {path} becomes e.g. articles/1929/10/28/nyt/slug.md.
 # Leave it out to hide the link.
 edit_link = "https://github.com/realderekstevens/buckbreaker.com/edit/main/{path}"

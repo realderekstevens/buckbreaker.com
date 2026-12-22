@@ -431,3 +431,10 @@ table.quotes td.num { text-align: right; font-variant-numeric: tabular-nums; }
 	.hero-issue .thumb { width: 110px; }
 	.transcribed { grid-template-columns: 1fr; }
 }
+
+/* Home page: the featured security (site.featured_security). */
+.featured-security { background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; padding: 20px; margin-bottom: 36px; }
+.featured-security h2 { margin: 2px 0 4px; }
+.featured-security .meta { margin: 0 0 14px; }
+.featured-security .note { margin: 14px 0 0; }
+.featured-security .hero-figures { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
