@@ -97,10 +97,10 @@ build_site :: proc(cfg: archive.Config) -> bool {
 	write_names(&s) or_return
 	write_events(&s) or_return
 	write_not_found(&s) or_return
-	write_sitemap(&s) or_return
 	write_api(&s) or_return
 	write_quotes(&s, quotes) or_return
 	write_securities(&s, quotes) or_return
+	write_sitemap(&s) or_return // last, so it lists every page
 
 	fmt.printfln("wrote %d pages to %s", s.written, cfg.out)
 	if s.no_images > 0 do fmt.printfln("%d scan pages have no images yet (run `generator derive`)", s.no_images)
@@ -388,7 +388,7 @@ open_page :: proc(s: ^Site, b: ^strings.Builder, h: Page_Head) {
 	fmt.sbprintln(b, `<header class="site-header"><div class="inner">`)
 	fmt.sbprintfln(b, `<a class="brand" href="/">%s</a>`, esc(s.cfg.site_title))
 	fmt.sbprintln(b, `<nav class="nav"><a href="/#dates">Dates</a><a href="/papers/">Papers</a><a href="/events/">Events</a><a href="/names/">Names</a><a href="/blog/">Blog</a><a href="/about/">About</a></nav>`)
-	fmt.sbprintln(b, `<div class="modes" role="group" aria-label="Colour"><button type="button" data-mode="blue">Blue</button><button type="button" data-mode="green">Green</button><button type="button" data-mode="black">Black</button></div>`)
+	fmt.sbprintln(b, `<div class="modes" role="group" aria-label="Colour"><button type="button" data-mode="blue">Nord</button><button type="button" data-mode="green">Green</button><button type="button" data-mode="black">Black</button></div>`)
 	fmt.sbprintln(b, `</div></header>`)
 	if h.tape != "" do strings.write_string(b, h.tape)
 	fmt.sbprintln(b, `<main>`)

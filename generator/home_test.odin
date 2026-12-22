@@ -56,7 +56,7 @@ test_home_feature :: proc(t: ^testing.T) {
 			`href="/1929/10/28/nyt/stocks-collapse/"`,
 			`<h2 class="archive-head">The whole archive</h2>`,
 			`<p class="kicker">Recent uploads</p>`,
-			`<p class="kicker">Recent transcriptions</p>`,
+			`<p class="kicker">Recent articles</p>`,
 			`<a href="/papers/`,
 		}) {
 		testing.expectf(t, strings.contains(home, want), "home page lacks %q", want)

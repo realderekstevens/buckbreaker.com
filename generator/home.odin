@@ -21,10 +21,10 @@ write_home :: proc(s: ^Site, quotes: []Quote = nil) -> bool {
 	event := find_event(s, s.cfg.feature)
 	featured := false
 	if event != nil {
-		// The hero (holding the welcome) leads the page, then the recent lists, then the event.
-		if !write_hero(s, &b, quotes) do write_welcome(s, &b)
+		// The event leads the page with the hero inside it, then the recent lists and the welcome.
+		featured = write_feature_event(s, &b, event, quotes)
 		write_recent(s, &b, quotes)
-		featured = write_feature_event(s, &b, event)
+		write_welcome(s, &b)
 	} else {
 		if _, _, ok := parse_feature(s.cfg.feature); ok do write_recent(s, &b)
 		featured = write_feature(s, &b)
@@ -145,7 +145,7 @@ date_before :: proc(a, b: archive.Date) -> bool {
 // Writes the featured event: its title and intro, its tags, a calendar of the month with the most
 // key dates, and the front page of every key date that has scans, labelled with that day's tags.
 // Returns false (and writes nothing) when none of its key dates has scans.
-write_feature_event :: proc(s: ^Site, b: ^strings.Builder, e: ^Event) -> bool {
+write_feature_event :: proc(s: ^Site, b: ^strings.Builder, e: ^Event, quotes: []Quote = nil) -> bool {
 	keys := make([dynamic]archive.Date) // key dates with scans, by date, once each
 	for tag in e.tags do for k in tag.dates {
 		if find_day(s, k) == nil do continue
@@ -169,10 +169,16 @@ write_feature_event :: proc(s: ^Site, b: ^strings.Builder, e: ^Event) -> bool {
 	for k in keys do if k.year == year && k.month == month do marked[k.day] = true
 
 	fmt.sbprintln(b, `<section class="feature">`)
-	kicker := "Featured event"
-	if e.span != "" do kicker = fmt.aprintf("Featured event · %s", e.span)
-	fmt.sbprintfln(b, `<p class="kicker">%s</p>`, esc(kicker))
-	fmt.sbprintfln(b, `<h1><a href="%s">%s</a></h1>`, event_url(e), esc(e.title))
+	span := fmt.aprintf(" · %s", e.span) if e.span != "" else ""
+	if s.cfg.hero_title != "" {
+		// The hero heads the event: its line is the page's h1 and the event is named above it.
+		fmt.sbprintfln(b, `<p class="kicker">Featured event · <a href="%s">%s</a>%s</p>`, event_url(e), esc(e.title), esc(span))
+		write_hero(s, b, quotes)
+		fmt.sbprintfln(b, `<h2 class="feature-title"><a href="%s">%s</a></h2>`, event_url(e), esc(e.title))
+	} else {
+		fmt.sbprintfln(b, `<p class="kicker">Featured event%s</p>`, esc(span))
+		fmt.sbprintfln(b, `<h1><a href="%s">%s</a></h1>`, event_url(e), esc(e.title))
+	}
 	intro := s.cfg.feature_intro if s.cfg.feature_intro != "" else e.intro
 	if intro != "" do fmt.sbprintfln(b, `<p class="lede">%s</p>`, esc(intro))
 	fmt.sbprintf(b, `<p class="meta">%s · %s transcribed · <a href="%s">the whole event</a>`, plural(len(keys), "key day", "key days"), plural(len(e.hits), "article", "articles"), event_url(e))
@@ -188,7 +194,9 @@ write_feature_event :: proc(s: ^Site, b: ^strings.Builder, e: ^Event) -> bool {
 	fmt.sbprintln(b, `</div>`)
 
 	fmt.sbprintln(b, `<div class="fronts">`)
+	shown := 0
 	for k in keys {
+		if shown >= HOME_FRONTS do break
 		day := find_day(s, k)
 		labels := make([dynamic]string)
 		for tag in day_event_tags(s, k) do if tag.event == e {
@@ -201,6 +209,8 @@ write_feature_event :: proc(s: ^Site, b: ^strings.Builder, e: ^Event) -> bool {
 			for p in iss.pages do if p.page == 1 do stem = p.stem
 			if stem == "" do continue
 			name := paper_name(s, iss.code)
+			if shown >= HOME_FRONTS do break
+			shown += 1
 			fmt.sbprintln(b, `<article class="front">`)
 			thumb(s, b, page_url(iss, 1), stem, fmt.aprintf("%s %s", WEEKDAYS[weekday(k.year, k.month, k.day)][:3], short_date(k)), fmt.aprintf("%s, %s, front page", name, short_date(k)))
 			fmt.sbprintfln(b, `<p class="meta">%s</p>`, esc(strings.join(labels[:], " · ")))
@@ -212,9 +222,15 @@ write_feature_event :: proc(s: ^Site, b: ^strings.Builder, e: ^Event) -> bool {
 			fmt.sbprintln(b, `</article>`)
 		}
 	}
-	fmt.sbprintln(b, `</div></div></section>`)
+	fmt.sbprintln(b, `</div></div>`)
+	total := 0
+	for k in keys do if day := find_day(s, k); day != nil do for iss in day.issues do for p in iss.pages do if p.page == 1 do total += 1
+	if total > shown do fmt.sbprintfln(b, `<p class="fronts-more"><a class="cta ghost" href="%s">All %d front pages of the %s →</a></p>`, event_url(e), total, esc(e.title))
+	fmt.sbprintln(b, `</section>`)
 	return true
 }
+
+HOME_FRONTS :: 8 // front pages of the featured event's key dates on the home page
 
 // One month's calendar. Days in `linked` link to their day page; days also in `marked` get class "t".
 write_month_cal :: proc(b: ^strings.Builder, year, month: int, linked: map[int]bool, marked: map[int]bool = nil) {
@@ -235,11 +251,12 @@ write_month_cal :: proc(b: ^strings.Builder, year, month: int, linked: map[int]b
 // The welcome at the top of the home page:
 // a call to check transcriptions on GitHub when the site has an edit link.
 write_welcome :: proc(s: ^Site, b: ^strings.Builder) {
-	fmt.sbprintln(b, `<section class="welcome">`)
-	fmt.sbprintln(b, `<p class="kicker">Welcome</p>`)
+	if !strings.contains(s.cfg.edit_link, "/edit/") do return
+	fmt.sbprintln(b, `<section class="welcome recent">`)
+	fmt.sbprintln(b, `<p class="kicker">Help us get it right</p>`)
 	if i := strings.index(s.cfg.edit_link, "/edit/"); i > 0 {
 		repo := s.cfg.edit_link[:i]
-		fmt.sbprintfln(b, `<p><strong>Help us get it right.</strong> Every transcription lives as a plain text file in the <a href="%s">archive on GitHub</a>. When you read an article, check it against the scan: if it matches, let us know it is confirmed; if a word, figure or name is wrong, use the article's "Edit this page" link or <a href="%s/issues">open an issue</a> on GitHub and we will fix it.</p>`, repo, repo)
+		fmt.sbprintfln(b, `<p>Every transcription lives as a plain text file in the <a href="%s">archive on GitHub</a>. When you read an article, check it against the scan: if it matches, let us know it is confirmed; if a word, figure or name is wrong, use the article's "Edit this page" link or <a href="%s/issues">open an issue</a> on GitHub and we will fix it.</p>`, repo, repo)
 	}
 	fmt.sbprintln(b, `</section>`)
 }
@@ -253,19 +270,17 @@ write_hero :: proc(s: ^Site, b: ^strings.Builder, quotes: []Quote) -> bool {
 	if d, ok := archive.parse_date_prefix(s.cfg.hero_issue); ok {
 		if day := find_day(s, d); day != nil && len(day.issues) > 0 do iss = day.issues[0]
 	}
-	fmt.sbprintln(b, `<section class="hero">`)
+	fmt.sbprintln(b, `<div class="hero">`)
 	fmt.sbprintln(b, `<div class="hero-text">`)
-	fmt.sbprintln(b, `<p class="kicker">A newspaper archive</p>`)
 	fmt.sbprintfln(b, `<h1>%s</h1>`, esc(s.cfg.hero_title))
 	if s.cfg.hero_lede != "" do fmt.sbprintfln(b, `<p class="lede">%s</p>`, esc(s.cfg.hero_lede))
 	fmt.sbprint(b, `<p class="actions">`)
 	if iss != nil do fmt.sbprintf(b, `<a class="cta" href="%s">Start at %s %d, %d</a>`, issue_url(iss), MONTHS[iss.date.month - 1], iss.date.day, iss.date.year)
 	fmt.sbprintln(b, `<a class="cta ghost" href="#dates">Browse by date</a></p>`)
 	if iss != nil do write_hero_markets(s, b, iss, quotes)
-	write_welcome(s, b)
 	fmt.sbprintln(b, `</div>`)
 	if iss != nil do write_hero_card(s, b, iss, quotes)
-	fmt.sbprintln(b, `</section>`)
+	fmt.sbprintln(b, `</div>`)
 	return true
 }
 
