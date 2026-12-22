@@ -5063,3 +5063,15 @@ name    = "Rudolph Karstadt, Inc."
 kind    = "company"
 printed = ["Rudolph Karstadt", "Karstadt"]
 checked = false
+
+[american-express]
+name    = "American Express Company"
+kind    = "company"
+printed = ["American Express", "Am. Express"]
+checked = false
+
+[city-investing]
+name    = "City Investing Company"
+kind    = "company"
+printed = ["City Investing"]
+checked = false
