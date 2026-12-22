@@ -49,7 +49,8 @@ Transcribing pages: follow `TRANSCRIBING.md`. Names (printed spelling -> full na
 ## Rules
 
 - Never modify or delete anything in `originals/`.
-- PDFs are never published to the site; pages link the full-size `full.jpg` (same bytes as the PDF).
+- Scan PDFs are never published to the site; pages link the full-size `full.jpg` (same bytes as the PDF).
+  The one exception is company filings in `market-data/filings/` (public SEC documents), published under `/data/filings/`.
 - Never set `approved = true` in `paper-map.toml` yourself; the owner reviews and approves.
 - The owner holds the rights to all scans: never add date cutoffs or copyright filters.
 - Paper codes: lower-case letters, digits, `-`. Page files: `YYYY-MM-DD_<code>_pNN.pdf`.

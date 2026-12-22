@@ -450,3 +450,12 @@ table.quotes td.num { text-align: right; font-variant-numeric: tabular-nums; }
 .hero-markets .dim, .hero-markets .movers-line .k { color: var(--dim); }
 .hero-markets .breadth .up, .hero-markets .breadth .down, .hero-markets .breadth .flat { color: inherit; }
 .hero-markets .more { color: var(--accent); }
+
+/* Company pages (/companies/<id>/) and the bar on their security pages. */
+.company-bar { font: 13px/1.6 var(--mono); color: var(--dim); margin: -4px 0 14px; }
+.company-bar strong { color: var(--head); font-weight: 500; }
+.company-securities { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; margin-bottom: 28px; }
+.company-securities .card { display: flex; flex-direction: column; gap: 4px; padding: 16px 18px; background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; }
+.company-securities .card:hover { border-color: var(--accent); }
+.company-securities .v { font: 500 24px/1.2 var(--mono); color: var(--head); }
+.company-securities .meta { font: 12px var(--mono); color: var(--dim); }

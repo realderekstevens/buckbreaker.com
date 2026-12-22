@@ -10,3 +10,7 @@ downloaded; refresh them by downloading again over the same name.
 
 A security in `securities.toml` uses a price file with `prices = "market-data/<file>.csv"`, and
 its share splits since 1929 with `splits = ["YYYY-MM-DD N:1", ...]` and `splits_source`.
+
+Company filings (10-Q, 10-K) go in `filings/<ticker>/YYYY-MM-DD-<form>.pdf` (filing date), with an
+entry in `filings.toml` holding the headline figures copied from the income statement. They are
+published under `/data/filings/` and listed on the company page (`/companies/<id>/`).

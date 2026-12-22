@@ -67,8 +67,12 @@ write_securities :: proc(s: ^Site, quotes: []Quote) -> bool {
 		data, err := os.read_entire_file(join_path(s.cfg.root, CPI_FILE), context.allocator)
 		if err == nil do write_text(join_path(dir, "cpi-u.csv"), string(data)) or_return
 	}
+	companies, cok := gather_companies(s, by_sec)
+	if !cok do return false
+	for _, c in companies do write_company(s, c) or_return
 	for id in ids {
-		write_security(s, s.securities.by_id[id], by_sec[id][:]) or_return
+		sec := s.securities.by_id[id]
+		write_security(s, sec, by_sec[id][:], companies[sec.company] if sec.company != "" else nil) or_return
 	}
 	return true
 }
@@ -78,7 +82,7 @@ security_title :: proc(sec: ^Security) -> string {
 	return fmt.aprintf("%s, %s", sec.name, strings.join(strings.split(sec.class, "-"), " "))
 }
 
-write_security :: proc(s: ^Site, sec: ^Security, quotes: []Quote) -> bool {
+write_security :: proc(s: ^Site, sec: ^Security, quotes: []Quote, company: ^Company = nil) -> bool {
 	slice.stable_sort_by(quotes, proc(x, y: Quote) -> bool {
 		a, b := iso_date(x.trade_date), iso_date(y.trade_date)
 		if a != b do return a < b
@@ -101,6 +105,7 @@ write_security :: proc(s: ^Site, sec: ^Security, quotes: []Quote) -> bool {
 	crumbs := []Crumb{{"Home", "/"}, {"Securities", "/securities/"}, {title, ""}}
 	open_page(s, &b, {title = title, url = url, description = fmt.aprintf("%s: %s from the archive's quotation tables.", title, plural(len(quotes), "printed quote", "printed quotes")), crumbs = crumbs})
 	fmt.sbprintfln(&b, `<h1>%s</h1>`, esc(title))
+	if company != nil do company_bar(&b, company, sec.id)
 	div := ""
 	for q in quotes do if q.div != "" do div = q.div
 	meta := make([dynamic]string)

@@ -1,0 +1,16 @@
+# Company reports kept beside the archive (DESIGN.md, X6): one entry per filing. `company` is the
+# names.toml entry; `file` the PDF under market-data/, published at /data/filings/...; figures are
+# copied from the filing's consolidated statement of income, in thousands of dollars, for the
+# period named (a quarter, not year to date). `eps_diluted` is per share of common stock, as text.
+
+[hsy-2026-q3-10-q]
+company          = "hershey-chocolate"
+form             = "10-Q"
+filed            = "2026-10-29"
+period           = "Q3 2026, three months ended September 27, 2026"
+file             = "market-data/filings/hsy/2026-10-29-10-q.pdf"
+net_sales        = 3275510
+gross_profit     = 1511027
+operating_profit = 817653
+net_income       = 580814
+eps_diluted      = "2.88"
