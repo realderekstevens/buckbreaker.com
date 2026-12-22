@@ -3572,6 +3572,11 @@ kind    = "company"
 printed = ["Park & Tilford, Inc.", "Park & Tilford"]
 checked = false
 
+[utah-copper]
+name    = "Utah Copper Company"
+kind    = "company"
+printed = ["Utah Copper Company", "Utah Copper"]
+
 [park-utah-consolidated-mines]
 name    = "Park Utah Consolidated Mines Company"
 kind    = "company"
