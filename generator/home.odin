@@ -23,8 +23,7 @@ write_home :: proc(s: ^Site, quotes: []Quote = nil) -> bool {
 	if event != nil {
 		// The hero (holding the welcome) leads the page, then the recent lists, then the event.
 		if !write_hero(s, &b, quotes) do write_welcome(s, &b)
-		write_recent(s, &b)
-		write_featured_security(s, &b, quotes)
+		write_recent(s, &b, quotes)
 		featured = write_feature_event(s, &b, event)
 	} else {
 		if _, _, ok := parse_feature(s.cfg.feature); ok do write_recent(s, &b)
@@ -262,6 +261,7 @@ write_hero :: proc(s: ^Site, b: ^strings.Builder, quotes: []Quote) -> bool {
 	fmt.sbprint(b, `<p class="actions">`)
 	if iss != nil do fmt.sbprintf(b, `<a class="cta" href="%s">Start at %s %d, %d</a>`, issue_url(iss), MONTHS[iss.date.month - 1], iss.date.day, iss.date.year)
 	fmt.sbprintln(b, `<a class="cta ghost" href="#dates">Browse by date</a></p>`)
+	if iss != nil do write_hero_markets(s, b, iss, quotes)
 	write_welcome(s, b)
 	fmt.sbprintln(b, `</div>`)
 	if iss != nil do write_hero_card(s, b, iss, quotes)
@@ -301,5 +301,40 @@ write_hero_card :: proc(s: ^Site, b: ^strings.Builder, iss: ^Issue, quotes: []Qu
 		fmt.sbprintfln(b, `<div><span class="v up">%d</span><span class="k">gained</span></div>`, d.up)
 		fmt.sbprintln(b, `</div>`)
 	}
+	fmt.sbprintln(b, `</div>`)
+}
+
+// Under the hero's buttons: what the market did that day, as a teaser for the issue's markets page.
+// Per exchange: shares, declines and gains with the breadth bar; then the three biggest declines
+// and the three most active stocks of the New York Stock Exchange.
+write_hero_markets :: proc(s: ^Site, b: ^strings.Builder, iss: ^Issue, quotes: []Quote) {
+	m, ok := issue_markets(iss, quotes)
+	if !ok || len(m.days) == 0 || len(m.days[0].rows) == 0 do return
+	d0 := &m.days[0]
+	fmt.sbprintln(b, `<div class="hero-markets">`)
+	fmt.sbprintfln(b, `<p class="kicker">The market on %s, %s %d</p>`, WEEKDAYS[weekday(d0.trade.year, d0.trade.month, d0.trade.day)], MONTHS[d0.trade.month - 1], d0.trade.day)
+	for &d in m.days {
+		if len(d.rows) == 0 do continue
+		shares := d.printed if d.printed != "" else thousands(int(d.shares))
+		fmt.sbprintfln(b, `<p class="ex"><strong>%s</strong> %s shares traded · <span class="down">%d declined</span> · <span class="up">%d gained</span> · %d unchanged</p>`, esc(d.name), esc(shares), d.down, d.up, d.flat)
+		fmt.sbprintfln(b, `<div class="breadth" role="img" aria-label="%d gained, %d declined, %d unchanged"><span class="up" style="flex:%d"></span><span class="flat" style="flex:%d"></span><span class="down" style="flex:%d"></span></div>`, d.up, d.down, d.flat, d.up, d.flat, d.down)
+	}
+	movers :: proc(s: ^Site, b: ^strings.Builder, title: string, rows: []Quote, pct: bool) {
+		if len(rows) == 0 do return
+		fmt.sbprintf(b, `<p class="movers-line"><span class="k">%s</span> `, title)
+		for q, i in rows {
+			if i > 0 do fmt.sbprint(b, " · ")
+			if pct {
+				p, _ := pct_change(q)
+				fmt.sbprintf(b, `%s <span class="down">%.1f%%</span>`, quote_name(s, q), p)
+			} else {
+				fmt.sbprintf(b, `%s <span class="dim">%s</span>`, quote_name(s, q), esc(q.cells[.Sales].text))
+			}
+		}
+		fmt.sbprintln(b, `</p>`)
+	}
+	movers(s, b, "Biggest declines", top_rows(d0.rows[:], 3, by_loss), true)
+	movers(s, b, "Most active", top_rows(d0.rows[:], 3, by_sales), false)
+	fmt.sbprintfln(b, `<p><a class="more" href="%s#summary">Every table from that day: stocks, bonds, the Curb, money and more →</a></p>`, markets_url(iss))
 	fmt.sbprintln(b, `</div>`)
 }

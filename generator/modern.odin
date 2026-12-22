@@ -267,7 +267,7 @@ write_featured_security :: proc(s: ^Site, b: ^strings.Builder, quotes: []Quote) 
 	year := s.cpi.last_month[:4]
 	title := security_title(sec)
 
-	fmt.sbprintln(b, `<section class="featured-security">`)
+	fmt.sbprintln(b, `<section class="recent featured-security">`)
 	fmt.sbprintln(b, `<p class="kicker">Featured security</p>`)
 	fmt.sbprintfln(b, `<h2><a href="%s">%s</a></h2>`, security_url(sec.id), esc(title))
 	meta := sec.exchange

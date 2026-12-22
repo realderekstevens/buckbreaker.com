@@ -432,9 +432,21 @@ table.quotes td.num { text-align: right; font-variant-numeric: tabular-nums; }
 	.transcribed { grid-template-columns: 1fr; }
 }
 
-/* Home page: the featured security (site.featured_security). */
-.featured-security { background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; padding: 20px; margin-bottom: 36px; }
-.featured-security h2 { margin: 2px 0 4px; }
+/* Home page: the featured security (site.featured_security), a section like Recent uploads. */
+.featured-security h2 { margin: 0 0 4px; font-size: 26px; }
 .featured-security .meta { margin: 0 0 14px; }
+.featured-security .hero-figures { border-top: 0; padding-top: 0; }
 .featured-security .note { margin: 14px 0 0; }
 .featured-security .hero-figures { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+
+/* Home hero: the market that day, a teaser for the issue's markets page. */
+.hero-markets { margin: 0 0 22px; padding: 14px 16px; border-left: 2px solid var(--accent); font: 13px/1.6 var(--mono); color: var(--text); max-width: 46em; }
+.hero-markets .kicker { margin-bottom: 8px; }
+.hero-markets p { margin: 0 0 6px; }
+.hero-markets .ex strong { color: var(--head); font-weight: 500; }
+.hero-markets .breadth { margin: 2px 0 10px; height: 6px; }
+.hero-markets .up { color: var(--up); }
+.hero-markets .down { color: var(--down); }
+.hero-markets .dim, .hero-markets .movers-line .k { color: var(--dim); }
+.hero-markets .breadth .up, .hero-markets .breadth .down, .hero-markets .breadth .flat { color: inherit; }
+.hero-markets .more { color: var(--accent); }

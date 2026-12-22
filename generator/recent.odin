@@ -17,7 +17,7 @@ import "core:time/timezone"
 import "../archive"
 
 RECENT_ISSUES :: 6
-RECENT_GROUPS :: 6 // cards of recent transcriptions: pages and tables
+RECENT_GROUPS :: 15 // cards of recent transcriptions: pages and tables
 GROUP_HEADLINES :: 6 // headlines on a page's card
 
 // Article path (relative to articles/) -> unix seconds of the commit that first added it.
@@ -51,7 +51,8 @@ added_date :: proc(unix: i64) -> string {
 	return fmt.aprintf("%s %d, %d", MONTHS[int(dt.month) - 1][:3], dt.day, dt.year)
 }
 
-write_recent :: proc(s: ^Site, b: ^strings.Builder) {
+// The featured security (site.featured_security) goes between uploads and transcriptions.
+write_recent :: proc(s: ^Site, b: ^strings.Builder, quotes: []Quote = nil) {
 	// Uploads: newest issues first.
 	issues := make([dynamic]^Issue)
 	for d in s.days do for iss in d.issues do if iss.added > 0 do append(&issues, iss)
@@ -74,6 +75,7 @@ write_recent :: proc(s: ^Site, b: ^strings.Builder) {
 		}
 		fmt.sbprintln(b, `</div></section>`)
 	}
+	if quotes != nil do write_featured_security(s, b, quotes)
 
 	// Transcriptions: newest first.
 	Recent :: struct {
