@@ -108,7 +108,7 @@ name     = "American Agricultural Chemical Company"
 company  = "american-agricultural-chemical"
 class    = "common"
 exchange = "NYSE"
-printed  = ["Am. Agricult. Chem.", "Am. Agricult. Chemical", "Am. Agri. Chemical", "Am. Agricul. Chemical", "Am. Agric. Chemical"]
+printed  = ["Am. Agricult. Chem.", "Am. Agricult. Chemical", "Am. Agri. Chemical", "Am. Agricul. Chemical", "Am. Agric. Chemical", "Am. Ag. Chemical"]
 checked  = false
 
 [american-bank-note]
@@ -236,7 +236,7 @@ name     = "American Power & Light Company"
 company  = "american-power-light"
 class    = "common"
 exchange = "NYSE"
-printed  = ["Am. Pow. & Lt.", "Am. Pwr. & Lgt.", "Am. Power & Lt.", "Am. Pw. & Lt.", "Am. Pwr. & Lt."]
+printed  = ["Am. Pow. & Lt.", "Am. Pwr. & Lgt.", "Am. Power & Lt.", "Am. Pw. & Lt.", "Am. Pwr. & Lt.", "Am. Pwr. & Light"]
 checked  = false
 
 [american-radiator-standard-sanitary]
@@ -404,7 +404,7 @@ name     = "Baldwin Locomotive Works"
 company  = "baldwin-locomotive-works"
 class    = "common"
 exchange = "NYSE"
-printed  = ["Baldwin Loc., new", "Baldwin Loco. new", "Baldwin Loc. w. i.", "Baldwin Loco., new", "Baldwin Loco., w. i.", "Baldwin Loco. w. i.", "Baldwin Loco. w i.", "Baldwin Locomotive", "Baldwin Loco.", "Baldwin Loco., n., w. i.", "Baldwin Loc., n., w. i."]
+printed  = ["Baldwin Loc., new", "Baldwin Loco. new", "Baldwin Loc. w. i.", "Baldwin Loco., new", "Baldwin Loco., w. i.", "Baldwin Loco. w. i.", "Baldwin Loco. w i.", "Baldwin Locomotive", "Baldwin Loco.", "Baldwin Loco., n., w. i.", "Baldwin Loc., n., w. i.", "Baldwin Loc. new, w. i."]
 checked  = false
 
 [barnsdall-a]
@@ -564,7 +564,7 @@ name     = "Calumet & Arizona Mining Company"
 company  = "calumet-arizona-mining"
 class    = "common"
 exchange = "NYSE"
-printed  = ["Calumet & Arizona", "Calumet & Ariz."]
+printed  = ["Calumet & Arizona", "Calumet & Ariz.", "Calumet & Ariz., x d."]
 checked  = false
 
 [calumet-hecla-consolidated-copper]
@@ -636,7 +636,7 @@ name     = "Chesapeake Corporation"
 company  = "chesapeake"
 class    = "common"
 exchange = "NYSE"
-printed  = ["Chesapeake Corp."]
+printed  = ["Chesapeake Corp.", "Chesap. Corp., x d."]
 checked  = false
 
 [chesapeake-ohio-railway]
@@ -644,7 +644,7 @@ name     = "Chesapeake & Ohio Railway"
 company  = "chesapeake-ohio-railway"
 class    = "common"
 exchange = "NYSE"
-printed  = ["Chesapeake & Ohio", "Ches. & Ohio", "Chesapeake & O.", "Chesa. & Ohio"]
+printed  = ["Chesapeake & Ohio", "Ches. & Ohio", "Chesapeake & O.", "Chesa. & Ohio", "Chesap. & Ohio, x d."]
 checked  = false
 
 [chicago-great-western-railroad]
@@ -660,7 +660,7 @@ name     = "Chicago Great Western Railroad"
 company  = "chicago-great-western-railroad"
 class    = "preferred"
 exchange = "NYSE"
-printed  = ["Chicago Gt. West. pf.", "Chi. Gt. Western pf.", "Chicago Gt. West pf.", "Chi. Gt. West. pf.", "Chi. Gt. West pf.", "Chicago Grt. West. pf.", "Chi. Great Western pf."]
+printed  = ["Chicago Gt. West. pf.", "Chi. Gt. Western pf.", "Chicago Gt. West pf.", "Chi. Gt. West. pf.", "Chi. Gt. West pf.", "Chicago Grt. West. pf.", "Chi. Great Western pf.", "Chi. Great West. pf."]
 checked  = false
 
 [chicago-milwaukee-st-paul-pacific-railroad]
@@ -700,7 +700,7 @@ name     = "Chicago, Rock Island & Pacific Railway"
 company  = "chicago-rock-island-pacific-railway"
 class    = "common"
 exchange = "NYSE"
-printed  = ["Chi., R. I. & Pac.", "Chi., R. I. & P.", "Chi., Rk. Isl. & Pac."]
+printed  = ["Chi., R. I. & Pac.", "Chi., R. I. & P.", "Chi., Rk. Isl. & Pac.", "Chi., R. I. & P., ex d."]
 checked  = false
 
 [childs]
@@ -748,7 +748,7 @@ name     = "Colorado Fuel & Iron Company"
 company  = "colorado-fuel-iron"
 class    = "common"
 exchange = "NYSE"
-printed  = ["Colorado Fuel & Iron", "Col. Fuel & Iron"]
+printed  = ["Colorado Fuel & Iron", "Col. Fuel & Iron", "Colo. Fuel & Iron"]
 checked  = false
 
 [columbia-gas-electric]
@@ -885,7 +885,7 @@ name     = "Continental Bank & Trust Company of New York"
 company  = "continental-bank-trust-company-of-new-york"
 class    = "common"
 exchange = "NYSE"
-printed  = ["Contl. Bank N.Y.", "Contl. Bank N. Y.", "Contl. Bk. N. Y.", "Contl. Bank, N.Y.", "Contl. Bank", "Cont. Bank N. Y."]
+printed  = ["Contl. Bank N.Y.", "Contl. Bank N. Y.", "Contl. Bk. N. Y.", "Contl. Bank, N.Y.", "Contl. Bank", "Cont. Bank N. Y.", "Cont. Bk. N. Y., x d."]
 checked  = false
 
 [continental-can]
@@ -901,7 +901,7 @@ name     = "Continental Insurance Company"
 company  = "continental-insurance"
 class    = "common"
 exchange = "NYSE"
-printed  = ["Contl. Insurance", "Cont. Insurance"]
+printed  = ["Contl. Insurance", "Cont. Insurance", "Cont. Insur."]
 checked  = false
 
 [continental-motors]
@@ -957,7 +957,7 @@ name     = "Curtiss-Wright Corporation"
 company  = "curtiss-wright"
 class    = "common"
 exchange = "NYSE"
-printed  = ["Curtiss-Wright", "Curtiss Wright"]
+printed  = ["Curtiss-Wright", "Curtiss Wright", "Curtiss & Wright"]
 checked  = false
 
 [curtiss-wright-a]
@@ -965,7 +965,7 @@ name     = "Curtiss-Wright Corporation"
 company  = "curtiss-wright"
 class    = "class-a"
 exchange = "NYSE"
-printed  = ["Curtiss-Wright, Cl. A", "Curtiss-Wright, A", "Curtiss Wright, A", "Curtiss Wright, Cl. A", "Curtiss Wright Cl. A", "Curtiss Wright A"]
+printed  = ["Curtiss-Wright, Cl. A", "Curtiss-Wright, A", "Curtiss Wright, A", "Curtiss Wright, Cl. A", "Curtiss Wright Cl. A", "Curtiss Wright A", "Curtiss & Wright, Cl. A"]
 checked  = false
 
 [davison-chemical]
@@ -1005,7 +1005,7 @@ name     = "Dominion Stores, Ltd."
 company  = "dominion-stores"
 class    = "common"
 exchange = "NYSE"
-printed  = ["Dominion Stores", "Dominion St.", "Dominion Strs."]
+printed  = ["Dominion Stores", "Dominion St.", "Dominion Strs.", "Dom. Stores"]
 checked  = false
 
 [drug]
@@ -1069,7 +1069,7 @@ name     = "Electric Power & Light Corporation"
 company  = "electric-power-light"
 class    = "common"
 exchange = "NYSE"
-printed  = ["Elec. Power & Lt.", "Elec. Pow. & Lt.", "Elec. P. & Lt.", "Electric P. & L.", "Elec. Pwr. & Lt.", "Elec. Pw. & Lt. (1) x d."]
+printed  = ["Elec. Power & Lt.", "Elec. Pow. & Lt.", "Elec. P. & Lt.", "Electric P. & L.", "Elec. Pwr. & Lt.", "Elec. Pw. & Lt. (1) x d.", "Elec. Pwr. & L."]
 checked  = false
 
 [electric-storage-battery]
@@ -1181,7 +1181,7 @@ name     = "General Asphalt Company"
 company  = "general-asphalt"
 class    = "common"
 exchange = "NYSE"
-printed  = ["Gen. Asphalt", "Gen. Asphalt x rts."]
+printed  = ["Gen. Asphalt", "Gen. Asphalt x rts.", "General Asphalt"]
 checked  = false
 
 [general-cable]
@@ -1189,7 +1189,7 @@ name     = "General Cable Corporation"
 company  = "general-cable"
 class    = "common"
 exchange = "NYSE"
-printed  = ["Gen. Cable"]
+printed  = ["Gen. Cable", "General Cable"]
 checked  = false
 
 [general-cable-a]
@@ -1197,7 +1197,7 @@ name     = "General Cable Corporation"
 company  = "general-cable"
 class    = "class-a"
 exchange = "NYSE"
-printed  = ["Gen. Cable, A", "Gen. Cable A"]
+printed  = ["Gen. Cable, A", "Gen. Cable A", "General Cable, A"]
 checked  = false
 
 [general-cigar]
@@ -1205,7 +1205,7 @@ name     = "General Cigar Company"
 company  = "general-cigar"
 class    = "common"
 exchange = "NYSE"
-printed  = ["Gen. Cigar"]
+printed  = ["Gen. Cigar", "General Cigar"]
 checked  = false
 
 [general-electric]
@@ -1213,7 +1213,7 @@ name     = "General Electric Company"
 company  = "general-electric"
 class    = "common"
 exchange = "NYSE"
-printed  = ["Gen. Electric"]
+printed  = ["Gen. Electric", "General Electric"]
 checked  = false
 
 [general-foods]
@@ -1221,7 +1221,7 @@ name     = "General Foods Corporation"
 company  = "general-foods"
 class    = "common"
 exchange = "NYSE"
-printed  = ["Gen. Foods Corp.", "Gen. Foods Corp. x d"]
+printed  = ["Gen. Foods Corp.", "Gen. Foods Corp. x d", "General Foods Corp."]
 checked  = false
 
 [general-gas-electric-a]
@@ -1237,7 +1237,7 @@ name     = "General Mills, Inc."
 company  = "general-mills"
 class    = "common"
 exchange = "NYSE"
-printed  = ["Gen. Mills", "Gen. Mills x d"]
+printed  = ["Gen. Mills", "Gen. Mills x d", "General Mills"]
 checked  = false
 
 [general-motors]
@@ -1245,7 +1245,7 @@ name     = "General Motors Corporation"
 company  = "general-motors"
 class    = "common"
 exchange = "NYSE"
-printed  = ["Gen. Motors"]
+printed  = ["Gen. Motors", "General Motors"]
 checked  = false
 
 [general-public-service]
@@ -1349,7 +1349,7 @@ name     = "Great Northern Iron Ore Properties"
 company  = "great-northern-iron-ore-properties"
 class    = "certificates"
 exchange = "NYSE"
-printed  = ["Gt. N. cfs. Ore P", "Gt. N. ctfs. ore p.", "Gt. N. cfs. o. p.", "Gt. N. cfs. ore p.", "Gt. N. ctfs. Ore P.", "Gt. N. cfs. Ore. P.", "G. N. cfs. ore prop.", "Gt. N. ctfs. o. p.", "Gt. N. cfs. Ore P.", "G. N. cfs. for ore p.", "G. N. ctfs. O. P.", "Gt. N. cfs. Ore.P.", "Gt. N. cfs. ore pr.", "Gt. N. Cfs. O. P.", "G. No. ctfs., Ore. P.", "Gt. N. cfs Ore P."]
+printed  = ["Gt. N. cfs. Ore P", "Gt. N. ctfs. ore p.", "Gt. N. cfs. o. p.", "Gt. N. cfs. ore p.", "Gt. N. ctfs. Ore P.", "Gt. N. cfs. Ore. P.", "G. N. cfs. ore prop.", "Gt. N. ctfs. o. p.", "Gt. N. cfs. Ore P.", "G. N. cfs. for ore p.", "G. N. ctfs. O. P.", "Gt. N. cfs. Ore.P.", "Gt. N. cfs. ore pr.", "Gt. N. Cfs. O. P.", "G. No. ctfs., Ore. P.", "Gt. N. cfs Ore P.", "Gt. N. ctfs. O. P."]
 checked  = false
 
 [great-northern-railway-pf]
@@ -1397,7 +1397,7 @@ name     = "Hartman Corporation"
 company  = "hartman"
 class    = "class-b"
 exchange = "NYSE"
-printed  = ["Hart. Corp., B", "Hart. Corp., Cl. B.", "Hart. Corp., Cl. B", "Hart. Corp., Cl B.", "Hartman Cp., B", "Hart. Corp. B", "Hartman Corp., B", "Hart. Corp., Cl.B"]
+printed  = ["Hart. Corp., B", "Hart. Corp., Cl. B.", "Hart. Corp., Cl. B", "Hart. Corp., Cl B.", "Hartman Cp., B", "Hart. Corp. B", "Hartman Corp., B", "Hart. Corp., Cl.B", "Hart Corp., B"]
 checked  = false
 
 [hershey-chocolate]
@@ -1748,7 +1748,7 @@ name     = "Libbey-Owens Glass Company"
 company  = "libbey-owens-glass"
 class    = "common"
 exchange = "NYSE"
-printed  = ["Libb. Owens Glass", "Libbey Owens Gl.", "Libbey Owens Glass", "Libbey-Owens Glass"]
+printed  = ["Libb. Owens Glass", "Libbey Owens Gl.", "Libbey Owens Glass", "Libbey-Owens Glass", "Libbey-Owens G. s. 6 d."]
 checked  = false
 
 [liquid-carbonic]
@@ -1852,7 +1852,7 @@ name     = "Mathieson Alkali Works"
 company  = "mathieson-alkali-works"
 class    = "common"
 exchange = "NYSE"
-printed  = ["Mathieson Alkali"]
+printed  = ["Mathieson Alkali", "Mathieson Alkali, x r."]
 checked  = false
 
 [may-department-stores]
@@ -2124,7 +2124,7 @@ name     = "New York, New Haven & Hartford Railroad"
 company  = "new-york-new-haven-hartford-railroad"
 class    = "common"
 exchange = "NYSE"
-printed  = ["N. Y., N. H. & H.", "N. Y., N. H.&H."]
+printed  = ["N. Y., N. H. & H.", "N. Y., N. H.&H.", "N. Y., N. H. & H., x d."]
 checked  = false
 
 [new-york-ontario-western-railway]
@@ -2236,7 +2236,7 @@ name     = "Packard Motor Car Company"
 company  = "packard"
 class    = "common"
 exchange = "NYSE"
-printed  = ["Packard Mot. Car.", "Pack. Mot. Car", "Packard M. Car", "Packard Mot. Car", "Pack'd Mot. Car", "Pack. Mot. Car w. w. i.", "Packard M. Car, n. w. i.", "Pack. Mot. Car n., w. i."]
+printed  = ["Packard Mot. Car.", "Pack. Mot. Car", "Packard M. Car", "Packard Mot. Car", "Pack'd Mot. Car", "Pack. Mot. Car w. w. i.", "Packard M. Car, n. w. i.", "Pack. Mot. Car n., w. i.", "Packard M. Car, n., w. i."]
 checked  = false
 
 [pan-american-petroleum-transport]
@@ -2260,7 +2260,7 @@ name     = "Paramount Famous Lasky Corporation"
 company  = "paramount-famous-lasky"
 class    = "common"
 exchange = "NYSE"
-printed  = ["Paramount-F.-L.", "Para.-F.-Lasky", "Paramount-F. L.", "Param't-F.-L."]
+printed  = ["Paramount-F.-L.", "Para.-F.-Lasky", "Paramount-F. L.", "Param't-F.-L.", "Paramount-F.-L., x d."]
 checked  = false
 
 [park-tilford]
@@ -2412,7 +2412,7 @@ name     = "Pittsburgh Screw & Bolt Corporation"
 company  = "pittsburgh-screw-bolt"
 class    = "common"
 exchange = "NYSE"
-printed  = ["Pitts. Scr. & Bolt", "Pitts. Screw & B.", "Pittsburgh S.&B.", "Pitts. Screw & Bolt", "Pitts. Scr. & B.", "Pitts. S. & Bolt", "Pittsburgh S. & B."]
+printed  = ["Pitts. Scr. & Bolt", "Pitts. Screw & B.", "Pittsburgh S.&B.", "Pitts. Screw & Bolt", "Pitts. Scr. & B.", "Pitts. S. & Bolt", "Pittsburgh S. & B.", "Pitts. S. & B."]
 checked  = false
 
 [poor-b]
@@ -2468,7 +2468,7 @@ name     = "Public Service Corporation of New Jersey"
 company  = "public-service-corporation-of-new-jersey"
 class    = "common"
 exchange = "NYSE"
-printed  = ["Pub. Svc., N. J.", "Public Svc., N.J.", "Pub. Svc. N. J.", "Public Svc., N. J.", "Pub. Ser., N. J.", "Public Svc. N. J.", "Public Ser. N. J.", "Pub. Sc., N. J."]
+printed  = ["Pub. Svc., N. J.", "Public Svc., N.J.", "Pub. Svc. N. J.", "Public Svc., N. J.", "Pub. Ser., N. J.", "Public Svc. N. J.", "Public Ser. N. J.", "Pub. Sc., N. J.", "Pub. Svc., N. J., x d."]
 checked  = false
 
 [pullman]
@@ -2590,7 +2590,7 @@ name     = "Alleghany Corporation"
 company  = "alleghany"
 class    = "preferred ex-warrants"
 exchange = "NYSE"
-printed  = ["Alleg. Cp. pf. x w", "Alleg. Corp. pf., x w.", "Alleg. Cp. pf., x w.", "Alg. Corp. pf. x w", "Alleg. Corp. pf. x w.", "Alleg. Cp. pf. x. w.", "Alleg. Cp. pf., x w", "Alleg. pf. x w x d", "Alleg. Cp. pf., x. w.", "Alleg. Cp. pf. x w.", "Alleg. Corp.pf.x.w.", "Alleg. Corp. pf.x.w.", "Alleg. Corp. pf.x w", "Alleg. Corp. pf. xw", "Alleg. C. pf. ex w.", "Alleg. Corp. pf. x w"]
+printed  = ["Alleg. Cp. pf. x w", "Alleg. Corp. pf., x w.", "Alleg. Cp. pf., x w.", "Alg. Corp. pf. x w", "Alleg. Corp. pf. x w.", "Alleg. Cp. pf. x. w.", "Alleg. Cp. pf., x w", "Alleg. pf. x w x d", "Alleg. Cp. pf., x. w.", "Alleg. Cp. pf. x w.", "Alleg. Corp.pf.x.w.", "Alleg. Corp. pf.x.w.", "Alleg. Corp. pf.x w", "Alleg. Corp. pf. xw", "Alleg. C. pf. ex w.", "Alleg. Corp. pf. x w", "Alleg. Cp. pf. ex w."]
 checked  = false
 
 [allied-chemical-dye-pf]
@@ -2622,7 +2622,7 @@ name     = "American Agricultural Chemical Company"
 company  = "american-agricultural-chemical"
 class    = "preferred"
 exchange = "NYSE"
-printed  = ["Am. Agricul. Ch. pf.", "Am. Agricult. Chem. pf.", "Am. Agricult. Ch. pf.", "Am. Agri. Chem. pf.", "Am. Agricul. Chem. pf.", "Am. Agricul Chem. pf.", "Am. Agric. Chem. pf.", "Am. Agricult. Chem.pf."]
+printed  = ["Am. Agricul. Ch. pf.", "Am. Agricult. Chem. pf.", "Am. Agricult. Ch. pf.", "Am. Agri. Chem. pf.", "Am. Agricul. Chem. pf.", "Am. Agricul Chem. pf.", "Am. Agric. Chem. pf.", "Am. Agricult. Chem.pf.", "Am. Ag. Chem. pf."]
 checked  = false
 
 [american-beet-sugar]
@@ -2678,7 +2678,7 @@ name     = "American Encaustic Tiling Company"
 company  = "american-encaustic-tiling"
 class    = "common"
 exchange = "NYSE"
-printed  = ["Am. Encau. Til'g", "Am. Encaustic Til'g", "Am. Enc. Tiling", "Am. Encaustic Til'g.", "Am. Encaust. Til'g."]
+printed  = ["Am. Encau. Til'g", "Am. Encaustic Til'g", "Am. Enc. Tiling", "Am. Encaustic Til'g.", "Am. Encaust. Til'g.", "Am. Encaustic Til."]
 checked  = false
 
 [american-european-securities]
@@ -2958,7 +2958,7 @@ name     = "American Writing Paper Company"
 company  = "american-writing-paper"
 class    = "certificates"
 exchange = "NYSE"
-printed  = ["Am. Writing Paper cfs.", "Am. Writing Pap. cfs.", "Am. Writing P. cfs.", "Am. Writ. Paper ctfs.", "Am. Writing Paper ctfs.", "Am. Writing Pap. ctfs.", "Am. Writing Paper cfs", "Am. Writ. Paper cfs."]
+printed  = ["Am. Writing Paper cfs.", "Am. Writing Pap. cfs.", "Am. Writing P. cfs.", "Am. Writ. Paper ctfs.", "Am. Writing Paper ctfs.", "Am. Writing Pap. ctfs.", "Am. Writing Paper cfs", "Am. Writ. Paper cfs.", "Am. Writing P. ctfs."]
 checked  = false
 
 [american-writing-paper-pf]
@@ -3302,7 +3302,7 @@ name     = "Bethlehem Steel Corporation"
 company  = "bethlehem-steel"
 class    = "preferred"
 exchange = "NYSE"
-printed  = ["Bethlehem Stl. pf.", "Bethlehem Steel pf.", "Beth. Steel pf."]
+printed  = ["Bethlehem Stl. pf.", "Bethlehem Steel pf.", "Beth. Steel pf.", "Beth. Steel pf., x d."]
 checked  = false
 
 [bloomingdale-brothers-pf]
@@ -3646,7 +3646,7 @@ name     = "Chicago Pneumatic Tool Company"
 company  = "chicago-pneumatic-tool"
 class    = "preferred"
 exchange = "NYSE"
-printed  = ["Chi. P. Tool pf.", "Chicago P. Tool pf.", "Chi. P. T'l pf., cash", "Chi. Pneu. Tool pf.", "Chi. Pneu. T. pf.", "Chicago P. T. pf."]
+printed  = ["Chi. P. Tool pf.", "Chicago P. Tool pf.", "Chi. P. T'l pf., cash", "Chi. Pneu. Tool pf.", "Chi. Pneu. T. pf.", "Chicago P. T. pf.", "Chi. Pn. Tool pf."]
 checked  = false
 
 [chicago-rock-island-pacific-railway-pf]
@@ -3662,7 +3662,7 @@ name     = "Chicago, Rock Island & Pacific Railway"
 company  = "chicago-rock-island-pacific-railway"
 class    = "preferred"
 exchange = "NYSE"
-printed  = ["C., R. I. & P. pf. (7)", "Chi., R. I. & P. pf. (7)", "C., R. I. & P. pf. seller 15 days"]
+printed  = ["C., R. I. & P. pf. (7)", "Chi., R. I. & P. pf. (7)", "C., R. I. & P. pf. seller 15 days", "C., R. I. & P. pf. s. 15 d. (7)", "C., R. I. & P. pf. s. 15 d."]
 checked  = false
 
 [chicago-yellow-cab]
@@ -4303,7 +4303,7 @@ name     = "Equitable Office Building Corporation"
 company  = "equitable-office-building"
 class    = "common"
 exchange = "NYSE"
-printed  = ["Equit. Off. Bldg.", "Equit. Off. Bdg.", "Equitable Of. Bldg.", "Equitable Off. B.", "Equitable Of. Bdg.", "Equitable O. Bldg.", "Equitable Off. Bldg.", "Equitable Off. Bg.", "Equit'ble Off. Bldg.", "Eqitable Off. Bldg.", "Equitable O. B."]
+printed  = ["Equit. Off. Bldg.", "Equit. Off. Bdg.", "Equitable Of. Bldg.", "Equitable Off. B.", "Equitable Of. Bdg.", "Equitable O. Bldg.", "Equitable Off. Bldg.", "Equitable Off. Bg.", "Equit'ble Off. Bldg.", "Eqitable Off. Bldg.", "Equitable O. B.", "Equitable Of. Bg."]
 checked  = false
 
 [erie-railroad-2d-pf]
@@ -4511,7 +4511,7 @@ name     = "Gamewell Company"
 company  = "gamewell"
 class    = "common"
 exchange = "NYSE"
-printed  = ["Gamewell Co.", "Gamewell Company"]
+printed  = ["Gamewell Co.", "Gamewell Company", "Gamewell Co., x. d."]
 checked  = false
 
 [general-american-tank-car]
@@ -4535,7 +4535,7 @@ name     = "General Bronze Corporation"
 company  = "general-bronze"
 class    = "common"
 exchange = "NYSE"
-printed  = ["Gen. Bronze"]
+printed  = ["Gen. Bronze", "General Bronze"]
 checked  = false
 
 [general-cable-pf]
@@ -4591,7 +4591,7 @@ name     = "General Motors Corporation"
 company  = "general-motors"
 class    = "preferred"
 exchange = "NYSE"
-printed  = ["Gen. Motors pf.", "Gen. Motor pf.", "Gen. Motors pf. x d"]
+printed  = ["Gen. Motors pf.", "Gen. Motor pf.", "Gen. Motors pf. x d", "General Motors pf."]
 checked  = false
 
 [general-motors-pf-6]
@@ -6359,7 +6359,7 @@ name     = "Public Service Electric & Gas Company"
 company  = "public-service-electric-gas"
 class    = "preferred"
 exchange = "NYSE"
-printed  = ["Pub. Svc. E. & G. pf.", "Pub. Ser. E. & G. pf.", "Pub. Sv. E. & G. pf.", "Pub. Svc. E.&G. pf.", "Pub. Svc. E. & G.pf.", "Pub. S. E. & G. pf."]
+printed  = ["Pub. Svc. E. & G. pf.", "Pub. Ser. E. & G. pf.", "Pub. Sv. E. & G. pf.", "Pub. Svc. E.&G. pf.", "Pub. Svc. E. & G.pf.", "Pub. S. E. & G. pf.", "Pub. Svc. E. & G. pf., x d."]
 checked  = false
 
 [public-service-new-jersey-pf]
@@ -6367,7 +6367,7 @@ name     = "Public Service Corporation of New Jersey"
 company  = "public-service-corporation-of-new-jersey"
 class    = "preferred"
 exchange = "NYSE"
-printed  = ["Pub. Svc., N. J. pf. (7)", "Pub. Svc. N. J. pf. (7)", "Pub. Ser., N. J. pf. (7)", "Pub. Svc., N. J., pf. (7)"]
+printed  = ["Pub. Svc., N. J. pf. (7)", "Pub. Svc. N. J. pf. (7)", "Pub. Ser., N. J. pf. (7)", "Pub. Svc., N. J., pf. (7)", "Pub. Svc., N. J. pf., x d. (7)"]
 checked  = false
 
 [public-service-new-jersey-pf-6]
@@ -6375,7 +6375,7 @@ name     = "Public Service Corporation of New Jersey"
 company  = "public-service-corporation-of-new-jersey"
 class    = "preferred"
 exchange = "NYSE"
-printed  = ["Pub. Svc., N. J. pf. (6)", "Pub. Svc. N. J. pf. (6)", "Pub. S., N. J. pf. x d.", "Pub. Ser., N. J. pf. (6)", "Pub. Svc., N. J., pf. (6)", "Pub. Ser. N. J. pf. (6)"]
+printed  = ["Pub. Svc., N. J. pf. (6)", "Pub. Svc. N. J. pf. (6)", "Pub. S., N. J. pf. x d.", "Pub. Ser., N. J. pf. (6)", "Pub. Svc., N. J., pf. (6)", "Pub. Ser. N. J. pf. (6)", "Pub. Svc., N. J. pf., x d. (6)"]
 checked  = false
 
 [public-service-new-jersey-pf-8]
@@ -6439,7 +6439,7 @@ name     = "R. J. Reynolds Tobacco Company"
 company  = "r-j-reynolds-tobacco"
 class    = "class-b"
 exchange = "NYSE"
-printed  = ["Reynolds Tob., B", "Reyn. Tob., B", "Reynolds Tob. B"]
+printed  = ["Reynolds Tob., B", "Reyn. Tob., B", "Reynolds Tob. B", "Reynold Tob., B"]
 checked  = false
 
 [radio-america]
@@ -6535,7 +6535,7 @@ name     = "Remington Rand, Inc."
 company  = "remington-rand"
 class    = "first-preferred"
 exchange = "NYSE"
-printed  = ["Rem. Rand 1st pf.", "Rem.-Rand 1st pf.", "Rem. Rand. 1st pf."]
+printed  = ["Rem. Rand 1st pf.", "Rem.-Rand 1st pf.", "Rem. Rand. 1st pf.", "Rem. Rand 1st pf., x d."]
 checked  = false
 
 [reo-motor-car]
@@ -6719,7 +6719,7 @@ name     = "Sidney Blumenthal & Co."
 company  = "sidney-blumenthal"
 class    = "preferred"
 exchange = "NYSE"
-printed  = ["Blumenthl. & Co. pf.", "Blumenth. & Co. pf.", "Blumenthal & Co. pf.", "Blument'l & Co. pf.", "Bl'm'nthal & Co. pf.", "Blum'thal & Co. pf.", "Bl'm'thal & Co. pf."]
+printed  = ["Blumenthl. & Co. pf.", "Blumenth. & Co. pf.", "Blumenthal & Co. pf.", "Blument'l & Co. pf.", "Bl'm'nthal & Co. pf.", "Blum'thal & Co. pf.", "Bl'm'thal & Co. pf.", "Blumthl. & Co. pf."]
 checked  = false
 
 [simmons]
@@ -7001,7 +7001,7 @@ name     = "Solvay American Investment Corporation"
 company  = "solvay-american-investment"
 class    = "preferred with-warrants"
 exchange = "NYSE"
-printed  = ["Solvay Am. Inv. pf. w. w.", "Solvay Amer. Inv. pf., w. w.", "Solvay Am. Inc. pf. w. w.", "Solv. Am. In. pf. ww", "Solvay Am. Inv. pf. w. war.", "Solvay A. I. pf. w.w.", "Solvay Am. Inv. pf., w. w.", "Sol. Am. I. pf ww", "Solvay Am. Inv. pf. w. w., ex d.", "Solvay Am. I. pf. ww", "Solvay A. I. pf. w. w.", "So. A. Inv. pf. w w", "Solvay A. I. pf.ww", "Solvay, A, Inv. pf. ww", "Sol. A. Inv. pf.w w", "Sol. A. Inv. pf.w.w.", "So. Am.Inv.pf. w w", "Sol. Am. In.pf.w w", "So. Am. I. pf., w.w.", "So. Am. Inv. pf. w w", "Sol Am. Inv. pf. w.w.", "Sol. Am. I. pf. w.w.", "Sol. Amer. Inv., pf. w. w.", "Sol. Am. In. pf. w. w.", "Sol. Am. Inv. pf. ww", "Sol. A. I. pf. w. w.", "Sol. Amer. Invest. pf., w. w."]
+printed  = ["Solvay Am. Inv. pf. w. w.", "Solvay Amer. Inv. pf., w. w.", "Solvay Am. Inc. pf. w. w.", "Solv. Am. In. pf. ww", "Solvay Am. Inv. pf. w. war.", "Solvay A. I. pf. w.w.", "Solvay Am. Inv. pf., w. w.", "Sol. Am. I. pf ww", "Solvay Am. Inv. pf. w. w., ex d.", "Solvay Am. I. pf. ww", "Solvay A. I. pf. w. w.", "So. A. Inv. pf. w w", "Solvay A. I. pf.ww", "Solvay, A, Inv. pf. ww", "Sol. A. Inv. pf.w w", "Sol. A. Inv. pf.w.w.", "So. Am.Inv.pf. w w", "Sol. Am. In.pf.w w", "So. Am. I. pf., w.w.", "So. Am. Inv. pf. w w", "Sol Am. Inv. pf. w.w.", "Sol. Am. I. pf. w.w.", "Sol. Amer. Inv., pf. w. w.", "Sol. Am. In. pf. w. w.", "Sol. Am. Inv. pf. ww", "Sol. A. I. pf. w. w.", "Sol. Amer. Invest. pf., w. w.", "Sol. Am. I. pf. w. w."]
 checked  = false
 
 [south-porto-rico-sugar]
@@ -7257,7 +7257,7 @@ name     = "Sterling Securities Corporation"
 company  = "sterling-securities"
 class    = "preferred"
 exchange = "NYSE"
-printed  = ["Sterling Sec. pf.", "Sterling Sec. pf", "Sterling Sec pf.", "Sterling Sec. pf. s. 15 d."]
+printed  = ["Sterling Sec. pf.", "Sterling Sec. pf", "Sterling Sec pf.", "Sterling Sec. pf. s. 15 d.", "Ster. Sec. pf. s. 15 d."]
 checked  = false
 
 [stewart-warner-speedometer]
@@ -7377,7 +7377,7 @@ name     = "The Texas Corporation"
 company  = "texas"
 class    = "common"
 exchange = "NYSE"
-printed  = ["Texas Corp."]
+printed  = ["Texas Corp.", "Texas Corp., x d."]
 checked  = false
 
 [texas-gulf-sulphur]
@@ -7505,7 +7505,7 @@ name     = "Tobacco Products Corporation"
 company  = "tobacco-products"
 class    = "class-a certificates"
 exchange = "NYSE"
-printed  = ["Tob. Pr., A, ctfs.", "Tobacco Pr., A, ctfs.", "Tob. Pr., A ctfs.", "Tobacco Pr. A cfs.", "Tobacco Pr., A, cfs.", "Tob. Pr., A, cfs.", "Tobac. Pr. A cfs.", "Tob. Prod., A ctfs.", "Tobac. Pr. A ctfs.", "Tobacco Pr., A, cfs", "Tobac. Pr., A ctfs.", "Tobac. Pr. A ctfs", "Tobacco Pr.A cfs.", "Tobacco Pr.,A,cfs.", "Tobac. Pr., A, ctfs.", "Tobacco Pr., A ctfs.", "Tobacco Prod. A ctfs.", "Tobacco Pr. A ctfs.", "Tobacco P., A ctfs."]
+printed  = ["Tob. Pr., A, ctfs.", "Tobacco Pr., A, ctfs.", "Tob. Pr., A ctfs.", "Tobacco Pr. A cfs.", "Tobacco Pr., A, cfs.", "Tob. Pr., A, cfs.", "Tobac. Pr. A cfs.", "Tob. Prod., A ctfs.", "Tobac. Pr. A ctfs.", "Tobacco Pr., A, cfs", "Tobac. Pr., A ctfs.", "Tobac. Pr. A ctfs", "Tobacco Pr.A cfs.", "Tobacco Pr.,A,cfs.", "Tobac. Pr., A, ctfs.", "Tobacco Pr., A ctfs.", "Tobacco Prod. A ctfs.", "Tobacco Pr. A ctfs.", "Tobacco P., A ctfs.", "Tob. Pr. A ctfs."]
 checked  = false
 
 [tobacco-products-a-div-ctfs]
@@ -7657,7 +7657,7 @@ name     = "Union Carbide & Carbon Corporation"
 company  = "union-carbide-carbon"
 class    = "common"
 exchange = "NYSE"
-printed  = ["Un. Carbide & C.", "Union Carb. & C.", "Union Car. & C.", "Union C. & C.", "Union Car. & Car.", "Union Carbide & C.", "Un. Carb. & C."]
+printed  = ["Un. Carbide & C.", "Union Carb. & C.", "Union Car. & C.", "Union C. & C.", "Union Car. & Car.", "Union Carbide & C.", "Un. Carb. & C.", "Union Carb. & C., x d."]
 checked  = false
 
 [union-oil-california]
@@ -7729,7 +7729,7 @@ name     = "United Cigar Stores Company of America"
 company  = "united-cigar-stores-company-of-america"
 class    = "common"
 exchange = "NYSE"
-printed  = ["United Cigar St.", "United Cigar Stores", "United Cigar Strs."]
+printed  = ["United Cigar St.", "United Cigar Stores", "United Cigar Strs.", "United Cigar St., x d."]
 checked  = false
 
 [united-cigar-stores-america-ctfs]
@@ -7737,7 +7737,7 @@ name     = "United Cigar Stores Company of America"
 company  = "united-cigar-stores-company-of-america"
 class    = "certificates"
 exchange = "NYSE"
-printed  = ["Un. Cigar St. ctfs.", "Unit. Cigar St. ctfs.", "United Cigar St. ctfs.", "United Cig. St. ctfs.", "United Cig. St. cfs.", "United Cigar St. cfs.", "United C. St. ctfs.", "Un. Cigar St. cfs.", "United Cigar St.cfs.", "United Cig. Strs. cfs.", "Unit. Cig. St. ctfs.", "United Cigar Strs. ctfs."]
+printed  = ["Un. Cigar St. ctfs.", "Unit. Cigar St. ctfs.", "United Cigar St. ctfs.", "United Cig. St. ctfs.", "United Cig. St. cfs.", "United Cigar St. cfs.", "United C. St. ctfs.", "Un. Cigar St. cfs.", "United Cigar St.cfs.", "United Cig. Strs. cfs.", "Unit. Cig. St. ctfs.", "United Cigar Strs. ctfs.", "Un. Cig. St. ctfs., x d."]
 checked  = false
 
 [united-cigar-stores-america-pf]
@@ -7849,7 +7849,7 @@ name     = "United States Leather Company"
 company  = "united-states-leather"
 class    = "class-a"
 exchange = "NYSE"
-printed  = ["U. S. Leather, Cl. A", "U. S. Leather, A", "U. S. Leather A"]
+printed  = ["U. S. Leather, Cl. A", "U. S. Leather, A", "U. S. Leather A", "U. S. Leath., Cl. A"]
 checked  = false
 
 [united-states-leather-prior-pf]
@@ -7961,7 +7961,7 @@ name     = "Universal Leaf Tobacco Company"
 company  = "universal-leaf-tobacco"
 class    = "common (before the 1929 capital change)"
 exchange = "NYSE"
-until    = "1929-09-05"
+until    = "1929-09-06"
 printed  = ["Univ. Leaf Tob."]
 checked  = false
 
@@ -8266,7 +8266,7 @@ name     = "West Penn Electric Company"
 company  = "west-penn-electric"
 class    = "class-a"
 exchange = "NYSE"
-printed  = ["West Penn El., A", "West Penn Elec., A", "W. Penn Elec. A"]
+printed  = ["West Penn El., A", "West Penn Elec., A", "W. Penn Elec. A", "West Pa. El., A"]
 checked  = false
 
 [west-penn-electric-pf-6]
@@ -8274,7 +8274,7 @@ name     = "West Penn Electric Company"
 company  = "west-penn-electric"
 class    = "preferred ($6)"
 exchange = "NYSE"
-printed  = ["West Penn El. pf. (6)", "West. Penn. El. pf. (6)", "W. Penn El. pf. (6)", "West Penn Elec. pf.", "W. Penn El. pf. x d (6)", "West Penn. El. pf. (6)"]
+printed  = ["West Penn El. pf. (6)", "West. Penn. El. pf. (6)", "W. Penn El. pf. (6)", "West Penn Elec. pf.", "W. Penn El. pf. x d (6)", "West Penn. El. pf. (6)", "West Pa. El. pf. (6)"]
 checked  = false
 
 [west-penn-electric-pf-7]
@@ -8282,7 +8282,7 @@ name     = "West Penn Electric Company"
 company  = "west-penn-electric"
 class    = "preferred ($7)"
 exchange = "NYSE"
-printed  = ["West Penn El. pf. (7)", "West. Penn. El. pf. (7)", "W. Penn El. pf. (7)", "W. Penn El. pf. x d (7)", "West Penn E' pf.", "West Penn. El. pf. (7)"]
+printed  = ["West Penn El. pf. (7)", "West. Penn. El. pf. (7)", "W. Penn El. pf. (7)", "W. Penn El. pf. x d (7)", "West Penn E' pf.", "West Penn. El. pf. (7)", "West Pa. El. pf. (7)"]
 checked  = false
 
 [west-penn-power-pf-6]
@@ -8290,7 +8290,7 @@ name     = "West Penn Power Company"
 company  = "west-penn-power"
 class    = "preferred ($6)"
 exchange = "NYSE"
-printed  = ["West Penn Pr. pf. (6)", "West Penn Pow. pf. (6)", "West. Penn. Pw. pf. (6)", "West Penn P. pf. (6)", "W. Penn P. pf. (6)", "West Penn Pw. pf. (6)", "West Penn Pwr. pf. (6)", "W. Penn Pwr. pf. (6)", "West Penn Pow.pf. (6)", "West P.Pow.pf. x d", "W. Penn Pow. pf. (6)", "West Penn. Pw. pf. (6)"]
+printed  = ["West Penn Pr. pf. (6)", "West Penn Pow. pf. (6)", "West. Penn. Pw. pf. (6)", "West Penn P. pf. (6)", "W. Penn P. pf. (6)", "West Penn Pw. pf. (6)", "West Penn Pwr. pf. (6)", "W. Penn Pwr. pf. (6)", "West Penn Pow.pf. (6)", "West P.Pow.pf. x d", "W. Penn Pow. pf. (6)", "West Penn. Pw. pf. (6)", "West Pa. Pwr. pf. (6)"]
 checked  = false
 
 [west-penn-power-pf-7]
@@ -8298,7 +8298,7 @@ name     = "West Penn Power Company"
 company  = "west-penn-power"
 class    = "preferred ($7)"
 exchange = "NYSE"
-printed  = ["West Penn Pr. pf. (7)", "West Penn Pow. pf. (7)", "West. Penn. Pw. pf. (7)", "West Penn P. pf. (7)", "W. Penn P. pf. (7)", "West Penn Pw. pf. (7)", "W. Penn Pwr. pf. (7)", "West Penn Pwr. pf. (7)", "West Penn Pow.pf. (7)", "W. Penn Pow. pf. (7)", "West Penn. Pw. pf. (7)"]
+printed  = ["West Penn Pr. pf. (7)", "West Penn Pow. pf. (7)", "West. Penn. Pw. pf. (7)", "West Penn P. pf. (7)", "W. Penn P. pf. (7)", "West Penn Pw. pf. (7)", "W. Penn Pwr. pf. (7)", "West Penn Pwr. pf. (7)", "West Penn Pow.pf. (7)", "W. Penn Pow. pf. (7)", "West Penn. Pw. pf. (7)", "West Pa. Pwr. pf. (7)"]
 checked  = false
 
 [westark-radio-stores]
@@ -8370,7 +8370,7 @@ name     = "Westinghouse Electric & Manufacturing Company"
 company  = "westinghouse-electric-manufacturing"
 class    = "common"
 exchange = "NYSE"
-printed  = ["Westingh. E. & M.", "Westing. E. & M.", "Westingh. E. & M. x d"]
+printed  = ["Westingh. E. & M.", "Westing. E. & M.", "Westingh. E. & M. x d", "West'house E. & M."]
 checked  = false
 
 [westinghouse-electric-manufacturing-1st-pf]
@@ -8386,7 +8386,7 @@ name     = "Weston Electrical Instrument Corporation"
 company  = "weston-electrical-instrument"
 class    = "common"
 exchange = "NYSE"
-printed  = ["Weston El. Instrumt.", "Weston El. Instrument", "Weston El. Instrmt."]
+printed  = ["Weston El. Instrumt.", "Weston El. Instrument", "Weston El. Instrmt.", "Weston El. Inst."]
 checked  = false
 
 [weston-electrical-instrument-a]
@@ -8522,7 +8522,7 @@ name     = "Wm. Wrigley Jr. Company"
 company  = "wm-wrigley-jr"
 class    = "common"
 exchange = "NYSE"
-printed  = ["Wrigley (W. Jr.)", "Wrigley (W.) Jr.", "Wrigley (W., Jr.)", "Wrigley (W. J.)"]
+printed  = ["Wrigley (W. Jr.)", "Wrigley (W.) Jr.", "Wrigley (W., Jr.)", "Wrigley (W. J.)", "Wrigley (Wm. Jr.)"]
 checked  = false
 
 [worthington-pump-machinery]
@@ -8741,7 +8741,7 @@ name     = "Durham Hosiery Mills"
 company  = "durham-hosiery-mills"
 class    = "preferred"
 exchange = "NYSE"
-printed  = ["Durham Hosiery pf."]
+printed  = ["Durham Hosiery pf.", "Durham Hos. pf."]
 checked  = false
 
 [hackensack-water-pf-a]
@@ -8765,7 +8765,7 @@ name     = "Havana Electric Railway Company"
 company  = "havana-electric-railway"
 class    = "preferred"
 exchange = "NYSE"
-printed  = ["Hav. Elec. Rwy. pf.", "Hav. Elec. Ry. pf."]
+printed  = ["Hav. Elec. Rwy. pf.", "Hav. Elec. Ry. pf.", "Hav. El. Ry. pf."]
 checked  = false
 
 [george-w-helme]
@@ -8917,7 +8917,7 @@ name     = "Vicksburg, Shreveport & Pacific Railway"
 company  = "vicksburg-shreveport-pacific-railway"
 class    = "common"
 exchange = "NYSE"
-printed  = ["Vicks., Sh. & Pac."]
+printed  = ["Vicks., Sh. & Pac.", "Vicks., Sh. & Pac., x d."]
 checked  = false
 
 [vicksburg-shreveport-pacific-railway-pf]
@@ -8959,7 +8959,7 @@ name     = "Central Alloy Steel Corporation"
 company  = "central-alloy-steel"
 class    = "preferred"
 exchange = "NYSE"
-printed  = ["Cent. Alloy Stl. pf.", "Cen. Alloy Stl. pf."]
+printed  = ["Cent. Alloy Stl. pf.", "Cen. Alloy Stl. pf.", "Cent. Alloy S. pf."]
 checked  = false
 
 [consolidated-cigar-pf]
@@ -9337,7 +9337,7 @@ name     = "Allis-Chalmers Manufacturing Company"
 company  = "allis-chalmers-manufacturing"
 class    = "common (before the 1929 split)"
 exchange = "NYSE"
-until    = "1929-09-05"
+until    = "1929-09-06"
 printed  = ["Allis-Chalmers Mfg."]
 checked  = false
 
@@ -9908,7 +9908,7 @@ name     = "Packard Motor Car Company"
 company  = "packard"
 class    = "common (before the 1929 split)"
 exchange = "NYSE"
-until    = "1929-09-05"
+until    = "1929-09-06"
 printed  = ["Packard Mot. Car"]
 checked  = false
 
@@ -9933,7 +9933,7 @@ name     = "Royal Baking Powder Company"
 company  = "royal-baking-powder"
 class    = "certificates"
 exchange = "NYSE"
-printed  = ["Roy. Bak. P. ctf.", "Roy. B. Pow. ctfs.", "Royal B. Pow. ctfs."]
+printed  = ["Roy. Bak. P. ctf.", "Roy. B. Pow. ctfs.", "Royal B. Pow. ctfs.", "Roy. Bak. Pow. ctfs."]
 checked  = false
 
 [de-beers-consolidated-mines]
