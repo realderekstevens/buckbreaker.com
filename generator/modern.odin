@@ -1,0 +1,213 @@
+package generator
+
+// Modern prices and real values on a security page (DESIGN.md, X4 and X5).
+// A security with `prices = "market-data/<file>.csv"` (a Nasdaq historical-data download) gets
+// "Since 1929": a yearly summary of today's prices under its ticker, and a table of real values,
+// each price times CPI-U(latest month) / CPI-U(month of the price), so 1929 and today are in the
+// same dollars. Per-share prices are only comparable through the share splits in between
+// (`splits`), so the table also gives what one 1929 share became, and says when the splits
+// recorded are not all of them.
+
+import "core:fmt"
+import "core:os"
+import "core:slice"
+import "core:strconv"
+import "core:strings"
+
+CPI_FILE :: "market-data/cpi-u.csv"
+
+Price_Day :: struct {
+	date:                   string, // ISO
+	close, open, high, low: f64,
+	volume:                 f64,
+}
+
+Cpi :: struct {
+	by_month:    map[string]f64, // "YYYY-MM" -> index
+	last_month:  string,
+	last_value:  f64,
+}
+
+// "1983-09-15 2:1" -> {"1983-09-15", 2}.
+parse_split :: proc(text: string) -> (sp: Split, ok: bool) {
+	parts := strings.fields(text)
+	if len(parts) != 2 || len(parts[0]) != 10 do return {}, false
+	ratio := strings.split(parts[1], ":")
+	if len(ratio) != 2 do return {}, false
+	n, nok := strconv.parse_f64(ratio[0])
+	d, dok := strconv.parse_f64(ratio[1])
+	if !nok || !dok || n <= 0 || d <= 0 do return {}, false
+	return {parts[0], n / d}, true
+}
+
+// FRED CSV: observation_date,CPIAUCNS / 1913-01-01,9.800.
+load_cpi :: proc(root: string) -> (cpi: Cpi, ok: bool) {
+	data, err := os.read_entire_file(join_path(root, CPI_FILE), context.allocator)
+	if err != nil do return {}, false
+	for line, i in strings.split_lines(string(data)) {
+		if i == 0 || line == "" do continue
+		f := strings.split(strings.trim_space(line), ",")
+		if len(f) < 2 || len(f[0]) < 7 do continue
+		v, vok := strconv.parse_f64(f[1])
+		if !vok do continue // FRED writes "." for a missing month
+		month := f[0][:7]
+		cpi.by_month[month] = v
+		if month > cpi.last_month {
+			cpi.last_month = month
+			cpi.last_value = v
+		}
+	}
+	return cpi, len(cpi.by_month) > 0
+}
+
+// CPI for the month of an ISO date; a month not published yet takes the latest one.
+cpi_at :: proc(cpi: Cpi, date: string) -> (v: f64, month: string) {
+	month = date[:7]
+	if x, has := cpi.by_month[month]; has do return x, month
+	return cpi.last_value, cpi.last_month
+}
+
+// Nasdaq CSV: Date,Close/Last,Volume,Open,High,Low / 12/21/2026,$167.93,2047732,$168.08,...
+// Returned oldest first.
+load_price_csv :: proc(path: string) -> (days: []Price_Day, ok: bool) {
+	data, err := os.read_entire_file(path, context.allocator)
+	if err != nil {
+		fmt.eprintfln("cannot read %s: %v", path, err)
+		return nil, false
+	}
+	money :: proc(s: string) -> (f64, bool) {return strconv.parse_f64(strings.trim_prefix(strings.trim_space(s), "$"))}
+	out := make([dynamic]Price_Day)
+	for line, i in strings.split_lines(string(data)) {
+		if i == 0 || strings.trim_space(line) == "" do continue
+		f := strings.split(strings.trim_space(line), ",")
+		mdy := strings.split(f[0], "/") if len(f) > 0 else nil
+		if len(f) < 6 || len(mdy) != 3 {
+			fmt.eprintfln("%s:%d: expected Date,Close/Last,Volume,Open,High,Low", path, i + 1)
+			return nil, false
+		}
+		m, _ := strconv.parse_int(mdy[0])
+		d, _ := strconv.parse_int(mdy[1])
+		y, _ := strconv.parse_int(mdy[2])
+		p := Price_Day{date = fmt.aprintf("%04d-%02d-%02d", y, m, d)}
+		c1, a := money(f[1])
+		vol, b := strconv.parse_f64(f[2])
+		o, c := money(f[3])
+		h, e := money(f[4])
+		l, g := money(f[5])
+		if !(a && b && c && e && g) {
+			fmt.eprintfln("%s:%d: a figure is not a number", path, i + 1)
+			return nil, false
+		}
+		p.close, p.volume, p.open, p.high, p.low = c1, vol, o, h, l
+		append(&out, p)
+	}
+	slice.sort_by(out[:], proc(x, y: Price_Day) -> bool {return x.date < y.date})
+	return out[:], len(out) > 0
+}
+
+// How many shares one share held on `from` had become by `to`.
+split_factor :: proc(splits: []Split, from, to: string) -> f64 {
+	f := 1.0
+	for sp in splits do if sp.date > from && sp.date <= to do f *= sp.ratio
+	return f
+}
+
+dollars :: proc(v: f64) -> string {
+	whole := fmt.aprintf("%.2f", v)
+	dot := strings.index_byte(whole, '.')
+	n, _ := strconv.parse_int(whole[:dot])
+	return fmt.aprintf("$%s%s", thousands(n), whole[dot:])
+}
+
+// The last firm closing price printed in 1929, preferring the NYT's.
+last_printed_close :: proc(daily: []Quote) -> (q: Quote, ok: bool) {
+	for i := len(daily) - 1; i >= 0; i -= 1 {
+		c := daily[i].cells[.Last]
+		if c.has && !c.unsure {
+			if ok && iso_date(daily[i].trade_date) < iso_date(q.trade_date) do break
+			if !ok || daily[i].paper == "nyt" do q, ok = daily[i], true
+		}
+	}
+	return
+}
+
+write_modern :: proc(s: ^Site, b: ^strings.Builder, sec: ^Security, daily: []Quote) -> bool {
+	if sec.prices == "" do return true
+	days, pok := load_price_csv(join_path(s.cfg.root, sec.prices))
+	if !pok do return false
+	cpi, cok := load_cpi(s.cfg.root)
+	if !cok {
+		fmt.eprintfln("%s: %s is missing or empty", sec.id, CPI_FILE)
+		return false
+	}
+	ticker := sec.ticker if sec.ticker != "" else "today's ticker"
+	price_file := sec.prices[strings.last_index_byte(sec.prices, '/') + 1:]
+	dir := join_path(s.cfg.out, "data", "market")
+	ensure_dir(dir) or_return
+	for name in ([]string{price_file, "cpi-u.csv"}) {
+		data, err := os.read_entire_file(join_path(s.cfg.root, "market-data", name), context.allocator)
+		if err != nil do continue
+		write_text(join_path(dir, name), string(data)) or_return
+	}
+
+	// One row per calendar year.
+	Year :: struct {
+		year:           string,
+		first, last:    Price_Day,
+		high, low, vol: f64,
+		n:              int,
+	}
+	years := make([dynamic]Year)
+	for d in days {
+		y := d.date[:4]
+		if len(years) == 0 || years[len(years) - 1].year != y do append(&years, Year{year = y, first = d, high = d.high, low = d.low})
+		yr := &years[len(years) - 1]
+		yr.last = d
+		yr.high = max(yr.high, d.high)
+		yr.low = min(yr.low, d.low)
+		yr.vol += d.volume
+		yr.n += 1
+	}
+
+	fmt.sbprintln(b, `<h2>Since 1929</h2>`)
+	fmt.sbprintfln(b, `<p>The same stock today trades as <strong>%s</strong>. Daily prices for %s to %s (<a href="/data/market/%s">%s</a>, from Nasdaq), one row per year.</p>`, esc(ticker), days[0].date, days[len(days) - 1].date, price_file, price_file)
+	fmt.sbprintln(b, `<div class="table"><table class="quotes"><thead><tr><th>Year</th><th>Days</th><th>High</th><th>Low</th><th>Last close</th><th>Average volume</th></tr></thead><tbody>`)
+	for i := len(years) - 1; i >= 0; i -= 1 {
+		yr := years[i]
+		span := yr.year
+		if i == 0 || i == len(years) - 1 do span = fmt.aprintf("%s (%s to %s)", yr.year, yr.first.date[5:], yr.last.date[5:])
+		fmt.sbprintfln(b, `<tr><td>%s</td><td>%d</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>`, span, yr.n, dollars(yr.high), dollars(yr.low), dollars(yr.last.close), thousands(int(yr.vol / f64(yr.n))))
+	}
+	fmt.sbprintln(b, `</tbody></table></div>`)
+
+	// Real values: every price brought to the latest CPI month.
+	base_month := cpi.last_month
+	q29, has29 := last_printed_close(daily)
+	date29 := iso_date(q29.trade_date) if has29 else "1929-12-31"
+	fmt.sbprintfln(b, `<h3>In %s dollars</h3>`, base_month[:4])
+	fmt.sbprintfln(b, `<p>Each price times the rise in consumer prices since its month: CPI-U for %s divided by CPI-U for the month of the price (U.S. Bureau of Labor Statistics, all items, not seasonally adjusted; <a href="/data/market/cpi-u.csv">cpi-u.csv</a>, from the St. Louis Fed's FRED).</p>`, base_month)
+	fmt.sbprintfln(b, `<div class="table"><table class="quotes"><thead><tr><th>Date</th><th>Price</th><th>CPI-U</th><th>Multiplier</th><th>Price in %s dollars</th><th>Shares per 1929 share</th><th>One 1929 share, %s dollars</th></tr></thead><tbody>`, base_month[:4], base_month[:4])
+	row :: proc(b: ^strings.Builder, cpi: Cpi, base_month, label, date: string, price, shares: f64) {
+		c, month := cpi_at(cpi, date)
+		mult := cpi.by_month[base_month] / c
+		note := "" if month == date[:7] else fmt.aprintf(" (CPI of %s)", month)
+		fmt.sbprintfln(b, `<tr><td>%s</td><td>%s</td><td>%.3f%s</td><td>× %.2f</td><td>%s</td><td>%s</td><td>%s</td></tr>`, label, dollars(price), c, note, mult, dollars(price * mult), quote_number(shares), dollars(price * mult * shares))
+	}
+	if has29 do row(b, cpi, base_month, fmt.aprintf(`<a href="%s">%s</a> (printed %s)`, quote_article_url(q29), date29, esc(q29.cells[.Last].text)), date29, q29.cells[.Last].value, 1)
+	for i in 0 ..< len(years) {
+		yr := years[i]
+		row(b, cpi, base_month, yr.last.date, yr.last.date, yr.last.close, split_factor(sec.splits, date29, yr.last.date))
+	}
+	fmt.sbprintln(b, `</tbody></table></div>`)
+
+	sp_text := make([dynamic]string)
+	for sp in sec.splits do append(&sp_text, fmt.aprintf("%s %s-for-1", sp.date, quote_number(sp.ratio)))
+	if len(sp_text) > 0 {
+		fmt.sbprintfln(b, `<p class="note">Splits counted: %s (%s).`, strings.join(sp_text[:], ", "), esc(sec.splits_source))
+	} else {
+		fmt.sbprint(b, `<p class="note">No share splits are recorded for this stock.`)
+	}
+	if !sec.splits_complete do fmt.sbprint(b, ` Splits and recapitalisations before the first of these are not yet known, so a 1929 share may have become more shares than shown, and the last column is a lower bound.`)
+	fmt.sbprintln(b, ` Dividends are not counted. Real values use consumer prices only; other measures of inflation give other numbers.</p>`)
+	return true
+}

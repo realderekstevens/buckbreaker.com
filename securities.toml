@@ -1407,6 +1407,13 @@ class    = "common"
 exchange = "NYSE"
 printed  = ["Hershey Chocolate"]
 checked  = false
+ticker   = "HSY"
+prices   = "market-data/hsy-nasdaq.csv"
+# Splits from 1983 on only: Hershey's 2019 investor fact book. Splits or recapitalisations between
+# 1929 and 1983 are not yet known, so splits_complete stays false.
+splits   = ["1983-09-15 2:1", "1986-09-15 3:1", "1996-09-13 2:1", "2004-06-15 2:1"]
+splits_source = "The Hershey Company, 2019 Fact Book (investors.thehersheycompany.com)"
+splits_complete = false
 
 [hershey-chocolate-pf]
 name     = "Hershey Chocolate Corporation"

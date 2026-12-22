@@ -346,6 +346,18 @@ Baseline (2026-12-04, NYT Oct 1–7 front pages): 48 crop tiles a page on averag
 | T7 | Double reading | 10 random paragraphs re-read from a zoom-2 crop by a fresh session and diffed with the saved text; disagreements ≤ 1 in 500 words, each one settled on the scan |
 | T8 | Names | every person and place in the T1 front-page headlines resolves to a `names.toml` entry or is listed as unknown; 0 duplicate entries |
 
+### Future features (requested by the owner, 2026-12-21)
+
+Not yet designed: each gets its "Passes when" settled before work starts. One commit per milestone.
+
+| # | Milestone | Passes when |
+|---|---|---|
+| X1 | Search | site-wide search over article text, titles, names and securities (see Build order, step 5) |
+| X2 | Comments | comments at the bottom of every page, front page included, and a recent-comments section on the home page (how is not chosen; FastComments ruled out 2026-12-21) |
+| X3 | Dec 5–6, 1929 | the Dec 5 and Dec 6, 1929 issues transcribed |
+| X4 | Modern prices | a security with `prices = "market-data/<file>.csv"` (Nasdaq historical-data download) and `ticker` in `securities.toml` gets "Since 1929" on its page: one row per year (days, high, low, last close, average volume), the CSV linked under `/data/market/`; `generator/modern.odin`, `modern_test.odin` (started 2026-12-21: Hershey common, HSY, 2016-12-21 to 2026-12-21; passes when every 1929 security with a living successor has its file) |
+| X5 | Inflation | "In <year> dollars" under X4: the last firm 1929 close and each year's last close times CPI-U(latest month) / CPI-U(month of the price), from `market-data/cpi-u.csv` (BLS CPI-U, FRED series CPIAUCNS, monthly from 1913); and, through `splits = ["YYYY-MM-DD N:1"]`, what one 1929 share became, in today's dollars; `splits_complete = false` prints that the last column is a lower bound (started 2026-12-21: Hershey splits 1983–2004 from its 2019 fact book, ×24; 1929–1983 not yet known. Later: an unofficial inflation measure beside CPI-U) |
+
 ## Testing
 
 Fixture set in `testdata/` (partial issue, whole-issue magazine, two-page article, page without images,

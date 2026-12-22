@@ -119,6 +119,7 @@ write_security :: proc(s: ^Site, sec: ^Security, quotes: []Quote) -> bool {
 		quote_table(&b, weekly[:], false)
 	}
 	fmt.sbprintln(&b, `<p class="note">Figures as printed. A cell marked [?] was hard to read on the scan; a highlighted cell differs from another paper's figure for the same day.</p>`)
+	write_modern(s, &b, sec, daily[:]) or_return
 	close_page(s, &b)
 	return emit(s, url, &b)
 }

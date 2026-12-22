@@ -38,6 +38,16 @@ Security :: struct {
 	checked:                            bool,
 	printed:                            []string, // all papers
 	printed_by_paper:                   map[string][]string,
+	ticker, prices:                     string, // today's ticker; a market-data price file (X4)
+	splits:                             []Split, // share splits since 1929, oldest first
+	splits_source:                      string,
+	splits_complete:                    bool, // false: only some splits are known
+}
+
+// "1983-09-15 2:1": from that day one old share was `ratio` new shares.
+Split :: struct {
+	date:  string,
+	ratio: f64,
 }
 
 Securities :: struct {
@@ -86,6 +96,10 @@ load_securities :: proc(root: string, names: map[string]^Name = nil) -> (secs: S
 			exchange = archive.toml_string(sub, "exchange"),
 			checked  = archive.toml_bool(sub, "checked"),
 			until    = archive.toml_string(sub, "until"),
+			ticker   = archive.toml_string(sub, "ticker"),
+			prices   = archive.toml_string(sub, "prices"),
+			splits_source = archive.toml_string(sub, "splits_source"),
+			splits_complete = archive.toml_bool(sub, "splits_complete"),
 		}
 		if sec.name == "" {
 			fmt.eprintfln("securities.toml: [%s] needs a name", id)
@@ -96,7 +110,19 @@ load_securities :: proc(root: string, names: map[string]^Name = nil) -> (secs: S
 			ok = false
 		}
 		for key, val in sub {
-			if key == "printed" {
+			if key == "splits" {
+				list := make([dynamic]Split)
+				for text in strings_of(val) {
+					sp, sok := parse_split(text)
+					if !sok {
+						fmt.eprintfln("securities.toml: [%s]: split %q: write \"YYYY-MM-DD N:1\"", id, text)
+						ok = false
+						continue
+					}
+					append(&list, sp)
+				}
+				sec.splits = list[:]
+			} else if key == "printed" {
 				sec.printed = strings_of(val)
 				if sec.until != "" {
 					for p in sec.printed {
