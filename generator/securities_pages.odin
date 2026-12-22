@@ -70,9 +70,10 @@ write_securities :: proc(s: ^Site, quotes: []Quote) -> bool {
 	companies, cok := gather_companies(s, by_sec)
 	if !cok do return false
 	for _, c in companies do write_company(s, c) or_return
+	market := market_days(quotes)
 	for id in ids {
 		sec := s.securities.by_id[id]
-		write_security(s, sec, by_sec[id][:], companies[sec.company] if sec.company != "" else nil) or_return
+		write_security(s, sec, by_sec[id][:], companies[sec.company] if sec.company != "" else nil, market) or_return
 	}
 	return true
 }
@@ -82,7 +83,7 @@ security_title :: proc(sec: ^Security) -> string {
 	return fmt.aprintf("%s, %s", sec.name, strings.join(strings.split(sec.class, "-"), " "))
 }
 
-write_security :: proc(s: ^Site, sec: ^Security, quotes: []Quote, company: ^Company = nil) -> bool {
+write_security :: proc(s: ^Site, sec: ^Security, quotes: []Quote, company: ^Company = nil, market: map[string]Market_Day = nil) -> bool {
 	slice.stable_sort_by(quotes, proc(x, y: Quote) -> bool {
 		a, b := iso_date(x.trade_date), iso_date(y.trade_date)
 		if a != b do return a < b
@@ -122,6 +123,7 @@ write_security :: proc(s: ^Site, sec: ^Security, quotes: []Quote, company: ^Comp
 
 	chart := daily[:] if len(daily) > 0 else weekly[:]
 	security_chart(&b, chart, len(daily) == 0)
+	write_security_stats(&b, daily[:], market)
 
 	if len(daily) > 0 {
 		fmt.sbprintln(&b, `<h2>Daily</h2>`)

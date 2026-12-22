@@ -528,3 +528,7 @@ table.quotes td.num { text-align: right; font-variant-numeric: tabular-nums; }
 .ms-counts, .market-strip .more, .fp-links, .hero-figures .k { font-family: var(--mono); }
 .tcard .meta, .fp-stories .meta, .company-securities .meta, .featured-panel > .meta { font-family: var(--serif); font-size: 13.5px; }
 div.table { overflow-x: auto; max-width: 100%; }
+
+/* Statistics on a security page: label and value rows. */
+table.quotes.stats th[scope="row"] { text-align: left; font-weight: 400; color: var(--dim); white-space: nowrap; padding-right: 18px; }
+table.quotes.stats td { text-align: left; }
