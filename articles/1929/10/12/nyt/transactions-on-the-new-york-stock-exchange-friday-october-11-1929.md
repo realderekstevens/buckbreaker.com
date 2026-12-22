@@ -2,7 +2,7 @@
 title          = "Transactions on the New York Stock Exchange, Friday, October 11, 1929"
 summary        = "The full stock table for Friday, October 11, Abitibi to Zenith Radio, and nine rights: 3,963,820 shares traded, led by Radio Corporation at 184,800 shares (up 2½ to 91½), Columbia Gas & Electric 170,800 (up 3⅝), U. S. Steel 114,200 and Kreuger & Toll 100,900, while Auburn Auto rose 23, Otis Elevator 18 and American Tobacco B 14¼; Commercial Solvents fell 11 and Detroit Edison 10."
 kind           = "table"
-tags           = ["crash of 1929", "New York Stock Exchange", "stock quotations", "trading volume"]
+tags           = ["crash of 1929", "new york stock exchange", "stock quotations", "trading volume"]
 boxes          = [{page = 26, x = 0.158, y = 0.060, w = 0.240, h = 0.900}, {page = 26, x = 0.390, y = 0.045, w = 0.240, h = 0.905}, {page = 26, x = 0.615, y = 0.045, w = 0.240, h = 0.880}, {page = 28, x = 0.163, y = 0.050, w = 0.232, h = 0.530}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"

@@ -2,7 +2,7 @@
 title          = "Transactions on the New York Curb Exchange, Monday, November 4, 1929"
 summary        = "The Curb's full stock list for Monday, November 4, 1929, the first session after the two-day crash holiday: 3,001,400 shares, with Cities Service (859,100 shares) and American Superpower leading, plus rights and the first domestic bonds, each with the year's high and low, the day's prices, closing bid and ask, and sales."
 kind           = "table"
-tags           = ["great-crash", "New York Curb Exchange", "stock quotations", "trading volume"]
+tags           = ["great-crash", "curb exchange", "stock quotations", "trading volume"]
 boxes          = [{page = 48, x = 0.300, y = 0.020, w = 0.680, h = 0.965}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"

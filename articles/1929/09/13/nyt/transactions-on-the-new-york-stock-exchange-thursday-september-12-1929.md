@@ -2,7 +2,7 @@
 title          = "Transactions on the New York Stock Exchange, Thursday, September 12, 1929"
 summary        = "The full stock table for Thursday, Abitibi to Zenith Radio, and 9 rights: 5,017,310 shares traded, led by 380,400 shares of Radio (off 1⅜ to 108¼), 229,200 of Standard Oil of New Jersey, 193,300 of Standard Brands and 177,200 of U. S. Steel (off 5½ to 235), with Adams Express up 21 to 556, Auburn Auto off 15, Westinghouse Electric off 8, and Hershey Chocolate up ⅛ to 130."
 kind           = "table"
-tags           = ["crash of 1929", "New York Stock Exchange", "stock quotations", "trading volume"]
+tags           = ["crash of 1929", "new york stock exchange", "stock quotations", "trading volume"]
 boxes          = [{page = 35, x = 0.150, y = 0.062, w = 0.232, h = 0.888}, {page = 35, x = 0.375, y = 0.062, w = 0.235, h = 0.888}, {page = 35, x = 0.603, y = 0.062, w = 0.237, h = 0.855}, {page = 37, x = 0.275, y = 0.362, w = 0.232, h = 0.540}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"

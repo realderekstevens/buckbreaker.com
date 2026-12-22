@@ -2,7 +2,7 @@
 title          = "Transactions on the New York Stock Exchange, Tuesday, October 15, 1929"
 summary        = "The full stock table for Tuesday, October 15, 1929, Abitibi to Zenith Radio, and 10 rights: 3,107,050 shares traded in a mixed market, with St. Joseph Lead up 7¼, Timken Roller Bearing up 7¼ and U.S. Steel off 4⅜."
 kind           = "table"
-tags           = ["crash of 1929", "New York Stock Exchange", "stock quotations", "trading volume", "bull-market"]
+tags           = ["crash of 1929", "new york stock exchange", "stock quotations", "trading volume", "bull-market"]
 boxes          = [{page = 39, x = 0.142, y = 0.060, w = 0.241, h = 0.935}, {page = 39, x = 0.383, y = 0.060, w = 0.239, h = 0.935}, {page = 39, x = 0.622, y = 0.060, w = 0.245, h = 0.935}, {page = 43, x = 0.022, y = 0.440, w = 0.245, h = 0.475}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"

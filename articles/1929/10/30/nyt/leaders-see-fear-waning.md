@@ -2,7 +2,7 @@
 title          = "Leaders See Fear Waning"
 summary        = "The bankers' group formed last Thursday meets twice and buys heavily but cannot stem the record selling; Thomas W. Lamont says it will go on supporting the market and has not sold stocks, and banks cut margin requirements to 25 per cent."
 kind           = "story"
-tags           = ["crash of 1929", "thomas w. lamont", "bankers-pool", "george whitney", "wall street", "black-tuesday"]
+tags           = ["black-tuesday", "bankers-pool", "thomas w. lamont", "george whitney", "wall street"]
 boxes          = [{page = 1, x = 0.498, y = 0.190, w = 0.117, h = 0.613},
                   {page = 3, x = 0.167, y = 0.698, w = 0.107, h = 0.282},
                   {page = 3, x = 0.281, y = 0.698, w = 0.107, h = 0.292},

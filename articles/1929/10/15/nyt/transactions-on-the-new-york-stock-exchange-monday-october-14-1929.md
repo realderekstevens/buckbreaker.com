@@ -2,7 +2,7 @@
 title          = "Transactions on the New York Stock Exchange, Monday, October 14, 1929"
 summary        = "The full stock table for Monday, October 14, Abitibi to Zenith Radio, and 9 rights: 2,755,850 shares traded in a quiet, mixed session led by Pure Oil on 125,400 shares, with National Lead up 15 and International Business Machines 10¾, while Columbian Carbon fell 8½, National Air Transport 7 and American & Foreign Power 6½."
 kind           = "table"
-tags           = ["crash of 1929", "New York Stock Exchange", "stock quotations", "trading volume"]
+tags           = ["crash of 1929", "new york stock exchange", "stock quotations", "trading volume"]
 boxes          = [{page = 40, x = 0.155, y = 0.070, w = 0.240, h = 0.905}, {page = 40, x = 0.385, y = 0.068, w = 0.242, h = 0.905}, {page = 40, x = 0.614, y = 0.070, w = 0.246, h = 0.860}, {page = 42, x = 0.293, y = 0.530, w = 0.243, h = 0.450}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"

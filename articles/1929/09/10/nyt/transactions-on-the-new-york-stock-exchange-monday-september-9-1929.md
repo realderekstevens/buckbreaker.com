@@ -2,7 +2,7 @@
 title          = "Transactions on the New York Stock Exchange, Monday, September 9, 1929"
 summary        = "The full stock table for Monday, Abitibi to Zenith Radio, and 9 rights: 4,860,010 shares traded, led by 515,600 shares of Standard Brands, with J. I. Case up 23 to a new high of 415, Johns-Manville up 13, Union Carbide up 7¼, and Hershey Chocolate down 2⅝ to 124."
 kind           = "table"
-tags           = ["crash of 1929", "New York Stock Exchange", "stock quotations", "trading volume"]
+tags           = ["crash of 1929", "new york stock exchange", "stock quotations", "trading volume"]
 boxes          = [{page = 33, x = 0.150, y = 0.070, w = 0.232, h = 0.900}, {page = 33, x = 0.380, y = 0.115, w = 0.230, h = 0.820}, {page = 33, x = 0.605, y = 0.075, w = 0.230, h = 0.850}, {page = 37, x = 0.030, y = 0.355, w = 0.240, h = 0.535}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"

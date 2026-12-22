@@ -2,7 +2,7 @@
 title          = "Stocks Driven Down as Wave of Selling Engulfs the Market"
 summary        = "A two-hour Saturday session of 3,488,100 shares cuts leading stocks 5 to 20 points, to the lowest of the decline; Jesse L. Livermore is reported leading the bear raid, while Arthur W. Cutten says good stocks will go higher."
 kind           = "story"
-tags           = ["stock market", "New York Stock Exchange", "Jesse L. Livermore", "Arthur W. Cutten", "Crash of 1929"]
+tags           = ["stock market", "new york stock exchange", "Jesse L. Livermore", "Arthur W. Cutten", "Crash of 1929"]
 boxes          = [{page = 1, x = 0.034, y = 0.101, w = 0.110, h = 0.840}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"

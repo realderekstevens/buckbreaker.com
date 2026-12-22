@@ -2,7 +2,7 @@
 title          = "Transactions on the New York Stock Exchange, Thursday, October 24, 1929"
 summary        = "The full stock table for Black Thursday, October 24, Abitibi to Zenith Radio, and 12 rights: a record 12,894,650 shares traded as prices broke in the morning panic and partly recovered after the bankers' support in the afternoon."
 kind           = "table"
-tags           = ["crash of 1929", "Black Thursday", "New York Stock Exchange", "stock quotations", "trading volume"]
+tags           = ["crash of 1929", "black-thursday", "new york stock exchange", "stock quotations", "trading volume"]
 boxes          = [{page = 40, x = 0.145, y = 0.040, w = 0.246, h = 0.926}, {page = 40, x = 0.377, y = 0.040, w = 0.249, h = 0.926}, {page = 40, x = 0.609, y = 0.039, w = 0.256, h = 0.926}, {page = 42, x = 0.147, y = 0.371, w = 0.246, h = 0.587}, {page = 42, x = 0.379, y = 0.369, w = 0.248, h = 0.522}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"

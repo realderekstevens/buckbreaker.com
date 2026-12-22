@@ -2,7 +2,7 @@
 title          = "Transactions on the New York Stock Exchange, Wednesday, October 9, 1929"
 summary        = "The full stock table for Wednesday, October 9, Abitibi to Zenith Radio, and nine rights: 3,156,740 shares traded, led by U. S. Steel at 105,500 shares (down 1), Montgomery Ward 98,200 (up ¾), Consolidated Gas 70,800 and Anaconda Copper 69,700, while American Tobacco B rose 13¼, General Electric 11½ and Timken Roller Bearing 10½, and Detroit Edison and Columbian Carbon fell 10."
 kind           = "table"
-tags           = ["crash of 1929", "New York Stock Exchange", "stock quotations", "trading volume"]
+tags           = ["crash of 1929", "new york stock exchange", "stock quotations", "trading volume"]
 boxes          = [{page = 39, x = 0.158, y = 0.055, w = 0.235, h = 0.935}, {page = 39, x = 0.385, y = 0.045, w = 0.237, h = 0.935}, {page = 39, x = 0.622, y = 0.040, w = 0.240, h = 0.910}, {page = 43, x = 0.033, y = 0.550, w = 0.240, h = 0.410}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"

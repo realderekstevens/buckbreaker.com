@@ -2,7 +2,7 @@
 title          = "Transactions on the New York Stock Exchange, Saturday, October 5, 1929"
 summary        = "The full stock table for the two-hour Saturday session of October 5, Abitibi to Zenith Radio, and 11 rights: 2,451,870 shares traded in a broad rally, with P. Lorillard 145,300 shares (up 10⅝), U. S. Steel 88,000 (up 7¾) and Standard Oil of New Jersey 82,300 (up 3⅝), while Commercial Solvents rose 50, American Tobacco B 38, American Tobacco 36 and Columbian Carbon 24¾."
 kind           = "table"
-tags           = ["crash of 1929", "New York Stock Exchange", "stock quotations", "trading volume"]
+tags           = ["crash of 1929", "new york stock exchange", "stock quotations", "trading volume"]
 boxes          = [{page = 42, x = 0.148, y = 0.040, w = 0.247, h = 0.920}, {page = 42, x = 0.386, y = 0.030, w = 0.240, h = 0.940}, {page = 42, x = 0.620, y = 0.040, w = 0.240, h = 0.870}, {page = 45, x = 0.255, y = 0.120, w = 0.245, h = 0.320}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"

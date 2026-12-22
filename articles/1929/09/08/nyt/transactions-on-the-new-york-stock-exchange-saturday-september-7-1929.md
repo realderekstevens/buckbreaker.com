@@ -2,7 +2,7 @@
 title          = "Transactions on the New York Stock Exchange, Saturday, September 7, 1929"
 summary        = "The full stock table for the Saturday two-hour session, Abraham & Straus to Zenith Radio, and 8 rights: 2,593,400 shares traded, with J. I. Case up 32 to 392, Simmons up 16, National Cash Register up 10, and Hershey Chocolate up 6⅝ to 126⅝."
 kind           = "table"
-tags           = ["crash of 1929", "New York Stock Exchange", "stock quotations", "trading volume"]
+tags           = ["crash of 1929", "new york stock exchange", "stock quotations", "trading volume"]
 boxes          = [{page = 40, x = 0.155, y = 0.070, w = 0.232, h = 0.925}, {page = 40, x = 0.380, y = 0.115, w = 0.230, h = 0.875}, {page = 40, x = 0.605, y = 0.075, w = 0.230, h = 0.865}, {page = 42, x = 0.500, y = 0.075, w = 0.235, h = 0.135}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"

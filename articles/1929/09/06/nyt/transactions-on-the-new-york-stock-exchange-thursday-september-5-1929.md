@@ -2,7 +2,7 @@
 title          = "Transactions on the New York Stock Exchange, Thursday, September 5, 1929"
 summary        = "The full stock table for the day of the Babson break, Abitibi to Zenith Radio, and 6 rights: 5,565,280 shares traded, with the year's high and low, the day's prices, closing bid and ask, and sales for each issue."
 kind           = "table"
-tags           = ["crash of 1929", "New York Stock Exchange", "stock quotations", "trading volume"]
+tags           = ["crash of 1929", "new york stock exchange", "stock quotations", "trading volume"]
 boxes          = [{page = 29, x = 0.150, y = 0.078, w = 0.235, h = 0.910}, {page = 29, x = 0.377, y = 0.120, w = 0.235, h = 0.865}, {page = 29, x = 0.600, y = 0.083, w = 0.235, h = 0.865}, {page = 33, x = 0.030, y = 0.395, w = 0.228, h = 0.580}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"

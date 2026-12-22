@@ -2,7 +2,7 @@
 title          = "Transactions on the New York Stock Exchange, Tuesday, September 3, 1929"
 summary        = "The full stock table for the day the Dow Jones average reached its all-time 1929 peak, Abitibi to Zenith Radio, and 6 rights: 4,438,910 shares traded, with the year's high and low, the day's prices, closing bid and ask, and sales for each issue."
 kind           = "table"
-tags           = ["crash of 1929", "New York Stock Exchange", "stock quotations", "trading volume"]
+tags           = ["crash of 1929", "new york stock exchange", "stock quotations", "trading volume"]
 boxes          = [{page = 35, x = 0.138, y = 0.075, w = 0.230, h = 0.870}, {page = 35, x = 0.368, y = 0.070, w = 0.227, h = 0.875}, {page = 35, x = 0.595, y = 0.072, w = 0.232, h = 0.880}, {page = 38, x = 0.266, y = 0.454, w = 0.235, h = 0.506}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"

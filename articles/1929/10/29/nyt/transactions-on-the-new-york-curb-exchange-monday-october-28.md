@@ -2,7 +2,7 @@
 title          = "Transactions on the New York Curb Exchange, Monday, October 28, 1929"
 summary        = "The Curb's full Black Monday stock list, Adams Express to Zonite Products, and 9 rights: 4,152,900 shares traded, more than four times Saturday's, with the year's high and low, the day's prices, closing bid and ask, and sales for each issue."
 kind           = "table"
-tags           = ["crash of 1929", "Black Monday", "New York Curb Exchange", "stock quotations", "trading volume"]
+tags           = ["crash of 1929", "black-monday", "curb exchange", "stock quotations", "trading volume"]
 boxes          = [{page = 48, x = 0.300, y = 0.020, w = 0.690, h = 0.960}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"

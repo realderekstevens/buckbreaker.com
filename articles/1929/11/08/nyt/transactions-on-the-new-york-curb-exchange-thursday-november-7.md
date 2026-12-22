@@ -2,7 +2,7 @@
 title          = "Transactions on the New York Curb Exchange, Thursday, November 7, 1929"
 summary        = "The Curb's full stock list for Thursday, November 7, 1929, a session cut short to close at 1 P. M.: 2,380,100 shares, led by Niagara Hudson Power (67,100), Transamerica (62,200) and Standard Oil of Indiana (57,800), plus rights and the first domestic bonds, each with the year's high and low, the day's prices, closing bid and ask, and sales."
 kind           = "table"
-tags           = ["great-crash", "New York Curb Exchange", "stock quotations", "trading volume"]
+tags           = ["great-crash", "curb exchange", "stock quotations", "trading volume"]
 boxes          = [{page = 42, x = 0.298, y = 0.020, w = 0.682, h = 0.965}, {page = 43, x = 0.035, y = 0.265, w = 0.250, h = 0.140}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"

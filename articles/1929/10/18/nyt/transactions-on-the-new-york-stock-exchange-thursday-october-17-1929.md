@@ -2,7 +2,7 @@
 title          = "Transactions on the New York Stock Exchange, Thursday, October 17, 1929"
 summary        = "The full stock table for Thursday, October 17, Abitibi to Youngstown Sheet & Tube, and 11 rights: 3,864,150 shares traded as much of the list recovered, with Auburn Auto up 16, Byers 10½, Detroit Edison 10½, Western Union 9 and American & Foreign Power 7¾, while International Combustion Engineering fell 5¼ on 125,100 shares and its preferred 12."
 kind           = "table"
-tags           = ["crash of 1929", "New York Stock Exchange", "stock quotations", "trading volume"]
+tags           = ["crash of 1929", "new york stock exchange", "stock quotations", "trading volume"]
 boxes          = [{page = 36, x = 0.150, y = 0.050, w = 0.245, h = 0.925}, {page = 36, x = 0.385, y = 0.055, w = 0.240, h = 0.925}, {page = 36, x = 0.612, y = 0.045, w = 0.245, h = 0.925}, {page = 39, x = 0.143, y = 0.430, w = 0.243, h = 0.475}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"

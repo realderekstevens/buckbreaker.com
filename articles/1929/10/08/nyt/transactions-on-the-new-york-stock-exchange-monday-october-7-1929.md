@@ -2,7 +2,7 @@
 title          = "Transactions on the New York Stock Exchange, Monday, October 7, 1929"
 summary        = "The full stock table for Monday, October 7, Abitibi to Zenith Radio, and nine rights: 4,261,900 shares traded, led by Standard Oil of New Jersey at 249,300 shares (up 4), U. S. Steel 122,000 (up 1¼), Royal Dutch 113,500 and Columbia Gas & Electric 105,100, while Columbian Carbon rose 30¼, Westinghouse First Preferred 24¾, U. S. Industrial Alcohol 12⅜ and National Biscuit 11⅞."
 kind           = "table"
-tags           = ["crash of 1929", "New York Stock Exchange", "stock quotations", "trading volume"]
+tags           = ["crash of 1929", "new york stock exchange", "stock quotations", "trading volume"]
 boxes          = [{page = 37, x = 0.128, y = 0.040, w = 0.240, h = 0.920}, {page = 37, x = 0.352, y = 0.045, w = 0.240, h = 0.915}, {page = 37, x = 0.582, y = 0.040, w = 0.240, h = 0.880}, {page = 40, x = 0.280, y = 0.075, w = 0.238, h = 0.540}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"

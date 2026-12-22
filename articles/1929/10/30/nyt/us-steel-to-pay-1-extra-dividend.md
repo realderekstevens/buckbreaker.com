@@ -2,7 +2,7 @@
 title          = "U. S. Steel to Pay $1 Extra Dividend"
 summary        = "United States Steel and American Can each declare an extra dividend of $1 a share; Steel's earnings for nine months are $15.82 a share against $8.17 a year ago, and American Can raises its annual rate from $3 to $4."
 kind           = "story"
-tags           = ["united states steel", "american can", "dividends", "earnings"]
+tags           = ["black-tuesday", "united states steel", "american can", "dividends", "earnings"]
 boxes          = [{page = 1, x = 0.612, y = 0.365, w = 0.118, h = 0.595}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"

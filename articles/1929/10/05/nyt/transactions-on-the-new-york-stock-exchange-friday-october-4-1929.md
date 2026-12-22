@@ -2,7 +2,7 @@
 title          = "Transactions on the New York Stock Exchange, Friday, October 4, 1929"
 summary        = "The full stock table for Friday, October 4, Abitibi to Zenith Radio, and 11 rights: 5,623,900 shares traded, with U. S. Steel 281,400 shares (off 3), General Motors 191,100 (up ⅝) and Radio Corporation 160,400 (off ¾), while Wright Aeronautical fell 30, J. I. Case 25, People's Gas 17¾ and Brooklyn Union Gas 17½."
 kind           = "table"
-tags           = ["crash of 1929", "New York Stock Exchange", "stock quotations", "trading volume"]
+tags           = ["crash of 1929", "new york stock exchange", "stock quotations", "trading volume"]
 boxes          = [{page = 25, x = 0.105, y = 0.035, w = 0.250, h = 0.930}, {page = 25, x = 0.329, y = 0.105, w = 0.270, h = 0.850}, {page = 25, x = 0.563, y = 0.040, w = 0.280, h = 0.880}, {page = 27, x = 0.385, y = 0.200, w = 0.240, h = 0.760}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"

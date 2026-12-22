@@ -2,7 +2,7 @@
 title          = "Transactions on the New York Stock Exchange, Saturday, October 19, 1929"
 summary        = "The full stock table for the Saturday session of October 19, five days before Black Thursday, Abitibi to Zenith Radio, and 12 rights: 3,488,100 shares traded as prices fell across the list, with Westinghouse off 18¾, Eastman Kodak 12⅝ and Simmons 10⅝."
 kind           = "table"
-tags           = ["crash of 1929", "New York Stock Exchange", "stock quotations", "trading volume"]
+tags           = ["crash of 1929", "new york stock exchange", "stock quotations", "trading volume"]
 boxes          = [{page = 40, x = 0.152, y = 0.045, w = 0.251, h = 0.931}, {page = 40, x = 0.385, y = 0.044, w = 0.253, h = 0.931}, {page = 40, x = 0.627, y = 0.043, w = 0.256, h = 0.931}, {page = 43, x = 0.405, y = 0.043, w = 0.240, h = 0.335}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"

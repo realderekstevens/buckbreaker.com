@@ -2,7 +2,7 @@
 title          = "Transactions on the New York Stock Exchange, Friday, September 6, 1929"
 summary        = "The full stock table for the day after the Babson break, Abitibi to Zenith Radio, and 8 rights: 5,122,610 shares traded as the market came back, with Radio up 11, Standard Gas up 17½ and Hershey Chocolate up 1⅞ to 120."
 kind           = "table"
-tags           = ["crash of 1929", "New York Stock Exchange", "stock quotations", "trading volume"]
+tags           = ["crash of 1929", "new york stock exchange", "stock quotations", "trading volume"]
 boxes          = [{page = 20, x = 0.150, y = 0.050, w = 0.235, h = 0.935}, {page = 20, x = 0.375, y = 0.088, w = 0.235, h = 0.890}, {page = 20, x = 0.600, y = 0.052, w = 0.235, h = 0.885}, {page = 22, x = 0.500, y = 0.455, w = 0.230, h = 0.420}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"

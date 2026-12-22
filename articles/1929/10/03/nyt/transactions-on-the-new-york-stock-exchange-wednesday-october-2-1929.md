@@ -2,7 +2,7 @@
 title          = "Transactions on the New York Stock Exchange, Wednesday, October 2, 1929"
 summary        = "The full stock table for Wednesday, October 2, Abitibi to Zenith Radio, and 10 rights: 3,367,610 shares traded as Radio Corp. fell 4¼ on 123,200 shares, with U. S. Steel 120,900 and Standard Oil of N. J. 117,600, while Eastman Kodak rose 9½, Electric Auto-Lite 9½ and Standard Gas & Electric 8."
 kind           = "table"
-tags           = ["crash of 1929", "New York Stock Exchange", "stock quotations", "trading volume"]
+tags           = ["crash of 1929", "new york stock exchange", "stock quotations", "trading volume"]
 boxes          = [{page = 39, x = 0.140, y = 0.053, w = 0.222, h = 0.904}, {page = 39, x = 0.363, y = 0.058, w = 0.226, h = 0.904}, {page = 39, x = 0.591, y = 0.062, w = 0.270, h = 0.865}, {page = 42, x = 0.160, y = 0.520, w = 0.254, h = 0.440}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"

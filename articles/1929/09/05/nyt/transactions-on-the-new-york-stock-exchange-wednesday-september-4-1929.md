@@ -2,7 +2,7 @@
 title          = "Transactions on the New York Stock Exchange, Wednesday, September 4, 1929"
 summary        = "The full stock table for the first day after the 1929 peak, Abitibi to Zenith Radio, and 7 rights: 4,691,980 shares traded, with the year's high and low, the day's prices, closing bid and ask, and sales for each issue."
 kind           = "table"
-tags           = ["crash of 1929", "New York Stock Exchange", "stock quotations", "trading volume"]
+tags           = ["crash of 1929", "new york stock exchange", "stock quotations", "trading volume"]
 boxes          = [{page = 32, x = 0.138, y = 0.060, w = 0.250, h = 0.920}, {page = 32, x = 0.367, y = 0.055, w = 0.243, h = 0.910}, {page = 32, x = 0.592, y = 0.058, w = 0.250, h = 0.880}, {page = 37, x = 0.145, y = 0.462, w = 0.240, h = 0.520}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"

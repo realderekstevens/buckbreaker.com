@@ -2,7 +2,7 @@
 title          = "Transactions on the New York Stock Exchange, Monday, September 30, 1929"
 summary        = "The full stock table for Monday, September 30, Abitibi to Zenith Radio, and 12 rights: 3,211,500 shares traded as U. S. Steel led on 141,600 shares and Radio Corp. 111,700, while Auburn Auto fell 19 and Coml. Solvents 29½, and United Carbon rose 10⅝ and Pierce Oil pf. 7¾."
 kind           = "table"
-tags           = ["crash of 1929", "New York Stock Exchange", "stock quotations", "trading volume"]
+tags           = ["crash of 1929", "new york stock exchange", "stock quotations", "trading volume"]
 boxes          = [{page = 35, x = 0.135, y = 0.057, w = 0.230, h = 0.920}, {page = 35, x = 0.367, y = 0.064, w = 0.230, h = 0.920}, {page = 35, x = 0.599, y = 0.072, w = 0.236, h = 0.885}, {page = 37, x = 0.240, y = 0.400, w = 0.256, h = 0.490}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"

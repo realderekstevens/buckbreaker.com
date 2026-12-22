@@ -2,7 +2,7 @@
 title          = "Transactions on the New York Stock Exchange, Tuesday, September 10, 1929"
 summary        = "The full stock table for Tuesday, Abitibi to Zenith Radio, and 10 rights: 4,520,630 shares traded, led by 368,700 shares of Standard Brands and 231,200 of Radio, with J. I. Case up 19 to 434, General Electric down 12¼ to 370¼, Westinghouse down 10⅞, and Hershey Chocolate up 1¼ to 125¼."
 kind           = "table"
-tags           = ["crash of 1929", "New York Stock Exchange", "stock quotations", "trading volume"]
+tags           = ["crash of 1929", "new york stock exchange", "stock quotations", "trading volume"]
 boxes          = [{page = 32, x = 0.148, y = 0.070, w = 0.242, h = 0.880}, {page = 32, x = 0.380, y = 0.068, w = 0.242, h = 0.900}, {page = 32, x = 0.612, y = 0.068, w = 0.245, h = 0.870}, {page = 34, x = 0.262, y = 0.340, w = 0.245, h = 0.510}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"

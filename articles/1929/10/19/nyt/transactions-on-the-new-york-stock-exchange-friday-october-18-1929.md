@@ -2,7 +2,7 @@
 title          = "Transactions on the New York Stock Exchange, Friday, October 18, 1929"
 summary        = "The full stock table for Friday, October 18, six days before Black Thursday, Abitibi to Zenith Radio, and 13 rights: 3,507,740 shares traded as most of the list fell, with Johns-Manville off 13¾, Crosley Radio 12, U. S. Industrial Alcohol 11⅝ and Consolidated Gas 9¾."
 kind           = "table"
-tags           = ["crash of 1929", "New York Stock Exchange", "stock quotations", "trading volume"]
+tags           = ["crash of 1929", "new york stock exchange", "stock quotations", "trading volume"]
 boxes          = [{page = 25, x = 0.120, y = 0.031, w = 0.282, h = 0.928}, {page = 25, x = 0.340, y = 0.040, w = 0.307, h = 0.929}, {page = 25, x = 0.575, y = 0.050, w = 0.307, h = 0.921}, {page = 27, x = 0.146, y = 0.418, w = 0.276, h = 0.536}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"

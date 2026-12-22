@@ -2,7 +2,7 @@
 title          = "Transactions on the New York Stock Exchange, Thursday, October 3, 1929"
 summary        = "The full stock table for Thursday, October 3, Abitibi to Zenith Radio, and 10 rights: 4,747,330 shares traded in a broad decline, with General Motors 223,000 shares (off 3⅛), U. S. Steel 220,100 (off 10) and Columbia Gas & Electric 218,200 (off 5), while Commercial Solvents fell 70, Standard Gas & Electric 25, American Water Works 24¼ and American & Foreign Power 19¼."
 kind           = "table"
-tags           = ["crash of 1929", "New York Stock Exchange", "stock quotations", "trading volume"]
+tags           = ["crash of 1929", "new york stock exchange", "stock quotations", "trading volume"]
 boxes          = [{page = 35, x = 0.150, y = 0.060, w = 0.240, h = 0.900}, {page = 35, x = 0.392, y = 0.110, w = 0.236, h = 0.850}, {page = 35, x = 0.630, y = 0.060, w = 0.243, h = 0.870}, {page = 37, x = 0.258, y = 0.330, w = 0.247, h = 0.590}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"

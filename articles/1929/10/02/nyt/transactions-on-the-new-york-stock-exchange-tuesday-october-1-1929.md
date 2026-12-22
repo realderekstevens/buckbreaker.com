@@ -2,7 +2,7 @@
 title          = "Transactions on the New York Stock Exchange, Tuesday, October 1, 1929"
 summary        = "The full stock table for Tuesday, October 1, Abitibi to Zenith Radio, and 11 rights: 4,524,810 shares traded as Radio Corp. led on 225,000 shares and Int. Combustion Engineering fell 6¾ on 180,400, with U. S. Steel 178,200 and United Corporation 160,900, while Standard Gas & Electric dropped 17¾."
 kind           = "table"
-tags           = ["crash of 1929", "New York Stock Exchange", "stock quotations", "trading volume"]
+tags           = ["crash of 1929", "new york stock exchange", "stock quotations", "trading volume"]
 boxes          = [{page = 39, x = 0.148, y = 0.061, w = 0.228, h = 0.902}, {page = 39, x = 0.378, y = 0.059, w = 0.226, h = 0.902}, {page = 39, x = 0.606, y = 0.057, w = 0.244, h = 0.862}, {page = 42, x = 0.291, y = 0.300, w = 0.256, h = 0.650}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"

@@ -2,7 +2,7 @@
 title          = "Transactions on the New York Stock Exchange, Tuesday, October 29, 1929"
 summary        = "The full Black Tuesday stock table, Abitibi to Zenith Radio, and 12 rights: a record 16,410,030 shares traded, with the year's high and low, the day's prices, closing bid and ask, and sales for each issue."
 kind           = "table"
-tags           = ["crash of 1929", "Black Tuesday", "New York Stock Exchange", "stock quotations", "trading volume"]
+tags           = ["black-tuesday", "new york stock exchange", "stock quotations", "trading volume"]
 boxes          = [{page = 31, x = 0.150, y = 0.050, w = 0.270, h = 0.900}, {page = 31, x = 0.385, y = 0.050, w = 0.255, h = 0.900}, {page = 31, x = 0.610, y = 0.050, w = 0.250, h = 0.900}, {page = 34, x = 0.165, y = 0.437, w = 0.235, h = 0.560}, {page = 34, x = 0.393, y = 0.437, w = 0.235, h = 0.215}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"

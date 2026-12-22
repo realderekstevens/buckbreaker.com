@@ -2,7 +2,7 @@
 title          = "Transactions on the New York Stock Exchange, Tuesday, November 26, 1929"
 summary        = "The full stock table for November 26, Abitibi to Zenith Radio, and 11 rights: 2,634,110 shares traded, with the year's high and low, the day's prices, closing bid and ask, and sales for each issue."
 kind           = "table"
-tags           = ["crash of 1929", "New York Stock Exchange", "stock quotations", "trading volume"]
+tags           = ["crash of 1929", "new york stock exchange", "stock quotations", "trading volume"]
 boxes          = [{page = 32, x = 0.160, y = 0.050, w = 0.235, h = 0.930}, {page = 32, x = 0.388, y = 0.050, w = 0.235, h = 0.930}, {page = 32, x = 0.615, y = 0.050, w = 0.235, h = 0.845}, {page = 35, x = 0.163, y = 0.650, w = 0.240, h = 0.320}, {page = 35, x = 0.393, y = 0.650, w = 0.240, h = 0.320}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"

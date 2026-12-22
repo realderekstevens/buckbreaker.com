@@ -2,7 +2,7 @@
 title          = "Transactions on the New York Stock Exchange, Tuesday, October 8, 1929"
 summary        = "The full stock table for Tuesday, October 8, Abitibi to Zenith Radio, and eight rights: 3,758,090 shares traded, led by U. S. Steel at 139,200 shares (unchanged), Standard Oil of New Jersey 114,100 (down 2⅜), International Combustion Engineering 87,300 (down 5⅝) and Radio Corporation 78,900, while Commercial Solvents rose 45, American Machine & Foundry 20¾, Warren Brothers 14¼ and Columbian Carbon 12."
 kind           = "table"
-tags           = ["crash of 1929", "New York Stock Exchange", "stock quotations", "trading volume"]
+tags           = ["crash of 1929", "new york stock exchange", "stock quotations", "trading volume"]
 boxes          = [{page = 39, x = 0.157, y = 0.045, w = 0.250, h = 0.940}, {page = 39, x = 0.385, y = 0.075, w = 0.258, h = 0.900}, {page = 39, x = 0.620, y = 0.040, w = 0.245, h = 0.900}, {page = 44, x = 0.035, y = 0.455, w = 0.235, h = 0.530}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"

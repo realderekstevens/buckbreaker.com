@@ -2,7 +2,7 @@
 title          = "Transactions on the New York Stock Exchange, Wednesday, October 16, 1929"
 summary        = "The full stock table for Wednesday, October 16, Abitibi to Zenith Radio, and 12 rights: 4,088,000 shares traded as nearly the whole list fell, with Otis Elevator off 30, Auburn Auto 22, American & Foreign Power 18, Western Union 17¾ and Columbia Gas & Electric 15 on 184,200 shares."
 kind           = "table"
-tags           = ["crash of 1929", "New York Stock Exchange", "stock quotations", "trading volume"]
+tags           = ["crash of 1929", "new york stock exchange", "stock quotations", "trading volume"]
 boxes          = [{page = 37, x = 0.150, y = 0.050, w = 0.240, h = 0.925}, {page = 37, x = 0.390, y = 0.045, w = 0.232, h = 0.925}, {page = 37, x = 0.622, y = 0.050, w = 0.238, h = 0.905}, {page = 40, x = 0.172, y = 0.385, w = 0.236, h = 0.560}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"
