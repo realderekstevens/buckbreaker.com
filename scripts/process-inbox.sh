@@ -38,6 +38,7 @@ fi
 paper_code() {
 	case "$1" in
 		new-york-times) echo nyt ;;
+		los-angeles-times) echo los-angeles-times ;;
 		*) echo "" ;;
 	esac
 }
@@ -48,7 +49,7 @@ say "== inbox run $(date)"
 declare -A moved   # inbox file -> page-name prefix (YYYY-MM-DD_code)
 for f in "${pending[@]}"; do
 	name=$(basename "$f")
-	if [[ $name =~ ^sim_(.+)_([0-9]{4}-[0-9]{2}-[0-9]{2})_.*\.pdf$ ]]; then
+	if [[ $name =~ ^sim_(.+)_([0-9]{4}-[0-9]{2}-[0-9]{2})(_.*)?\.pdf$ ]]; then
 		# Newer archive.org names repeat the title: sim_new-york-times_the-new-york-times_<date>_...
 		pub=${BASH_REMATCH[1]%%_*}
 		code=$(paper_code "$pub")
