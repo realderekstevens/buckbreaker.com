@@ -261,9 +261,9 @@ write_welcome :: proc(s: ^Site, b: ^strings.Builder) {
 	fmt.sbprintln(b, `</section>`)
 }
 
-// The hero at the top of the home page: hero_title and hero_lede, a button to the hero issue and one
-// to the dates, the welcome, and the hero issue's card with its front page and the day's market
-// figures. Returns false (and writes nothing) when hero_title is not set.
+// The hero at the top of the home page: hero_title and hero_lede with a button to the hero issue
+// and one to the dates beside that issue's front page, large; then one strip with the market of
+// that day. Returns false (and writes nothing) when hero_title is not set.
 write_hero :: proc(s: ^Site, b: ^strings.Builder, quotes: []Quote) -> bool {
 	if s.cfg.hero_title == "" do return false
 	iss: ^Issue
@@ -277,79 +277,72 @@ write_hero :: proc(s: ^Site, b: ^strings.Builder, quotes: []Quote) -> bool {
 	fmt.sbprint(b, `<p class="actions">`)
 	if iss != nil do fmt.sbprintf(b, `<a class="cta" href="%s">Start at %s %d, %d</a>`, issue_url(iss), MONTHS[iss.date.month - 1], iss.date.day, iss.date.year)
 	fmt.sbprintln(b, `<a class="cta ghost" href="#dates">Browse by date</a></p>`)
+	fmt.sbprintln(b, `</div>`)
+	if iss != nil do write_hero_front(s, b, iss)
+	fmt.sbprintln(b, `</div>`)
 	if iss != nil do write_hero_markets(s, b, iss, quotes)
-	fmt.sbprintln(b, `</div>`)
-	if iss != nil do write_hero_card(s, b, iss, quotes)
-	fmt.sbprintln(b, `</div>`)
 	return true
 }
 
-write_hero_card :: proc(s: ^Site, b: ^strings.Builder, iss: ^Issue, quotes: []Quote) {
+// The hero issue's front page at a readable size, with its date, paper, tags and lead story.
+write_hero_front :: proc(s: ^Site, b: ^strings.Builder, iss: ^Issue) {
 	name := paper_name(s, iss.code)
 	stem := ""
 	for p in iss.pages do if p.page == 1 do stem = p.stem
-	fmt.sbprintln(b, `<div class="hero-card">`)
-	fmt.sbprintln(b, `<div class="hero-issue">`)
-	if t := publish_image(s, stem, "t300.webp") if stem != "" else ""; t != "" {
-		fmt.sbprintfln(b, `<a class="thumb" href="%s"><img src="%s" alt="%s, %s, front page" width="300" height="400"></a>`, page_url(iss, 1), t, esc(name), short_date(iss.date))
+	small := publish_image(s, stem, "t300.webp") if stem != "" else ""
+	big := publish_image(s, stem, "r1600.webp") if stem != "" else ""
+	fmt.sbprintln(b, `<figure class="hero-front">`)
+	if small != "" {
+		srcset := fmt.aprintf(` srcset="%s 300w, %s 1600w" sizes="(max-width: 900px) 60vw, 380px"`, small, big) if big != "" else ""
+		fmt.sbprintfln(b, `<a class="hero-scan" href="%s"><img src="%s"%s alt="%s, %s, front page" width="300" height="400" fetchpriority="high"></a>`, page_url(iss, 1), small, srcset, esc(name), short_date(iss.date))
 	}
-	fmt.sbprintln(b, `<div>`)
-	fmt.sbprintln(b, `<p class="kicker">Featured issue</p>`)
-	fmt.sbprintfln(b, `<h2><a href="%s">%s</a></h2>`, issue_url(iss), esc(long_date(iss.date)))
-	fmt.sbprintfln(b, `<p class="meta">%s · %s</p>`, esc(name), plural(len(iss.pages), "page", "pages"))
+	fmt.sbprintln(b, `<figcaption>`)
 	labels := make([dynamic]string, context.temp_allocator)
-	for tag in day_event_tags(s, iss.date) {
-		dup := false
-		for l in labels do if l == tag.label do dup = true
-		if !dup do append(&labels, tag.label)
-	}
-	if len(labels) > 0 do fmt.sbprintfln(b, `<p class="tags">%s</p>`, esc(strings.join(labels[:], " · ")))
+	for tag in day_event_tags(s, iss.date) do if !slice.contains(labels[:], tag.label) do append(&labels, tag.label)
+	kicker := "Featured issue"
+	if len(labels) > 0 do kicker = fmt.aprintf("Featured issue · %s", strings.join(labels[:], " · "))
+	fmt.sbprintfln(b, `<p class="kicker">%s</p>`, esc(kicker))
+	fmt.sbprintfln(b, `<p class="hero-date"><a href="%s">%s</a></p>`, issue_url(iss), esc(long_date(iss.date)))
 	if lead := lead_story(iss); lead != nil do fmt.sbprintfln(b, `<p class="lead"><a href="%s">%s</a></p>`, article_url(iss, lead), esc(lead.title))
-	fmt.sbprintln(b, `</div></div>`)
-	if m, ok := issue_markets(iss, quotes); ok && len(m.days) > 0 && len(m.days[0].rows) > 0 {
-		d := &m.days[0]
-		shares := d.printed if d.printed != "" else thousands(int(d.shares))
-		fmt.sbprintfln(b, `<p class="meta"><a href="%s">%s, %s, %s %d</a></p>`, markets_url(iss), esc(d.name), WEEKDAYS[weekday(d.trade.year, d.trade.month, d.trade.day)], MONTHS[d.trade.month - 1][:3], d.trade.day)
-		fmt.sbprintln(b, `<div class="hero-figures">`)
-		fmt.sbprintfln(b, `<div><span class="v">%s</span><span class="k">shares traded</span></div>`, esc(shares))
-		fmt.sbprintfln(b, `<div><span class="v down">%d</span><span class="k">declined</span></div>`, d.down)
-		fmt.sbprintfln(b, `<div><span class="v up">%d</span><span class="k">gained</span></div>`, d.up)
-		fmt.sbprintln(b, `</div>`)
-	}
-	fmt.sbprintln(b, `</div>`)
+	fmt.sbprintfln(b, `<p class="meta">%s · %s</p>`, esc(name), plural(len(iss.pages), "page", "pages"))
+	fmt.sbprintln(b, `</figcaption></figure>`)
 }
 
-// Under the hero's buttons: what the market did that day, as a teaser for the issue's markets page.
-// Per exchange: shares, declines and gains with the breadth bar; then the three biggest declines
-// and the three most active stocks of the New York Stock Exchange.
+// Under the hero, one strip: what the market did that day, per exchange (shares, declines,
+// gains, unchanged, breadth bar), the biggest declines and the most active stocks of the New York
+// Stock Exchange, and a link to the issue's markets page.
 write_hero_markets :: proc(s: ^Site, b: ^strings.Builder, iss: ^Issue, quotes: []Quote) {
 	m, ok := issue_markets(iss, quotes)
 	if !ok || len(m.days) == 0 || len(m.days[0].rows) == 0 do return
 	d0 := &m.days[0]
-	fmt.sbprintln(b, `<div class="hero-markets">`)
-	fmt.sbprintfln(b, `<p class="kicker">The market on %s, %s %d</p>`, WEEKDAYS[weekday(d0.trade.year, d0.trade.month, d0.trade.day)], MONTHS[d0.trade.month - 1], d0.trade.day)
+	fmt.sbprintln(b, `<section class="market-strip">`)
+	fmt.sbprintfln(b, `<header><p class="kicker">The market on %s, %s %d, %d</p><a class="more" href="%s#summary">Every table from that day →</a></header>`, WEEKDAYS[weekday(d0.trade.year, d0.trade.month, d0.trade.day)], MONTHS[d0.trade.month - 1], d0.trade.day, d0.trade.year, markets_url(iss))
+	fmt.sbprintln(b, `<div class="ms-grid">`)
 	for &d in m.days {
 		if len(d.rows) == 0 do continue
 		shares := d.printed if d.printed != "" else thousands(int(d.shares))
-		fmt.sbprintfln(b, `<p class="ex"><strong>%s</strong> %s shares traded · <span class="down">%d declined</span> · <span class="up">%d gained</span> · %d unchanged</p>`, esc(d.name), esc(shares), d.down, d.up, d.flat)
+		short := "NYSE" if d.exchange == "NYSE" else "Curb Exchange" if d.exchange == "Curb" else d.name
+		fmt.sbprintln(b, `<div class="ms-ex">`)
+		fmt.sbprintfln(b, `<p class="ms-name">%s</p>`, esc(short))
+		fmt.sbprintfln(b, `<p class="ms-big">%s <span>shares</span></p>`, esc(shares))
+		fmt.sbprintfln(b, `<p class="ms-counts"><span class="down">%d declined</span><span class="up">%d gained</span><span>%d unchanged</span></p>`, d.down, d.up, d.flat)
 		fmt.sbprintfln(b, `<div class="breadth" role="img" aria-label="%d gained, %d declined, %d unchanged"><span class="up" style="flex:%d"></span><span class="flat" style="flex:%d"></span><span class="down" style="flex:%d"></span></div>`, d.up, d.down, d.flat, d.up, d.flat, d.down)
+		fmt.sbprintln(b, `</div>`)
 	}
-	movers :: proc(s: ^Site, b: ^strings.Builder, title: string, rows: []Quote, pct: bool) {
+	list :: proc(s: ^Site, b: ^strings.Builder, title: string, rows: []Quote, pct: bool) {
 		if len(rows) == 0 do return
-		fmt.sbprintf(b, `<p class="movers-line"><span class="k">%s</span> `, title)
-		for q, i in rows {
-			if i > 0 do fmt.sbprint(b, " · ")
+		fmt.sbprintfln(b, `<div class="ms-list"><p class="ms-name">%s</p><ol>`, title)
+		for q in rows {
 			if pct {
 				p, _ := pct_change(q)
-				fmt.sbprintf(b, `%s <span class="down">%.1f%%</span>`, quote_name(s, q), p)
+				fmt.sbprintfln(b, `<li>%s <span class="down">%.1f%%</span></li>`, quote_name(s, q), p)
 			} else {
-				fmt.sbprintf(b, `%s <span class="dim">%s</span>`, quote_name(s, q), esc(q.cells[.Sales].text))
+				fmt.sbprintfln(b, `<li>%s <span class="dim">%s</span></li>`, quote_name(s, q), esc(q.cells[.Sales].text))
 			}
 		}
-		fmt.sbprintln(b, `</p>`)
+		fmt.sbprintln(b, `</ol></div>`)
 	}
-	movers(s, b, "Biggest declines", top_rows(d0.rows[:], 3, by_loss), true)
-	movers(s, b, "Most active", top_rows(d0.rows[:], 3, by_sales), false)
-	fmt.sbprintfln(b, `<p><a class="more" href="%s#summary">Every table from that day: stocks, bonds, the Curb, money and more →</a></p>`, markets_url(iss))
-	fmt.sbprintln(b, `</div>`)
+	list(s, b, "Biggest declines", top_rows(d0.rows[:], 3, by_loss), true)
+	list(s, b, "Most active", top_rows(d0.rows[:], 3, by_sales), false)
+	fmt.sbprintln(b, `</div></section>`)
 }
