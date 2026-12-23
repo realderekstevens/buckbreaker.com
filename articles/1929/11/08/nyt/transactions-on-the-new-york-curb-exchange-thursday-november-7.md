@@ -1,9 +1,9 @@
 +++
 title          = "Transactions on the New York Curb Exchange, Thursday, November 7, 1929"
-summary        = "The Curb's full stock list for Thursday, November 7, 1929, a session cut short to close at 1 P. M.: 2,380,100 shares, led by Niagara Hudson Power (67,100), Transamerica (62,200) and Standard Oil of Indiana (57,800), plus rights and the first domestic bonds, each with the year's high and low, the day's prices, closing bid and ask, and sales."
+summary        = "The Curb's full stock list for Thursday, November 7, 1929, a session cut short to close at 1 P. M.: 2,380,100 shares, led by Niagara Hudson Power (67,100), Transamerica (62,200) and Standard Oil of Indiana (57,800), plus rights, domestic bonds and foreign bonds, each with the year's high and low, the day's prices, closing bid and ask, and sales."
 kind           = "table"
 tags           = ["great-crash", "curb exchange", "stock quotations", "trading volume"]
-boxes          = [{page = 42, x = 0.298, y = 0.020, w = 0.682, h = 0.965}, {page = 43, x = 0.035, y = 0.265, w = 0.250, h = 0.140}]
+boxes          = [{page = 42, x = 0.298, y = 0.020, w = 0.682, h = 0.965}, {page = 43, x = 0.034, y = 0.263, w = 0.253, h = 0.425}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"
 +++
@@ -747,7 +747,75 @@ Thursday, November 7, 1929.
 | 106 | 98 | Lehg. Pow. Sec. 6s, 2026 | 101⅞ | 101½ [?] | 101¼ | 101½ | -⅛ | 101 | 102½ | 6,000 |
 | 104½ | 99½ | Mass. Gas 5½s, 1946 | 104 | 104 | 102⅛ | 102⅛ | -¼ | 102 | 104½ | 69,000 |
 | 119½ | 98 | Miss. River F. C. 6s, '44 | 102 | 102 | 101⅛ | 101⅛ | -1⅝ | 101 | 104 | 18,000 |
+| 100½ | 95¼ | Narragansett 5s, A, '57 | 98½ | 98½ | 98½ | 98½ | .. | 98 | 99 | 14,000 |
+| 105⅞ | 101 | Nat. P. & L. 6s, 2026, A | 103½ | 103½ | 102½ | 102½ | -1 | 102½ | 103 | 22,000 |
+| 83¾ | 73½ | Nat. Pub. Svc. 5s, 1978 | 74 | 74⅞ | 74 | 74 | -2 | 73½ | 74 | 26,000 |
+| 93⅞ | 88⅜ | N. Y. P. & L. 4½s, '67 | 91⅞ | 91⅞ | 91⅞ | 91⅞ | -⅝ | 91 | 92 | 5,000 |
+| 101½ | 94 | No. Indiana P. S. 5s, '66 | 98 | 98 | 98 | 98 | +2⅛ | 96½ | 99 | 5,000 |
+| 94 | 89 | Ohio Power 4½s, D, '56 | 93 | 93 | 92 | 92 | +1¾ [?] | 91¾ | 92 | 62,000 |
+| 101 | 97¼ | Ohio Power 5s, B, '52 | 99¾ | 99¾ | 99¾ | 99¾ | +2 | 99¾ | .. | 6,000 |
+| 100¼ | 80 | Parmel Trans. 6s, 1944 | 80 | 80 | 80 | 80 | .. | .. | 100 | 5,000 |
+| 103 | 99 | Pa. Glass Sand 6s, 1952 | 99 | 99 | 99 | 99 | -2 | .. | .. | 5,000 |
+| 105¾ | 101½ | Phila. El. Pwr. 5½s, '72 | 102½ | 102½ | 102½ | 102½ | .. | 102½ | 103 | 11,000 |
+| 130⅛ | 96 | Poor & Co. 6s, 1930 | 105⅛ | 106½ | 105⅛ | 106½ | +½ | 106½ | 108 | 18,000 |
+| 104 | 95½ | Queensboro G. & E. 5½s, A, 1952 | 98 | 98 | 98 | 98 | .. | .. | 98¾ | 4,000 |
+| 112 | 90 | Reliance Man. 5s, 1954 | 92½ | 92½ | 90 | 90 | -4⅞ | 88 | 90 | 34,000 |
+| 99 | 97 | Rem. Arms 5½s, 1930 | 97⅝ | 97¾ | 97⅝ | 97¾ | .. | 97½ | 98 | 27,000 |
+| 89 | 75¼ | Roch. Cen. Pw. 5s, A, '53 | 82 | 82 | 79½ | 79½ | -2½ | 79½ | 81 | 32,000 |
+| 92 | 81½ | St. Louis G. & C. 6s, '47 | 81⅝ | 81⅝ | 81⅝ | 81⅝ | -⅞ | 81½ | 82½ | 2,000 |
+| 97⅜ | 88 | San An. P. S. 5s, B, '58 | 93½ | 93½ | 93¼ | 93¼ | .. | 93¼ | 94 | 5,000 |
+| 96⅞ | 70 | Schulte R. E. 6s, 1935, without com. stock | 70⅛ | 70⅛ | 70 | 70 | -¼ | 70 | 75 | 6,000 |
+| 94¾ | 88½ | Shawinigan Water & Pow. 4½s, A, 1967 | 91½ | 91⅞ | 91½ | 91⅞ | .. | 91½ | 92 | 24,000 |
+| 100½ | 92½ | Shell Union Oil 5s, '49 | 96 | 96 | 95½ | 95½ | -⅝ | 95 | 95½ | 270,000 |
+| 107⅛ | 64⅞ | Snider Packing 6s, '32 | 69⅞ | 69⅞ | 69⅞ | 69⅞ | .. | 68 | 70 | 36,000 |
+| 105½ | 99⅝ | So. E. P. & L. 6s, A, 2025 | 101¾ | 102 | 101¾ | 101¾ | .. | 101¾ | 102 | 22,000 |
+| 102¾ | 97 | So. Cal. Edison 5s, '51 | 99¾ | 99¾ | 99¾ | 99¾ | .. | 99¾ | 100½ | 8,000 |
+| 102 | 97¼ | So. Cal. Edison 5s, '52 | 100 | 100½ | 100 | 100½ | +¼ | 99½ | 100½ | 3,000 |
+| 95 | 88 | So. Cal. Gas 5s, 1937 | 90⅞ | 90⅞ | 90 | 90 | -⅞ | .. | .. | 6,000 |
+| 98½ | 91⅝ | South. Nat. Gas 6s, '44 | 92⅛ | 92⅛ | 92⅛ | 92⅛ | .. | 92 | 94 | 1,000 |
+| 107⅝ | 99⅛ | So. W. P. & L. 6s, A, 2022 | 101¼ | 101¼ | 101¼ | 101¼ | +¼ | 101 | 103 | 11,000 |
+| 99 | 97½ | Staley Mfg. 6s, 1942 | 98 | 98 | 98 | 98 | .. | 98 | 98½ | 1,000 |
+| 103 | 90¼ | Stand. Invest. 5½s, '39 | 91 | 91 | 90¼ | 90¼ | -2 | 90 | 93 | 10,000 |
+| 99¾ | 94 | Stand. Pw. & Lt. 6s, '57 | 95 | 95 | 95 | 95 | .. | 95 | 96 | 16,000 |
+| 100¼ | 98 | Swift & Co. 5s, 1932 | 98⅜ | 98½ | 98⅜ | 98½ | .. | 98 | 98½ | 10,000 |
+| 99½ | 92 | Texas P. & L. 5s, 1956 | 97 | 97 | 97 | 97 | .. | 97 | 97½ | 22,000 |
+| 100⅜ | 75 | Ulen & Co. 6s, 1944 | 90⅞ | 90⅞ | 90 | 90 | -4 | 90 | 94 | 5,000 |
+| 120¼ | 84 | Un. Am. Inv. 5s, A, '48 | 86 | 86 | 84 | 84 | -5 | 85 | .. | 9,000 |
+| 110 | 108 | Un. Ry. of Hav. 7½s, '36 | 108 | 108 | 108 | 108 | .. | .. | .. | 5,000 |
+| 94⅞ | 79 | Un. Lt. & Rys. 5½s, '52 | 84⅛ [?] | 85 | 83½ | 85 | -1½ | 83½ | 85 | 9,000 |
+| 101½ | 96 | Un. Lt. & Rys. 6s, A, '52 | 96¼ | 96¼ | 96¼ | 96¼ | +⅛ [?] | 96 | 96½ | 5,000 |
+| 100¼ | 97½ | U. S. Rubber 6½s, 1930 | 98¼ | 98¼ | 98¼ | 98¼ | +¼ | 98¼ | 99 | 5,000 |
+| 100½ | 95 | U. S. Rubber 6½s, 1938 | 95½ | 95½ | 95½ | 95½ | -1½ | 95 | 97 | 2,000 |
+| 101 | 75 | Utilities P. & L. 5s, '59 | 84½ | 84½ | 83 | 83 | -2¼ | 83 | 85 | 47,000 |
+| 104½ | 103 | Waldorf-Astoria 7s, '54 | 103 | 103 | 103 | 103 | .. | 103 | 104 | 5,000 |
+| 99⅝ | 96¾ | Wis. Cen. Ry. 5s, '30 | 99¼ | 99¼ | 99¼ | 99¼ | .. | 99 | 99¼ | 4,000 |
+
+**FOREIGN BONDS.**
+
+| 1929 High | 1929 Low | Bond | First | High | Low | Last | Net | Bid | Ask | Sales |
+|---:|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 87½ | 75 | Cent. Bk. Gmy. 6s, A, '52 | 75 | 75 | 75 | 75 | -1 | 75 | 80 | 2,000 |
+| 97 | 92 | Chilean Cons 7s, 1960 | 92⅞ | 93 | 92⅞ | 93 | .. | 92 | 93 | 7,000 |
+| 93 | 84¼ | Chile Mtge. Bk. 6s, '62 | 85 | 85 | 84¼ | 84¼ | -1¾ | 84¼ | 84½ | 32,000 |
+| 88 | 81 | Comz. & Pv. B. 5½s, '37 | 84¼ | 84¼ | 84¼ | 84¼ | -½ | .. | .. | 2,000 |
+| 111 | 104 | Cuban Tel. 1st & ref. 7½s, 1941 | 104 | 104 | 104 | 104 | -3 | .. | .. | 8,000 |
+| 98¾ | 70 | Ercole Mareli 6½s, '53 | 76 | 76 | 76 | 76 | -3 | .. | .. | 4,000 |
+| 92 | 79 | Europ. Inv. Mtg. 7s, C, 1967 | 82 | 85 | 82 | 85 | +2⅞ | 82 | 85 | 10,000 |
+| 102 | 97¾ | Finland Ind. Bk. 7s, '44 | 99⅜ | 99⅜ | 99⅜ | 99⅜ | -⅛ | 99⅜ | 99½ | 2,000 |
+| 98¼ | 89 | Germ. Con. Mun. 7s, '47 | 91⅛ | 91⅛ | 91⅛ | 91⅛ | -⅛ [?] | 91 | 92 | 3,000 |
+| 89 | 76 | Germ. Con Mun. 6s, '47 | 79⅞ | 79⅞ | 79¼ | 79¼ | -1¾ | 79 | 80 | 30,000 |
+| 103 | 97⅝ | Hambg. El. 7s, 1935 | 97¾ | 97¾ | 97⅝ | 97⅝ | .. | .. | .. | 2,000 |
+| 88 | 79½ | Hambg. El. St. & Und. Ry. 5½s, 1938 | 82⅛ | 82⅛ [?] | 82⅛ [?] | 82⅛ | +⅛ [?] | 82 | 83 [?] | 2,000 |
+| 96¾ | 93 | Hanover Credit. 6s, '31 | 96⅝ | 96¾ | 96⅝ | 96¾ | +1¼ | 96½ | 97½ | 29,000 |
+| 82¾ | 68½ | Jugo Mtge. Bk. 7s, '57 | 74 | 74 | 74 | 74 | +2 | 73 | 76 | 12,000 |
+| 92 | 87 | Nippon El. P. 6½s, '53 | 89⅞ | 89⅞ | 89⅞ | 89⅞ | -⅜ [?] | .. | 90 | 8,000 |
+| 90½ | 81¼ | Prussia 6s, 1952 | 82½ | 83 | 82½ | 83 | -1 | 82½ | 83½ | 11,000 |
+| 95¾ | 73 | Ruhr Gas Co. 6½s, A, '53 | 76 | 76 | 75 | 76 | -1⅝ | 75 | 76 | 12,000 |
+| 89⅛ | 80 | Rumania Inst. 7s, '59 | 80 | 80 | 80 | 80 | -1⅞ | 80 | 81 | 11,000 |
+| 94⅞ | 80 | Stinnes (H.) 7s, '36, x w. | 80 | 80 | 80 | 80 | +⅛ | 80 | 85 | 12,000 |
+| 92½ | 88 | Uni. El. Sv. 7s, '56, x w. | 90 | 90 | 90 | 90 | -⅛ [?] | 90 | 92 | 4,000 |
+| 93½ | 81½ | Uni. Stl. Wks. 6½s, A, '47 | 86 | 86 | 86 | 86 | .. | .. | .. | 20,000 |
 
 Dividend rates in dollars based on last quarterly or semi-annual payment. \*Ex dividend. †Partly extra. ‡Plus extra in stock. a Payable in cash or stock. b Payable in stock. d Payable in preferred stock.
 
-*The domestic bonds continue on page 43 from Col. Riv. Bldg.; the rows from Narragansett on, and the foreign bonds, are not yet transcribed. Wednesday and Thursday were short sessions: the exchange closed at 1 P. M. to let brokers' offices catch up on the crash's paperwork. Stock names and dividend marks are as printed; "Div" holds the dividend rate in parentheses. ".." means no change, or no bid or ask. Lefcourt Realty's last price is printed with an asterisk (ex dividend). Gatineau Power's 1929 low is printed with a mark before it. Bond sales are in dollars of par value. Cells marked [?] were hard to read on the scan or break the table's own arithmetic and should be checked against the page. The listed stock and rights sales add up to 2,061,930 shares, 318,170 short of the printed day's total; the Monday and Oct. 28 tables fall short of their totals in the same way, so the total evidently counts trading not itemized here.*
+*Wednesday and Thursday were short sessions: the exchange closed at 1 P. M. to let brokers' offices catch up on the crash's paperwork. Stock names and dividend marks are as printed; "Div" holds the dividend rate in parentheses. ".." means no change, or no bid or ask. Lefcourt Realty's last price is printed with an asterisk (ex dividend). Gatineau Power's 1929 low is printed with a mark before it. Bond sales are in dollars of par value; the listed domestic bonds add up to $1,576,000 and the foreign bonds to $223,000, against printed totals of $1,497,000 and $213,000. Hamburg Elevated 5½s has its first price printed twice. Cells marked [?] were hard to read on the scan or break the table's own arithmetic and should be checked against the page. The listed stock and rights sales add up to 2,061,930 shares, 318,170 short of the printed day's total; the Monday and Oct. 28 tables fall short of their totals in the same way, so the total evidently counts trading not itemized here.*
