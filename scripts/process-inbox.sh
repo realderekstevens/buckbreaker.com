@@ -18,6 +18,9 @@ DATA=~/newsarchive-data
 INBOX=$DATA/inbox
 ORIG=$DATA/originals
 LOG=$DATA/inbox.log
+# A long run can use its own copy, so a deploy may rebuild build-tools/generator meanwhile:
+#   cp build-tools/generator ~/newsarchive-data/generator-inbox; GENERATOR=~/newsarchive-data/generator-inbox scripts/process-inbox.sh
+GEN=${GENERATOR:-./build-tools/generator}
 cd ~/Work/newsarchive || exit 1
 shopt -s nullglob nocaseglob
 
@@ -29,7 +32,7 @@ if [ "${1:-}" = "--status" ]; then
 fi
 [ ${#pending[@]} -eq 0 ] && { echo "inbox is empty"; exit 0; }
 
-if ps -eo args | grep -q '^./build-tools/generator \(derive\|import\)'; then
+if ps -eo args | grep -qE '^[^ ]*generator(-inbox)? (derive|import)'; then
 	echo "generator import/derive is already running; try again when it finishes" >&2
 	exit 1
 fi
@@ -87,7 +90,7 @@ done
 [ ${#moved[@]} -eq 0 ] && { say "nothing to import"; exit 1; }
 
 say "-- import"
-./build-tools/generator import >> "$LOG" 2>&1 || { say "import failed: see $LOG"; exit 1; }
+"$GEN" import >> "$LOG" 2>&1 || { say "import failed: see $LOG"; exit 1; }
 
 failed=0
 for f in "${!moved[@]}"; do
@@ -99,9 +102,9 @@ for f in "${!moved[@]}"; do
 		continue
 	fi
 	say "-- $only: $n pages; images"
-	./build-tools/generator derive --no-ocr --only "$only" >> "$LOG" 2>&1 || { say "images failed for $only"; failed=1; continue; }
+	"$GEN" derive --no-ocr --only "$only" >> "$LOG" 2>&1 || { say "images failed for $only"; failed=1; continue; }
 	say "-- $only: OCR"
-	./build-tools/generator derive --only "$only" >> "$LOG" 2>&1 || { say "OCR failed for $only"; failed=1; continue; }
+	"$GEN" derive --only "$only" >> "$LOG" 2>&1 || { say "OCR failed for $only"; failed=1; continue; }
 	rm -f "$f"
 	say "done $only ($(basename "$f") cleared from the inbox)"
 done
