@@ -3,7 +3,7 @@ title          = "Truck Strike Ends as Men Get Pay Rise; Food Rushed to City"
 summary        = "The market truck drivers end their strike, accepting a $5 weekly increase and a nine-hour day; the rail embargo is lifted, and the commission men agree to higher cartage and to refuse produce hauled in by outside trucks. Losses exceed $1,000,000."
 kind           = "story"
 tags           = ["strikes", "labor", "teamsters", "food supply"]
-boxes          = [{page = 1, x = 0.502, y = 0.100, w = 0.108, h = 0.858}]
+boxes          = [{page = 1, x = 0.502, y = 0.100, w = 0.108, h = 0.858}, {page = 13, x = 0.263, y = 0.044, w = 0.107, h = 0.455}, {page = 13, x = 0.377, y = 0.045, w = 0.114, h = 0.300}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"
 +++
@@ -44,6 +44,40 @@ The latter feature was emphasized as important by Mr. Smith because, he said, jo
 
 The settlement of the strike was accomplished after three closed meetings behind guarded doors. The first meeting was between the truck owners and commission merchants; the second took in the truck owners alone; the third was between truck owners and drivers.
 
-Colonel M. J. Reagan of the New York State Department of Labor and William C. Liller and Thomas
+Colonel M. J. Reagan of the New York State Department of Labor and William C. Liller and Thomas F. Williams of the United States Labor Department were likewise excluded from the meetings, although they were in conference from time to time with Mr. Smith, who commended them for "their good judgment and tact in not butting in."
 
-*Continued on Page Thirteen.*
+The new weekly wage scale, bringing a five-dollar increase in each instance, follows: Drivers of one-horse trucks, $45; two-horse trucks, $47; three-ton trucks, $48; four-ton trucks, $50; five-ton trucks, $51; seven-and-one-half-ton trucks, $53.50, and helpers, $45.
+
+The labor agreement, signed by Joseph Hanwright, president; Martin A. Thompson, secretary; and Michael Costello and George Burke, business agents of Local 202 of the International Brotherhood of Teamsters and Chauffeurs, is to run for two years. Under the original demands, union officials calculated, there would have been an average effective increase of from $5 to $7.50 a week.
+
+Although 9 o'clock at night was set as the hour when the union men should return to work, news of the strike's settlement spread rapidly through the market district and in twenty minutes the first trucks bearing fruits and vegetables clattered down the streets.
+
+**Food Embargo Lifted.**
+
+The embargo on shipments of perishable goods to New York put into effect at midnight Monday by the New York Central, the Erie, the Delaware, Lackawanna & Western, the Lehigh Valley, the Central of New Jersey and the Pennsylvania Railroad was rescinded at 2:30 P. M., after the agreement between merchants and truck operators made a quick settlement of the strike certain.
+
+A few hours later the market district, bounded roughly by West Street, Washington Street, Franklin Street and Park Place, was seething with its customary night-time activity, with goods piled high upon the sidewalks, trucks thundering over cobblestones or backed across sidewalks, and pedestrians picking their way among huge piles of boxes.
+
+Out in the North River sirens shrieked on tugboats as floats loaded with freight cars full of tomatoes, grapes, potatoes and a variety of produce were hauled slowly over to the piers fronting on the market district. Dock and terminal helpers, who had been idle since Saturday as a result of the strike, rolled up their sleeves and went to work again, and soon the spacious terminals were piled high with the familiar mounds of produce.
+
+**Loss Put at $1,000,000.**
+
+Few men in either the produce or shipping business pretended to possess accurate knowledge of the amount or value of the goods damaged by the three-day tie-up. Trade experience would indicate that the $4,000,000 worth of food that lay in freight cars when the strike was called must have depreciated at least $1,000,000, but these figures were admittedly uncertain.
+
+In addition, however, $3,000,000 worth of produce arrived or was diverted during the period of the strike, and was likewise subject to depreciation. Moreover, uncertainty inspired by the strike has caused a drop in prices of some commodities.
+
+Consequently the loss involved, including that suffered by railroads, growers, shippers, jobbers and truckmen, was variously estimated between $1,000,000 and $5,000,000.
+
+Although the threat of 500 members of the Newark union to strike yesterday morning if the strike had not been settled here by then was not carried out, activities dropped to a low ebb there as the result of a ruling that no trucks bound for New York would be operated. Likewise, only a fraction of the normal business was done at the Wallabout Market in Brooklyn.
+
+**Chain Stores Raise Prices.**
+
+The chain stores in New York raised prices slightly, but within the city no alarming increase took place, most of the buyers having stocked up in advance in preparation for a longer strike than that which actually took place.
+
+In Westchester County, however, prices rose to a higher level at most stores than has prevailed for seasonal goods for some time past, and many merchants hired trucks or sent their own to obtain supplies directly from the farmers of New Jersey and Connecticut. The latter consequently enjoyed higher prices than normal for their goods. Prices were also reported higher in near-by towns and cities of New Jersey and Long Island.
+
+Receivers of grapes here were threatened with a particularly high loss, for 800 carloads of wine grapes tied up at the Kearny (N. J.) yards of the Pennsylvania Railroad were reported to be deteriorating. Transport from California requires usually twelve days, and although slight decay does not depreciate their market value, it was explained at the Fruit and Produce Association, the boxes soon begin to leak when decay sets in, bringing a high rate of depreciation.
+
+In the Wallabout Market in Brooklyn means were being considered for the disposal of twelve carloads of cabbages which had evidently passed their prime.
+
+To the price of such produce as has not depreciated to a point where it is unfit for sale will be added by the railroads the cost of thousands of pounds of extra ice used in refrigerating cars.

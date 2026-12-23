@@ -3,7 +3,7 @@ title          = "Premier in Silence Pays Wilson Honor"
 summary        = "Premier MacDonald stands in silent tribute at Woodrow Wilson's tomb in the Washington Cathedral, then lunches at the Canadian Legation with Vincent Massey."
 kind           = "story"
 tags           = ["Ramsay MacDonald", "Woodrow Wilson", "Washington Cathedral"]
-boxes          = [{page = 1, x = 0.731, y = 0.650, w = 0.109, h = 0.319}]
+boxes          = [{page = 1, x = 0.731, y = 0.650, w = 0.109, h = 0.319}, {page = 2, x = 0.154, y = 0.784, w = 0.111, h = 0.190}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"
 +++
@@ -22,6 +22,14 @@ Premier and Ambassador stood for several moments in silent tribute before the la
 
 From the tomb of President Wilson they stepped across the aisle and stood for a moment at the resting place of Admiral Dewey. After a walk through the remainder of the Cathedral and the Bishop's gardens the Prime Minister went to the Canadian Legation, where he had luncheon as the guest of Vincent Massey, the Canadian Minister, and Mrs. Massey. His daughter joined him there.
 
-Later in the day Mr. MacDonald called on Secretary Mellon at his
+Later in the day Mr. MacDonald called on Secretary Mellon at his apartment and Supreme Court Justice Oliver Wendell Holmes at his home. He also inspected the new British Embassy in Massachusetts Avenue.
 
-*Continued on Page Two.*
+The first official appearance of the Prime Minister tomorrow will be at George Washington University, which is to confer on him the honorary degree of Doctor of Laws in recognition of his services in world politics.
+
+A visit to Mount Vernon, the home of George Washington, and the return by way of Arlington Cemetery, where he will lay a wreath on the Tomb of the Unknown Soldier, will occupy most of the day.
+
+Then will follow a luncheon in his honor given by the Overseas Writers at the National Press Club. At the close of the day he again will visit the White House, this time officially to bid farewell to the President and Mrs. Hoover.
+
+The Prime Minister's official visit to Washington will end with a "stag" dinner given in his honor by Secretary Stimson at his home.
+
+The Premier will leave Washington at 9 A. M. Thursday for Philadelphia, where he will stop for a few hours and then proceed to New York.
