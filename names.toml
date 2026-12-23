@@ -5075,3 +5075,15 @@ name    = "City Investing Company"
 kind    = "company"
 printed = ["City Investing"]
 checked = false
+
+[ann-arbor-railroad]
+name    = "Ann Arbor Railroad Company"
+kind    = "company"
+printed = ["Ann Arbor Railroad"]
+checked = false
+
+[grand-silver-stores]
+name    = "F. & W. Grand-Silver Stores, Inc."
+kind    = "company"
+printed = ["Grand Silver Stores"]
+checked = false
