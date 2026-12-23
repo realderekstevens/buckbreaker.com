@@ -3,7 +3,7 @@ title          = "Mancuso Indicted With Six Directors in City Trust Crash"
 summary        = "The extraordinary grand jury votes misdemeanor indictments against former Judge Francis X. Mancuso and six other City Trust directors for failing in their duties; two face a further charge of a false report, and three directors, including Tammany leader Hubbard, are not indicted."
 kind           = "story"
 tags           = ["Francis X. Mancuso", "City Trust Company", "bank failures", "grand jury"]
-boxes          = [{page = 1, x = 0.505, y = 0.100, w = 0.106, h = 0.704}]
+boxes          = [{page = 1, x = 0.505, y = 0.100, w = 0.106, h = 0.704}, {page = 4, x = 0.630, y = 0.055, w = 0.112, h = 0.290}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"
 +++
@@ -54,6 +54,16 @@ Moreland Commissioner Robert Moses in his report of the City Trust case referred
 
 Against two of the directors, it is understood, an additional indictment was voted charging them with failure to file a report of the bank's condition as required by law and also with filing a false report. The committee named by Mr. Mancuso, acting as chairman of the board, to prepare and file the semiannual directors' report as required by law was composed of H. H. Lazarus, who is now dead; Leonard Rose and Salvatore Soraci.
 
-No further evidence will be taken by the grand jury, which has already heard forty-seven witnesses and examined voluminous records in 400 ex-
+No further evidence will be taken by the grand jury, which has already heard forty-seven witnesses and examined voluminous records in 400 exhibits. However, there are still matters pending which may be considered later. The grand jury will not be dissolved on Wednesday, but will remain subject to call and probably will convene after the trials of defendants already indicted or against whom indictments are in prospect.
 
-*Continued on Page Four.*
+Frank H. Warder, former Superintendent of Banks, against whom ten indictments have been returned, is scheduled to go on trial on Monday for accepting a $10,000 bribe for withholding an examination of the bank. However, a motion for change of venue made by his counsel, James I. Cuff, is still pending before Justice Alfred H. Townley, which precludes any possibility that his trial will start on Monday.
+
+Justice Townley has not issued his decision as yet nor given any indication as to when he will and at least three court days must intervene after the decision is filed before the trial can start.
+
+**Brooklyn Indictments Near.**
+
+The action of the grand jury concerns only criminal acts which may have been committed in Manhattan. A special grand jury is also taking evidence in Brooklyn of crimes which may have been committed in Kings County in the branches of the City Trust.
+
+This body met Thursday to consider the evidence already before it, but heard no witnesses. It will reconvene on Tuesday and it is believed likely that a vote will be taken then on indictments. Four former officers of the bank were held for the action of the grand jury in Brooklyn.
+
+Mr. Mancuso, who resigned as a judge of General Sessions on Wednesday after testifying before the grand jury at his own request, appeared at his chambers in the Criminal Courts building yesterday morning. He directed the packing and removal of a large quantity of records and filing cases. The records were taken to the Italian Hospital, according to a truckman.
