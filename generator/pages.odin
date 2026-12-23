@@ -90,8 +90,8 @@ load_posts :: proc(root: string) -> (posts: [dynamic]Post, ok: bool) {
 write_blog :: proc(s: ^Site) -> bool {
 	posts := load_posts(s.cfg.root) or_return
 	b := strings.builder_make()
-	open_page(s, &b, {title = "Blog", url = "/blog/", description = "News from the archive: what has been added and how it is made."})
-	fmt.sbprintln(&b, `<h1>Blog</h1>`)
+	open_page(s, &b, {title = "GitHub", url = "/blog/", description = "News from the archive: what has been added and how it is made."})
+	fmt.sbprintln(&b, `<h1>GitHub</h1>`)
 	if len(posts) == 0 do fmt.sbprintln(&b, `<p class="lede">No posts yet.</p>`)
 	fmt.sbprintln(&b, `<ul class="posts">`)
 	for p in posts {
@@ -106,7 +106,7 @@ write_blog :: proc(s: ^Site) -> bool {
 	for p in posts {
 		pb := strings.builder_make()
 		url := fmt.aprintf("/blog/%s/", p.slug)
-		open_page(s, &pb, {title = p.title, url = url, description = p.summary, crumbs = {{"Blog", "/blog/"}, {post_date(p.date), ""}}})
+		open_page(s, &pb, {title = p.title, url = url, description = p.summary, crumbs = {{"GitHub", "/blog/"}, {post_date(p.date), ""}}})
 		fmt.sbprintfln(&pb, `<h1>%s</h1>`, esc(p.title))
 		fmt.sbprintfln(&pb, `<p class="meta">%s</p>`, esc(post_when(p)))
 		fmt.sbprintfln(&pb, `<div class="article-body">%s</div>`, p.html)
