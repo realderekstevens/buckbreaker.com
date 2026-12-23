@@ -19,7 +19,8 @@ echo "== tests"
 odin test generator -out:"${TMPDIR:-/tmp}/newsarchive-gen-test" || fail "odin test generator failed"
 
 echo "== build + link check"
-odin build generator -out:build-tools/generator || fail "generator did not compile"
+# -o:speed: the full site builds in about 3 minutes instead of 9 or more.
+odin build generator -o:speed -out:build-tools/generator || fail "generator did not compile"
 ./build-tools/generator build || fail "build or link check failed"
 
 echo "== upload $(git rev-parse --short HEAD) to $REMOTE"
