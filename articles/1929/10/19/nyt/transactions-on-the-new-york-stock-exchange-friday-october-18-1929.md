@@ -465,7 +465,7 @@ Same period:
 | 113⅞ | 71⅜ | Liquid Carb. x d | (†4¼) | 75 | 75 | 74¾ | 74¾ | -⅜ | 74¼ | 75 | 600 |
 | 84½ | 48¼[?] | Loew's, Inc. | (2) | 60⅜ | 61 | 60⅜ | 60⅜ | -⅜ | 60¼ | 60½ | 1,100 |
 | 11½ | 7 | Loft, Inc. |  | 7⅛ | 7¼ | 7 | 7 | -¼ | 7 | 7⅛ | 3,100 |
-| 88⅜ | 56 | Loose-W. Bis. x d | (2.60) | 74¼ | 75⅜ | 72¾ | 72¾ | -3¼ | 72¾ | 74⅞ | 2,500 |
+| 88⅜ | 56 | Loose-W. Bis. x d | (2.60) | 74¼ | 75⅜ | 72⅜ | 72⅜ | -3¼ | 72⅜ | 74⅞ | 2,500 |
 | 31½ | 18 | Lorillard (P.) Co. |  | 26⅜ | 26⅞ | 24⅝ | 24⅝ | -2⅛ | 27½[?] | 27⅞[?] | 17,800 |
 | 18 | 10½ | La. Oil Refining |  | 11⅜ | 11½ | 11¼ | 11½ | +¼ | 11½ | 11½ | 2,100 |
 | 100¼ | 89 | La. Oil Ref. pf. | (6½) | 90½ | 90½ | 90½ | 90½ | +⅛ | 90½ | 91 | 10 |
@@ -521,7 +521,7 @@ Same period:
 | 60¾ | 12½ | Motion Picture |  | 33 | 33 | 33 | 33 | .. | 33 | 34½ | 400 |
 | 31¾ | 14½ | Moto Meter G. & E. |  | 15½ | 15½ | 15 | 15 | -⅝ | 14⅞ | 15⅞ | 1,400 |
 | 142 | 80 | Motor Products | (†10) | 95 | 95 | 95 | 95 | .. | 90½ | 95 | 300 |
-| 55½[?] | 38⅛ | Motor Wheel | (4) | 38⅞ | 39⅛ | 38⅜ | 38⅜ | -½ | 38½ | 38⅝ | 900 |
+| 55⅛ | 38⅛ | Motor Wheel | (4) | 38⅞ | 39⅛ | 38¾ | 38¾ | -⅛ | 38½ | 38⅝ | 900 |
 | 81⅞ | 28 | Mullins Manufacturing |  | 29⅝ | 29¾ | 29½ | 29½ | -⅞ | 29¼ | 29¾ | 400 |
 | 102¼ | 74 | Mullins Mfg. pf. | (7) | 85 | 85 | 85 | 85 | .. | 80 | 85 | 40 |
 | 61¾ | 50⅛ | Munsingwear | (†3½) | 52¾ | 52¾ | 52¾ | 52¾ | -¼ | 52 | 53 | 100 |
@@ -603,7 +603,7 @@ Same period:
 | 110 | 72½ | Penn. R. R. | (4) | 100½ | 101½ | 100½ | 100½ | -1 | 100½ | 101 | 8,500 |
 | 404 | 208 | People's Gas, Chi. | (8) | 361 | 361 | 359 | 359 | -3 | 355 | 360 | 300 |
 | 101 | 95¼ | Pere Marq. pr. pf. | (5) | 96 | 96 | 96 | 96 | -⅛ | 96 | 97⅛ | 20 |
-| 79⅞ | 56¼ | Phelps Dodge | (3) | 58¼ | 59¼ | 58¼ | 59¼ | +1 | 58½ | 60 | 700 |
+| 79⅞ | 56½ | Phelps Dodge | (3) | 58¼ | 59¼ | 58¼ | 59¼ | +1 | 58½ | 60 | 700 |
 | 34 | 17⅝[?] | Phila. & Read. C. & I. |  | 25⅝ | 26¼ | 25¼ | 25¼ | -⅛ | 25 | 26 | 700 |
 | 23¼ | 9¾ | Philip Morris & Co. | (1) | 12½ | 12½ | 12½ | 12½ | -½ | 12⅜ | 12¾ | 500 |
 | 96 | 74 | Phillips-Jones pf. | (7) | 74 | 79½ | 74 | 79½ | +3½ | 76 | 79½ | 90 |
@@ -859,4 +859,4 @@ Same period:
 
 \*Unit of trading less than 100 shares. †Partly extra.
 
-*Stock names and dividend marks are as printed; "Div" holds the dividend rate in parentheses and the * for odd-lot units. ".." means no change, or no bid or ask. The table runs Abitibi to Texas P. C. & Oil on page 25 and continues, Texas Pac. Land Trust to Zenith Radio and the rights, on page 27. Cells marked [?] were hard to read on the worn scan, or broke the table's own arithmetic (Low ≤ First, Last ≤ High; the year's range includes the day's); they should be checked against the page. The table was checked against Saturday's (Oct. 19): where Saturday's year high or low must equal Friday's and the two differ by half a point or less, Friday's figure was set from Saturday's and marked [?]. In rows where the close that Saturday's net change implies differs from Friday's printed close, the close was left as printed and marked [?]; in 92 of them Saturday's figure falls outside Friday's own range for the day: Ajax Rubber, Am. Agricul. Chemical, Am. Agricul. Chem. pf., Am. Brown Bov. Elec., Am. Nat. Gas pf., Am. Seating, Am. Ship & Commerce, At.,  T. & S. Fe pf., Aviation Corp. of Del., Bamberger pf., Belding-Heminway, Bucyrus Erie, Burns Bros.,  Cl. B, Butte Copper & Zinc, Chi. P. T'l pf.,  cash, C.,  R. I. & P. pf., Childs Co., Coml. Inv. Tr. pf., Congress Cigar, Con. Cigar pr. pf., Con. Film Indus., Con. Film Indus. pf., Contl. Bank N. Y., Contl. Motors, Cuba Cane Sugar, Cuban-Am. Sugar, Deere & Co. pf., Devoe & R.,  A, Drug,  Inc., Erie R. R. 1st pf., Exchange Buffet, Fash. Pk. Assoc., Fisk Rubber 1st pf., Gen. Elec. special, Gen. Mills, Gen. Out. Adv. vtc., Gold Dust, Graham-Paige M. ctfs., Grant (W. T.), Indian Refining ctfs., Int. Business Mch., Int. Harvester, Kelsey Hayes Wh., Lago Oil & Transport, Lehn & Fink Pr., Loew's,  Inc., Loose-W. Bis. x d, La. Oil Ref. pf., McKesson & R. pf., Mallinson & Co., Market St. Ry. pr. pf., Maytag Co., Mo.,  Kansas & Texas, Mo.,  Kan. & T. pf., N. Y. State Rys. pf., North Ger. Lloyd, Packard Mot. Car, Patino Mines, Penn. R. R., Phila. & Read. C. & I., Phillips-Jones pf., Pierce-Arrow,  A, Pub. Svc.,  N. J. pf., Punta Alegre Sugar, Radio-Keith-Orph.,  A, Remington Rand, Reo Motor Car, Reynolds Spring, Reynolds Tob.,  B, Richfield Oil x d, Royal Dutch, Safeway Stores pf., Seaboard Air Line pf., Shubert Theatre, Sloss-Sh. Stl., Snider Packing pf., So. Por. Rico Sug., Stand. Oil of Cal., Sun Oil pf., Texas P. C. & Oil, Texas Pac. Land Trust, Thatcher Mfg., Truax-T. C. ex d., Union Carb. & C., United Biscuit, United Fruit, United P. D. W. pf., U. S. Leather, U. S. Sm. & Ref., Western Pacific, Westvaco Chlorine, White Eagle Oil. Stocks that did not trade in Saturday's short session could not be checked this way. Montgomery Ward's sales read 175,000. The Sales column as transcribed adds to 3,503,490 shares against the printed day's total of 3,507,740.*
+*Stock names and dividend marks are as printed; "Div" holds the dividend rate in parentheses and the * for odd-lot units. ".." means no change, or no bid or ask. The table runs Abitibi to Texas P. C. & Oil on page 25 and continues, Texas Pac. Land Trust to Zenith Radio and the rights, on page 27. Cells marked [?] were hard to read on the worn scan, or broke the table's own arithmetic (Low ≤ First, Last ≤ High; the year's range includes the day's); they should be checked against the page. The rows that carried a doubtful figure were read again against the scan, and the closes were then checked against Saturday's net changes (Oct. 19). Montgomery Ward's sales read 175,000. The Sales column as transcribed adds to 3,503,490 shares against the printed day's total of 3,507,740.*
