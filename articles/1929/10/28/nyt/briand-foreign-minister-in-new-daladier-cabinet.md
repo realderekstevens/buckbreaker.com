@@ -3,7 +3,7 @@ title          = "Briand Foreign Minister in New Daladier Cabinet; Socialists Ho
 summary        = "Edouard Daladier wins Aristide Briand for the Foreign Ministry, but his Cabinet waits on a Socialist congress that may refuse to join, while the French Right attacks President Doumergue."
 kind           = "story"
 tags           = ["France", "Cabinet crisis", "Briand", "Daladier", "Socialists"]
-boxes          = [{page = 1, x = 0.048, y = 0.105, w = 0.119, h = 0.845}, {page = 1, x = 0.167, y = 0.105, w = 0.113, h = 0.076}]
+boxes          = [{page = 1, x = 0.048, y = 0.105, w = 0.119, h = 0.845}, {page = 1, x = 0.167, y = 0.105, w = 0.113, h = 0.076}, {page = 8, x = 0.388, y = 0.046, w = 0.115, h = 0.374}, {page = 8, x = 0.503, y = 0.043, w = 0.115, h = 0.150}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"
 +++
@@ -53,6 +53,34 @@ The more moderate opposition takes a wider view of the odd combination M. Daladi
 
 A combination of Radicals and Socialists, except in opposition, is just as sure of ultimate defeat, if not in the Chamber, then in the Senate. Either the Radicals, who have no very active policy, will be governed by their associates and lose the support of the Centre, or they will refuse to apply Socialist doctrines and be abandoned by the more extreme members of their party.
 
-Together their parties count only
+Together their parties count only 223 in the Chamber, which numbers 607, and although there is a floating vote of about fifty, these fifty are likely to be more often in opposition to the Socialists than in their favor.
 
-*Continued on Page Eight.*
+Leon Blum's attitude toward the present crisis is much more logical than that of the majority of his party today. He argues that if the Socialists take part in a Ministry, it should be as its directors. They should form the government and admit the Radicals, not accept a secondary position. Even if such a government were defeated almost at once, it would, he thinks, make an impression on the electors and win votes at the next election.
+
+If M. Daladier's combination does not succeed, then the only course for the President will be to seek a form of government of the Centre and Right, with André Tardieu or Georges Leygues as Premier. M. Daladier, however, almost alone was still optimistic this evening.
+
+**Forecast of Groups Participating.**
+
+PARIS, Oct. 27 (AP).—Politicians considered participation of the Socialists in the prospective Daladier Government a foregone conclusion. M. Daladier in announcing M. Briand's acceptance quoted him as saying:
+
+"I accept collaboration in the Government Union with so much the more pleasure because I tried myself to constitute a government of the Left without success."
+
+Politicians said M. Briand's acceptance threw an entirely different light on the political situation. The success of M. Daladier is regarded tonight as very likely even by his bitterest opponents.
+
+M. Daladier first announced M. Briand's acceptance to a conference of members of the Radical party in the Chamber today. No corroboration was available from M. Briand tonight. M. Daladier's supporters expected that M. Briand's acceptance would bring from fifty to sixty votes from the Moderate group in Parliament. Those votes, added to 223 Radicals and Socialists, would give M. Daladier a workable, if slim, majority.
+
+The National Council of the Socialist party is expected by many to confirm tomorrow permission for the Socialist Deputies to enter the Daladier Cabinet.
+
+M. Daladier, it was believed, would probably be ready to announce his Cabinet late Tuesday or early Wednesday. If so, he probably would appear before the Chamber on Thursday.
+
+**Offer to Caillaux Held Likely.**
+
+Former Premier Caillaux played an important part in the Radical deliberations today. Political circles tonight entertained a growing belief that he might be called to fill an important position in the Daladier Cabinet.
+
+M. Daladier's success in persuading M. Briand to retain the Foreign Affairs post is considered a master stroke in Radical quarters. It was received with corresponding gloom by the Moderate and Conservative groups.
+
+M. Daladier, a radical school teacher who has suddenly flashed like a meteor across the international political horizon, is the son of a village baker. Left an orphan at an early age, he was educated at the State's expense. He proved a brilliant scholar. Entering a normal school where Edouard Herriot, the former Premier, was one of his teachers, he qualified as teacher himself and taught in a small town before the war.
+
+M. Daladier has an excellent war record. He was decorated and cited several times. As a soldier he was "adopted" by Mlle. Laffonte, daughter of Dr. Laffonte, a noted scientist. As a war "godmother" she met M. Daladier while he was on leave.
+
+M. Daladier entered politics through the influence of M. Herriot, whom he replaces as head of the Radical party. He is not a wealthy man.

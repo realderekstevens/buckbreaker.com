@@ -3,7 +3,7 @@ title          = "Mussolini Declares Italy Is Implacable"
 summary        = "On the seventh anniversary of the march on Rome, Mussolini tells Fascisti in the Piazza Venezia that the regime is as young, strong and implacable as ever, alluding to the execution of Vladimir Gortan and the Fascist club."
 kind           = "story"
 tags           = ["Italy", "Mussolini", "Fascism", "march on Rome"]
-boxes          = [{page = 1, x = 0.394, y = 0.350, w = 0.113, h = 0.600}]
+boxes          = [{page = 1, x = 0.394, y = 0.350, w = 0.113, h = 0.600}, {page = 9, x = 0.487, y = 0.230, w = 0.116, h = 0.152}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"
 +++
@@ -42,6 +42,10 @@ Here the crowd showed its understanding of the allusion by crying, "Yes, yes, th
 
 Satisfied that his followers had caught his meaning, Signor Mussolini went on:
 
-"It has recently become somewhat dusty. It will be sufficient to dust
+"It has recently become somewhat dusty. It will be sufficient to dust it a little. But today, besides that instrument, you have rifles, you have muskets, you have machine guns, you have all the weapons with which to fight great battles.
 
-*Continued on Page Nine.*
+"I do not promise you easy times. Not even the eighth year will be easy, because the situation is difficult not only for us but for the whole world. But today Italy is at last as I wish it—an army of citizens and of soldiers ready for the work of peace or war; industrious, silent and disciplined."
+
+Signor Mussolini's speech was received with a tremendous and enthusiastic ovation.
+
+Il Duce smiled at the scores of thousands of his followers inflamed to a height of enthusiasm and passionate excitement by his words. Raising his arm in the Roman salute he disappeared into his Palazzo Venezia.
