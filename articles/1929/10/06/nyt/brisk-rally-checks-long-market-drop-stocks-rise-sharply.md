@@ -3,7 +3,7 @@ title          = "Brisk Rally Checks Long Market Drop, Stocks Rise Sharply"
 summary        = "Stocks rally a point to more than 30 on the Stock Exchange after a week of sharp declines, on 2,451,870 shares; short covering, institutional buying and higher cigarette prices lead the recovery. Includes the week's widest declines and gains."
 kind           = "story"
 tags           = ["crash of 1929", "new york stock exchange", "wall street", "october-breaks"]
-boxes          = [{page = 1, x = 0.040, y = 0.115, w = 0.120, h = 0.865}]
+boxes          = [{page = 1, x = 0.040, y = 0.115, w = 0.120, h = 0.865}, {page = 17, x = 0.497, y = 0.030, w = 0.116, h = 0.148}, {page = 17, x = 0.615, y = 0.031, w = 0.115, h = 0.071}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"
 +++
@@ -75,8 +75,14 @@ Widest fluctuations were established last week in the following issues, the tabl
 
 Traders are faced by an extremely complex set of conditions. The primary factors are:
 
-The state of the money market. Call rates closed the week at 6 per cent with plentiful funds at hand, but that this was an abnormal con-
+The state of the money market. Call rates closed the week at 6 per cent with plentiful funds at hand, but that this was an abnormal condition, created by the flow-back of funds from Oct. 1 settlements, was evidenced by the continued 9 per cent time money rate;
 
-*Continued on Page Seventeen.*
+The brokers' loan statement, showing the tremendous sum of $6,840,000,000 lent on securities, at a time when the demand for commercial funds is greatest;
+
+A mixed industrial situation, but one which showed moderately more vigor last week, particularly in respect to steel operations and car loadings, but with Winter trends not yet decisive;
+
+A stock market which has declined almost continuously, with intermittent rallies, for a month, which has cut from 5 to 25 per cent off the tops of the market valuation of leading stocks.
+
+There are many other important developments bearing on the day to day fluctuations, among which are the extent of foreign participation in the market and whether or not tremendous funds now employed here recross the Atlantic; the state of the nation's business as measured in the barometric statistics, and, too, the final crop volume and the prices received for their products by farmers. All of these are expected to have important bearing on the immediate future of the market.
 
 *The tables give the week's range (Sept. 30–Oct. 5), not a day's quotations, so the name column is headed `Issue` rather than `Stock` to keep these rows out of the daily quotes dataset.*
