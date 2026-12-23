@@ -23,3 +23,5 @@ testdata/out/
 # Article clips are rebuilt from full.jpg by every build
 testdata/cache/pages/*/clips/
 __pycache__/
+# Personal Claude Code settings
+.claude/settings.local.json
