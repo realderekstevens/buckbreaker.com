@@ -3,7 +3,7 @@ title          = "Senate Confirms Entire Farm Board"
 summary        = "After a seven-hour fight led by Senator Norris against Legge, McKelvie and Williams, the Senate confirms all eight of President Hoover's Federal Farm Board appointees; Norris, mocking McKelvie's golf and dinner-table etiquette, is excused from voting on him."
 kind           = "story"
 tags           = ["Federal Farm Board", "Senate", "Alexander Legge", "Samuel R. McKelvie", "George W. Norris", "agriculture"]
-boxes          = [{page = 1, x = 0.386, y = 0.331, w = 0.112, h = 0.635}]
+boxes          = [{page = 1, x = 0.386, y = 0.331, w = 0.112, h = 0.635}, {page = 8, x = 0.618, y = 0.052, w = 0.116, h = 0.299}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"
 +++
@@ -54,6 +54,38 @@ Senator Norris said of ex-Governor McKelvie, in part:
 
 "If he does not know what ought to be done for the farmer, he at least knows how to seat people around the dinner table."
 
-Senator Robinson of Arkansas, Democratic leader, announced that he would not vote against the appointments because he did not wish the Hoover Administration to escape
+Senator Robinson of Arkansas, Democratic leader, announced that he would not vote against the appointments because he did not wish the Hoover Administration to escape full responsibility for the future acts of the nominees.
 
-*Continued on Page Eight.*
+**Vote on Confirming McKelvie.**
+
+The roll-call on the confirmation of Mr. McKelvie was as follows:
+
+**FOR THE NOMINATION—50.**
+
+**Republicans—38.**
+
+Allen, Capper, Couzens, Denen, Edge, Fess, Frazier, Glenn, Goff, Goldsborough, Gould, Greene, Hale, Hatfield, Hebert, Howell, Kean, Keyes, McNary, Metcalf, Norbeck, Nye, Patterson, Phipps, Pine, Reed, Robinson, Ind., Sackett, Schall, Shortridge, Smoot, Steiwer, Thomas (Idaho), Townsend, Vandenberg, Walcott, Warren, Watson.
+
+**Democrats—12.**
+
+Copeland, Fletcher, Hawes, Kendrick, Ransdell, Robinson (Ark.), Steck, Stephens, Swanson, Thomas (Okla.), Trammell, Wagner.
+
+**AGAINST THE NOMINATION—27.**
+
+**Republicans—8.**
+
+Blaine, Borah, Brookhart, Cutting, Johnson, Jones, La Follette, McMaster.
+
+**Democrats—19.**
+
+Ashurst, Barkley, Black, Blease, Connally, Dill, George, Harris, Hayden, King, McKellar, Overman, Sheppard, Simmons, Smith, Tydings, Walsh, Mass., Walsh, Mont., Wheeler.
+
+The only pair announced was Burton, Republican, for, with Brock, Democrat, against.
+
+**Thirteen Vote Against Legge.**
+
+Those voting against the Legge nomination were: Blaine, Brookhart, La Follette and Norris, Republicans; Black, Blease, Connally, Dill, Harris, Harrison, McKellar, Sheppard and Wheeler, Democrats.
+
+Those voting against the Williams nomination were Blaine, Borah, Brookhart, La Follette, McMaster and Norris, Republicans; Black, Blease, Connally, Dill, George, Harris, Heflin, King, McKellar, Sheppard, Simmons, Smith, Tydings and Wheeler, Democrats.
+
+*"Denen" (Deneen) as printed. The paper sets the names in three columns.*

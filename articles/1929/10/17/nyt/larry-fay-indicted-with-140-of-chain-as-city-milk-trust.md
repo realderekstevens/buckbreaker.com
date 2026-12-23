@@ -3,7 +3,7 @@ title          = "Larry Fay Indicted With 140 of 'Chain' as City Milk Trust"
 summary        = "A grand jury indicts Larry Fay and 140 members of his New York Milk Chain Association for conspiracy in restraint of trade, as the State presses its suit to dissolve the dealers' group, said to collect $800,000 a year."
 kind           = "story"
 tags           = ["Larry Fay", "milk", "New York Milk Chain Association", "racketeering", "indictments"]
-boxes          = [{page = 1, x = 0.618, y = 0.100, w = 0.111, h = 0.680}]
+boxes          = [{page = 1, x = 0.618, y = 0.100, w = 0.111, h = 0.680}, {page = 2, x = 0.631, y = 0.407, w = 0.117, h = 0.097}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"
 +++
@@ -36,6 +36,4 @@ Several witnesses in the State hearings testified that Fay's "adjusters" had thr
 
 Assistant District Attorney Albert B. Unger, who presented the evidence to the grand jury, refused yesterday to discuss the indictment or to disclose the names of those indicted in addition to Fay.
 
-Fay was formerly proprietor of the El Fay Club at 107 West Forty-fifth Street, one of the gayest of the mid
-
-*Continued on Page Two.*
+Fay was formerly proprietor of the El Fay Club at 107 West Forty-fifth Street, one of the gayest of the mid town night resorts. It was padlocked in April, 1925, for about a month. He has been successively a taxi driver, editor of a taxi magazine and president of the El Fay Cab Company, which shared offices at 1,775 Broadway with the milk chain of which Fay once said he was president, vice president, secretary and treasurer.
