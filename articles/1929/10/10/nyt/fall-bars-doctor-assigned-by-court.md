@@ -3,7 +3,7 @@ title          = "Fall Bars Doctor Assigned by Court"
 summary        = "Albert B. Fall refuses to be examined by Dr. Sterling Ruffin, the court's physician and once a consultant for Woodrow Wilson; another doctor is to be sent, the trial halts, and it may end if Fall is found dangerously ill."
 kind           = "story"
 tags           = ["Albert B. Fall", "Edward L. Doheny", "Teapot Dome", "bribery trials"]
-boxes          = [{page = 1, x = 0.383, y = 0.278, w = 0.111, h = 0.517}]
+boxes          = [{page = 1, x = 0.383, y = 0.278, w = 0.111, h = 0.517}, {page = 4, x = 0.265, y = 0.415, w = 0.111, h = 0.215}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"
 +++
@@ -38,6 +38,18 @@ In the meantime the court sought to obtain from a physician other than Mr. Fall'
 
 This does not, however, mean that the indictment will be nolle prossed. The government, it is understood, has no intention of agreeing to that proposition.
 
-Dr. H. T. Safford of El Paso, the Fall physician, said that Mr. Fall was very weak and that he had a temperature of 2 degrees of fever. The former Secretary, he added, was so weak that it was practically im-
+Dr. H. T. Safford of El Paso, the Fall physician, said that Mr. Fall was very weak and that he had a temperature of 2 degrees of fever. The former Secretary, he added, was so weak that it was practically impossible for him to leave his bed at this time.
 
-*Continued on Page Four.*
+One of Mr. Fall's lawyers remarked that if the government insisted on the trial's continuing it might mean the death of the 68-year-old defendant.
+
+When Mr. Fall was half carried out of the court room yesterday there were many in the court room who predicted he would not be on hand when court convened this morning.
+
+Dr. Safford, at that time, reported to Justice Hitz that Fall was coughing blood and had greatly weakened during the day.
+
+He continued to grow weaker after reaching his hotel, it was said, and this morning his condition, according to those close to him, was more serious than at any time in weeks.
+
+When court convened this morning Dr. Safford was in court ready to take the witness chair and give under oath his diagnosis of Fall's condition.
+
+Mrs. Fall was not in court today, but the two daughters of Mr. and Mrs. Fall, Mrs. C. C. Chase and Mrs. Brant Elliott, were in their seats.
+
+So were Edward L. Doheny and Mrs. Doheny. Maslon T. Everhart, son-in-law of Fall, to whom Sinclair delivered the $233,000 in Liberty bonds shortly after the Teapot Dome was leased to Sinclair interests, was also on hand. He is under government subpoena.
