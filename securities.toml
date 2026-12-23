@@ -1084,7 +1084,7 @@ name     = "Edward G. Budd Manufacturing Company"
 company  = "edward-g-budd-manufacturing"
 class    = "common"
 exchange = "NYSE"
-printed  = ["Budd (E.G.) M.", "Budd (E.G.) Mfg.", "Budd (E. G.) Mfg.", "Budd (E. G.)", "Budd E. G. Mfg."]
+printed  = ["Budd (E.G.) M.", "Budd (E.G.) M., x d.", "Budd (E.G.) Mfg.", "Budd (E. G.) Mfg.", "Budd (E. G.)", "Budd E. G. Mfg."]
 checked  = false
 
 [electric-auto-lite]
