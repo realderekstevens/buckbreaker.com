@@ -5087,3 +5087,9 @@ name    = "F. & W. Grand-Silver Stores, Inc."
 kind    = "company"
 printed = ["Grand Silver Stores"]
 checked = false
+
+[federated-department-stores]
+name    = "Federated Department Stores, Inc."
+kind    = "company"
+printed = ["Federated Department Stores"]
+checked = false
