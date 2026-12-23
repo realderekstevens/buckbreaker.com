@@ -572,6 +572,7 @@ html.js .reader-text .turn { display: block; }
 .frame:hover { opacity: 1; }
 .frame[aria-current] { opacity: 1; border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
 main > .welcome { margin-top: 36px; }
+.reel + .recent { margin-top: 44px; }
 @media (max-width: 900px) {
 	.lead { grid-template-columns: 1fr; gap: 28px; }
 	.lead h1 { font-size: 34px; }
