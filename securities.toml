@@ -3302,7 +3302,7 @@ name     = "Belgian National Railways"
 company  = "belgian-national-railways"
 class    = "preferred"
 exchange = "NYSE"
-printed  = ["Belg. N. Ry. pt. pf.", "Belg. N. R. pt. pf.", "Belg. N. Ry.pt.pf.", "Belg. N. R. pt.pf.", "Bel. N. Ry. pt. pf."]
+printed  = ["Belg. N. Ry. pt. pf.", "Belg. N. R. pt. pf.", "Belg. N. Ry.pt.pf.", "Belg. N. R. pt.pf.", "Bel. N. Ry. pt. pf.", "Belg. N. Ry. pf. s. 20 d."]
 checked  = false
 
 [bethlehem-steel-pf]
@@ -5983,7 +5983,7 @@ name     = "North American Edison Company"
 company  = "north-american-edison"
 class    = "preferred"
 exchange = "NYSE"
-printed  = ["North Am. Ed. pf.", "North. Am. Ed. pf."]
+printed  = ["North Am. Ed. pf.", "North. Am. Ed. pf.", "Nor. Am. Ed. pf. cash"]
 checked  = false
 
 [north-american-pf]
@@ -8298,7 +8298,7 @@ name     = "West Penn Electric Company"
 company  = "west-penn-electric"
 class    = "preferred ($6)"
 exchange = "NYSE"
-printed  = ["West Penn El. pf. (6)", "West. Penn. El. pf. (6)", "W. Penn El. pf. (6)", "West Penn Elec. pf.", "W. Penn El. pf. x d (6)", "West Penn. El. pf. (6)", "West Pa. El. pf. (6)"]
+printed  = ["West Penn El. pf. (6)", "West. Penn. El. pf. (6)", "W. Penn El. pf. (6)", "West Penn Elec. pf.", "W. Penn El. pf. x d (6)", "West Penn. El. pf. (6)", "West Pa. El. pf. (6)", "West Penn E. pf (6)"]
 checked  = false
 
 [west-penn-electric-pf-7]
@@ -8306,7 +8306,7 @@ name     = "West Penn Electric Company"
 company  = "west-penn-electric"
 class    = "preferred ($7)"
 exchange = "NYSE"
-printed  = ["West Penn El. pf. (7)", "West. Penn. El. pf. (7)", "W. Penn El. pf. (7)", "W. Penn El. pf. x d (7)", "West Penn E' pf.", "West Penn. El. pf. (7)", "West Pa. El. pf. (7)"]
+printed  = ["West Penn El. pf. (7)", "West. Penn. El. pf. (7)", "W. Penn El. pf. (7)", "W. Penn El. pf. x d (7)", "West Penn E' pf.", "West Penn. El. pf. (7)", "West Pa. El. pf. (7)", "West Penn E. pf (7)"]
 checked  = false
 
 [west-penn-power-pf-6]
