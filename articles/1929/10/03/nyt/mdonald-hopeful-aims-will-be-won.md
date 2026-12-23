@@ -3,7 +3,7 @@ title          = "M'Donald Hopeful Aims Will Be Won"
 summary        = "Premier MacDonald tells the Berengaria's concert he hopes to return a happy man; the liner slows to reach Quarantine at 6 A. M. Friday, and the cruisers Memphis and Trenton sail to escort it in."
 kind           = "story"
 tags           = ["ramsay macdonald", "naval disarmament", "great britain", "navy"]
-boxes          = [{page = 1, x = 0.377, y = 0.265, w = 0.117, h = 0.705}]
+boxes          = [{page = 1, x = 0.377, y = 0.265, w = 0.117, h = 0.705}, {page = 24, x = 0.027, y = 0.668, w = 0.118, h = 0.306}, {page = 24, x = 0.143, y = 0.672, w = 0.117, h = 0.302}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"
 +++
@@ -52,6 +52,50 @@ Secretary of State Stimson and other State Department officials who are to meet 
 
 Accompanying Mr. Stimson will be James C. Dunn, chief of the Division of International Conferences and Protocol of the State Department and ceremonial officer of the White House.
 
-On his arrival at Union Station here at 4 o'clock Friday afternoon
+On his arrival at Union Station here at 4 o'clock Friday afternoon Prime Minister MacDonald will be greeted by delegations of officials headed by George Akerson, secretary to President Hoover, and Under-Secretary of State Joseph P. Cotton, and including representatives of the British Embassy. The Prime Minister will be met in New York by Sir Esme Howard, British Ambassador, and the latter's private secretary, Michael Wright.
 
-*Continued on Page Twenty-four.*
+There will be a guard of honor at Union Station consisting of the United States Army Band under the direction of Captain William J. Stannard, a battalion of the Sixteenth Field Artillery of two batteries under the command of Captain George D. Shea, and an escort consisting of a squadron of two troops of the Third Cavalry commanded by Major Samuel V. Constant. The two troops will be commanded by First Lieutenant Christian Knudsen, Third Cavalry, and First Lieutenant Donald W. Sawtelle, Third Cavalry; the two batteries by First Lieutenant Thomas A. Roberts Jr., Sixteenth Field Artillery, and Captain W. H. Maris, Sixteenth Field Artillery.
+
+As the Premier emerges from the station the army band will play an appropriate air and the troops will salute. Upon the conclusion of this ceremony the march to the British Embassy will be taken up along the following route:
+
+South Delaware Avenue to Capitol Street, east plaza of the Capitol to South Driveway, South Driveway to First Street, north on First Street to Peace Monument, west at Peace Monument up Pennsylvania Avenue to East Executive Avenue, northeast on Executive Avenue to Madison Place, Fifteenth Street to K Street, west on K Street to Connecticut Avenue and north on Connecticut Avenue to the British Embassy.
+
+In addition to the escort and the guard of honor, 100 marines will form two lines from the train to the Presidential entrance of Union Station when Mr. MacDonald passes through from the train. There will be fifty sailors and the navy band at the British Embassy.
+
+The program of Prime Minister MacDonald for his visits to Philadelphia and New York after leaving Washington was made public by the British Embassy tonight. Prominent in the arrangements is a radio address which Mr. MacDonald will deliver at New York at 9 P. M., Oct. 11. This will be rebroadcast to Great Britain. The program is as follows:
+
+**Thursday, Oct. 10.**
+
+9 A. M.—The Prime Minister and his party leave Union Station at Washington on the Baltimore & Ohio Railroad.
+
+Noon—The Prime Minister and his party arrive in Philadelphia, where Mr. MacDonald will entertain at lunch the physicians who looked after him during his illness there in 1927.
+
+Afternoon—The Prime Minister and party will leave for New York, where they will arrive that evening.
+
+**Friday, Oct. 11.**
+
+11 P. M.—The Prime Minister will attend a luncheon in the grand ballroom, Hotel Astor under the auspices of St. Andrew's Society, St. George's Society, St. David's Society and English-Speaking Union in conjunction with other British organizations.
+
+4 P. M.—The Prime Minister will attend a reception by the Foreign Policy Association in the grand ballroom, Hotel Commodore.
+
+7:30 P. M.—The Prime Minister will attend a dinner to be given in his honor by the Council on Foreign Relations in the Ritz-Carlton Hotel
+
+9 P. M.—At 9 P. M. the Prime Minister will speak. A national hook-up has been arranged which will include seventy stations. The speech will also be transmitted to Great Britain and rebroadcast by the British Broadcasting Company.
+
+**Saturday and Sunday, Oct. 12 and 13.**
+
+These days will be entirely devoted to the Prime Minister's private engagements.
+
+**Monday, Oct. 14.**
+
+The Prime Minister and his party will leave New York for Niagara Falls, where the Prime Minister will be the guest of the New York State Reservation Commission.
+
+**Tuesday, Oct. 15.**
+
+The Prime Minister and his party will leave Niagara Falls for Toronto.
+
+Arrangements were completed today by the British Embassy and the Council on Foreign Relations for Broadcasting Mr. MacDonald's address and the introductory remarks of Elihu Root at the Oct. 11 dinner, beginning at 9 o'clock, Eastern Standard Time. In addition to a coast-to-coast network in the United States, short-wave transmitters will make the program available to a world-wide radio audience, National Broadcasting Company officials said.
+
+The invitation from the British Government for the proposed five-power naval conference in London next January, although momentarily expected, has not yet arrived. Secretary Stimson said today he had not been informed that it had even been started from London.
+
+*A luncheon at "11 P. M." as printed.*
