@@ -3,7 +3,7 @@ title          = "Senators Defeat Hoover Plan Again on Tariff Board"
 summary        = "The Senate keeps the bipartisan Tariff Commission of six instead of the non-partisan board of seven the President asked for, adopting a Norris amendment declaring the commission shall act judicially."
 kind           = "story"
 tags           = ["tariff", "senate", "hoover", "tariff commission"]
-boxes          = [{page = 1, x = 0.260, y = 0.335, w = 0.117, h = 0.645}]
+boxes          = [{page = 1, x = 0.260, y = 0.335, w = 0.117, h = 0.645}, {page = 10, x = 0.036, y = 0.758, w = 0.111, h = 0.214}, {page = 10, x = 0.153, y = 0.758, w = 0.109, h = 0.214}, {page = 10, x = 0.268, y = 0.758, w = 0.111, h = 0.214}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"
 +++
@@ -42,6 +42,46 @@ Senator Thomas, Democrat, of Oklahoma, one of the leaders of the movement to res
 
 **Coalition Support Wavering.**
 
-When Mr. Thomas first contemplated the idea, in substitution for the Borah farm tariff motion which was defeated last Spring, he seemed to have the whole-hearted support of the Democratic-Progressive coalition.
+When Mr. Thomas first contemplated the idea, in substitution for the Borah farm tariff motion which was defeated last Spring, he seemed to have the whole-hearted support of the Democratic-Progressive coalition. Now that the coalition believes that it has the whip hand, it apparently would concentrate on each rate as it comes up, rather than to try to drive a blanket proposal through the Senate.
 
-*Continued on Page Ten.*
+Leaders of the combination seemed to think it would be better strategy to try to reduce industrial rates and increase farm rates in regular order than to force a move to take all industrial benefits out of the bill. Another factor is that some of the coalitionists favor certain industrial increases and would be loath to oppose them.
+
+Mr. Thomas, however, said he would press his amendment as soon as the rates came up for consideration, which is expected to be early next week.
+
+His amendment provides that the tariff bill be recommitted to the Finance Committee with instructions to eliminate the rates in all schedules except sugar, tobacco and other agricultural products.
+
+It would permit amendments to all schedules to be offered from the floor after the elimination is made. This would be necessary even for the agrarians, as some of the eliminated schedules would affect subjects in which they are interested. The sundries schedule relates to hides, for example. The free list has many "farm" subjects, and the hemp and wool schedules are of great concern to the farmers.
+
+Aroused by the statement that the Old Guard seeks to break the opposition against the present flexible provisions with promises of tariff rate compromises, Democrats mentioned in a list which included "prospects" of new votes for the flexible clause flatly denied that they could be thus induced.
+
+"Ever since the Democrats in the Senate, with two or three exceptions, and the Progressive Republicans agreed to fight as a unit for the repeal of the flexible provision in the present tariff act, Republican reactionary leaders have sought to create the impression that the coalition would break down when confronted by opportunities that would be offered for trading on specific rates," the Democratic National Committee stated.
+
+"Seventeen Democratic Senators from the South have been mentioned as possibly susceptible to the bargaining influences that would be exerted in the consideration of the rate structures.
+
+"In other words, those Senators who entered into an agreement to eliminate the flexible provision are to be considered as prospectively willing to soften their opposition, if only they might procure duties on specific products for their respective States."
+
+Senator McKellar of Tennessee, referred to as one of the seventeen, said:
+
+"I am no more interested in manganese than I am in any other article in any other schedule. Though I have prepared an amendment on manganese, I have not definitely determined whether I am going to offer it or not. I may vote to keep it on the free list. If our reactionary Republican friends are depending on me to help them in their high protective fight, their chances are exceedingly slim.
+
+**Would Kill Bill if Necessary.**
+
+"I am opposed to the flexible provision without regard to any schedule or item on any schedule, and I shall use every parliamentary tactic to defeat any tariff bill that does not contain the Simmons-Norris flexible amendment.
+
+"Unless those in charge of this tariff bill agree beforehand that they are going to retain the Simmons-Norris provision in conference, I am willing to join in any proper movement to secure its retention or to kill the bill."
+
+"The principle of retaining in Congress the power to levy taxes is more important than this bill or any other that has been considered in the Congress in a decade," Senator Ashurst of Arizona said.
+
+Senator Hayden of Arizona commented:
+
+"I am unalterably opposed to log-rolling. Every item in the tariff should stand upon its own merits and therefore I will not make any trade on the bill."
+
+Senator King of Utah said:
+
+"I can't believe that the Republicans would submit a bill that would be fair and just to the people, such as would commend my support."
+
+"I don't propose to bargain on a principle which is fundamental for any schedule," declared Senator Bratton of New Mexico.
+
+Senator Swanson of Virginia asserted:
+
+"The theory that he might change my view of the flexible provision is too absurd to be considered seriously."
