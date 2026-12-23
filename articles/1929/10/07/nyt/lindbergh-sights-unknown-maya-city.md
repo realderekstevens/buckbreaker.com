@@ -3,7 +3,7 @@ title          = "Lindbergh Sights Unknown Maya City"
 summary        = "Flying over the Yucatan Peninsula with Mrs. Lindbergh and Carnegie Institution archaeologists, Colonel Lindbergh sights the ruins of a large Maya city unknown to science in Northern Peten, then lands at Merida."
 kind           = "story"
 tags           = ["charles a. lindbergh", "archaeology", "maya", "aviation"]
-boxes          = [{page = 1, x = 0.378, y = 0.275, w = 0.117, h = 0.715}]
+boxes          = [{page = 1, x = 0.378, y = 0.275, w = 0.117, h = 0.715}, {page = 13, x = 0.143, y = 0.247, w = 0.110, h = 0.090}, {page = 13, x = 0.258, y = 0.247, w = 0.115, h = 0.090}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"
 +++
@@ -42,8 +42,14 @@ The giant Siborsky plane was stripped of all but bare necessaries for yesterday'
 
 At their departure the explorers seemed tense with the strangeness and romance of their venture and at the prospect of delving into the secrets of the Mayas who fifteen centuries ago may have developed such appurtenances of civilization as a jury trial system, a calendar said to be more perfect than ours, and a dawning literature.
 
-The purpose of the flight was explained as to determine the effectiveness of studying the ancient cities from the air and of locating such others as may exist hidden in the
+The purpose of the flight was explained as to determine the effectiveness of studying the ancient cities from the air and of locating such others as may exist hidden in the jungles of Northern Guatemala, British Honduras, Yucatan, Campeche and Quintana Roo. Once located and maped land parties can be sent for a more thorough exploration.
 
-*Continued on Page Thirteen.*
+Of three large remaining unknown regions in the Yucatan peninsula, one was reconoitered yesterday by the Lindberghs, who planned to fly over a second today, and explore the third later. The flights are being made under the auspices of the Carnegie Institute and the Pan-American airways.
+
+MERIDA, Yucatan, Oct. 6 (AP).—Colonel Lindbergh and his wife were heartily received here today by local authorities and officials when they flew from Belize.
+
+The aviator was invited to lunch by Governor Torre Diaz, but could not take time from his survey to accept. The party rested here tonight and will return to Belize early tomorrow. Colonel and Mrs. Lindbergh were guests at the home of Colonal Garza Leal, inspector general of police.
+
+*"maped," "reconoitered" and "Colonal" as printed.*
 
 *"Lindberg," "seven day," "FiFteen," "Lindgergh," "Uaxatum" and "Siborsky" as printed.*
