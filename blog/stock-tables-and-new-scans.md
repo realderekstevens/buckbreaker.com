@@ -1,6 +1,7 @@
 +++
 title   = "The October 1929 stock tables, and December's papers"
 date    = "2026-12-11"
+time    = "06:24"
 summary = "The New York Stock Exchange tables for every trading day from October 21 to 31, 1929 are now transcribed, all but the short Saturday session, and the rest of December 1929 is coming in."
 +++
 

@@ -2,19 +2,20 @@ package generator
 
 // The site's own pages: /about/ from about.md and /blog/ from blog/*.md, both at the repo root.
 // Each file starts with +++ TOML frontmatter like an article: title, and for a blog post
-// date = "YYYY-MM-DD" and an optional summary. The post's address is its file name:
+// date = "YYYY-MM-DD", an optional time = "HH:MM" and an optional summary. The post's address is its file name:
 // blog/first-post.md -> /blog/first-post/. Both pages are always written, so the menu's links
 // hold even with no about.md and no posts.
 
 import "core:fmt"
 import "core:os"
 import "core:slice"
+import "core:strconv"
 import "core:strings"
 
 import "../archive"
 
 Post :: struct {
-	slug, title, date, summary, html: string,
+	slug, title, date, time, summary, html: string,
 }
 
 // Splits "+++\n<toml>\n+++\n<markdown>"; ok is false when the frontmatter is missing or bad.
@@ -49,6 +50,14 @@ post_date :: proc(iso: string) -> string {
 	return fmt.aprintf("%s %d, %d", MONTHS[d.month - 1], d.day, d.year)
 }
 
+// "December 11, 2026, 6:23 AM", or the date alone for a post without a time.
+post_when :: proc(p: Post) -> string {
+	if len(p.time) != 5 do return post_date(p.date)
+	h, ok := strconv.parse_int(p.time[:2], 10)
+	if !ok || h > 23 do return post_date(p.date)
+	return fmt.aprintf("%s, %d:%s %s", post_date(p.date), (h + 11) % 12 + 1, p.time[3:], "AM" if h < 12 else "PM")
+}
+
 load_posts :: proc(root: string) -> (posts: [dynamic]Post, ok: bool) {
 	dir := join_path(root, "blog")
 	if !os.exists(dir) do return posts, true
@@ -61,7 +70,7 @@ load_posts :: proc(root: string) -> (posts: [dynamic]Post, ok: bool) {
 			return posts, false
 		}
 		t, body := read_md_page(join_path(dir, name)) or_return
-		p := Post{slug = slug, title = archive.toml_string(t, "title"), date = archive.toml_string(t, "date"), summary = archive.toml_string(t, "summary")}
+		p := Post{slug = slug, title = archive.toml_string(t, "title"), date = archive.toml_string(t, "date"), time = archive.toml_string(t, "time"), summary = archive.toml_string(t, "summary")}
 		if p.title == "" || p.date == "" {
 			fmt.eprintfln("blog/%s: needs a title and a date", name)
 			return posts, false
@@ -69,7 +78,12 @@ load_posts :: proc(root: string) -> (posts: [dynamic]Post, ok: bool) {
 		p.html = archive.markdown_to_html(body)
 		append(&posts, p)
 	}
-	slice.sort_by(posts[:], proc(a, b: Post) -> bool {return a.date > b.date if a.date != b.date else a.slug < b.slug})
+	// Newest first. Posts of the same minute are numbered in order, so the higher name is newer.
+	slice.sort_by(posts[:], proc(a, b: Post) -> bool {
+		if a.date != b.date do return a.date > b.date
+		if a.time != b.time do return a.time > b.time
+		return a.slug > b.slug
+	})
 	return posts, true
 }
 
@@ -81,7 +95,7 @@ write_blog :: proc(s: ^Site) -> bool {
 	if len(posts) == 0 do fmt.sbprintln(&b, `<p class="lede">No posts yet.</p>`)
 	fmt.sbprintln(&b, `<ul class="posts">`)
 	for p in posts {
-		fmt.sbprintfln(&b, `<li><p class="meta">%s</p><h2><a href="/blog/%s/">%s</a></h2>`, esc(post_date(p.date)), p.slug, esc(p.title))
+		fmt.sbprintfln(&b, `<li><p class="meta">%s</p><h2><a href="/blog/%s/">%s</a></h2>`, esc(post_when(p)), p.slug, esc(p.title))
 		if p.summary != "" do fmt.sbprintfln(&b, `<p>%s</p>`, esc(p.summary))
 		fmt.sbprintln(&b, `</li>`)
 	}
@@ -94,7 +108,7 @@ write_blog :: proc(s: ^Site) -> bool {
 		url := fmt.aprintf("/blog/%s/", p.slug)
 		open_page(s, &pb, {title = p.title, url = url, description = p.summary, crumbs = {{"Blog", "/blog/"}, {post_date(p.date), ""}}})
 		fmt.sbprintfln(&pb, `<h1>%s</h1>`, esc(p.title))
-		fmt.sbprintfln(&pb, `<p class="meta">%s</p>`, esc(post_date(p.date)))
+		fmt.sbprintfln(&pb, `<p class="meta">%s</p>`, esc(post_when(p)))
 		fmt.sbprintfln(&pb, `<div class="article-body">%s</div>`, p.html)
 		close_page(s, &pb)
 		emit(s, url, &pb) or_return
