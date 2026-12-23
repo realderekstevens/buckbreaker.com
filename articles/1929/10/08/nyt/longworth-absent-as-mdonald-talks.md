@@ -3,7 +3,7 @@ title          = "Longworth Absent as M'Donald Talks"
 summary        = "Speaker and Mrs. Longworth stay away from the House session receiving Premier MacDonald and from the White House dinner for him, feeding talk of a feud with Mrs. Gann, Vice President Curtis's sister, over her place in official society."
 kind           = "story"
 tags           = ["Nicholas Longworth", "Dolly Gann", "Washington society", "Ramsay MacDonald"]
-boxes          = [{page = 1, x = 0.713, y = 0.331, w = 0.108, h = 0.621}]
+boxes          = [{page = 1, x = 0.713, y = 0.331, w = 0.108, h = 0.621}, {page = 3, x = 0.147, y = 0.850, w = 0.226, h = 0.135}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"
 +++
@@ -35,6 +35,16 @@ Nevertheless, Washington society is convinced that there is a "feud" on between 
 It is recalled that early last Spring a dinner of large magnitude came near going on the rocks because of the failure of the Longworths and the Vice President and his sister to attend it. This affair was given by Mr. and Mrs. Eugene Meyer, the former at the time a member of the
 Federal Farm Loan Board.
 
-The Meyers wanted the Vice President and Mrs. Gann as well as the Longworths at their board, and made arrangements which, they thought, would be satisfactory to the two groups. They proposed that their guests should be seated at small tables each to accommodate ten per-
+The Meyers wanted the Vice President and Mrs. Gann as well as the Longworths at their board, and made arrangements which, they thought, would be satisfactory to the two groups. They proposed that their guests should be seated at small tables each to accommodate ten persons, and in this way, they believed, there could be no possibility of complaint on the part of any one that he or she was not properly seated.
 
-*Continued on Page Three.*
+**Would Uphold Dignity of Speaker.**
+
+But this plan did not work. The Longworths declined the Meyer invitation, and when this became noised about Vice President Curtis and Mrs. Gann sent regrets.
+
+It has always been believed here that the Longworths absented themselves from the Meyer dinner to avoid a situation that might have embarrassed somebody, and if gossip is to be credited there will be few occasions during this administration when Speaker and Mrs. Longworth will be present at social affairs attended by Vice President Curtis and Mrs. Gann.
+
+The Longworths are understood to take the position that while the wife of a Vice President outranks the wife of the Speaker, this precedence does not extend to any other member of the family of the Vice President.
+
+This is their stand, and their friends insist that they intend to maintain it at all hazards. It was pointed out here that to accord Mrs. Gann the place accorded to the wife of a Vice President would cause her to outrank the wives of all other officials, including Ambassadors, Ministers and the Cabinet as well as the Speaker of the House.
+
+Friends of the Longworths assert that they are engaged in an endeavor to uphold the dignity attaching to the office of Speaker, and that the personal equation does not enter into the situation at all so far as they are concerned.
