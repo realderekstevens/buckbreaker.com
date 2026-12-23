@@ -3,7 +3,7 @@ title          = "Kahn Refuses Post in Senate Campaign; Calls Choice Unwise"
 summary        = "Otto H. Kahn, in a letter to Senator George H. Moses, declines to serve as treasurer of the Republican Senatorial Campaign Committee, citing the 'divided reception' his appointment met among Progressive Republicans."
 kind           = "story"
 tags           = ["otto h. kahn", "george h. moses", "republican party", "senate"]
-boxes          = [{page = 1, x = 0.268, y = 0.115, w = 0.120, h = 0.840}]
+boxes          = [{page = 1, x = 0.268, y = 0.115, w = 0.120, h = 0.840}, {page = 14, x = 0.286, y = 0.843, w = 0.117, h = 0.134}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"
 +++
@@ -51,6 +51,6 @@ Very faithfully yours,
 OTTO H. KAHN.  
 Hon. George H. Moses, The Senate, Washington, D. C.
 
-Influential Republicans expressed regret that Mr. Kahn had decided not to take the post of treasurer of the Republican Senatorial committee. It was recalled that he was re-
+Influential Republicans expressed regret that Mr. Kahn had decided not to take the post of treasurer of the Republican Senatorial committee. It was recalled that he was reluctant to take the place when first approached and agreed to do so only upon being urged by both Senator Moses and Mr. Huston.
 
-*Continued on Page Fourteen.*
+Among Mr. Kahn's friends in the Republican organization there was a disposition to criticize some of the speakers at the Milbank dinner for having placed Mr. Kahn in a false light. Mr. Kahn, it was said, is on very friendly terms with several of the progressive Senators, including Senators William E. Borah of Idaho and Hiram Johnson of California, and never has been concerned in any plan to make political war on any of the progressive Republican group.

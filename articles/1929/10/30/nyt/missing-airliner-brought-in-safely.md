@@ -3,7 +3,7 @@ title          = "Missing Airliner Brought In Safely"
 summary        = "Western Air Express liner 113, lost for more than a day after a snowstorm forced it down on a New Mexico mesa, lands at Albuquerque with its crew of three and two passengers, who spent a cold night in a deserted ranch house."
 kind           = "story"
 tags           = ["aviation", "western air express", "new mexico", "air accidents"]
-boxes          = [{page = 1, x = 0.383, y = 0.271, w = 0.120, h = 0.534}]
+boxes          = [{page = 1, x = 0.383, y = 0.271, w = 0.120, h = 0.534}, {page = 17, x = 0.387, y = 0.045, w = 0.115, h = 0.366}, {page = 17, x = 0.503, y = 0.048, w = 0.115, h = 0.187}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"
 +++
@@ -38,8 +38,34 @@ They told of a harrowing night which followed the forced landing, of tramping th
 
 "We left Holbrook, flying east," Doles said, "and were about one hour out when we had to dodge a storm. I nosed her down towards St. John's. Suddenly the storm seemed to break over us all at once, and a landing became a necessity.
 
-"I found a small spot, and it
+"I found a small spot, and it looked safe, so I got down there as snappily as possible. I thought the weather would clear later in the afternoon.
 
-*Continued on Page Seventeen.*
+"During the afternoon a woman, who had seen us land, called and said we could find a house a mile or so away. The weather was not clearing as we expected, so we decided to dig in and all moved over to the house.
+
+"I built a big fire, and we tried to be as comfortable as possible, but we nearly froze. The storm meanwhile was increasing. We had nothing to eat or drink. The light lunches all had been consumed and the water bottles emptied.
+
+"About 1:30 this afternoon I saw a chance to get away and we took it. It started to snow just as we took off, landing at Albuquerque an hour later."
+
+Doles said the motor trouble did not figure in the forced landing at all, but the weather was impassable.
+
+**Foot of Snow in Morning.**
+
+Dr. Ward praised Doles's abolity as pilot, and gave him the credit of bringing the ship through safely.
+
+"The storm we encountered was impassable," Dr. Ward said. "It just smothered us all at once. Doles did the right thing; nothing could have passed through it.
+
+"The snow was about a foot deep this morning, and my appetite was deeper than that."
+
+Mr. Merz, a veteran air-traveler, also expressed great confidence in Doles's flying technique.
+
+"We had a good time last night sitting before that fire kidding each other about what might have been. It is a real experience," he said.
+
+A trapper gave the marooned men their bearings. They were ten miles southeast of Trechado, the nearest postoffice, and sixty-seven miles from the nearest telephone. The nearest house was five miles away but there were two deserted cabins about a mile away. It was in one of these cabins that they spent the night.
+
+The next morning some old dried beans and flour were found. Dr. Ward was elected cook, and after a noon dinner of stewed beans and biscuits, the air voyagers took off, their plane spiraling out of the valley and heading for Albuquerque.
+
+Mr. Merz plans to continue by plane tomorrow to Kansas City. Dr. Ward, who was scheduled to speak at a meeting of dentists in Fort Worth today, decided to return to Los Angeles by plane.
+
+*"abolity" as printed.*
 
 *The steward is "Britton" earlier in the story and "Britten" here, as printed.*
