@@ -24,7 +24,20 @@ Config :: struct {
 	hero_issue: string, // home page: "YYYY-MM-DD", the issue on the hero's card and its first button
 	analytics: string, // Google Analytics measurement ID (G-...); "" for none
 	edit_link: string, // article "Edit this page" link; {path} is the file's path from the repo root; "" for none
-	featured_securities: []string, // home page: securities.toml ids shown under "Featured securities", in order
+	featured_securities: []string, // home page: securities.toml ids featured on it, in order
+	crash_chart: string, // home page with a hero: the securities.toml id its chart draws; "" for no chart
+	shelves:   []string, // home page with a hero: shelves of front pages, "# Title | note" then "YYYY-MM-DD paper Label"
+	reel:      []string, // home page with a hero: front pages ("YYYY-MM-DD paper") on the microfilm reader
+}
+
+// The strings of a list; empty when the key is missing.
+@(private = "file")
+string_list :: proc(t: ^Table, key: string) -> []string {
+	list := make([dynamic]string)
+	if v, has := toml_get(t, key); has {
+		if arr, is := v.([]Value); is do for item in arr do if str, ok := item.(string); ok && str != "" do append(&list, str)
+	}
+	return list[:]
 }
 
 // Finds newsarchive.toml in the current folder or a parent and loads it.
@@ -63,11 +76,10 @@ config_load :: proc(allocator := context.allocator) -> (cfg: Config, ok: bool) {
 			cfg.hero_issue = toml_string(t, "site.hero_issue")
 			cfg.edit_link = toml_string(t, "site.edit_link")
 			cfg.analytics = toml_string(t, "site.analytics")
-			if v, has := toml_get(t, "site.featured_securities"); has {
-				list := make([dynamic]string)
-				if arr, is := v.([]Value); is do for item in arr do if str, sok := item.(string); sok && str != "" do append(&list, str)
-				cfg.featured_securities = list[:]
-			}
+			cfg.crash_chart = toml_string(t, "site.crash_chart")
+			cfg.featured_securities = string_list(t, "site.featured_securities")
+			cfg.shelves = string_list(t, "site.shelves")
+			cfg.reel = string_list(t, "site.reel")
 			out := toml_string(t, "site.out", "build/site")
 			cfg.out = out if strings.has_prefix(out, "/") else strings.concatenate({dir, "/", out})
 			if cfg.jobs <= 0 do cfg.jobs = os.get_processor_core_count()

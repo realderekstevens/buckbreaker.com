@@ -3,7 +3,8 @@ package generator
 // Home page ("/"): the feature (site.feature in newsarchive.toml), then the whole archive (years,
 // publications). The feature is either a month ("1929-10": its calendar and a card per transcribed
 // front page) or an event id from events.toml ("great-crash": the event, its tags, and the front
-// page of each of its key dates).
+// page of each of its key dates). With an event and site.hero_title the page is laid out as a
+// newspaper front page instead: see frontpage.odin.
 
 import "core:fmt"
 import "core:slice"
@@ -27,13 +28,19 @@ write_home :: proc(s: ^Site, quotes: []Quote = nil) -> bool {
 		}
 		head.jsonld = fmt.aprintf(`{{"@context":"https://schema.org","@type":"WebSite","name":%s,"url":"%s/","description":%s}}`, json_str(s.cfg.site_title), s.cfg.base_url, json_str(head.description))
 	}
+	event := find_event(s, s.cfg.feature)
+	front := event != nil && s.cfg.hero_title != ""
+	head.nameplate = front
 	open_page(s, &b, head)
 	// With a featured month only: the plain home page is a snapshot test, and these lists change with time.
-	event := find_event(s, s.cfg.feature)
 	featured := false
-	if event != nil {
-		// The event leads the page with the hero inside it, then the recent lists and the welcome.
-		featured = write_feature_event(s, &b, event, quotes)
+	if front {
+		posts := load_posts(s.cfg.root) or_return
+		write_front_page(s, &b, event, quotes, posts[:]) // frontpage.odin
+		featured = true
+	} else if event != nil {
+		// The event leads the page, then the recent lists and the welcome.
+		featured = write_feature_event(s, &b, event)
 		write_recent(s, &b, quotes)
 		write_welcome(s, &b)
 	} else {
@@ -45,13 +52,14 @@ write_home :: proc(s: ^Site, quotes: []Quote = nil) -> bool {
 	} else {
 		fmt.sbprintln(&b, `<h1>The newspaper archive</h1>`)
 	}
-	fmt.sbprintfln(&b, `<p class="lede">Old newspapers and magazines, page by page — %d pages from %d publications, %d to %d. Read the scans, zoom into the print, and read the machine text.</p>`, total_pages, len(papers_with_issues(s)), s.years[0], s.years[len(s.years) - 1])
+	fmt.sbprintfln(&b, `<p class="lede">Old newspapers and magazines, page by page — %s pages from %d publications, %d to %d. Read the scans, zoom into the print, and read the machine text.</p>`, thousands(total_pages), len(papers_with_issues(s)), s.years[0], s.years[len(s.years) - 1])
 	fmt.sbprintfln(&b, `<%s id="dates">Browse by date</%s>`, "h3" if featured else "h2", "h3" if featured else "h2")
 	fmt.sbprintln(&b, `<div class="years">`)
 	for y in s.years do fmt.sbprintf(&b, `<a href="/%d/">%d</a>`, y, y)
 	fmt.sbprintln(&b, `</div>`)
 	fmt.sbprintfln(&b, `<%s>Browse by publication</%s>`, "h3" if featured else "h2", "h3" if featured else "h2")
 	write_paper_list(s, &b)
+	if front do write_welcome(s, &b)
 	close_page(s, &b)
 	return emit(s, "/", &b)
 }
@@ -156,7 +164,7 @@ date_before :: proc(a, b: archive.Date) -> bool {
 // Writes the featured event: its title and intro, its tags, a calendar of the month with the most
 // key dates, and the front page of every key date that has scans, labelled with that day's tags.
 // Returns false (and writes nothing) when none of its key dates has scans.
-write_feature_event :: proc(s: ^Site, b: ^strings.Builder, e: ^Event, quotes: []Quote = nil) -> bool {
+write_feature_event :: proc(s: ^Site, b: ^strings.Builder, e: ^Event) -> bool {
 	keys := make([dynamic]archive.Date) // key dates with scans, by date, once each
 	for tag in e.tags do for k in tag.dates {
 		if find_day(s, k) == nil do continue
@@ -181,15 +189,8 @@ write_feature_event :: proc(s: ^Site, b: ^strings.Builder, e: ^Event, quotes: []
 
 	fmt.sbprintln(b, `<section class="feature">`)
 	span := fmt.aprintf(" · %s", e.span) if e.span != "" else ""
-	if s.cfg.hero_title != "" {
-		// The hero heads the event: its line is the page's h1 and the event is named above it.
-		fmt.sbprintfln(b, `<p class="kicker">Featured event · <a href="%s">%s</a>%s</p>`, event_url(e), esc(e.title), esc(span))
-		write_hero(s, b, quotes)
-		fmt.sbprintfln(b, `<h2 class="feature-title"><a href="%s">%s</a></h2>`, event_url(e), esc(e.title))
-	} else {
-		fmt.sbprintfln(b, `<p class="kicker">Featured event%s</p>`, esc(span))
-		fmt.sbprintfln(b, `<h1><a href="%s">%s</a></h1>`, event_url(e), esc(e.title))
-	}
+	fmt.sbprintfln(b, `<p class="kicker">Featured event%s</p>`, esc(span))
+	fmt.sbprintfln(b, `<h1><a href="%s">%s</a></h1>`, event_url(e), esc(e.title))
 	intro := s.cfg.feature_intro if s.cfg.feature_intro != "" else e.intro
 	if intro != "" do fmt.sbprintfln(b, `<p class="lede">%s</p>`, esc(intro))
 	fmt.sbprintf(b, `<p class="meta">%s · %s transcribed · <a href="%s">the whole event</a>`, plural(len(keys), "key day", "key days"), plural(len(e.hits), "article", "articles"), event_url(e))
@@ -259,8 +260,7 @@ write_month_cal :: proc(b: ^strings.Builder, year, month: int, linked: map[int]b
 	fmt.sbprintln(b, `</div></section>`)
 }
 
-// The welcome at the top of the home page:
-// a call to check transcriptions on GitHub when the site has an edit link.
+// A call to check transcriptions on GitHub when the site has an edit link.
 write_welcome :: proc(s: ^Site, b: ^strings.Builder) {
 	if !strings.contains(s.cfg.edit_link, "/edit/") do return
 	fmt.sbprintln(b, `<section class="welcome recent">`)
@@ -270,90 +270,4 @@ write_welcome :: proc(s: ^Site, b: ^strings.Builder) {
 		fmt.sbprintfln(b, `<p>Every transcription lives as a plain text file in the <a href="%s">archive on GitHub</a>. When you read an article, check it against the scan: if it matches, let us know it is confirmed; if a word, figure or name is wrong, use the article's "Edit this page" link or <a href="%s/issues">open an issue</a> on GitHub and we will fix it.</p>`, repo, repo)
 	}
 	fmt.sbprintln(b, `</section>`)
-}
-
-// The hero at the top of the home page: hero_title and hero_lede with a button to the hero issue
-// and one to the dates beside that issue's front page, large; then one strip with the market of
-// that day. Returns false (and writes nothing) when hero_title is not set.
-write_hero :: proc(s: ^Site, b: ^strings.Builder, quotes: []Quote) -> bool {
-	if s.cfg.hero_title == "" do return false
-	iss: ^Issue
-	if d, ok := archive.parse_date_prefix(s.cfg.hero_issue); ok {
-		if day := find_day(s, d); day != nil && len(day.issues) > 0 do iss = day.issues[0]
-	}
-	fmt.sbprintln(b, `<div class="hero">`)
-	fmt.sbprintln(b, `<div class="hero-text">`)
-	fmt.sbprintfln(b, `<h1>%s</h1>`, esc(s.cfg.hero_title))
-	if s.cfg.hero_lede != "" do fmt.sbprintfln(b, `<p class="lede">%s</p>`, esc(s.cfg.hero_lede))
-	fmt.sbprint(b, `<p class="actions">`)
-	if iss != nil do fmt.sbprintf(b, `<a class="cta" href="%s">Start at %s %d, %d</a>`, issue_url(iss), MONTHS[iss.date.month - 1], iss.date.day, iss.date.year)
-	fmt.sbprintln(b, `<a class="cta ghost" href="#dates">Browse by date</a></p>`)
-	fmt.sbprintln(b, `</div>`)
-	if iss != nil do write_hero_front(s, b, iss)
-	fmt.sbprintln(b, `</div>`)
-	if iss != nil do write_hero_markets(s, b, iss, quotes)
-	return true
-}
-
-// The hero issue's front page at a readable size, with its date, paper, tags and lead story.
-write_hero_front :: proc(s: ^Site, b: ^strings.Builder, iss: ^Issue) {
-	name := paper_name(s, iss.code)
-	stem := ""
-	for p in iss.pages do if p.page == 1 do stem = p.stem
-	small := publish_image(s, stem, "t300.webp") if stem != "" else ""
-	big := publish_image(s, stem, "r1600.webp") if stem != "" else ""
-	fmt.sbprintln(b, `<figure class="hero-front">`)
-	if small != "" {
-		srcset := fmt.aprintf(` srcset="%s 300w, %s 1600w" sizes="(max-width: 900px) 60vw, 380px"`, small, big) if big != "" else ""
-		fmt.sbprintfln(b, `<a class="hero-scan" href="%s"><img src="%s"%s alt="%s, %s, front page" width="300" height="400" fetchpriority="high"></a>`, page_url(iss, 1), small, srcset, esc(name), short_date(iss.date))
-	}
-	fmt.sbprintln(b, `<figcaption>`)
-	labels := make([dynamic]string, context.temp_allocator)
-	for tag in day_event_tags(s, iss.date) do if !slice.contains(labels[:], tag.label) do append(&labels, tag.label)
-	kicker := "Featured issue"
-	if len(labels) > 0 do kicker = fmt.aprintf("Featured issue · %s", strings.join(labels[:], " · "))
-	fmt.sbprintfln(b, `<p class="kicker">%s</p>`, esc(kicker))
-	fmt.sbprintfln(b, `<p class="hero-date"><a href="%s">%s</a></p>`, issue_url(iss), esc(long_date(iss.date)))
-	if lead := lead_story(iss); lead != nil do fmt.sbprintfln(b, `<p class="lead"><a href="%s">%s</a></p>`, article_url(iss, lead), esc(lead.title))
-	fmt.sbprintfln(b, `<p class="meta">%s · %s</p>`, esc(name), plural(len(iss.pages), "page", "pages"))
-	fmt.sbprintln(b, `</figcaption></figure>`)
-}
-
-// Under the hero, one strip: what the market did that day, per exchange (shares, declines,
-// gains, unchanged, breadth bar), the biggest declines and the most active stocks of the New York
-// Stock Exchange, and a link to the issue's markets page.
-write_hero_markets :: proc(s: ^Site, b: ^strings.Builder, iss: ^Issue, quotes: []Quote) {
-	m, ok := issue_markets(iss, quotes)
-	if !ok || len(m.days) == 0 || len(m.days[0].rows) == 0 do return
-	d0 := &m.days[0]
-	fmt.sbprintln(b, `<section class="market-strip">`)
-	fmt.sbprintfln(b, `<header><p class="kicker">The market on %s, %s %d, %d</p><a class="more" href="%s#summary">Every table from that day →</a></header>`, WEEKDAYS[weekday(d0.trade.year, d0.trade.month, d0.trade.day)], MONTHS[d0.trade.month - 1], d0.trade.day, d0.trade.year, markets_url(iss))
-	fmt.sbprintln(b, `<div class="ms-grid">`)
-	for &d in m.days {
-		if len(d.rows) == 0 do continue
-		shares := d.printed if d.printed != "" else thousands(int(d.shares))
-		short := "NYSE" if d.exchange == "NYSE" else "Curb Exchange" if d.exchange == "Curb" else d.name
-		fmt.sbprintln(b, `<div class="ms-ex">`)
-		fmt.sbprintfln(b, `<p class="ms-name">%s</p>`, esc(short))
-		fmt.sbprintfln(b, `<p class="ms-big">%s <span>shares</span></p>`, esc(shares))
-		fmt.sbprintfln(b, `<p class="ms-counts"><span class="down">%d declined</span><span class="up">%d gained</span><span>%d unchanged</span></p>`, d.down, d.up, d.flat)
-		fmt.sbprintfln(b, `<div class="breadth" role="img" aria-label="%d gained, %d declined, %d unchanged"><span class="up" style="flex:%d"></span><span class="flat" style="flex:%d"></span><span class="down" style="flex:%d"></span></div>`, d.up, d.down, d.flat, d.up, d.flat, d.down)
-		fmt.sbprintln(b, `</div>`)
-	}
-	list :: proc(s: ^Site, b: ^strings.Builder, title: string, rows: []Quote, pct: bool) {
-		if len(rows) == 0 do return
-		fmt.sbprintfln(b, `<div class="ms-list"><p class="ms-name">%s</p><ol>`, title)
-		for q in rows {
-			if pct {
-				p, _ := pct_change(q)
-				fmt.sbprintfln(b, `<li>%s <span class="down">%.1f%%</span></li>`, quote_name(s, q), p)
-			} else {
-				fmt.sbprintfln(b, `<li>%s <span class="dim">%s</span></li>`, quote_name(s, q), esc(q.cells[.Sales].text))
-			}
-		}
-		fmt.sbprintln(b, `</ol></div>`)
-	}
-	list(s, b, "Biggest declines", top_rows(d0.rows[:], 3, by_loss), true)
-	list(s, b, "Most active", top_rows(d0.rows[:], 3, by_sales), false)
-	fmt.sbprintln(b, `</div></section>`)
 }

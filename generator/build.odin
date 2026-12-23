@@ -98,6 +98,7 @@ build_site :: proc(cfg: archive.Config) -> bool {
 	write_events(&s) or_return
 	write_not_found(&s) or_return
 	write_api(&s) or_return
+	write_search(&s) or_return
 	write_quotes(&s, quotes) or_return
 	write_securities(&s, quotes) or_return
 	write_sitemap(&s) or_return // last, so it lists every page
@@ -346,6 +347,7 @@ Page_Head :: struct {
 	tape:        string, // the day's stock tape under the header (issue_tape), optional
 	full_title:  string, // the whole <title>, instead of "<title> — <site title>"; optional
 	jsonld:      string, // a schema.org JSON-LD object for the head, optional
+	nameplate:   bool, // the front page: the site's name large over the menu bar
 }
 
 Crumb :: struct {
@@ -400,10 +402,21 @@ open_page :: proc(s: ^Site, b: ^strings.Builder, h: Page_Head) {
 	fmt.sbprintln(b, `</head>`)
 	fmt.sbprintln(b, `<body>`)
 	fmt.sbprintln(b, MICROFILM_FILTER)
-	fmt.sbprintln(b, `<header class="site-header"><div class="inner">`)
-	fmt.sbprintfln(b, `<a class="brand" href="/">%s</a>`, esc(s.cfg.site_title))
+	if h.nameplate {
+		issues, pages := 0, 0
+		for d in s.days do for iss in d.issues do issues, pages = issues + 1, pages + len(iss.pages)
+		fmt.sbprintln(b, `<header class="site-header front"><div class="nameplate">`)
+		fmt.sbprintfln(b, `<p>%s issues<br>%s pages</p>`, thousands(issues), thousands(pages))
+		fmt.sbprintfln(b, `<a class="brand" href="/">%s</a>`, esc(s.cfg.site_title))
+		fmt.sbprintfln(b, `<div><p data-today>Old newspapers,<br>page by page</p></div>`)
+		fmt.sbprintln(b, `</div><div class="inner">`)
+	} else {
+		fmt.sbprintln(b, `<header class="site-header"><div class="inner">`)
+		fmt.sbprintfln(b, `<a class="brand" href="/">%s</a>`, esc(s.cfg.site_title))
+	}
 	fmt.sbprintln(b, `<nav class="nav"><a href="/#dates">Dates</a><a href="/papers/">Papers</a><a href="/events/">Events</a><a href="/names/">Names</a><a href="/blog/">GitHub</a><a href="/about/">About</a></nav>`)
 	fmt.sbprintln(b, `<div class="modes" role="group" aria-label="Colour"><button type="button" data-mode="blue">Nord</button><button type="button" data-mode="green">Green</button><button type="button" data-mode="black">Black</button></div>`)
+	fmt.sbprintln(b, SEARCH_BOX)
 	fmt.sbprintln(b, `</div></header>`)
 	if h.tape != "" do strings.write_string(b, h.tape)
 	fmt.sbprintln(b, `<main>`)

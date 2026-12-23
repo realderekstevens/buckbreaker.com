@@ -23,14 +23,33 @@ out = "build/site"
 # What the home page features: an event id from events.toml ("great-crash") or a month (YYYY-MM).
 # feature_intro replaces the event's own intro on the home page. Leave both out for a plain home page.
 feature = "great-crash"
-# The home page opens with a hero: a line, a paragraph, and the card of one issue (YYYY-MM-DD) with
-# that day's market figures. Leave hero_title out for no hero.
-hero_title = "Read the crash of 1929 the way it was printed, one day at a time."
+# With an event featured, hero_title lays the home page out as a newspaper front page: this line over
+# a price chart, beside the front page of hero_issue (YYYY-MM-DD); then tiles, shelves and the
+# microfilm reader. hero_lede is the page's description in search results. Leave hero_title out for
+# the plain event page.
+hero_title = "Read the crash of 1929 the way it was printed"
 hero_lede = "Full page scans of The New York Times, with the articles transcribed and every day's stock table checked line by line."
 hero_issue = "1929-10-29"
-# securities.toml ids shown on the home page under "Featured securities", one panel each: the 1929
-# figures, the chart, the daily table and the same in today's dollars. Leave it out for none.
+# securities.toml ids: the chart at the top, and the stock in the small tile.
+crash_chart = "general-electric"
 featured_securities = ["hershey-chocolate"]
+# Shelves of front pages: "# Title | note" starts one, then a line per page, "YYYY-MM-DD paper Label".
+shelves = [
+  "# Days everyone remembers | Front pages of The Evening Star",
+  "1933-12-05 star Prohibition ends",
+  "1937-05-07 star The Hindenburg",
+  "1939-09-01 star War in Poland",
+  "1939-09-03 star Britain goes to war",
+  "1944-06-06 star D-Day",
+  "# The Great Crash | How different papers told it",
+  "1929-10-24 star Black Thursday",
+  "1929-10-25 nyt The banks step in",
+  "1929-10-28 lincoln-star The crash in Nebraska",
+  "1929-10-28 st-louis-post-dispatch The crash in St. Louis",
+  "1929-10-29 star Black Tuesday",
+]
+# Front pages on the microfilm reader, "YYYY-MM-DD paper".
+reel = ["1929-09-04 nyt", "1929-10-04 nyt", "1929-10-20 nyt", "1929-10-24 nyt", "1929-10-25 nyt", "1929-10-28 nyt", "1929-10-29 nyt", "1929-10-30 nyt", "1929-10-31 nyt", "1929-11-14 nyt"]
 # "Edit this page" link under each article; {path} becomes e.g. articles/1929/10/28/nyt/slug.md.
 # Leave it out to hide the link.
 edit_link = "https://github.com/realderekstevens/buckbreaker.com/edit/main/{path}"

@@ -77,28 +77,8 @@ write_recent :: proc(s: ^Site, b: ^strings.Builder, quotes: []Quote = nil) {
 	if quotes != nil do write_featured_securities(s, b, quotes)
 
 	// Transcriptions, newest first, in two lists of equal cards: stock tables and articles.
-	Recent :: struct {
-		iss:   ^Issue,
-		a:     ^archive.Article,
-		added: i64,
-	}
-	committed := article_add_times(s.cfg.root)
-	recent := make([dynamic]Recent)
-	for d in s.days do for iss in d.issues do for a in iss.articles {
-		t, has := committed[a.path]
-		if !has {
-			fi, err := os.stat(join_path(s.cfg.root, "articles", a.path), context.temp_allocator)
-			if err != nil do continue
-			t = time.to_unix_seconds(fi.modification_time)
-		}
-		append(&recent, Recent{iss, a, t})
-	}
+	recent := recent_articles(s)
 	if len(recent) == 0 do return
-	slice.sort_by(recent[:], proc(x, y: Recent) -> bool {
-		if x.added != y.added do return x.added > y.added
-		if x.iss.date.raw != y.iss.date.raw do return x.iss.date.raw > y.iss.date.raw
-		return x.a.page < y.a.page
-	})
 	for tables in ([]bool{true, false}) {
 		list := make([dynamic]Recent, context.temp_allocator)
 		for r in recent {
@@ -124,4 +104,31 @@ write_recent :: proc(s: ^Site, b: ^strings.Builder, quotes: []Quote = nil) {
 		}
 		fmt.sbprintln(b, `</div></section>`)
 	}
+}
+
+Recent :: struct {
+	iss:   ^Issue,
+	a:     ^archive.Article,
+	added: i64,
+}
+
+// Every article, newest transcription first.
+recent_articles :: proc(s: ^Site) -> []Recent {
+	committed := article_add_times(s.cfg.root)
+	recent := make([dynamic]Recent)
+	for d in s.days do for iss in d.issues do for a in iss.articles {
+		t, has := committed[a.path]
+		if !has {
+			fi, err := os.stat(join_path(s.cfg.root, "articles", a.path), context.temp_allocator)
+			if err != nil do continue
+			t = time.to_unix_seconds(fi.modification_time)
+		}
+		append(&recent, Recent{iss, a, t})
+	}
+	slice.sort_by(recent[:], proc(x, y: Recent) -> bool {
+		if x.added != y.added do return x.added > y.added
+		if x.iss.date.raw != y.iss.date.raw do return x.iss.date.raw > y.iss.date.raw
+		return x.a.page < y.a.page
+	})
+	return recent[:]
 }
