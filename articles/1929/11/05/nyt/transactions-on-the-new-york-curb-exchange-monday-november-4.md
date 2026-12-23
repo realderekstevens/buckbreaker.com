@@ -1,9 +1,9 @@
 +++
 title          = "Transactions on the New York Curb Exchange, Monday, November 4, 1929"
-summary        = "The Curb's full stock list for Monday, November 4, 1929, the first session after the two-day crash holiday: 3,001,400 shares, with Cities Service (859,100 shares) and American Superpower leading, plus rights and the first domestic bonds, each with the year's high and low, the day's prices, closing bid and ask, and sales."
+summary        = "The Curb's full stock list for Monday, November 4, 1929, the first session after the two-day crash holiday: 3,001,400 shares, with Cities Service (859,100 shares) and American Superpower leading, plus rights, domestic bonds and foreign bonds, each with the year's high and low, the day's prices, closing bid and ask, and sales."
 kind           = "table"
 tags           = ["great-crash", "curb exchange", "stock quotations", "trading volume"]
-boxes          = [{page = 48, x = 0.300, y = 0.020, w = 0.680, h = 0.965}]
+boxes          = [{page = 48, x = 0.300, y = 0.020, w = 0.680, h = 0.965}, {page = 49, x = 0.163, y = 0.525, w = 0.224, h = 0.440}, {page = 49, x = 0.389, y = 0.525, w = 0.224, h = 0.166}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"
 +++
@@ -724,7 +724,145 @@ Monday, November 4, 1929.
 | 163 | 96 | Asso. Tel. Util. 5½s, '44 | 107 | 108 | 107 | 108 | -7 | .. | .. | 11,000 |
 | 103⅛ | 84 | Atlas Plywood 5½s, '43 | 89 | 90 | 89 | 90 | +1 | 87 | 90 [?] | 3,000 |
 | 123 | 101½ | Beacon Oil 6s, '36 | 109⅛ | 109⅛ | 109⅛ | 109⅛ | -3⅞ | 109 | 115 | 5,000 |
+| 102¼ [?] | 98 | Bell Tel. of Can. 5s, '55 | 100⅛ | 100⅛ | 100⅛ | 100⅛ | +⅛ | 100 | 101 | 42,000 |
+| 102½ | 98⅞ | Bell T. of C. 5s, B, '57 | 101 | 101 | 101 | 101 | +1½ [?] | .. | .. | 15,000 |
+| 103 | 99 | Bos. Cons. Gas 5s, '47 | 101 | 101 | 101 | 101 | +½ | .. | .. | 2,000 |
+| 103 | 98½ | Bos. & M. R. R. 6s, '33 | 100 | 100 | 100 | 100 | .. | .. | .. | 2,000 |
+| 101¾ | 95 | Can. Cement 5½s, A, '47 | 95 | 95 | 95 | 95 | -3½ | .. | .. | 11,000 |
+| 102⅜ | 95 | Carolina P. & L. 5s, '56 | 100⅛ | 100⅜ | 100 | 100⅜ | +⅝ | 100⅛ | 100⅞ | 47,000 |
+| 90½ | 79 | Cent. States El. 5s, '48 | 80 | 82 | 80 | 82 | +¼ | 81½ | 83 | 30,000 |
+| 100⅜ | 80 | Cent. St. El. C 5½s, '54 | 85 | 85⅞ | 85 | 85 | +4⅞ | .. | .. | 53,000 |
+| 113 | 102 | Chic. N. W. 4¾s, '49 | 104⅛ | 104½ | 102¾ | 103 | -¾ | 102¾ | 103¼ | 541,000 |
+| 84⅞ | 70 | Chi. Rys. 5s, '27 ctfs. | 70 | 70 | 70 | 70 | -5 | .. | .. | 1,000 |
+| 99¾ | 72 | Cig. Sts. Real 5½s, '49 | 75 | 75 | 73 | 75 | .. | 75 | 80 | 11,000 |
+| 98⅞ | 86 | Cities S. G. P. L. 6s, '43 | 86 | 86 | 86 | 86 | -4 | .. | .. | 5,000 |
+| 108⅛ | 105 | Cleve. El. Illum. 7s, '41 | 107 | 107 | 107 | 107 | .. | 100 | 107 | 2,000 |
+| 90 | 74 | Comm. Larabee 6s, '41 | 76½ | 76½ | 76½ | 76½ | -½ | .. | .. | 1,000 |
+| 96 | 75 | Consol. Textile 8s, '41 | 80⅛ | 80⅛ | 80⅛ | 80⅛ | +⅛ | .. | .. | 1,000 |
+| 91½ | 82 | Cont. G. & El. 5s, '58 | 85 | 85 | 85 | 85 | .. | 85 | 85½ | 16,000 |
+| 96¼ | 91¾ | Continental Oil 5¼s, '37 | 92¼ | 92¼ | 92¼ | 92¼ | .. | .. | .. | 2,000 |
+| 101½ | 96½ | Cudahy Packing 5s, '46 | 99¼ | 99½ | 99¼ | 99½ | +¼ | 99½ | 100 | 3,000 |
+| 99¾ | 93½ | Cudahy Pack. 5½s, 1937 | 95 | 95 | 95 | 95 | .. | 95 | 95½ | 4,000 |
+| 100⅞ | 95½ | Det. City Gas 5s, B, '50 | 99 | 99 | 99 | 99 | +1 | .. | .. | 4,000 |
+| 106½ | 103⅛ | Det. City Gas 6s, A, '47 | 104¾ | 104¾ | 104¾ | 104¾ | -⅝ | .. | .. | 3,000 |
+| 89½ | 70 | Det. Int. Bridge 7s, '52 | 70 | 70 | 70 | 70 | +⅛ | .. | .. | 2,000 |
+| 94¼ | 88 | Firest. Cot. M. 5s, 1948 | 90⅛ | 90⅛ | 90⅛ | 90⅛ | +⅛ | .. | .. | 6,000 |
+| 95¼ | 90½ | Firest. T. & R. 5s, 1942 | 92½ | 92½ | 92½ | 92½ | .. | .. | .. | 5,000 |
+| 93¼ | 78 | Fla. Pwr. & Lt. 5s, '54 | 83 | 83 | 83 | 83 | -1 | 82½ | 83 | 22,000 |
+| 118½ | 97 | Garlock Pack. 6s, 1939 | 97 | 97 | 97 | 97 | .. | .. | .. | 3,000 |
+| 97½ | 92 | Gatineau Pwr. 5s, 1956 | 92¼ | 92⅜ | 92⅛ | 92⅜ | .. | 92⅛ | 92⅜ | 90,000 |
+| 100¾ | 96⅛ | Gatineau Pwr. 6s, 1941 | 96½ | 96½ | 96½ | 96½ | +3½ | 95½ | 98 | 4,000 |
+| 87¼ | 79¾ | Gen. Am. Inv. 5s, A, '52, ex warrants | 81 | 81 | 81 | 81 | .. | 80½ | 81 | 7,000 |
+| 106 | 95 | Gen. Ind. Alc. 6½s, '44 | 95 | 95 | 95 | 95 | -2 | .. | .. | 2,000 |
+| 175 | 99 | Gen. Theat. Eq 6s, '44 | 125⅛ | 125⅛ | 120⅛ | 120⅛ | -4⅞ | 120 | 124 | 11,000 |
+| 98½ | 94 | Georgia Pwr 5s, 1947 | 96¾ | 97 | 96⅝ | 97 | +¾ | 96½ | 97 | 75,000 |
+| 108 | 103 | Grand Trunk 6½s, '36 | 104½ | 104½ | 104½ | 104½ | .. | 104½ | 105 | 17,000 |
+| 101½ | 97¾ | Gulf Oil of Penn. 5s, '37 | 98½ | 98½ | 98½ | 98½ | .. | 98⅝ | 99 | 14,000 |
+| 102 | 99 | Gulf Oil of Penn. 5s, '47 | 99¾ | 99¾ | 99¾ | 99¾ | +⅝ | .. | .. | 14,000 |
+| 99¼ | 92⅛ | Gulf States Ut. 5s, A, '56 | 94 | 94 | 93½ | 93½ | -¾ | 93⅜ | 93¾ | 12,000 |
+| 92⅞ | 68 | Hood Rubber 5½s, '36 | 80⅛ | 80⅛ | 80⅛ | 80⅛ | +⅛ | 80 | 81½ | 3,000 |
+| 92⅜ | 72⅛ | Houst. G. Gas 6s, A, '43 | 80½ | 80½ | 80½ | 80½ | -½ | .. | .. | 5,000 |
+| 92½ | 75 | Houst. G. Gas 6½s, '43 | 77½ | 77½ | 77½ | 77½ | -2½ | 75 | 84 | 21,000 |
+| 100½ | 50 | Hygrade F. Prod. 6s, '49 | 74⅛ | 74⅛ | 71 | 71 | +¾ | 65 | 70 | 17,000 |
+| 98¾ | 98½ | Inland Util. 6s, 1934 | 98¾ | 98¾ | 98½ | 98½ | .. | 98½ | 98¾ | 5,000 |
+| 121½ | 98⅛ | Indep. Oil & G. 6s, '39 | 101⅞ | 101⅞ | 100¼ | 101⅞ | +1⅞ | 100 | 102 | 17,000 |
+| 100 | 94 | Ind. Pr. & Lt. 5s, A, '57 | 95½ | 95½ | 95¼ | 95¼ | +¼ | 95¼ | 96¼ | 13,000 |
+| 104¾ | 101 | Int. N. Gas 6s, '36, x w. | 101½ | 101½ | 101½ | 101½ | .. | .. | .. | 11,000 |
+| 96½ | 83¾ | Int. Pwr. 5s, 1957 | 87 | 87 | 87 | 87 | .. | 86 | 87 | 2,000 |
+| 80 | 72 | Inv. Eq. 5s, 1947, ex w. | 75 | 75 | 75 | 75 | -1 | 75 | 76 | 2,000 |
+| 100½ | 93 | Koppers Gas C. 5s, '47 | 94½ | 94½ | 94½ | 94½ | +1⅜ | 94½ | 95½ | 15,000 |
+| 106 | 98 | Lehigh Pr. Sec. 6s, 2026 | 102 | 102½ | 102 | 102 | +2 | 101 | 102 | 33,000 |
+| 94 | 89 | Libby, McN. & L. 5s, '42 | 90 | 90 | 89 | 89 | -1 | 89 | 90½ | 6,000 |
+| 99½ | 93 | Lone Star Gas 5s, 1942 | 93½ | 93½ | 93½ | 93½ | +½ | 93 | 95 | 2,000 |
+| 106 | 100 | Long Island Lt. 6s, '45 | 101¾ | 102 | 101¾ | 102 | +⅜ | 101¾ | 103 | 12,000 |
+| 96½ | 88 | La. Pr. & Lt. 5s, 1957 | 94 | 94 | 93¼ | 93¼ | -¾ | 93¼ | 96 | 2,000 |
+| 107 | 90 | Memphis N. Gas 6s, '43 | 93 | 93 | 93 | 93 | -3 | 93 | 94¾ | 2,000 |
+| 100¼ | 94½ | Milwauk. G. L. 4½s, '67 | 96 | 96 | 96 | 96 | +1 | 95 | 97 | 1,000 |
+| 119½ | 98 | Miss. River F. C. 6s, '44 | 104⅞ | 105 | 103⅛ | 103⅛ | +1⅛ | 103 | 105 | 10,000 |
+| 101½ | 96½ | Montreal L., H. & P. 5s, A, 1951 | 97⅝ | 97⅝ | 97⅝ | 97⅝ | +⅝ | 97½ | 98½ | 2,000 |
+| 101 | 97 | Morris & Co. 7½s, 1930 | 98 | 98 | 98 | 98 | +1 | 97 | 99 | 5,000 |
+| 123 | 97 | Munson S. S. 6½s, '37 | 102 | 102 | 102 | 102 | -⅛ | .. | 104 | 8,000 |
+| 105⅞ | 101 | Nat. P. & L. 6s, A, 2026 | 103¾ | 103¾ | 103½ | 103½ | .. | 103 | 104 | 14,000 |
+| 83¾ | 73½ | Nat. Pub. Serv. 5s, '78 | 75½ | 76 | 75 | 76 | +1⅛ | 75 | 76 | 33,000 |
+| 93⅞ | 88⅜ | N. Y. Pr. & Lt. 4½s, '67 | 90¾ | 91⅝ | 90¾ | 91½ | +1½ | 91 | 91½ | 26,000 |
+| 104 | 100⅜ | North. St. Power 6½s, g. n., 1933 | 102 | 102 | 101½ | 101½ | +1 | 101 | 102⅝ | 10,000 |
+| 98⅜ | 89½ | Pac. Gas & El. 4½s, '57 | 94¼ | 94¼ | 94¼ | 94¼ | +¾ | 94¼ | 95⅝ | 26,000 |
+| 100¼ | 80 | Parmel Trans. 6s, 1944 | 80 | 88⅜ | 80 | 88⅜ | +1⅞ | 80 | 88½ | 25,000 |
+| 105¾ | 101½ | Phila. El. Pr. 5½s, '72 | 103 | 103 | 102½ | 102½ | +½ | 102½ | 103½ | 20,000 |
+| 130⅛ | 96 | Poor & Co. 6s, 1939 | 109 | 109⅜ | 109 | 109⅜ | +1⅜ | 108 | 109½ | 5,000 |
+| 100½ | 94½ | Reliance Bronze 6s, '44 | 94½ | 94¾ | 94½ | 94¾ | -¼ | 94 | 95 | 3,000 |
+| 89 | 75¼ | Roch. Cent. Pw. 5s, A, '53 | 82⅛ | 82⅛ | 82 | 82 | +2¼ | 82 | 82½ | 6,000 |
+| 92 | 81½ | St. L. Gas & C. 6s, '47 | 82½ | 82½ | 82½ | 82½ | .. | 82½ | 84 | 7,000 |
+| 97⅜ | 88 | San Ant. P. S. 5s, B, '58 | 92⅝ | 93¾ | 92⅝ | 93¾ | +½ | 92½ | 94 | 22,000 |
+| 96⅞ | 71 | Schulte R. E. 6s, 1935, without com. stock | 77 | 77 | 77 | 77 | +6½ | .. | .. | 5,000 |
+| 94¾ | 88½ | Shawin. Wat. & Pow. 4½s, 1967, A | 91⅝ | 92⅜ | 91⅜ [?] | 92⅜ | +⅜ [?] | 91½ | 91⅝ | 18,000 |
+| 100½ | 92½ | Shell Un. Oil 5s, 1949 | 96⅞ | 97 | 96⅛ | 96⅛ | +1 | 96 | 96½ | 245,000 |
+| 93 | 79 | Sheridan Wyom. 6s, '47 | 83 | 83 | 83 | 83 | .. | .. | .. | 1,000 |
+| 112¼ | 98 | Silica Gel 6½s, 1932 | 98 | 98 | 98 | 98 | .. | 98 | 100 | 32,000 |
+| 107⅛ | 64⅞ | Snider Pack. 6s, 1932 | 70 | 70 | 70 | 70 | +5 | 70 | .. | 5,000 |
+| 98⅜ | 90 | Solvay & Co. 5s, 1942 | 93½ | 93½ | 93½ | 93½ | +½ | 92½ | 93½ | 5,000 |
+| 105½ | 99⅝ | Sou. East. Pow. & Lt. 6s, A, 2025 | 101⅞ | 102 | 101½ | 102 | +1⅛ | 101½ | 102½ | 92,000 |
+| 102⅞ | 98 | Sou. Cal. Edis. 5s, '44 | 101¾ | 101¾ | 101¾ | 101¾ | +⅝ | 101 | 102 | 5,000 |
+| 102¾ | 97 | Sou. Cal. Edis. 5s, '51 | 101 | 101 | 100 | 100⅜ | -⅜ | 100 | 101 | 36,000 |
+| 102 | 97¼ | Sou. Cal. Edis. 5s, '52 | 99½ | 100 | 99 | 100 | .. | 99 | 100 | 4,000 |
+| 99⅜ | 92 | Sou. Cal. Gas 5s, 1957 | 96⅛ | 96⅛ | 96⅛ | 96⅛ | -⅝ | 92 | 96 | 1,000 |
+| 98½ | 91⅝ | Sou. Nat. Gas 6s, 1944 | 94½ | 94½ | 94½ | 94½ | +2⅞ | 93½ | 94½ | 3,000 |
+| 96½ | 89 | Souw. Lt. & P. 5s, A, '57 | 93 | 93 | 93 | 93 | +3¾ | 89 | 93 | 1,000 |
+| 99 | 97½ | Staley Mfg. 6s, 1942 | 98 | 98 | 98 | 98 | .. | 98 | 98½ | 1,000 |
+| 132 | 124 | Stand. Invest. 5s, 1937 | 124 | 124 | 124 | 124 | -1 | 120 | 130 | 6,000 |
+| 103 | 91 | Stand. Inv. 5½s, 1939 | 93⅛ | 93⅛ | 93 | 93 | +2 | 93 | 94 | 5,000 |
+| 99¾ | 94 | Stand. Pw. & Lt. 6s, '57 | 95 | 95⅞ | 95 | 95⅞ | -⅛ | 95 | 96 | 26,000 |
+| 116⅝ | 70 | Stutz Mot. Car 7½s, '37 | 70 | 70 | 70 | 70 | .. | 70 | 75 | 3,000 |
+| 102 | 99 | Sun Oil 5½s, 1939 | 100 | 100 | 100 | 100 | .. | 99½ | 100 | 6,000 |
+| 100¼ | 98 | Swift & Co. 5s, 1932 | 98⅝ | 98⅝ | 98½ | 98½ | +½ | 98⅝ | 99 | 3,000 |
+| 89 | 73 | Texas Cit. Gas 5s, '48 | 82⅞ | 82⅞ | 82⅞ | 82⅞ | -⅛ | 82 | 83 | 11,000 |
+| 99½ | 92 | Texas P. & Lt. 5s, 1956 | 97 | 97 | 97 | 97 | +½ | 97 | 97½ | 2,000 |
+| 102¼ | 89 | Tri. Util. cv. 5s, 1959 | 89⅞ | 90 | 89 | 90 | -3 | 90 | 91 | 55,000 |
+| 100⅜ | 75 | Ulen & Co. 6s, 1944 | 91⅛ | 94 | 91 | 94 | -1 | 91 | 92 | 16,000 |
+| 120¼ | 86 | Un. Am. Inv. 5s, A, '48 | 86 | 87 | 86 | 87 | -8 | 86 | 89 | 18,000 |
+| 110 | 108 | Un. Ry. of Hav. 7½s, '36 | 108 | 108 | 108 | 108 | .. | 108 | 109 | 1,000 |
+| 94⅞ | 79 | Unit. Lt. & Ry. 5½s, '52 | 85½ | 86½ | 85½ | 85½ | -4½ | 85½ | 86½ | 26,000 |
+| 100¼ | 97½ | U. S. Rubber 6½s, 1930 | 98 | 98 | 98 | 98 | .. | 98 | 99 | 3,000 |
+| 101 | 75 | Util. P. & L. 5s, 1959 | 87 | 87½ | 87 | 87⅜ | -⅛ | 87 | 87¾ | 78,000 |
+| 104½ | 103 | Waldorf-Astoria 7s, '54 | 103 | 103 | 103 | 103 | .. | 103 | 104 | 11,000 |
+| 197 | 108 | Westn. Pow. 5½s, 1957 | 127 | 127 | 127 | 127 | +2 | 125 | 135 | 1,000 |
+| 96¼ | 88 | West Tex. Ut. 5s, A, '57 | 90 | 90 | 90 | 90 | +2 | .. | 90 | 1,000 |
+
+**FOREIGN BONDS.**
+
+| 1929 High | 1929 Low | Bond | First | High | Low | Last | Net | Bid | Ask | Sales |
+|---:|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 102 | 98 | Buenos Aires 7s, '52 | 100 | 100 | 100 | 100 | +2 | 100 | 101 | 22,000 |
+| 104⅞ | 100 | Buenos Aires 7½s, '47 | 101½ | 101½ | 101 | 101 | -1 | .. | .. | 8,000 |
+| 87½ | 74 | Cent. Bk. Ger. 6s, B, '51 | 75 | 76 | 74½ | 76 | +2 | 74¼ | 76 | 2,000 |
+| 97 | 92 | Chilean Cons. 7s, 1960 | 92½ | 93 | 92½ | 93 | +1 | 92 | 93 | 4,000 |
+| 98½ | 94½ | Chile Mtg. Bank 6s, '31 | 97 | 97 | 96 | 96 | +⅞ | 96 | 97 | 6,000 |
+| 93 | 84¼ | Chile Mtg. Bank 6s, '62 | 87¼ | 87¼ | 87 | 87 | +1⅛ | 87 | 87½ | 7,000 |
+| 88 | 81 | Com. & Pr. Bk. 5½s, '37 | 83½ | 83½ | 83½ | 83½ | +1½ | .. | .. | 3,000 |
+| 97 | 93½ | Denm'k Mtg. Bk. 5s, '72 | 93⅞ | 94 | 93⅞ | 94 | +⅛ | .. | 94 | 19,000 |
+| 98¾ | 70 | Ercole Mareli 6½s, 1953 | 79 | 79 | 79 | 79 | .. | 78 | 80 | 18,000 |
+| 92 | 79 | Euro. In. Mtg. 7s, '67, C | 82 | 85 | 82 | 85 | +3 | 82 | 85 | 9,000 |
+| 100 | 92 | Euro. Mtg. & In. 7½s, '50 | 94 | 94 | 94 | 94 | .. | 94 | 95 | 1,000 |
+| 102 | 97¾ | Finland Ind. Bk. 7s, '44 | 99⅜ | 99½ | 99⅜ | 99½ | +⅛ | 99⅜ | 99¾ | 8,000 |
+| 96⅜ | 82½ | Frankfort Cy. 6½s, 1953 | 88⅛ | 88⅛ | 88 | 88 | .. | .. | .. | 6,000 |
+| 91¼ | 86⅝ | Gelsenkirch Min. 6s, '34 | 88⅞ | 89 | 88⅞ | 89 | +2 | .. | .. | 22,000 |
+| 98¼ | 89 | Germ. Con. Mun. 7s, '47 | 90⅝ | 91 | 90⅝ | 91 | +1 | 90½ | 93 | 3,000 |
+| 89 | 76 | Germ. Con. Mun. 6s, '47 | 79⅛ | 79⅛ | 79⅛ | 79⅛ | -3⅞ | 78½ | 79½ | 16,000 |
+| 85¼ | 50 | Guan. & W. R. R. 6s, A, '58 | 53 | 53 | 53 | 53 | -¾ | .. | .. | 1,000 |
+| 103 | 97⅝ | Hamburg Elec. 7s, '35 | 97⅝ | 97⅝ | 97⅝ | 97⅝ | -⅜ | .. | .. | 2,000 |
+| 88 | 79½ | Hamburg El. St. & Und. Ry. 5½s, 1938 | 82⅞ | 82⅞ | 82 | 82 | -⅞ | 82 | 83 | 2,000 |
+| 98¾ | 98½ | Hanover 7s, 1939 | 98¾ | 98¾ | 98¾ | 98¾ | +¼ | 98 | 99 | 2,000 |
+| 82 | 71 | Ital. Superpr. 6s, '63, x w | 71 | 71 | 71 | 71 | -1 | .. | 71 | 16,000 |
+| 98 | 88 | Mansfield M. & S. 7s, 1941, x w. | 88 | 88 | 88 | 88 | -4 | .. | 91 | 1,000 |
+| 97⅞ | 84 | Medellin 7s, E, 1951 | 85 | 85 | 84 | 84 | .. | 85 | .. | 11,000 |
+| 92 | 87 | Nippon El. Pr. 6½s, '53 | 90 | 90 | 90 | 90 | .. | 90 | 91 | 6,000 |
+| 90½ | 81¼ | Prussia 6s, 1952 | 82¾ | 82¾ | 82¾ | 82¾ | +¼ | 82½ | 83 | 32,000 |
+| 95¾ | 73 | Ruhr Gas 6½s, A, 1953 | 78½ | 78½ | 76 | 78 | +2¾ | 76 | 78 | 8,000 |
+| 89⅛ | 80 | Rumania Inst. 7s, 1959 | 81⅞ | 81⅞ | 81⅞ | 81⅞ | +1¾ | 81 | 82 | 6,000 |
+| 92½ | 88 | Unit. El. Svc. 7s, '56, x w | 90⅛ | 90⅛ | 90⅛ | 90⅛ | -⅝ | 90 | 91½ | 1,000 |
+| 130 | 100 | United Elec. Svc. 7s, '56 | 100 | 100 | 100 | 100 | -4¼ | 100 | .. | 2,000 |
+| 93½ | 81½ | Unit. Stl. Wks. 6½s, A, '47 | 86 | 86⅛ | 86 | 86⅛ | +⅝ | 86 | 88 | 11,000 |
 
 Dividend rates in dollars based on last quarterly or semi-annual payment. \*Ex dividend. †Partly extra. ‡Plus extra in stock. a Payable in cash or stock. b Payable in stock. d Payable in preferred stock.
 
-*Continued on the following page (page 49: the rest of the domestic bonds, foreign bonds). Stock names and dividend marks are as printed; "Div" holds the dividend rate in parentheses. ".." means no change, or no bid or ask. "s. 7" and similar after a name is a seller's option. "xr" before Transamerica's last price means ex rights. Cells marked [?] were hard to read on the scan or break the table's own arithmetic and should be checked against the page. The listed stock and rights sales add up to 2,622,300 shares, 379,100 short of the printed day's total; the Oct. 28 table falls short of its total in the same way, so the total evidently counts trading not itemized here.*
+*Stock names and dividend marks are as printed; "Div" holds the dividend rate in parentheses. ".." means no change, or no bid or ask. "s. 7" and similar after a name is a seller's option. "xr" before Transamerica's last price means ex rights. Cells marked [?] were hard to read on the scan or break the table's own arithmetic and should be checked against the page. The listed stock and rights sales add up to 2,622,300 shares, 379,100 short of the printed day's total; the Oct. 28 table falls short of its total in the same way, so the total evidently counts trading not itemized here. Bond sales are in dollars of par value; the listed domestic bonds add up to $2,512,000 and the foreign bonds to $255,000, against printed totals of $2,371,000 and $254,000.*
