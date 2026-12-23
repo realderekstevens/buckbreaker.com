@@ -3,7 +3,7 @@ title          = "3 Insane Criminals Escape Matteawan"
 summary        = "Three inmates of the Matteawan State Hospital for the Criminal Insane, one a slayer, escape by cutting through a ward ceiling with a workman's ladder and tools and sliding down an electric cable; guards and police search toward the city."
 kind           = "story"
 tags           = ["Matteawan State Hospital", "escapes", "Beacon"]
-boxes          = [{page = 1, x = 0.497, y = 0.330, w = 0.112, h = 0.632}]
+boxes          = [{page = 1, x = 0.497, y = 0.330, w = 0.112, h = 0.632}, {page = 2, x = 0.048, y = 0.870, w = 0.118, h = 0.115}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"
 +++
@@ -40,6 +40,6 @@ Dr. Raymond F. C. Kieb, State Commissioner of Correction, visiting the instituti
 
 "They would never have got out," said Dr. Kieb, "if the confounded mechanic had not left the ladder there for the night."
 
-Escapes from Matteawan have been few. The last was three years ago when Marquis Curtis, Frank Irwin and three other desperate characters kidnapped a guard and carried him
+Escapes from Matteawan have been few. The last was three years ago when Marquis Curtis, Frank Irwin and three other desperate characters kidnapped a guard and carried him away in a stolen automobile. Seventeen years ago Harry K. Thaw escaped from Matteawan, having been sent there after his trial for killing Stanford White, and successfully fought in the courts all efforts to recommit him.
 
-*Continued on Page Two.*
+Rice, who had aliases of Patrick O'Dell, William Ryan and William Moran, was arrested last June after he had exchanged shots with policemen who pursued him when he attempted to hold up the jewelry store of Charles Tupper, at 1,669 Broadway, Brooklyn.

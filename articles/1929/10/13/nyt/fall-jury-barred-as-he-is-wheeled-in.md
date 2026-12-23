@@ -3,7 +3,7 @@ title          = "Fall Jury Barred as He Is Wheeled In"
 summary        = "Justice Hitz keeps the jury out while Albert B. Fall is wheeled in and out of court, lest the sight bias them; his counsel says Fall will not testify and waives his right to be present when too ill."
 kind           = "story"
 tags           = ["Albert B. Fall", "Edward L. Doheny", "Teapot Dome", "bribery trials"]
-boxes          = [{page = 1, x = 0.504, y = 0.260, w = 0.110, h = 0.700}]
+boxes          = [{page = 1, x = 0.504, y = 0.260, w = 0.110, h = 0.700}, {page = 18, x = 0.502, y = 0.038, w = 0.121, h = 0.255}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"
 +++
@@ -46,6 +46,16 @@ M. T. Everhart, a son-in-law of Mr. Fall, to whom Harry F. Sinclair delivered $2
 
 The morning session of the court lasted less than two hours and there was no afternoon session. Edward C. Finney, Solicitor of the Department of the Interior, was in the witness chair all of the time except for a few minutes when C. C. Chase, a son-in-law of Mr. Fall, was recalled.
 
-Frank J. Hogan, chief counsel for the defense, in cross-examining Mr. Finney, emphasized the part the late
+Frank J. Hogan, chief counsel for the defense, in cross-examining Mr. Finney, emphasized the part the late Secretary of the Navy, Edwin Denby, and Captain Robison had had in the oil lease transactions. Scores of documents from the files of the Interior Department bearing on the Elk Hills transactions were identified by Mr. Finney.
 
-*Continued on Page Eighteen.*
+They will be used later in an effort to bulwark the contention of the defense that everything Mr. Fall did was approved by Mr. Denby and Captain Robison, and that no step was taken without first consulting them.
+
+Mr. Finney said he had no knowledge of any financial transactions involving Mr. Fall at the time the latter was Secretary of the Interior. He said it was true that Dr. H. Foster Bain, then director of the Bureau of Mines, himself and perhaps one or more of Mr. Fall's subordinates in the Interior Department had aided him in preparing the letter submitted to President Harding and subsequently transmitted to the Senate in which Mr. Fall sought to justify his oil leasing policy.
+
+In response to questioning, Mr. Chase said that Mr. Fall had had the $100,000 at issue in this case about two weeks when Mr. Fall told him that he had borrowed it from Mr. Doheny.
+
+It was announced today that Edward B. McLean, a Washington newspaper publisher, would not be able to appear as a government witness. It was said that he was in a sanitarium somewhere in the East.
+
+By stipulation the testimony Mr. McLean gave at previous trials will be read into the record. It is also probable that the testimony given in the Fall-Doheny conspiracy trial by Mr. Denby and the late Edward L. Doheny Jr., will also be read into the record.
+
+Court was adjourned soon after noon until Monday morning.

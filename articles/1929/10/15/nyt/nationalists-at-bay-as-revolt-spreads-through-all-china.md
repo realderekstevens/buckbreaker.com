@@ -3,7 +3,7 @@ title          = "Nationalists at Bay as Revolt Spreads Through All China"
 summary        = "As rebellion spreads against Nanking, Chiang Kai-shek's advisers urge him to give up Hankow and shorten his lines; Yen Hsi-shan may set up a rival capital at Peking, and Mukden negotiates separately with the Soviet over the Chinese Eastern Railway."
 kind           = "story"
 tags           = ["China", "Chiang Kai-shek", "Yen Hsi-shan", "Chinese civil war", "Chinese Eastern Railway"]
-boxes          = [{page = 1, x = 0.612, y = 0.100, w = 0.110, h = 0.691}]
+boxes          = [{page = 1, x = 0.612, y = 0.100, w = 0.110, h = 0.691}, {page = 8, x = 0.515, y = 0.046, w = 0.116, h = 0.279}, {page = 8, x = 0.633, y = 0.046, w = 0.114, h = 0.042}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"
 +++
@@ -40,6 +40,26 @@ General tension has been tightened by word of another attempt to assassinate Pre
 
 While Manchuria is not expected to participate in the present struggle in a military sense, official word from Mukden that separate Manchurian and Russian parleys are under way to settle the Chinese Eastern Railway dispute weakens the Nanking position. Dr. Wellington Koo, under Nanking orders for his arrest, is openly representing Mukden in the negotiations, and rich refugees of the former Chang Tso-lin and Tuan Chi-jui régimes are emerging from their retirement in Dairen and Japan to strengthen Mukden and General Yen Hsi-shan.
 
-An extreme right wing Kuomintang manifesto lauds the rebellion and
+An extreme right wing Kuomintang manifesto lauds the rebellion and proposes as an expedient a coalition government with equal representation by radicals and conservatives. The prospects are that unless Nanking can achieve a quick and smashing victory in the field, or raise enough money to purchase allegiances and swing the balance of power, another capital will be established to rival Nanking, probably at Peking.
 
-*Continued on Page Eight.*
+It is not believed that the present Chiang Kai-shek régime can be driven from the country. Indications point now to a long war between the North and South.
+
+**Washington Notes Seriousness.**
+
+*Special to The New York Times.*
+
+WASHINGTON, Oct. 14.—The Chinese situation is regarded in government circles here as serious, from information obtained from official and unofficial advices.
+
+There is no evidence in the advices that there is a breach in the Koumintang, the Nationalist party, but that the principal factor in the situation is the attitude of Marshal Feng Yu-hsiang.
+
+The advices indicate a widespread belief in China that General Yen may remain neutral until it seems reasonably safe for him to join the revolt. It is generally believed in China also that Marshal Chang Hsueh-liang, Military Governor of Manchuria, is merely biding his time to join in the operations.
+
+**Sharp Clash in Manchuria.**
+
+*Special Cable to THE NEW YORK TIMES.*
+
+MUKDEN, Oct. 14.—Three Chinese gunboats and three Soviet warships of a similar class were sunk, it is now reported, in a serious engagement, which commenced on Friday at Tungkiang, at the junction of the Amur and Sungari Rivers.
+
+The Chinese lost 500 by drowning alone. Land forces were also engaged, and the Soviet troops, who used artillery and airplanes, numbered about 2,400[?]. The Chinese land force, which was about 1,000 strong and without artillery, was driven from the city on Sunday.
+
+The Chinese troops exhibited remarkable tenacity and losses were heavy on both sides.
