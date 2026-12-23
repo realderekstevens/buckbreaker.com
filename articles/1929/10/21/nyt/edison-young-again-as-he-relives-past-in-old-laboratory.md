@@ -3,7 +3,7 @@ title          = "Edison Young Again as He Relives Past in Old Laboratory"
 summary        = "At the Dearborn rehearsal for the Light's Golden Jubilee, Thomas A. Edison, chuckling and misty-eyed, walks through Henry Ford's re-creation of Menlo Park, down to seven carloads of New Jersey clay and the stump of the old elm."
 kind           = "story"
 tags           = ["Thomas A. Edison", "Henry Ford", "Light's Golden Jubilee", "Dearborn", "Menlo Park"]
-boxes          = [{page = 1, x = 0.030, y = 0.097, w = 0.108, h = 0.847}]
+boxes          = [{page = 1, x = 0.030, y = 0.097, w = 0.108, h = 0.847}, {page = 11, x = 0.590, y = 0.034, w = 0.119, h = 0.241}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"
 +++
@@ -64,6 +64,18 @@ His wife sighed and let him have his own way.
 
 "Look there!" Mr. Edison had forgotten about the overcoat incident and was walking briskly off. "There's the old place the General Electric used to have, Harvey" (this to Mr. Firestone). "It used to be a photographic studio before they got it. And there's the boarding house just like it stood.
 
-"And by golly if Henry hasn't
+"And by golly if Henry hasn't even moved in the stump of that old elm tree. I tell you it's just exactly as it was, every bit of it."
 
-*Continued on Page Eleven.*
+The party moved on toward the laboratory. Coming along at a respectful distance behind were the few persons whom Mr. Ford permitted to enter the grounds through the cordon of guards surrounding it. Newspaper men were excluded today and the only pictures made were those made by Mr. Ford's own staff of photographers.
+
+**Sits Alone With His Memories.**
+
+Mr. Edison led the way into the laboratory, looked around silently a moment, and then exclaimed afresh over the accuracy of the reproduction.
+
+He walked to a chair at one side, an ordinary old straight-backed chair, a replica of those that stood about the old laboratory for the very occasional sitting down that was done in the days when the electric lamp was being brought into being.
+
+Here occurred an old sidelight on the reaction of humanity to the presence of genius. As Mr. Edison walked to the chair and sat down, his companions in the party remained where they stood, apart from him by a dozen feet.
+
+No word was spoken. It was as if by common consent the spectators instinctively felt awed here in the presence of an old man upon whom the memories of eighty-two years were flooding back.
+
+He sat there silently, his arms folded, an indescribably lonely figure, lonely in the loneliness of genius.

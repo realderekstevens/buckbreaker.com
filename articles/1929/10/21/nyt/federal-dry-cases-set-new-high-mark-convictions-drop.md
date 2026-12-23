@@ -3,7 +3,7 @@ title          = "Federal Dry Cases Set New High Mark; Convictions Drop"
 summary        = "The Justice Department reports a record 56,786 prohibition prosecutions in fiscal 1929, half of all Federal cases, while convictions fall to 47,100; the Southern District of New York leads in cases and Detroit's district in fines."
 kind           = "story"
 tags           = ["Prohibition", "Justice Department", "Federal courts", "statistics"]
-boxes          = [{page = 1, x = 0.602, y = 0.098, w = 0.107, h = 0.679}]
+boxes          = [{page = 1, x = 0.602, y = 0.098, w = 0.107, h = 0.679}, {page = 13, x = 0.377, y = 0.027, w = 0.120, h = 0.455}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"
 +++
@@ -48,6 +48,22 @@ The eastern district of Michigan, which includes the Detroit area, the scene of 
 
 The eastern district of Kentucky ranked second to southern New York, with 2,945 cases.
 
-Various deductions from the statistics were being made tonight by friends and foes of the prohibition
+Various deductions from the statistics were being made tonight by friends and foes of the prohibition laws, some contending that they represented a speeding up of activities by the enforcement units and others that they showed the impracticability of effective enforcement.
 
-*Continued on Page Thirteen.*
+Among the outstanding facts, however, was that the task of the government enforcement agencies was growing more so rather than less onerous, with the number of cases nearly doubled since 1921, the first full year in which the prohibition laws were in effect.
+
+The department made no comment upon such controversial phases as were presented by the figures in its review. Its only statement concerning the increase in the number of cases follows:
+
+"Statistics showing the rise in the number of prohibition cases instituted in the different districts show that beginning with the first full year under the operations of that law, 1921, there were 29,114 cases; in 1922 the total increased to 34,984, in 1923 there was a further increase up to 49,021, in 1924 there was a sharp decline in the number of cases, the total for that year being 45,878. In 1925, however, the total number of cases was 50,743, or more than a thousand in excess of the total for 1923 and about 4,000 in excess of the total for 1924.
+
+"Again, in 1926, there was a drop in the total number of cases to 44,492, and a still further drop in 1927 to 40,709. In 1928, however, there was an increase of more than 15,000, compared with the previous year, or a total for that year of 55,729, which was the largest total for any year up to that time. For the fiscal year ending June 30, 1929, however, there was an increase of about 1,000 cases, compared with 1928, the total for the last fiscal year being 56,786."
+
+The department made some comparisons of fines assessed in various districts.
+
+"The total for the northern district of New York for the last fiscal year," the department said, "was $420,927, as against $451,424 in the previous fiscal year. However, in the eastern district of Kentucky, where the total number of cases instituted during the last year was 2,945, as against 2,980 in the previous fiscal year, the aggregate fines assessed last year, $444,712, was about $4,000 in excess of the amount assessed for the greater number of cases in the previous year."
+
+The smallest numbers of cases instituted outside those of the districts of Alaska and Porto Rico were in Kansas, North Dakota, Vermont and Utah. In Kansas there were twenty-eight cases as against fourteen in the previous year, and the amount of fines increased from $300 to $2,985.
+
+In North Dakota there were forty cases in 1929, as against fifty-eight in the previous year, and in Vermont the total number of cases was seventy-four, as against fifty-seven in 1928. Utah had sixty-three cases in 1929, as against 122 in 1928.
+
+In stating that the fines throughout the country were $7,476,300.40 in 1929, against $7,303,563.28 in 1928, the department said the totals were accurate, despite the fact that addition of the figures by States in the announcement gave a slightly different result. The inaccuracy, it was said at the department, probably was due to an error in the figures for some individual districts, made in the preparation of the table for publication.

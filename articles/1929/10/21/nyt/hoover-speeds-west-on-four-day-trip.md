@@ -3,7 +3,7 @@ title          = "Hoover Speeds West on Four-Day Trip"
 summary        = "President Hoover leaves on his first long trip in office, to speak at the Edison jubilee at Dearborn and on inland waterways at Cincinnati and Louisville after a voyage down the newly canalized Ohio."
 kind           = "story"
 tags           = ["Herbert Hoover", "Light's Golden Jubilee", "Ohio River", "inland waterways", "Cincinnati", "Louisville"]
-boxes          = [{page = 1, x = 0.144, y = 0.298, w = 0.109, h = 0.520}]
+boxes          = [{page = 1, x = 0.144, y = 0.298, w = 0.109, h = 0.520}, {page = 12, x = 0.392, y = 0.030, w = 0.118, h = 0.175}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"
 +++
@@ -34,6 +34,8 @@ All three of the President's speeches will be broadcast over a coast-to-coast ho
 
 *Special to The New York Times.*
 
-WASHINGTON, Oct. 20.—President Hoover left Washington late this afternoon for his first visit to
+WASHINGTON, Oct. 20.—President Hoover left Washington late this afternoon for his first visit to the Central and Mississippi Valley States since his inauguration.
 
-*Continued on Page Twelve.*
+James W. Good, Secretary of War, was the only Cabinet member in the Presidential party that boarded the special Baltimore & Ohio train. The party included Mrs. Hoover, George Akerson, the President's secretary; Representative Charles A. Eaton of New Jersey, Lieut. Commander Joel T. Boone, the President's physician; Captain Allan Buchanan, naval, and Lieut. Col. C. B. Hodges, military aide; Secret Service men and twenty-six newspaper men accompanied the President.
+
+Preceded by the usual corps of Secret Service operatives, the President and Mrs. Hoover arrived at the Union Station at 4:25. Five minutes later, amid the booming of flashlight guns in the hands of newspaper photographers and the handclapping of spectators, the train left the station. The President waved to the crowd from the rear coach, the Maryland.
