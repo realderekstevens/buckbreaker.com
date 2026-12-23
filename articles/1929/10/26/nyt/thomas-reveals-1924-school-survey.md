@@ -36,7 +36,7 @@ Under the caption "Need for Systematic Study of School Buildings," Mr. Weeks wro
 
 "According to present procedure and organization, all work in connection with the approval of sites, location and buildings, determination of type and size of buildings, determination of the size and equipment of all rooms and equipment in all buildings and the approval of all building plans, is done by the associate superintendent assigned to buildings and sites, Dr. E. B. Shallow (Dr. Shallow has died since. He was succeeded by Associate Superintendent William A. Boylan).
 
-"In addition to this, Dr. Shallow has other educational assignments. such as divisional responsibility for eight school districts, by-law committee, salaries committee, &c.
+"In addition to this, Dr. Shallow has other educational assignments, such as divisional responsibility for eight school districts, by-law committee, salaries committee, &c.
 
 "Dr. Shallow has one assistant for his work on buildings, with one stenographer for his many assignments. The work of preparing building plans and specifications and the supervision of construction is done by the superintendent of buildings, William H. Gompert.
 

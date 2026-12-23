@@ -3,7 +3,7 @@ title          = "Traffic Plan Urges Relief in Brooklyn"
 summary        = "The Day & Zimmerman traffic report to Mayor Walker and the Board of Estimate backs a circumferential highway linking Queens and Brooklyn to the Triborough Bridge and a Narrows tunnel, the widening of Northern Boulevard and Ditmars Avenue, and a six-lane high-level bridge over Flushing River."
 kind           = "story"
 tags           = ["new york city", "traffic", "triborough bridge"]
-boxes          = [{page = 1, x = 0.371, y = 0.307, w = 0.110, h = 0.652}]
+boxes          = [{page = 1, x = 0.371, y = 0.307, w = 0.110, h = 0.652}, {page = 20, x = 0.275, y = 0.035, w = 0.116, h = 0.155}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"
 +++
@@ -34,6 +34,4 @@ Another improvement which is recommended is the construction of a high level bri
 
 The widening of Northern Boulevard between the east bank of Flushing River and Main Street, Flushing, is urged as a much-needed relief measure. The pending plan to make the boulevard 150 feet wide along this stretch is strongly recommended, the report declaring that present conditions do much to slow up traffic, especially during the Summer.
 
-Discussing the proposed widening of Woodhaven Boulevard the report points out that it is the most con-
-
-*Continued on Page Twenty.*
+Discussing the proposed widening of Woodhaven Boulevard the report points out that it is the most convenient highway to popular resorts in the Rockaways for residents of Manhattan and Queens and that it cuts many important through traffic routes. The report comments on the persistent opposition of some of the property owners along the route to any action looking toward widening the highway. It also points out that although plans have been drawn for a 150-foot highway and a six-lane bridge, no proceedings to get the project under way have been inaugurated or are at present contemplated, despite the united belief of borough officials and organizations that the improvement is "very desirable." The present highway, the report finds, is heavily congested during the Summer and on Sundays throughout most of its length from Queens Boulevard to Liberty Avenue.
