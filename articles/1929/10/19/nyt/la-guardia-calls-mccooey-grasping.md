@@ -3,7 +3,7 @@ title          = "La Guardia Calls M'Cooey 'Grasping'"
 summary        = "Fiorello H. La Guardia, Republican nominee for Mayor, tells a Brooklyn audience that Democratic leader John H. McCooey is a grasping boss who steers public jobs and bonding business to his family, calls Mayor Walker a \"tango twister\" and the borough chiefs a 1929 Tweed Ring."
 kind           = "story"
 tags           = ["fiorello la guardia", "new york city mayoral election 1929", "tammany hall", "john h mccooey", "brooklyn"]
-boxes          = [{page = 1, x = 0.382, y = 0.302, w = 0.109, h = 0.655}]
+boxes          = [{page = 1, x = 0.382, y = 0.302, w = 0.109, h = 0.655}, {page = 3, x = 0.496, y = 0.793, w = 0.118, h = 0.187}, {page = 3, x = 0.613, y = 0.793, w = 0.117, h = 0.187}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"
 +++
@@ -37,8 +37,18 @@ McCooey became the Brooklyn representative of McCooey and Schmitz, a bonding con
 
 Mr. La Guardia next turned to John H. McCooey Jr., who he said was admitted to the bar some ten years ago and at present is in partnership, practicing law with Gardner Conroy, a son-in-law of the elder McCooey.
 
-"I dare say that no young man,
+"I dare say that no young man, admitted to the bar such a short time, has enjoyed the rich pickings monopolized by the sons of Tammany's Brooklyn boss," the Major said.
 
-*Continued on Page Three.*
+Mr. La Guardia said that few lawyers of high standing receive more than two or three references a year. He said that in May, 1928, Mr. Conroy, also a young lawyer, received seventeen references and young McCooey, his partner, thirty-seven. In September, 1928, Mr. Conroy obtained twenty-three and John H. Jr. twenty-nine, a total of fifty-two. In the Surrogate's Court, where the elder McCooey is clerk, the law firm in a period of two and one-half years, according to Major La Guardia, had forty-nine appointments as guardians or referees, the allowance in guardianships running as high as $8,000. He said the firm was also very active in practice before the Board of Standards and Appeals. This board has the right to issue permits for garages in residential sections and restricted areas," he said. "It is one of the greatest gold mines ever discovered by Tammany."
+
+In three years, Mr. La Guardia said, the firm filed sixty-six applications, of which all but twelve were for garages, and twenty were granted, although in each case a wrong was perpetrated on owners of adjacent property. Nineteen were temporarily withdrawn. The Republican candidate for Mayor said that it was common knowledge among property owners that a payment of $5,000 for a permit of this kind was getting off easy.
+
+"I will leave it to the entire bar of New York City, if this is not racketeering, rather than practicing law," Mr. La Guardia said.
+
+Harold G. Aron, Republican nominee for Controller, also spoke. "Tammany Hall has set in motion," he said, "the most colossal effort at mass coercion ever attempted since the days of slavery in the South, perhaps in the entire history of representative government. I fully appreciate the breadth and seriousness of this statement. We could not win this election without the voting machines, for the simple reason that had Tammany Hall the means today to keep tab on how votes were cast, as with the paper ballot, there could have been no escape from the inevitable result of the terrorism which Tammany has spread through this city."
+
+Mr. La Guardia spoke at three other Brooklyn meetings last night—at Public School 167, on Eastern Parkway and Schenectady Avenue; Public School 155, at Eastern Parkway and Herkimer Street, and before the Brighton Beach Non-Partisan League, 713 Beach Avenue.
+
+*The quotation beginning "This board has the right" lacks its opening mark as printed.*
 
 *"Bryne" (for Byrne) as printed.*

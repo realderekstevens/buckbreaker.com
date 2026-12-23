@@ -3,7 +3,7 @@ title          = "Foreigners Flee to River Gunboats in Chinese Mutiny"
 summary        = "Chinese troops at Wuhu mutiny against Nanking, fight loyal forces and loot the city for seven hours; foreign residents, among them fifteen Americans, take refuge on British and Japanese gunboats, while Chiang Kai-shek leaves to take command against the rebels in Honan."
 kind           = "story"
 tags           = ["china", "chiang kai-shek", "civil war", "mutiny"]
-boxes          = [{page = 1, x = 0.267, y = 0.105, w = 0.110, h = 0.687}]
+boxes          = [{page = 1, x = 0.267, y = 0.105, w = 0.110, h = 0.687}, {page = 8, x = 0.274, y = 0.710, w = 0.116, h = 0.266}, {page = 8, x = 0.390, y = 0.710, w = 0.116, h = 0.024}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"
 +++
@@ -40,6 +40,12 @@ General Chang Fa-Kwei's thrust toward Canton seems to be a definite failure and 
 
 The Kuominchun cavalry are reported advancing along three routes. This region of the Peking-Hankow railway has been already cut. The doubtful temper of General Han Fu Chu's 80,000 men prompts the government to order their transfer eastward to Hsuchowfu. General Han, who was for many years a Feng Yu-hsiang general, "went over" to Nanking early in the Summer and held a portion of Honan as a buffer State between Marshal Feng's and Nanking's armies.
 
-A further complication is reported
+A further complication is reported in the form of a demand by General Tang Sheng-chi's commanders for the immediate payment of $6,000,000, saying that otherwise they will not fight. General Tang himself is not participating in this demand, but his 60,000 men are semi-independent. This army, until early Spring, was the personal force of Pai Chung-hsi, who abandoned it near Tientsin and fled southward disguised, at the time of the Hankow-Kwangsi uprising in March. President Chiang Kai-shek, it is reported, sent $300,000 which was not enough.
 
-*Continued on Page Eight.*
+The crisis has now assumed the most serious aspect of the last eighteen months. At best, Nanking will have suffered a severe setback, even if victorious, because of the vast expenditures, necessitating the indefinite postponement of reconstruction and disbandment projects. At worst, if Nanking is defeated, such unification as had been achieved since the fall of Peking, and such a beginning of organization as had been made, will all go into the melting pot.
+
+The new war brings actual bankruptcy dangerously near; whatever faction is victorious will be seriously impoverished. If Nanking falls, there is likelihood of a new split of the North and South, for the rebellious factions have nothing in common except hatred of the present régime and the chaances of a coalition are held to be nil.
+
+Opposition to troop disbandment and centralization of authority are the main motives of the present rebellion. Disunion is certain to follow if the rebels win.
+
+*"chaances" as printed.*
