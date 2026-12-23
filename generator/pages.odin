@@ -1,9 +1,9 @@
 package generator
 
-// The site's own pages: /about/ from about.md and /blog/ from blog/*.md, both at the repo root.
+// The site's own pages: /about/ from about.md and /GitHub/ (the updates) from blog/*.md, both at the repo root.
 // Each file starts with +++ TOML frontmatter like an article: title, and for a blog post
 // date = "YYYY-MM-DD", an optional time = "HH:MM" and an optional summary. The post's address is its file name:
-// blog/first-post.md -> /blog/first-post/. Both pages are always written, so the menu's links
+// blog/first-post.md -> /GitHub/first-post/. Both pages are always written, so the menu's links
 // hold even with no about.md and no posts.
 
 import "core:fmt"
@@ -90,23 +90,23 @@ load_posts :: proc(root: string) -> (posts: [dynamic]Post, ok: bool) {
 write_blog :: proc(s: ^Site) -> bool {
 	posts := load_posts(s.cfg.root) or_return
 	b := strings.builder_make()
-	open_page(s, &b, {title = "GitHub", url = "/blog/", description = "News from the archive: what has been added and how it is made."})
+	open_page(s, &b, {title = "GitHub", url = "/GitHub/", description = "News from the archive: what has been added and how it is made."})
 	fmt.sbprintln(&b, `<h1>GitHub</h1>`)
 	if len(posts) == 0 do fmt.sbprintln(&b, `<p class="lede">No posts yet.</p>`)
 	fmt.sbprintln(&b, `<ul class="posts">`)
 	for p in posts {
-		fmt.sbprintfln(&b, `<li><p class="meta">%s</p><h2><a href="/blog/%s/">%s</a></h2>`, esc(post_when(p)), p.slug, esc(p.title))
+		fmt.sbprintfln(&b, `<li><p class="meta">%s</p><h2><a href="/GitHub/%s/">%s</a></h2>`, esc(post_when(p)), p.slug, esc(p.title))
 		if p.summary != "" do fmt.sbprintfln(&b, `<p>%s</p>`, esc(p.summary))
 		fmt.sbprintln(&b, `</li>`)
 	}
 	fmt.sbprintln(&b, `</ul>`)
 	close_page(s, &b)
-	emit(s, "/blog/", &b) or_return
+	emit(s, "/GitHub/", &b) or_return
 
 	for p in posts {
 		pb := strings.builder_make()
-		url := fmt.aprintf("/blog/%s/", p.slug)
-		open_page(s, &pb, {title = p.title, url = url, description = p.summary, crumbs = {{"GitHub", "/blog/"}, {post_date(p.date), ""}}})
+		url := fmt.aprintf("/GitHub/%s/", p.slug)
+		open_page(s, &pb, {title = p.title, url = url, description = p.summary, crumbs = {{"GitHub", "/GitHub/"}, {post_date(p.date), ""}}})
 		fmt.sbprintfln(&pb, `<h1>%s</h1>`, esc(p.title))
 		fmt.sbprintfln(&pb, `<p class="meta">%s</p>`, esc(post_when(p)))
 		fmt.sbprintfln(&pb, `<div class="article-body">%s</div>`, p.html)

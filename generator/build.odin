@@ -414,7 +414,7 @@ open_page :: proc(s: ^Site, b: ^strings.Builder, h: Page_Head) {
 		fmt.sbprintln(b, `<header class="site-header"><div class="inner">`)
 		fmt.sbprintfln(b, `<a class="brand" href="/">%s</a>`, esc(s.cfg.site_title))
 	}
-	fmt.sbprintln(b, `<nav class="nav"><a href="/#dates">Dates</a><a href="/papers/">Papers</a><a href="/events/">Events</a><a href="/names/">Names</a><a href="/blog/">GitHub</a><a href="/about/">About</a></nav>`)
+	fmt.sbprintln(b, `<nav class="nav"><a href="/#dates">Dates</a><a href="/papers/">Papers</a><a href="/events/">Events</a><a href="/names/">Names</a><a href="/GitHub/">GitHub</a><a href="/about/">About</a></nav>`)
 	fmt.sbprintln(b, `<div class="modes" role="group" aria-label="Colour"><button type="button" data-mode="blue">Nord</button><button type="button" data-mode="green">Green</button><button type="button" data-mode="black">Black</button></div>`)
 	fmt.sbprintln(b, SEARCH_BOX)
 	fmt.sbprintln(b, `</div></header>`)

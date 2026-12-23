@@ -257,7 +257,7 @@ write_latest_tiles :: proc(s: ^Site, b: ^strings.Builder, posts: []Post) {
 	}
 	if len(posts) > 0 {
 		fmt.sbprintln(b, `<div class="tile wide"><p class="kicker">Latest updates</p><ul class="latest">`)
-		for p in posts[:min(len(posts), 3)] do fmt.sbprintfln(b, `<li><a href="/blog/%s/">%s</a><span class="meta">%s</span></li>`, p.slug, esc(p.title), esc(post_when(p)))
+		for p in posts[:min(len(posts), 3)] do fmt.sbprintfln(b, `<li><a href="/GitHub/%s/">%s</a><span class="meta">%s</span></li>`, p.slug, esc(p.title), esc(post_when(p)))
 		fmt.sbprintln(b, `</ul></div>`)
 	}
 }

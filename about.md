@@ -24,4 +24,4 @@ an "Edit this page" link for corrections.
 
 ## The site
 
-No ads, no trackers, no cookies. News about what has been added is on the [blog](/blog/).
+No ads, no trackers, no cookies. News about what has been added is on the [GitHub page](/GitHub/).
