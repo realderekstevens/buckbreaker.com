@@ -3,7 +3,7 @@ title          = "Doctor Finds Fall Too Ill for Trial"
 summary        = "Dr. Thomas Claytor reports Albert B. Fall too ill to stand trial, with congestion of the right lung; Justice Hitz asks three more doctors to examine him before deciding on a mistrial. Fall's refusal of Dr. Ruffin goes back to a visit to Wilson's sickroom."
 kind           = "story"
 tags           = ["Albert B. Fall", "Teapot Dome", "bribery trials", "Woodrow Wilson"]
-boxes          = [{page = 1, x = 0.501, y = 0.301, w = 0.111, h = 0.494}]
+boxes          = [{page = 1, x = 0.501, y = 0.301, w = 0.111, h = 0.494}, {page = 12, x = 0.509, y = 0.030, w = 0.119, h = 0.155}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"
 +++
@@ -32,6 +32,10 @@ Dr. Ruffin, an intimate friend of President Wilson, was in the sickroom when Mr.
 
 **Decision Expected Today.**
 
-When court convened this morning there were some who expected Justice Hitz to end the case. The Justice explained, however, that he was not entirely satisfied with the medical reports and announced the ap-
+When court convened this morning there were some who expected Justice Hitz to end the case. The Justice explained, however, that he was not entirely satisfied with the medical reports and announced the appointment of the three other physicians.
 
-*Continued on Page Twelve.*
+The general impression tonight is that the case will end before 11 o'clock tomorrow morning, in which event there will be little surprise if the government agrees to nolle prosse it.
+
+This would mean the quashing also of the indictment for giving the bribe now outstanding against Edward L. Doheny.
+
+Ex-Attorney General Harry M. Daugherty was in court this morning in answer to a subpoena by the government. E. C. Booth, who was solicitor of the Department of the Interior, under Fall, was also waiting to be called as witness for the government.
