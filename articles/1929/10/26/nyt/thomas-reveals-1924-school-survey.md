@@ -3,7 +3,7 @@ title          = "Thomas Reveals 1924 School Survey"
 summary        = "Norman Thomas, Socialist candidate for Mayor, makes public part of an unpublished 1924 survey report on school construction that called architect William H. Gompert \"inexperienced\" and pointed to waste space, and charges the Walker Administration ignored it."
 kind           = "story"
 tags           = ["election", "norman thomas", "schools", "james j. walker"]
-boxes          = [{page = 1, x = 0.371, y = 0.256, w = 0.114, h = 0.707}]
+boxes          = [{page = 1, x = 0.371, y = 0.256, w = 0.114, h = 0.707}, {page = 4, x = 0.389, y = 0.646, w = 0.119, h = 0.334}, {page = 4, x = 0.506, y = 0.646, w = 0.119, h = 0.334}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"
 +++
@@ -36,6 +36,46 @@ Under the caption "Need for Systematic Study of School Buildings," Mr. Weeks wro
 
 "According to present procedure and organization, all work in connection with the approval of sites, location and buildings, determination of type and size of buildings, determination of the size and equipment of all rooms and equipment in all buildings and the approval of all building plans, is done by the associate superintendent assigned to buildings and sites, Dr. E. B. Shallow (Dr. Shallow has died since. He was succeeded by Associate Superintendent William A. Boylan).
 
-"In addition to this, Dr. Shallow has other educational assignments.
+"In addition to this, Dr. Shallow has other educational assignments. such as divisional responsibility for eight school districts, by-law committee, salaries committee, &c.
 
-*Continued on Page Four.*
+"Dr. Shallow has one assistant for his work on buildings, with one stenographer for his many assignments. The work of preparing building plans and specifications and the supervision of construction is done by the superintendent of buildings, William H. Gompert.
+
+"Mr. Gompert has a staff of 581, including two associate architects, for work on new buildings, and five borough heads, all of whom are architects, for supervising maintenance work.
+
+"Prior to his appointment, Mr. Gompert had little, if any, experience in school work, while of the associate architects, only one, C. E. Dobbin, has had experience in school work exceeding three years, which facts emphasize their right to assistance respecting the educational uses of school buildings.
+
+**Makes Three Criticisms.**
+
+Mr. Weeks then made three special criticisms of the work of the building bureau as follows:
+
+"The defects in present plans and buildings are chiefly due to lack of adequate and positive information in the architect's office as to actual school needs.
+
+"Except for elementary buildings there is a decided lack of accepted and proven standards for education requirements. In other words, at many points the architectural department is working blindly.
+
+"Because of pressure to complete buildings, the chief concern of the building bureau is to complete the plans as quickly as possible. To this end almost anything that has Dr. Shallow's approval 'goes.'"
+
+The report continued:
+
+"This survey committee puts the responsibility for the correct planning of all educational details in all buildings directly up to Dr. Shallow's office. His office is not organized to give such service.
+
+"The responsibility for satisfactory building begins and ends with the educational direction, because in reality it is the 'owner' of the buildings.
+
+"The educational direction, if any one, should know exactly what is needed in the buildings. It tells the architect what it wants. If this information is deficient it is the fault of the educational direction.
+
+"The necessary information should be passed to the architect in clear, concrete and complete form, preferably in the form of exact drawings. This Dr. Shallow's office does not attempt to do.
+
+**No Study of Needs.**
+
+"There is no systematic study of building needs. Occasional or sporadic attempts are made by Dr. Shallow to improve the building details, but there is little attempt to anticipate defects, and it is largely by accident or chance complaint that defects are made known.
+
+"The most serious omission is the failure of the educational department to make a proper check of completed plans. At present each plan is checked by the Municipal Art Commission, the borough building bureaus, the Department of Water Supply, Gas and Electricity. These outside departments take the time to examine each plan in minute detail to assure themselves that their particular requirements are complied with. The education direction, in effect the real owners of the buildings, and the most interested of all concerned, make no such check."
+
+Mr. Weeks then proposed the building research service and detailed its organization and functions.
+
+Under "Possible Next Steps by the Superintendent" Mr. Weeks listed four steps: Systematize the building program for quick reference; study each project on architect's drawing board; develop educational and building standards, and develop improved standard-type plan.
+
+In releasing Mr. Weeks's study for publication, Mr. Thomas made the following comment:
+
+"Today as in 1924 it is true that the Board of Education, which is the trustee for the city in the ownership of the public school buildings, makes no check-up. That is left to the Art Commission and the City Building Department, whose interests are only partial. It is still substantially true, as Mr. Weeks wrote, that 'there is no systematic study of building needs. No attempt is made to anticipate defects. No attempt is made to check the results obtained by present plans and standards.'
+
+"One overworked school superintendent is the agent of the Board of Education in relation to the building program. In 1924 that man was Superintendent Shallow, who has since died. Today it is Mayor Walker's friend, Superintendent Boylan. His office is not equipped to deal with the stupendous task in hand. It does not—perhaps it cannot—correlate the best thought and experience of principals and teachers on the best type of school."
