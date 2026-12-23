@@ -3,7 +3,7 @@ title          = "Stocks Gain Sharply but Slip Near Close"
 summary        = "After Monday's break, banking support, easier money and Charles E. Mitchell's view that the decline had gone too far lift stocks 1 to 16¼ points before a late slip; 4,129,820 shares trade, 1,862,050 fewer than Monday."
 kind           = "story"
 tags           = ["october-breaks", "bankers-pool", "charles e. mitchell", "roger w. babson", "investment"]
-boxes          = [{page = 1, x = 0.377, y = 0.294, w = 0.114, h = 0.668}]
+boxes          = [{page = 1, x = 0.377, y = 0.294, w = 0.114, h = 0.668}, {page = 16, x = 0.138, y = 0.043, w = 0.117, h = 0.173}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"
 +++
@@ -67,6 +67,10 @@ Stocks able to establish the best gains in yesterday's trading are shown in the 
 | Western Union Tel | 271½ | 252 | 268 | 18 |
 | Westinghouse El & Mfg | 219½ | 212 | 215 | 6¼ |
 
-From Roger W. Babson came further advice that stocks should be sold and good bonds purchased. Ordinarily the market pays little attention to statements from statistical services, but after seeing his early September prediction of a market crash come true, there was a disposition to ease up until an estimate could be made of the amount of sell-
+From Roger W. Babson came further advice that stocks should be sold and good bonds purchased. Ordinarily the market pays little attention to statements from statistical services, but after seeing his early September prediction of a market crash come true, there was a disposition to ease up until an estimate could be made of the amount of selling which such a statement would engender.
 
-*Continued on Page Sixteen.*
+**22.99 Decline Since Sept. 1.**
+
+The fluctuations of the stock market in the immediate future will be watched closely, because of the possible effects on business generally of further sizable declines. Yesterday's rally was the first since Oct. 17 of sufficient size to be felt in the averages. Since Sept. 1 the market, as measured by the combined average of fifty representative stocks, has declined 22.99. For September they were 12.99 lower; in the first week of October the averages showed a recession of 5.64; in the second week there was a recovery of 13.17; in the third week of October the decline was 17.99; and thus far this week the averages show a further recession of .46.
+
+From the beginning of the year, however, the averages, as measured by fifty representative stocks, show an appreciation at last night's close of 49.69.

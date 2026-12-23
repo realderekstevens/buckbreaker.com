@@ -3,7 +3,7 @@ title          = "Hoover Speeds Down Ohio Through Storm; Boat Moors at Night"
 summary        = "After dedicating a monument at Cincinnati to the completed Ohio River canalization, President Hoover leads a flotilla of sixteen boats downriver on the lighthouse tender Greenbrier through a gale, tying up below Madison, Ind., for the night."
 kind           = "story"
 tags           = ["herbert hoover", "waterways", "ohio river"]
-boxes          = [{page = 1, x = 0.611, y = 0.095, w = 0.113, h = 0.683}]
+boxes          = [{page = 1, x = 0.611, y = 0.095, w = 0.113, h = 0.683}, {page = 3, x = 0.153, y = 0.604, w = 0.117, h = 0.322}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"
 +++
@@ -44,6 +44,18 @@ Just as night was falling the Greenbrier passed Aurora, Ind. A group was huddled
 
 All stood on the forward deck for the first few minutes while the Greenbrier, under the command of her elderly white-haired skipper, Leslie Hill, turned around and headed downstream. They waved at the crowds on the shore and the bridges, and then sought in the cabin shelter from the driving rain.
 
-After the Greenbrier followed the
+After the Greenbrier followed the Kentucky, a government craft, and then two quarter boats and two tugs tied together, bearing newspaper men and photographers. Another government boat was trailed by the Cincinnati and the Greater Pittsburgh, bearing members of committees from Pittsburgh. Yachts brought up the rear.
 
-*Continued on Page Three.*
+Among the government boats are the Ottawa and the Cayuga. The latter was the one which carried President Harding when he took a trip up the Ohio early in his administration.
+
+The first part of the parade down the river was uneventful. There are few houses along the shores just below Cincinnati, and the weather was so bad that few persons came from a distance to see the decorated boats go by. Some dripping figures stood under trees and cheered as the Greenbrier passed. That was all.
+
+Twelve miles below the city was the first dam in the series between Cincinnati and Louisville, located at Fernbank, a suburb of Cincinnati. Here several hundred persons were waiting on the concrete lock abutments.
+
+**Go Through First Lock.**
+
+As the Greenbrier floated into the upper end of the lock the Fernbank High School Band in white uniforms braved the rain to play for the visitor. Accompanied by Mrs. Hoover, Secretary Good and Speaker Longworth, the Chief Executive went on deck, listened and then applauded vigorously. The members of the band marched away proudly. Mr. Hoover watched intently as the engineers manipulated the lock machinery, the Greenbrier going through alone. He also examined a section of dam which was on display.
+
+A few miles below this lock the Greenbrier blew a salute in honor of the tomb of William Henry Harrison at North Bend. The tomb is marked by a high white pillar set on the hill above the river.
+
+Tomorrow the President will open a new bridge from Louisville to the Indiana side of the river. In the evening he will speak from the deck of the Greenbrier as it is tied to the levee at Louisville. The speech will be broadcast to the other ships of the fleet, to crowds on shore and by radio to the nation.
