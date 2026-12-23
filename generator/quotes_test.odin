@@ -345,6 +345,7 @@ test_next_trading_day :: proc(t: ^testing.T) {
 	testing.expect(t, next_trading_day(d(1929, 10, 26), d(1929, 10, 28)), "Saturday -> Monday")
 	testing.expect(t, !next_trading_day(d(1929, 10, 25), d(1929, 10, 27)), "Friday -> Sunday is a gap")
 	testing.expect(t, !next_trading_day(d(1929, 10, 21), d(1929, 10, 28)), "a week is a gap")
+	testing.expect(t, next_trading_day(d(1929, 12, 24), d(1929, 12, 26)), "Christmas Eve -> the day after Christmas")
 	testing.expect(t, next_trading_day(d(1929, 12, 31), d(1930, 1, 2)) == false, "New Year's Day is a gap")
 	testing.expect(t, days_from_civil(d(1970, 1, 1)) == 0, "epoch")
 }

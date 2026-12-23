@@ -218,12 +218,11 @@ verify_quotes :: proc(cfg: archive.Config) -> bool {
 	return len(problems) == 0
 }
 
-// b is the trading day after a: the next calendar day, or Monday after a Saturday (the exchange
-// traded on Saturdays in 1929). Holidays are not known here, so the day after one counts as a gap.
+// b is the trading day after a: the next calendar day, or the one after a Sunday or Christmas (the
+// exchange traded on Saturdays in 1929). Other holidays are not known here, so the day after one
+// counts as a gap.
 next_trading_day :: proc(a, b: archive.Date) -> bool {
-	gap := days_from_civil(b) - days_from_civil(a)
-	if gap == 1 do return true
-	return gap == 2 && (days_from_civil(a) + 1 + 4) % 7 == 0 // the day between is a Sunday
+	return previous_trading_day(b) == a
 }
 
 // Days since 1970-01-01 (Howard Hinnant's days_from_civil); 1970-01-01 was a Thursday.

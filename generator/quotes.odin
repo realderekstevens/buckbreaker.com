@@ -207,6 +207,7 @@ quote_context :: proc(a: ^archive.Article) -> (date: archive.Date, found: bool, 
 	return
 }
 
+// The day before d that is not a Sunday or Christmas.
 previous_trading_day :: proc(d: archive.Date) -> archive.Date {
 	p := d
 	for {
@@ -216,6 +217,7 @@ previous_trading_day :: proc(d: archive.Date) -> archive.Date {
 			if p.month < 1 do p.year, p.month = p.year - 1, 12
 			p.day = archive.days_in_month(p.year, p.month)
 		}
+		if p.month == 12 && p.day == 25 do continue
 		if weekday(p.year, p.month, p.day) != 0 do return p
 	}
 }
