@@ -32,7 +32,7 @@ Accompanied by his daughter, Miss Ishbel, Prime Minister MacDonald was escorted 
 
 The first ones to shake him by the hand were W. C. Brownlie and James Bell, fraternal delegates of the British Trades Union Congress, old associates in the trade union movement. President Green welcomed Mr. MacDonald with a cordial smile and handclasp as the audience applauded and rose in honor of the distinguished visitor and his daughter.
 
-As the applause died down, Mr. Green made a brief introductory address, in which he pointed out that labor was well aware of the ob stacles to the peace program of the Prime Minister and voiced the sentiment that the labor movement on this continent had faith that the sentiment for peace could be mobilized among the common people.
+As the applause died down, Mr. Green made a brief introductory address, in which he pointed out that labor was well aware of the obstacles to the peace program of the Prime Minister and voiced the sentiment that the labor movement on this continent had faith that the sentiment for peace could be mobilized among the common people.
 
 Mr. Green assured Mr. MacDonald that he was among true friends and was welcomed with open arms. As the Prime Minister stepped forward the audience again broke into applause and cheers. Mr. Brownlie was on the platform near Mr. MacDonald, waving his handkerchief above his head, and the hall rocked with cheers.
 

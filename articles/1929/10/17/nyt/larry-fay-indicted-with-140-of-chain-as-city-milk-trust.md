@@ -36,4 +36,4 @@ Several witnesses in the State hearings testified that Fay's "adjusters" had thr
 
 Assistant District Attorney Albert B. Unger, who presented the evidence to the grand jury, refused yesterday to discuss the indictment or to disclose the names of those indicted in addition to Fay.
 
-Fay was formerly proprietor of the El Fay Club at 107 West Forty-fifth Street, one of the gayest of the mid town night resorts. It was padlocked in April, 1925, for about a month. He has been successively a taxi driver, editor of a taxi magazine and president of the El Fay Cab Company, which shared offices at 1,775 Broadway with the milk chain of which Fay once said he was president, vice president, secretary and treasurer.
+Fay was formerly proprietor of the El Fay Club at 107 West Forty-fifth Street, one of the gayest of the midtown night resorts. It was padlocked in April, 1925, for about a month. He has been successively a taxi driver, editor of a taxi magazine and president of the El Fay Cab Company, which shared offices at 1,775 Broadway with the milk chain of which Fay once said he was president, vice president, secretary and treasurer.

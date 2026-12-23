@@ -1,0 +1,45 @@
++++
+title          = "Livermore in Bear Drive"
+summary        = "Wall Street hears that Jesse L. Livermore has made a smashing comeback on the short side; the story of his career, and how he and the bull leader Arthur W. Cutten differ."
+kind           = "story"
+tags           = ["stock market", "Jesse L. Livermore", "Arthur W. Cutten", "William C. Durant", "Crash of 1929"]
+boxes          = [{page = 29, x = 0.146, y = 0.532, w = 0.116, h = 0.126}, {page = 29, x = 0.262, y = 0.048, w = 0.116, h = 0.644}, {page = 29, x = 0.378, y = 0.048, w = 0.117, h = 0.191}]
+status         = "ocr"
+transcribed_by = "claude-opus-5-6"
++++
+
+**Wall St. Hears of "Comeback," but Discredits Talk of War With Cutten.**
+
+Jesse L. Livermore who has been in eclipse, so far as stock market operations are concerned, for several years, has made a smashing comeback, if Wall Street reports are true. Mr. Livermore is understood to have been heavily short of stocks for more than a month and the hammering tactics against the leaders, ending in yesterday's violent reaction in the market, was attributed, to some extent at least, to his brilliantly executed drives.
+
+Of course, the decline cannot by any means be laid entirely at Mr. Livermore's door. Apparently he had an exceptionally favorable opportunity. Many desperately driven longs have been obliged to liquidate stocks for what they would bring and a legion of bears throughout the country who do not "like" the market have aided in kicking it down. Livermore's profits, if the stories about his recent operations can be credited, run into the millions.
+
+A Wall Street story of recent market operations that cropped out yesterday was that Mr. Livermore on the short side and Arthur W. Cutten on the long side are locked in a titanic struggle in the stock market. This, however, it was learned authoritatively, is not true. Livermore is heavily short of stock and Cutten is heavily long. But there is no direct action by either against the other. The market is peculiarly impersonal.
+
+Mr. Cutten has issued three statements in the last three weeks—or at least has been so quoted on the financial news tickers—to the effect that he continues bullish on stocks and has enumerated the stocks which he believed had tremendous possibilities and would sell much higher. It is presumed he still holds long lines of these issues. Among them are Montgomery Ward and Simmons Company, both of which were particularly weak yesterday. Cutten, as one of the bull market leaders, among whom are William C. Durant, the Fisher Brothers of Detroit and other large speculators in pivotal cities throughout the country, were expected by many people to organize support for their stocks. What appears to have happened is that they found a set of circumstances strongly against them at this time. These include the nervousness of thousands of stockholders throughout the country about their holdings; the continued increase of brokers' loans; the development of thousands of traders who feel more comfortable on the short than on the long side of the market and finally, moderately declining business.
+
+With stocks driven higher and higher during the lart few months, with each reaction followed by a strong rebound to higher levels, the situation was ready made for such a plunging speculator as Livermore. The Street stories are that he went short of a large line of such issues as United States Steel common, Montgomery Ward, Simmons Company, General Electric, American and Foreign Power and half a dozen other of the market's pivotal issues and then started his familiar hammering tactics under which the market first faltered, then broke.
+
+Cutten, the Fishers, Durant and others of the group known in Wall Street as "the Big Ten," merely were large holders of these particular stocks and have seen their plans and pools wrecked by what were natural economic developments, coupled with much shrewd short selling whenever these particular stocks showed signs of weakness.
+
+One of the tales started and circulated in the financial district yesterday, was, that Livermore had the backing in a bear campaign of Walter P. Chrysler, who was said to be piqued because he suspected that the Chicago-Detroit group had hammered at Chrysler Motors in the market, driving it down below 55 from its high of 135 this year. That story, also, is not true.
+
+Simmered down, the outstanding bear leader appears to be Livermore, who has regained a tremendous fortune through adroit bear selling, and who, temporarily at least, is regarded as being exactly "right" on the market. Cutten, who started as a grain trader and has amassed many millions of dollars (some estimates place them at more than $100,000,000) in the stock market during the last three years of bull markets, is the leader of the bull faction, and is temporarily at least regarded as "wrong" on the market.
+
+Mr. Livermore was in New York yesterday and Mr. Cutten in Atlantic City. On the previous day Mr. Cutten was in New York and watched the market from the office of the head of a Stock Exchange firm. He expressed the opinion to friends that much of the selling had been hysterical, that he believes good stocks should be held for higher prices and that he has not changed his formerly stated position about the long-distance outlook. Neither made any statement about the market for publication. Naturally, they have nothing to say about their market position at the moment or what they have been doing in recent days.
+
+The comeback of Mr. Livermore as one of the foremost market plungers of the day is another Wall Street wonder. As a boy he was a board-marker in Boston brokerage houses and developed such skill at tape reading that, despite limited capital, he was barred from every Wall Street bucket shop. This gave him the nickname that has stuck to him through later years, of "the boy plunger." Coming to New York and playing the market skillfully, after a long series of ups and downs he struck an extended winning streak and made a fortune of many millions. Half way or so in the Coolidge bull market he decided that stocks were too high and guessed wrong. The continued advance of such issues as General Motors, Steel, General Electric and others is said to have taken back a large part of his fortune. He was short of them all, and covered time and again. At one time it was reported in the financial district that he was down to his large irrevocable annuities, of which he has several for himself and his family, acquired during years of earlier prosperity.
+
+Whether or not this was true, Livermore practically retired from the stock market and outside of dabbling in cotton and the grains, was not heard of until the last two or three weeks when Wall Street again began to repeat his name and associate it with every decline. Whether or not he is at the head of an organized bear pool, with tremendous backing, as has been reported, or whether he is operating on his own account with ample backing, as has also been reported, is not certain. The memory of his shrewdness and skill as a market operator, however, has never died in Wall Street and there are many very rich men who would be willing to back his market operations, if he needed such backing, which he probably does not.
+
+"Livermore is the best man on the stock market tape the speculative world has ever known," declared one of the most powerful of Wall Street's bankers, in discussing him recently.
+
+If two opposites could be found anywhere in the country, they are represented in Livermore, the bear, and Cutten, the bull. Cutten might be mistaken for a country storekeeper. He cares nothing for conventions, appearances or customs. Shy, quiet and unassuming, he has many times sat back in the corner of a Pullman smoking room and heard casual travelers discuss his stock market feats without discussing his identity. When not at business he is a gentleman farmer on his estate near Chicago.
+
+On the other hand, Livermore is the fastidious, well-dressed man of the city. Slight and blond, he wears his dark clothes well, rides in Rolls-Royce cars, maintains a retinue of servants, half a dozen places of residence and probably the most luxurious offices in New York, located atop the Hecksher Building.
+
+Tempermentally, too, the two are entirely unlike. Cutten is calm, slow of speech and not at all impetuous. Livermore is quick, nervous and excitable, given to superstitions, but willing to bet his last nickel if he thinks he is right. Livermore has been down not once, but half a dozen times. Cutten, at least in the last few years, has typified the bull market.
+
+The markets of the next month or so are likely to prove wildly exciting affairs, because of the direct pull and haul against each other of a wide variety of economic factors, all of them powerful. It is now pretty certain that when stocks go up Mr. Cutten will be there, helping them along; it is equally certain that when they decline, Mr. Livermore will be in the market, hammering away. There is, however, no personal battle between them.
+
+*"lart" (for last), "Hecksher" and "Tempermentally" as printed.*

@@ -38,7 +38,7 @@ Speaking tonight before 280 officials and their ladies in the Parliament Buildin
 
 No nation would be uninformed on the progress of world understanding, he said. Any nation which seeks information in the coming negotiations, be it with a large navy, a small navy or no navy at all, will be included in the "open life" which he declared to be his purpose to effect among the nations of the world.
 
-Any question of naval disagreement between the United States and Canada, he said, was settled soon after the War of 1812 with the Rush-Bagot agreement, a treaty which had never had to be resorted to in the more than a century which has ensued. Any problem of a naval blockade so much agitated in certain quarters and mentioned in the United States would be wiped out along with many other historic differences in the greater accord and understand ing which he declared to be his purpose.
+Any question of naval disagreement between the United States and Canada, he said, was settled soon after the War of 1812 with the Rush-Bagot agreement, a treaty which had never had to be resorted to in the more than a century which has ensued. Any problem of a naval blockade so much agitated in certain quarters and mentioned in the United States would be wiped out along with many other historic differences in the greater accord and understanding which he declared to be his purpose.
 
 Mr. MacDonald took a cue from Premier Mackenzie King, who introduced him, in recommending that the world follow the lead of these two peoples in living in close and friendly neighborliness.
 

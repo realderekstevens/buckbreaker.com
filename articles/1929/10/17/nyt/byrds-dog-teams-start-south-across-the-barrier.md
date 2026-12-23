@@ -60,7 +60,7 @@ Just outside the inlet is a long pressure ridge running almost due south a mile 
 
 The upheaved pressure ice became higher and higher, its tops split and torn into shapes which teased the eye into imagining a lion's head, two sharpnosed and chinless gargoyles thrusting their heads at each other, a ruined temple door of glistening white and blue, leaning crazily. Every manner of beast and structure in the world could be seen.
 
-As the trail drew nearer to the barrier cliffs, which towered over head in their chill purity of outline, throwing back in glittering shafts the light of the sun, tremendous curved mounds were lifted against their base.
+As the trail drew nearer to the barrier cliffs, which towered overhead in their chill purity of outline, throwing back in glittering shafts the light of the sun, tremendous curved mounds were lifted against their base.
 
 The sledges moved under these silent walls until they reached the end of the ridge. Between it and the cliff was a smooth field of snow and the sledges tore around the corner.
 

@@ -38,7 +38,7 @@ Mayor Walker had no comment to make whatever. At Cohen's home at 247 Wadsworth A
 
 "He had some credentials—a letter from George Collins, secretary to the Mayor, recommending him for a position at the Casino, and he said he had seen William Sulzer, former Governor. He told me the story and he said he was willing to make an affidavit as to the facts and he stated he thought he ought to be paid for them. I asked him how much he thought he ought to get and he said $1,500. But I said I would not pay him. I told him to go back to Sulzer and talk about it.
 
-"I knew he had something to sell and my impression was that he had already been to Republican headquarters with it, but it's my impres sion, too, that he didn't mention anything about Alan Fox."
+"I knew he had something to sell and my impression was that he had already been to Republican headquarters with it, but it's my impression, too, that he didn't mention anything about Alan Fox."
 
 Mr. Enright was asked about Cohen's statement that Mr. Enright had called Mr. Sulzer's office while Cohen was there Tuesday morning and had been told by Mr. Sulzer that "Cohen is ripping mad" because of the revelations. The former Police Commissioner said that in his telephone conversation with Mr. Sulzer, Mr. Sulzer had told him that Cohen was in his office and wanted to see the former Commissioner. Mr. Enright said he asked Mr. Sulzer to tell Cohen to come to the Enright headquarters in the Hotel Imperial. Mr. Cohen did not appear there.
 

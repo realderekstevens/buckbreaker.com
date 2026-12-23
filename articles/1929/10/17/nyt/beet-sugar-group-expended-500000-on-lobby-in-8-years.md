@@ -44,7 +44,7 @@ The American Association of Carbonated Beverage Manufacturers had lined up in op
 
 Senator Blaine questioned the witness on several press "releases," including statements by Representatives Haugen of Iowa and Timberlake of Colorado favoring higher duties on sugar.
 
-Senator Blaine mentioned an an nouncement made in one of the association's "releases" that President Green of the American Federation of Labor had taken a stand favorable to increased sugar rates, but that Mr. Green repudiated it in a letter addressed to Representative Ruth Pratt of New York, who read it during the House debate on the tariff bill.
+Senator Blaine mentioned an announcement made in one of the association's "releases" that President Green of the American Federation of Labor had taken a stand favorable to increased sugar rates, but that Mr. Green repudiated it in a letter addressed to Representative Ruth Pratt of New York, who read it during the House debate on the tariff bill.
 
 Mr. Austin admitted that he had sent out the statement attributed to Mr. Green, but that he did not issue a "release" embodying Mr. Green's denial. He explained that since Mrs. Pratt had communicated the denial to the House and the substance of the letter was sent out by press associations, he did not think it necessary for him to issue it.
 

@@ -3,7 +3,7 @@ title          = "Mrs. Rita Lydig Dies Unexpectedly at 50"
 summary        = "Mrs. Rita de Acosta Lydig, society beauty painted by Sargent, Boldini and Zuloaga, suffragist and war worker, dies at the Hotel Gotham after years of illness."
 kind           = "story"
 tags           = ["obituaries", "Rita de Acosta Lydig", "society"]
-boxes          = [{page = 1, x = 0.150, y = 0.294, w = 0.111, h = 0.524}]
+boxes          = [{page = 1, x = 0.150, y = 0.294, w = 0.111, h = 0.524}, {page = 27, x = 0.152, y = 0.231, w = 0.119, h = 0.301}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"
 +++
@@ -34,8 +34,22 @@ She was an early worker in the woman suffrage movement, was active in campaigns 
 
 Meanwhile, however, she and Major Lydig had informally separated, the Major spending much of his time in Europe. They were divorced in Paris in 1918.
 
-Meanwhile, too, she had begun to suffer from the ill health which afflicted her in later years and withdrew from most of her social activity. In 1913, because of ill health, she dis
+Meanwhile, too, she had begun to suffer from the ill health which afflicted her in later years and withdrew from most of her social activity. In 1913, because of ill health, she dismantled her sumptuous home in East Fifty-second Street and sold its many art treasures.
 
-*Continued on Page Twenty-seven.*
+In August, 1921, Mrs. Lydig announced her engagement to the late Rev. Dr. Percy Stickney Grant, rector of the Church of the Ascension, one of the most important pulpits in the city. Dr. Grant at that time was 61 years old. Mrs. Lydig was a member of his church. Bishop Manning refused to sanction the marriage because Mrs. Lydig had been divorced. The Bishop's position was based on Canon 42 of the Constitution and Canons of the Protestant Episcopal Church.
+
+At length, on May 25, 1924, Dr. Grant and Mrs. Lydig publicly announced the breaking of their engagement. Only a month later Dr. Grant resigned his rectorship, giving ill health as the principal reason.
+
+In November of that year Dr. Grant was taken gravely ill and remained an invalid until his death in February, 1927.
+
+**Filed Petition in Bankruptcy.**
+
+Mrs. Lydig's health also became increasingly frail, and she was troubled also by grave financial difficulties. These came to a crisis in April, 1927, with her filing of a petition in bankruptcy listing her liabilities at $94,352. The efforts to straighten out this difficulty were attended by lengthy and acrimonious litigation. In May of that year Mrs. Lydig sold at auction the furnishings of her home at 123 East Fifty-fifth Street and thereafter lived in hotels. The sale netted $50,111.
+
+In the meantime Mrs. Lydig had published a book, "Tragic Mansions," telling of the tragedies which are hidden behind the doors of the wealthy, and it was understood that the proceeds of this also would apply on her debts.
+
+Since then Mrs. Lydig had lived quietly and alone.
+
+It was announced last night on behalf of the family that the funeral services would be private. They will be held Monday morning at the home of her sister, Mercedes de Acosta.
 
 *"Boldoni" as printed.*

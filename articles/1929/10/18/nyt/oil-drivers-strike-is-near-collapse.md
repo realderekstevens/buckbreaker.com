@@ -36,7 +36,7 @@ William Collins, organizer for the American Federation of Labor, who had predict
 
 Further developments unfavorable to the strikers were announced by the oil companies. The Warner-Quinlan Oil Company in Long Island City, where, at the start of the strike, officials admitted that 100 per cent of their drivers had walked out, said yesterday morning, "The strike is over so far as we are concerned." Bernard Frankel, sales manager, said that fifty of the strikers had returned, and were operating tank trucks without police protection.
 
-A little later in the day a spokesman for the dozen large companies that refused to recognize the union announced that Warner-Quinlan drivers who had returned to work had met strikers of the Pratt branch of the Standard Oil Company in Brooklyn and that, after a conference, the latter had gone in a group to Standard Oil officials and re quested that they be permitted to go to work.
+A little later in the day a spokesman for the dozen large companies that refused to recognize the union announced that Warner-Quinlan drivers who had returned to work had met strikers of the Pratt branch of the Standard Oil Company in Brooklyn and that, after a conference, the latter had gone in a group to Standard Oil officials and requested that they be permitted to go to work.
 
 Peter P. Prunty, assistant general sales manager of the Standard Oil Company, was reported to have instructed them to round up as many of their fellow strikers as they could find before replying to their request. Late yesterday afternoon it was announced that forty had returned to work. The oil companies denied that a $5 weekly wage increase had been offered.
 

@@ -3,7 +3,7 @@ title          = "Mancuso Criticized by Bar Committees"
 summary        = "The joint bar committees report to Governor Roosevelt that, with Judge Mancuso resigned and indicted, they will pass no judgment on the City Trust case, but hold his bank chairmanships incompatible with a place on the bench."
 kind           = "story"
 tags           = ["Francis X. Mancuso", "City Trust Company", "Franklin D. Roosevelt", "judges", "bar associations"]
-boxes          = [{page = 1, x = 0.500, y = 0.294, w = 0.109, h = 0.646}]
+boxes          = [{page = 1, x = 0.500, y = 0.294, w = 0.109, h = 0.646}, {page = 21, x = 0.721, y = 0.033, w = 0.118, h = 0.150}, {page = 21, x = 0.837, y = 0.033, w = 0.118, h = 0.150}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"
 +++
@@ -40,8 +40,16 @@ The report of the committees reads as follows:
 >
 > **Cites Code of Judicial Ethics.**
 >
-> However, Judge Mancuso's connection with a bank and an investment or securities company as chairman of their respective boards of directors, in itself not indictable, suggests to us that it is an appro
+> However, Judge Mancuso's connection with a bank and an investment or securities company as chairman of their respective boards of directors, in itself not indictable, suggests to us that it is an appropriate time to call attention to the following provision of the canons of judicial ethics of the American Bar Association:—
+>
+> He (a judge) should avoid giving ground for any reasonable suspicion that he is utilizing the power or prestige of his office to persuade or coerce others to patronize or contribute, either to the success of private business ventures or to charitable enterprises. He should, therefore, not enter into such private business, or pursue such a course of conduct as would justify such suspicion, nor use the power of his office or the infuence of his name to promote the business interests of others; he should not solicit for charities, nor should he enter into any business relation which, in the normal course of events reasonably to be expected, might bring his personal interest into conflict with the impartial performance of his official duties.
+>
+> Apart from the canon of ethics, it is our opinion that the duties of a director of a financial institution in the city of New York, when properly performed, are so onerous that they are incompatible with the performance by a judge of his official duties. Our study of the testimony before Commissioner Moses and our own investigation confirm us in this opinion.
+>
+> Respectfully submitted,
+>
+> E. K. CAMP, MANDRED W. EHRICH, EDWARD J. McGUIRE, W. M. K. OLCOTT, Committee of the New York County Lawyers' Association:
+>
+> HAROLD HARPER, GEORGE Z. MEDALIE, KENNETH M. SPENCE, Committee of the Association of the Bar.
 
-*Continued on Page Twenty-one.*
-
-*"repect" as printed.*
+*"repect" and "infuence" as printed.*
