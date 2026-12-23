@@ -3,7 +3,7 @@ title          = "Liquor Purchaser Not Guilty of Plot"
 summary        = "The Circuit Court of Appeals at Philadelphia frees broker Alfred E. Norris of conspiracy in the Kerper \"society bootlegger\" case, ruling that a buyer of liquor cannot be punished even when transportation is involved, and rebukes the Prohibition Bureau."
 kind           = "story"
 tags           = ["prohibition", "courts", "bootlegging"]
-boxes          = [{page = 1, x = 0.730, y = 0.390, w = 0.120, h = 0.590}]
+boxes          = [{page = 1, x = 0.730, y = 0.390, w = 0.120, h = 0.590}, {page = 15, x = 0.276, y = 0.045, w = 0.116, h = 0.278}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"
 +++
@@ -38,8 +38,22 @@ On this point the opinion says:
 
 "The clear purpose was, as frankly stated and repeated by the government's counsel in their argument to bring before the court for decision or seller of liquors, where transportation and delivery is made in pursuance of the sale, can be together indicted for a conspiracy to transport," the opinion continues.
 
-"In the case of seller and buyer, transportation by the seller is a mere incident in the sale and necessary to its completion by delivery to the purchaser. It could not be said that a conspiracy would lie to do some-
+"In the case of seller and buyer, transportation by the seller is a mere incident in the sale and necessary to its completion by delivery to the purchaser. It could not be said that a conspiracy would lie to do something which was an essential element of the sale.
 
-*Continued on Page Fifteen.*
+"Finally, under the authorities, it cannot be said that the purchaser, as such, is guilty of aiding or abetting either the sale or delivery; and the degree of cooperation must be such as to amount to more than the mere aiding and abetting in the the single question whether a buyer commission of the offense.
+
+"From the foregoing considerations, we are of the opinion that a sale of liquor involving such transportation as is necessary to effect the delivery to the purchaser does not subject the purchaser and seller to an indictment for conspiracy to transport. The judgment is therefore reversed."
+
+**Appeal to Supreme Court Likely.**
+
+WASHINGTON, Oct. 3.—Federal officials responsible for the enforcement of the prohibition laws indicated tonight that the decision of the United States Circuit Court of Appeals at Philadelphia which held that a buyer of liquor could not be held for its transportation, in all probability would be appealed to the United States Supreme Court.
+
+Seymour Lowman, Assistant Secretary of the Treasury, in charge of prohibition, said that while the Philadelphia decision in the Norris case had not been brought officially to the attention of the Treasury, prohibition officials were naturally interested.
+
+It is not a violation of the law to "purchase" liquor, he said, but the view heretofore held has been that if a purchaser of liquor goes from one city to another in connection with the purchase of his liquor, such person engages in a conspiracy to transport liquor, its interstate transportation being prohibited by law.
+
+"The Philadelphia case will undoubtedly be appealed to the higher court," he added. "We would like to find out just what is the law respecting such cases."
+
+*"in the the single question whether a buyer commission of the offense" as printed; a stray line of type was set into the sentence.*
 
 *"for decision or seller of liquors" as printed; words appear to be missing.*
