@@ -124,6 +124,7 @@ write_security :: proc(s: ^Site, sec: ^Security, quotes: []Quote, company: ^Comp
 	chart := daily[:] if len(daily) > 0 else weekly[:]
 	security_chart(&b, chart, len(daily) == 0)
 	write_security_stats(&b, daily[:], market)
+	write_market_value(s, &b, sec, daily[:])
 
 	if len(daily) > 0 {
 		fmt.sbprintln(&b, `<h2>Daily</h2>`)

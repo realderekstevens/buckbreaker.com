@@ -84,6 +84,9 @@ name     = "Allied Chemical & Dye Corporation"
 company  = "allied-chemical-dye"
 class    = "common"
 exchange = "NYSE"
+shares   = 2178109
+shares_date = "1929-12-31"
+shares_source = "Poor's 1930, Industrials, page 1395"
 printed  = ["Allied Ch. & Dye", "Allied Chem. & Dye", "Allied Chem. & D.", "Al. Chem. & Dye (6) x d", "Allied Ch. & Dye.", "Allied Ch. & D."]
 checked  = false
 
@@ -148,6 +151,9 @@ name     = "American Can Company"
 company  = "american-can"
 class    = "common"
 exchange = "NYSE"
+shares   = 2473998
+shares_date = "1929-12-31"
+shares_source = "Poor's 1930, Industrials, page 753"
 printed  = ["Am. Can", "Am. Can x d", "Am. Can.", "American Can"]
 checked  = false
 
@@ -244,6 +250,9 @@ name     = "American Radiator & Standard Sanitary Corporation"
 company  = "american-radiator-standard-sanitary"
 class    = "common"
 exchange = "NYSE"
+shares   = 10096289
+shares_date = "1929-10-28"
+shares_source = "The New York Times, Oct. 29, 1929, page 1, shares listed"
 printed  = ["Am. Rad. & St. S.", "Am. Rad. & Sd. San.", "Am. Rd.-Std. San.", "Am. Rad. & Std. S.", "Am. Rad&Std. San.", "Am. Rad. & Std. San.", "Am. R. & S. San.", "Am. Rad. & S. S.", "Am. Rad. & S. San.", "Am. R. & Std. San.", "Am. Rad.&Std.San.", "Am. Rad. & St. San.", "Am. Rd. & S. San."]
 checked  = false
 
@@ -292,6 +301,9 @@ name     = "American Telephone and Telegraph Company"
 company  = "american-telephone-telegraph"
 class    = "common"
 exchange = "NYSE"
+shares   = 13203093
+shares_date = "1929-10-28"
+shares_source = "The New York Times, Oct. 29, 1929, page 1, shares listed"
 printed  = ["Am. Tel. & Tel.", "Am. T. & T."]
 checked  = false
 
@@ -300,6 +312,9 @@ name     = "The American Tobacco Company"
 company  = "american-tobacco"
 class    = "common"
 exchange = "NYSE"
+shares   = 804848
+shares_date = "1929-12-31"
+shares_source = "Poor's 1930, Industrials, page 2293"
 printed  = ["Am. Tobacco"]
 checked  = false
 
@@ -452,6 +467,9 @@ name     = "Bethlehem Steel Corporation"
 company  = "bethlehem-steel"
 class    = "common"
 exchange = "NYSE"
+shares   = 3200000
+shares_date = "1929-12-31"
+shares_source = "Poor's 1930, Industrials, page 1828"
 printed  = ["Bethlehem Stl.", "Bethlehem Steel", "Bethlehem Stl. x d."]
 checked  = false
 
@@ -644,6 +662,9 @@ name     = "Chesapeake & Ohio Railway"
 company  = "chesapeake-ohio-railway"
 class    = "common"
 exchange = "NYSE"
+shares   = 1482855
+shares_date = "1929-12-31"
+shares_source = "Poor's 1930, Steam Railroads"
 printed  = ["Chesapeake & Ohio", "Ches. & Ohio", "Chesapeake & O.", "Chesa. & Ohio", "Chesap. & Ohio, x d.", "Chesap. & Ohio"]
 checked  = false
 
@@ -716,6 +737,9 @@ name     = "Chrysler Corporation"
 company  = "chrysler"
 class    = "common"
 exchange = "NYSE"
+shares   = 4431465
+shares_date = "1929-12-31"
+shares_source = "Poor's 1930, Industrials, page 1037"
 printed  = ["Chrysler Corp."]
 checked  = false
 
@@ -756,6 +780,9 @@ name     = "Columbia Gas & Electric Corporation"
 company  = "columbia-gas-electric"
 class    = "common"
 exchange = "NYSE"
+shares   = 8477307
+shares_date = "1929-10-28"
+shares_source = "The New York Times, Oct. 29, 1929, page 1, shares listed"
 printed  = ["Columbia G. & E.", "Colum. G. & E.", "Columbia G. & E. x d", "Col. Gas & El.", "Col. Gas & Elec.", "Columbia Gas & El.", "Col. G. & E."]
 checked  = false
 
@@ -820,6 +847,9 @@ name     = "Commonwealth & Southern Corporation"
 company  = "commonwealth-southern"
 class    = "common"
 exchange = "NYSE"
+shares   = 30764468
+shares_date = "1929-10-28"
+shares_source = "The New York Times, Oct. 29, 1929, page 1, shares listed"
 printed  = ["Comwlth. & So.", "Com. & So.", "Comwlth. & So. ex d", "Com'wealth & S.", "C'w'lth & So.", "C'wealth & S.", "Comw. & So.", "C'm'wlth & So.", "Comwlth. & S.", "C'wlth & So.", "Com'lth & So.", "Com'h & So.", "Com'th & So.", "Com'with & S.", "Com'w'lth & S.", "Com'w. & S.", "Cmwth. & So.", "Comm. & So.", "Com'wealth & So.", "Cwlth. & So.", "Com'w'h & S.", "Com. & S.", "Comw. & S.", "Comwth. & S.", "Cwlth. & S."]
 checked  = false
 
@@ -861,6 +891,9 @@ name     = "Consolidated Gas Company of New York"
 company  = "consolidated-gas-new-york"
 class    = "common"
 exchange = "NYSE"
+shares   = 11451188
+shares_date = "1929-10-28"
+shares_source = "The New York Times, Oct. 29, 1929, page 1, shares listed"
 printed  = ["Consolidated Gas", "Consol. Gas", "Cons. Gas", "Con. Gas"]
 checked  = false
 
@@ -1021,6 +1054,9 @@ name     = "E. I. du Pont de Nemours & Company"
 company  = "du-pont"
 class    = "common"
 exchange = "NYSE"
+shares   = 10322481
+shares_date = "1929-10-28"
+shares_source = "The New York Times, Oct. 29, 1929, page 1, shares listed"
 printed  = ["Du Pont de Nem.", "Du Pont de N.", "Dupont de Nem.", "DuPont de Nem.", "Du P. de Nem.", "DuPont de N."]
 checked  = false
 
@@ -1029,6 +1065,9 @@ name     = "Eastman Kodak Company"
 company  = "eastman-kodak"
 class    = "common"
 exchange = "NYSE"
+shares   = 2229703
+shares_date = "1929-10-28"
+shares_source = "The New York Times, Oct. 29, 1929, page 1, shares listed"
 printed  = ["Eastman Kodak"]
 checked  = false
 
@@ -1213,6 +1252,9 @@ name     = "General Electric Company"
 company  = "general-electric"
 class    = "common"
 exchange = "NYSE"
+shares   = 7211484
+shares_date = "1929-10-28"
+shares_source = "The New York Times, Oct. 29, 1929, page 1, shares listed"
 printed  = ["Gen. Electric", "General Electric"]
 checked  = false
 
@@ -1221,6 +1263,9 @@ name     = "General Foods Corporation"
 company  = "general-foods"
 class    = "common"
 exchange = "NYSE"
+shares   = 5274527
+shares_date = "1929-12-31"
+shares_source = "Poor's 1930, Industrials, page 1611"
 printed  = ["Gen. Foods Corp.", "Gen. Foods Corp. x d", "General Foods Corp."]
 checked  = false
 
@@ -1245,6 +1290,9 @@ name     = "General Motors Corporation"
 company  = "general-motors"
 class    = "common"
 exchange = "NYSE"
+shares   = 43500000
+shares_date = "1929-10-28"
+shares_source = "The New York Times, Oct. 29, 1929, page 1, shares listed"
 printed  = ["Gen. Motors", "General Motors"]
 checked  = false
 
@@ -1460,6 +1508,9 @@ name     = "Hudson Motor Car Company"
 company  = "hudson-motor-car"
 class    = "common"
 exchange = "NYSE"
+shares   = 1596660
+shares_date = "1929-12-31"
+shares_source = "Poor's 1930, Industrials, page 463"
 printed  = ["Hudson Motor Car", "Hudson Mot. Car", "Hudson M. Car", "Hud. Mot. Car"]
 checked  = false
 
@@ -1548,6 +1599,9 @@ name     = "International Harvester Company"
 company  = "international-harvester"
 class    = "common"
 exchange = "NYSE"
+shares   = 4409185
+shares_date = "1929-12-31"
+shares_source = "Poor's 1930, Industrials, page 2820"
 printed  = ["Int. Harvester", "Intl. Harvester", "Int. Harv. ex d."]
 checked  = false
 
@@ -1580,6 +1634,9 @@ name     = "International Nickel Company of Canada"
 company  = "international-nickel"
 class    = "common"
 exchange = "NYSE"
+shares   = 13777408
+shares_date = "1929-10-28"
+shares_source = "The New York Times, Oct. 29, 1929, page 1, shares listed"
 printed  = ["Int. Nickel of Can.", "Intl. Nickel of Can.", "Int. Nickel Can.", "Int. Nick. Can."]
 checked  = false
 
@@ -1620,6 +1677,9 @@ name     = "International Telephone and Telegraph Corporation"
 company  = "international-telephone-telegraph"
 class    = "common"
 exchange = "NYSE"
+shares   = 5858984
+shares_date = "1929-12-31"
+shares_source = "Poor's 1930, Public Utilities, page 2209"
 printed  = ["Int. Tel. & Tel.", "Intl. Tel. & Tel.", "Int. T. & T.", "Int. Tel & Tel."]
 checked  = false
 
@@ -1692,6 +1752,9 @@ name     = "Kennecott Copper Corporation"
 company  = "kennecott-copper"
 class    = "common"
 exchange = "NYSE"
+shares   = 9385849
+shares_date = "1929-12-31"
+shares_source = "Poor's 1930, Industrials, page 2673"
 printed  = ["Kennecott Copper"]
 checked  = false
 
@@ -1964,6 +2027,9 @@ name     = "Montgomery Ward & Co."
 company  = "montgomery-ward"
 class    = "common"
 exchange = "NYSE"
+shares   = 4620768
+shares_date = "1929-12-31"
+shares_source = "Poor's 1930, Industrials, page 618"
 printed  = ["Mont. Ward", "Montgomery Ward", "Montgom. Ward", "Montgom'y Ward"]
 checked  = false
 
@@ -2012,6 +2078,9 @@ name     = "Nash Motors Company"
 company  = "nash-motors"
 class    = "common"
 exchange = "NYSE"
+shares   = 2730000
+shares_date = "1929-11-30"
+shares_source = "Poor's 1930, Industrials, page 401"
 printed  = ["Nash Motors", "Nash Motors x d"]
 checked  = false
 
@@ -2044,6 +2113,9 @@ name     = "National Biscuit Company"
 company  = "national-biscuit"
 class    = "common"
 exchange = "NYSE"
+shares   = 2398469
+shares_date = "1929-12-31"
+shares_source = "Poor's 1930, Industrials, page 355"
 printed  = ["Nat. Biscuit", "National Bisc. x d", "Natl. Biscuit", "National Biscuit"]
 checked  = false
 
@@ -2108,6 +2180,9 @@ name     = "New York Central Railroad"
 company  = "new-york-central"
 class    = "common"
 exchange = "NYSE"
+shares   = 4637086
+shares_date = "1929-10-28"
+shares_source = "The New York Times, Oct. 29, 1929, page 1, shares listed"
 printed  = ["N. Y. Central", "New York Central", "N. Y. Cent."]
 checked  = false
 
@@ -2148,6 +2223,9 @@ name     = "The North American Company"
 company  = "north-american"
 class    = "common"
 exchange = "NYSE"
+shares   = 5603839
+shares_date = "1929-12-31"
+shares_source = "Poor's 1930, Public Utilities, page 731"
 printed  = ["North Am.", "North. Am.", "N. Am. x rts.", "No. Am.", "No. Am., x. d.", "N. Am."]
 checked  = false
 
@@ -2156,6 +2234,9 @@ name     = "Northern Pacific Railway"
 company  = "northern-pacific"
 class    = "common"
 exchange = "NYSE"
+shares   = 2480000
+shares_date = "1929-12-31"
+shares_source = "Poor's 1930, Steam Railroads"
 printed  = ["Northern Pacific", "Northern Pac. x.d.", "North. Pacific", "Northern Pac."]
 checked  = false
 
@@ -2236,6 +2317,9 @@ name     = "Packard Motor Car Company"
 company  = "packard"
 class    = "common"
 exchange = "NYSE"
+shares   = 15000000
+shares_date = "1929-09-03"
+shares_source = "Poor's 1930, Industrials, page 1"
 printed  = ["Packard Mot. Car.", "Pack. Mot. Car", "Packard M. Car", "Packard Mot. Car", "Pack'd Mot. Car", "Pack. Mot. Car w. w. i.", "Packard M. Car, n. w. i.", "Pack. Mot. Car n., w. i.", "Packard M. Car, n., w. i.", "Pack. Motor Car n., w. i.", "Packard Mot. Car, new", "Pack. Mot., n.", "Packard Mot. C.", "Packard Mtr. C."]
 checked  = false
 
@@ -2332,6 +2416,9 @@ name     = "Pennsylvania Railroad"
 company  = "pennsylvania-railroad"
 class    = "common"
 exchange = "NYSE"
+shares   = 11495128
+shares_date = "1929-12-31"
+shares_source = "Poor's 1930, Steam Railroads, page 1474"
 printed  = ["Penn. R. R.", "Pen. R. R.", "Penn. R. R., x d."]
 checked  = false
 
@@ -2476,6 +2563,9 @@ name     = "Public Service Corporation of New Jersey"
 company  = "public-service-corporation-of-new-jersey"
 class    = "common"
 exchange = "NYSE"
+shares   = 5355785
+shares_date = "1929-12-31"
+shares_source = "Poor's 1930, Public Utilities, page 379"
 printed  = ["Pub. Svc., N. J.", "Public Svc., N.J.", "Pub. Svc. N. J.", "Public Svc., N. J.", "Pub. Ser., N. J.", "Public Svc. N. J.", "Public Ser. N. J.", "Pub. Sc., N. J.", "Pub. Svc., N. J., x d.", "Pub. Serv. N. J.", "Public Scv., N. J.", "Pub. Sv., N. J.", "Pub. Serv., N. J."]
 checked  = false
 
@@ -2910,6 +3000,9 @@ name     = "American Tobacco Company"
 company  = "american-tobacco"
 class    = "class-b"
 exchange = "NYSE"
+shares   = 1538660
+shares_date = "1929-12-31"
+shares_source = "Poor's 1930, Industrials, page 2293"
 printed  = ["Am. Tobacco, B", "Am. Tobacco B", "Am. Tobac., B"]
 checked  = false
 
@@ -2990,6 +3083,9 @@ name     = "Anaconda Copper Mining Company"
 company  = "anaconda-copper"
 class    = "common"
 exchange = "NYSE"
+shares   = 8828063
+shares_date = "1929-12-31"
+shares_source = "Poor's 1930, Industrials, page 2805"
 printed  = ["Anaconda Copper", "Anaconda Cop. (7) x d."]
 checked  = false
 
@@ -3094,6 +3190,9 @@ name     = "Atchison, Topeka & Santa Fe Railway"
 company  = "atchison-topeka-santa-fe-railway"
 class    = "common"
 exchange = "NYSE"
+shares   = 2416293
+shares_date = "1929-12-31"
+shares_source = "Poor's 1930, Steam Railroads"
 printed  = ["A., T. & S. Fe", "At., T. & S. Fe", "At., T. & S. Fe x d", "At., T. & S. F.", "Atch., Top. & S. Fe", "Atch., T. & S. Fe", "At., Top. & S. Fe.", "A., T. & S. F."]
 checked  = false
 
@@ -3222,6 +3321,9 @@ name     = "Baltimore & Ohio Railroad"
 company  = "baltimore-ohio-railroad"
 class    = "common"
 exchange = "NYSE"
+shares   = 2562954
+shares_date = "1929-12-31"
+shares_source = "Poor's 1930, Steam Railroads"
 printed  = ["Balt. & Ohio", "Baltimore & Ohio", "Baltimore & O.", "Balt. & Ohio (7) x d."]
 checked  = false
 
@@ -5327,6 +5429,9 @@ name     = "Liggett & Myers Tobacco Company"
 company  = "liggett-myers-tobacco"
 class    = "common"
 exchange = "NYSE"
+shares   = 859856
+shares_date = "1929-12-31"
+shares_source = "Poor's 1930, Industrials, page 461"
 printed  = ["Liggett & My.", "Liggett & Myers", "Liggett & My"]
 checked  = false
 
@@ -5335,6 +5440,9 @@ name     = "Liggett & Myers Tobacco Company"
 company  = "liggett-myers-tobacco"
 class    = "class-b"
 exchange = "NYSE"
+shares   = 1754382
+shares_date = "1929-12-31"
+shares_source = "Poor's 1930, Industrials, page 461"
 printed  = ["Liggett & My., B", "Liggett & My. B", "Liggett & Myers, B", "Lig. & Myers, B", "Ligg. & My., B"]
 checked  = false
 
@@ -6439,6 +6547,9 @@ name     = "R. J. Reynolds Tobacco Company"
 company  = "r-j-reynolds-tobacco"
 class    = "class-a"
 exchange = "NYSE"
+shares   = 1000000
+shares_date = "1929-12-31"
+shares_source = "Poor's 1930, Industrials, page 328"
 printed  = ["Reynolds Tob., A", "Reyn. Tob., A", "Rey. Tob., A"]
 checked  = false
 
@@ -6447,6 +6558,9 @@ name     = "R. J. Reynolds Tobacco Company"
 company  = "r-j-reynolds-tobacco"
 class    = "class-b"
 exchange = "NYSE"
+shares   = 9000000
+shares_date = "1929-12-31"
+shares_source = "Poor's 1930, Industrials, page 328"
 printed  = ["Reynolds Tob., B", "Reyn. Tob., B", "Reynolds Tob. B", "Reynold Tob., B", "Rey. Tob., B"]
 checked  = false
 
@@ -6455,6 +6569,9 @@ name     = "Radio Corporation of America"
 company  = "radio-corporation-of-america"
 class    = "common"
 exchange = "NYSE"
+shares   = 6580375
+shares_date = "1929-12-31"
+shares_source = "Poor's 1930, Industrials, page 2884"
 printed  = ["Radio Corp.", "Radio Corporation"]
 checked  = false
 
@@ -6687,6 +6804,9 @@ name     = "Sears, Roebuck & Co."
 company  = "sears-roebuck-2"
 class    = "common"
 exchange = "NYSE"
+shares   = 4537654
+shares_date = "1929-12-31"
+shares_source = "Poor's 1930, Industrials, page 1116"
 printed  = ["Sears-Roebuck", "Sears, Roebuck", "Sears, Roeb., x d.", "Sears, Roeb.", "Sears Roebuck"]
 checked  = false
 
@@ -6865,6 +6985,9 @@ name     = "F. W. Woolworth Company"
 company  = "f-w-woolworth"
 class    = "common"
 exchange = "NYSE"
+shares   = 9750000
+shares_date = "1929-12-31"
+shares_source = "Poor's 1930, Industrials, page 432"
 printed  = ["Woolworth Co."]
 checked  = false
 
@@ -7065,6 +7188,9 @@ name     = "Southern Pacific Company"
 company  = "southern-pacific"
 class    = "common"
 exchange = "NYSE"
+shares   = 3723818
+shares_date = "1929-12-31"
+shares_source = "Poor's 1930, Steam Railroads"
 printed  = ["South. Pacific", "Southern Pacific", "So. Pacific", "S'n. Pacific"]
 checked  = false
 
@@ -7073,6 +7199,9 @@ name     = "Southern Railway"
 company  = "southern-railway"
 class    = "common"
 exchange = "NYSE"
+shares   = 1298200
+shares_date = "1929-12-31"
+shares_source = "Poor's 1930, Steam Railroads, page 102"
 printed  = ["Southern Railway", "So. Railway", "South. Railway", "So. Railway x d.", "S'n. Railway", "Southern Rwy."]
 checked  = false
 
@@ -7217,6 +7346,9 @@ name     = "Standard Oil Company of California"
 company  = "standard-oil-company-of-california"
 class    = "common"
 exchange = "NYSE"
+shares   = 12845980
+shares_date = "1929-12-31"
+shares_source = "Poor's 1930, Industrials, page 2616"
 printed  = ["Stand. Oil of Cal.", "Std. Oil of Cal.", "Std. Oil of Cal", "Stand. Oil Cal."]
 checked  = false
 
@@ -7225,6 +7357,9 @@ name     = "Standard Oil Company of New Jersey"
 company  = "standard-oil-company-of-new-jersey"
 class    = "common"
 exchange = "NYSE"
+shares   = 24843643
+shares_date = "1929-10-28"
+shares_source = "The New York Times, Oct. 29, 1929, page 1, shares listed"
 printed  = ["Stand. Oil of N. J.", "Std. Oil of N. J.", "Stand. Oil N. J.", "Stand. Oil of N.J."]
 checked  = false
 
@@ -7233,6 +7368,9 @@ name     = "Standard Oil Company of New York"
 company  = "standard-oil-company-of-new-york"
 class    = "common"
 exchange = "NYSE"
+shares   = 17379572
+shares_date = "1929-12-31"
+shares_source = "Poor's 1930, Industrials, page 2180"
 printed  = ["Stand. Oil N. Y.", "Stand. Oil of N. Y.", "Stand. O. of N. Y.", "Std. Oil of N. Y.", "Stand. Oil of N.Y."]
 checked  = false
 
@@ -7305,6 +7443,9 @@ name     = "Studebaker Corporation"
 company  = "studebaker"
 class    = "common"
 exchange = "NYSE"
+shares   = 1961358
+shares_date = "1929-12-31"
+shares_source = "Poor's 1930, Industrials, page 1118"
 printed  = ["Studebaker Co."]
 checked  = false
 
@@ -7401,6 +7542,9 @@ name     = "The Texas Corporation"
 company  = "texas"
 class    = "common"
 exchange = "NYSE"
+shares   = 9850050
+shares_date = "1929-12-31"
+shares_source = "Poor's 1930, Industrials, page 2424"
 printed  = ["Texas Corp.", "Texas Corp., x d."]
 checked  = false
 
@@ -7681,6 +7825,9 @@ name     = "Union Carbide & Carbon Corporation"
 company  = "union-carbide-carbon"
 class    = "common"
 exchange = "NYSE"
+shares   = 8730173
+shares_date = "1929-10-28"
+shares_source = "The New York Times, Oct. 29, 1929, page 1, shares listed"
 printed  = ["Un. Carbide & C.", "Union Carb. & C.", "Union Car. & C.", "Union C. & C.", "Union Car. & Car.", "Union Carbide & C.", "Un. Carb. & C.", "Union Carb. & C., x d."]
 checked  = false
 
@@ -7697,6 +7844,9 @@ name     = "Union Pacific Railroad"
 company  = "union-pacific-railroad"
 class    = "common"
 exchange = "NYSE"
+shares   = 2222931
+shares_date = "1929-12-31"
+shares_source = "Poor's 1930, Steam Railroads, page 490"
 printed  = ["Union Pacific"]
 checked  = false
 
@@ -7825,6 +7975,9 @@ name     = "United Gas Improvement Company"
 company  = "united-gas-improvement"
 class    = "common"
 exchange = "NYSE"
+shares   = 18646835
+shares_date = "1929-10-28"
+shares_source = "The New York Times, Oct. 29, 1929, page 1, shares listed"
 printed  = ["Un. Gas Imp.", "United Gas Imp.", "Un. Gas Imp. ex rts.", "United Gas I. w. i.", "United Gas Imp. w. i.", "Unit. Gas Imp. w. i.", "United G. Imp., w. i.", "Unit. Gas Imp., w. i.", "United Gas Imp., w. i.", "United Gas. Imp."]
 checked  = false
 
@@ -7945,6 +8098,9 @@ name     = "United States Steel Corporation"
 company  = "united-states-steel"
 class    = "common"
 exchange = "NYSE"
+shares   = 8131055
+shares_date = "1929-10-28"
+shares_source = "The New York Times, Oct. 29, 1929, page 1, shares listed"
 printed  = ["U. S. Steel"]
 checked  = false
 
@@ -8378,6 +8534,9 @@ name     = "Western Union Telegraph Company"
 company  = "western-union-telegraph"
 class    = "common"
 exchange = "NYSE"
+shares   = 1023789
+shares_date = "1929-12-31"
+shares_source = "Poor's 1930, Public Utilities, page 595"
 printed  = ["Western Un. Tel.", "Western Union Tel.", "W. U. Telegraph", "W. U. Tel.", "Westn. Un. Tel.", "Western U. Tel.", "West. Un. Tel."]
 checked  = false
 
@@ -8394,6 +8553,9 @@ name     = "Westinghouse Electric & Manufacturing Company"
 company  = "westinghouse-electric-manufacturing"
 class    = "common"
 exchange = "NYSE"
+shares   = 2589265
+shares_date = "1929-10-28"
+shares_source = "The New York Times, Oct. 29, 1929, page 1, shares listed"
 printed  = ["Westingh. E. & M.", "Westing. E. & M.", "Westingh. E. & M. x d", "West'house E. & M."]
 checked  = false
 

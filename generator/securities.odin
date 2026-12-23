@@ -18,6 +18,9 @@ package generator
 //   misprinted = ["1929-10-23|Con. Cigar pr. pf.|2800"]   # optional: single rows the paper printed
 //                                            # under another security's name (date|name|sales);
 //                                            # the article keeps the name as printed
+//   shares   = 13203093                      # optional: shares outstanding, for "Market value"
+//   shares_date   = "1929-12-31"             # the day the count was given for
+//   shares_source = "Poor's 1930, page 328"  # where the count was read
 //   checked  = false                         # true once the owner has reviewed the entry
 //
 // Commands:
@@ -42,6 +45,8 @@ Security :: struct {
 	splits:                             []Split, // share splits since 1929, oldest first
 	splits_source:                      string,
 	splits_complete:                    bool, // false: only some splits are known
+	shares:                             i64, // shares outstanding in 1929 (X8); 0 = not known
+	shares_date, shares_source:         string,
 }
 
 // "1983-09-15 2:1": from that day one old share was `ratio` new shares.
@@ -100,6 +105,13 @@ load_securities :: proc(root: string, names: map[string]^Name = nil) -> (secs: S
 			prices   = archive.toml_string(sub, "prices"),
 			splits_source = archive.toml_string(sub, "splits_source"),
 			splits_complete = archive.toml_bool(sub, "splits_complete"),
+			shares = archive.toml_int(sub, "shares"),
+			shares_date = archive.toml_string(sub, "shares_date"),
+			shares_source = archive.toml_string(sub, "shares_source"),
+		}
+		if sec.shares < 0 || (sec.shares > 0) != (sec.shares_source != "") || (sec.shares > 0) != (len(sec.shares_date) == 10) {
+			fmt.eprintfln("securities.toml: [%s]: shares needs a positive number, shares_date and shares_source together", id)
+			ok = false
 		}
 		if sec.name == "" {
 			fmt.eprintfln("securities.toml: [%s] needs a name", id)
