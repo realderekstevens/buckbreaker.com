@@ -189,7 +189,7 @@ write_crash_chart :: proc(s: ^Site, b: ^strings.Builder, quotes: []Quote) -> boo
 	return true
 }
 
-// The New York Stock Exchange on the day the hero issue reported, and its biggest declines.
+// The New York Stock Exchange on the day the hero issue reported, and its biggest losers.
 write_market_tile :: proc(s: ^Site, b: ^strings.Builder, iss: ^Issue, quotes: []Quote) {
 	m, ok := issue_markets(iss, quotes)
 	if !ok || len(m.days) == 0 || len(m.days[0].rows) == 0 do return
@@ -198,10 +198,10 @@ write_market_tile :: proc(s: ^Site, b: ^strings.Builder, iss: ^Issue, quotes: []
 	fmt.sbprintln(b, `<div class="tile wide split"><div>`)
 	fmt.sbprintfln(b, `<p class="kicker">The market, %s</p>`, short_date(d.trade))
 	fmt.sbprintfln(b, `<p class="big">%s</p><p class="sub">shares, %s</p>`, esc(shares), esc(d.name))
-	fmt.sbprintfln(b, `<div class="breadth" role="img" aria-label="%d fell, %d unchanged, %d rose"><span class="down" style="flex:%d"></span><span class="flat" style="flex:%d"></span><span class="up" style="flex:%d"></span></div>`, d.down, d.flat, d.up, d.down, d.flat, d.up)
-	fmt.sbprintfln(b, `<p class="counts"><span class="down">%d fell</span> · %d even · <span class="up">%d rose</span></p>`, d.down, d.flat, d.up)
+	fmt.sbprintfln(b, `<div class="breadth" role="img" aria-label="%d losers, %d even, %d winners"><span class="down" style="flex:%d"></span><span class="flat" style="flex:%d"></span><span class="up" style="flex:%d"></span></div>`, d.down, d.flat, d.up, d.down, d.flat, d.up)
+	fmt.sbprintfln(b, `<p class="counts"><span class="down">%d losers</span> · %d even · <span class="up">%d winners</span></p>`, d.down, d.flat, d.up)
 	fmt.sbprintln(b, `</div><div>`)
-	fmt.sbprintln(b, `<p class="kicker">Biggest declines</p><ol class="rows">`)
+	fmt.sbprintln(b, `<p class="kicker">Biggest losers</p><ol class="rows">`)
 	for q in top_rows(d.rows[:], 3, by_loss) {
 		p, _ := pct_change(q)
 		fmt.sbprintfln(b, `<li>%s <span class="down">%.1f%%</span></li>`, quote_name(s, q), p)

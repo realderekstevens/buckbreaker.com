@@ -232,11 +232,11 @@ market_tiles :: proc(b: ^strings.Builder, m: ^Exchange_Day) {
 		fmt.sbprintfln(b, `<div class="tile"><span class="v">%s</span><span class="k">shares traded (sum of the table)</span></div>`, thousands(int(m.shares)))
 	}
 	fmt.sbprintfln(b, `<div class="tile"><span class="v">%d</span><span class="k">issues traded</span></div>`, n)
-	fmt.sbprintfln(b, `<div class="tile"><span class="v up">%d</span><span class="k">gained</span></div>`, m.up)
-	fmt.sbprintfln(b, `<div class="tile"><span class="v down">%d</span><span class="k">declined</span></div>`, m.down)
-	fmt.sbprintfln(b, `<div class="tile"><span class="v">%d</span><span class="k">unchanged</span></div>`, m.flat)
+	fmt.sbprintfln(b, `<div class="tile"><span class="v up">%d</span><span class="k">winners</span></div>`, m.up)
+	fmt.sbprintfln(b, `<div class="tile"><span class="v down">%d</span><span class="k">losers</span></div>`, m.down)
+	fmt.sbprintfln(b, `<div class="tile"><span class="v">%d</span><span class="k">even</span></div>`, m.flat)
 	fmt.sbprintln(b, `</div>`)
-	fmt.sbprintfln(b, `<div class="breadth" role="img" aria-label="%d gained, %d declined, %d unchanged"><span class="up" style="flex:%d"></span><span class="flat" style="flex:%d"></span><span class="down" style="flex:%d"></span></div>`, m.up, m.down, m.flat, m.up, m.flat, m.down)
+	fmt.sbprintfln(b, `<div class="breadth" role="img" aria-label="%d winners, %d losers, %d even"><span class="up" style="flex:%d"></span><span class="flat" style="flex:%d"></span><span class="down" style="flex:%d"></span></div>`, m.up, m.down, m.flat, m.up, m.flat, m.down)
 }
 
 // Histogram of percent changes, 1-point bins from -40% to +20%, as SVG.
@@ -269,7 +269,7 @@ change_histogram :: proc(b: ^strings.Builder, rows: []Quote) {
 		x := L + f64(v - LO) * bw
 		fmt.sbprintfln(b, `<line class="tick" x1="%.1f" x2="%.1f" y1="%.1f" y2="%.1f"/><text class="axis" x="%.1f" y="%.1f" text-anchor="middle">%+d%%</text>`, x, x, H - B, H - B + 4, x, H - 6, v)
 	}
-	fmt.sbprintln(b, `</svg><figcaption>How far each stock moved on the day, in percent of the previous close, in 1-point bins: red fell, green rose, grey the bin from 0 to 1% (unchanged, or a fraction up). Hover a bar for its count.</figcaption></figure>`)
+	fmt.sbprintln(b, `</svg><figcaption>How far each stock moved on the day, in percent of the previous close, in 1-point bins: red for losers, green for winners, grey the bin from 0 to 1% (unchanged, or a fraction up). Hover a bar for its count.</figcaption></figure>`)
 }
 
 // The panel on the issue page.
@@ -342,11 +342,11 @@ write_markets :: proc(s: ^Site, iss: ^Issue, m: ^Issue_Markets) -> bool {
 			change_histogram(&b, d.rows[:])
 			fmt.sbprintln(&b, `<div class="movers-grid">`)
 			mover_table(s, &b, "Most active", top_rows(d.rows[:], 10, by_sales))
-			mover_table(s, &b, "Biggest declines", top_rows(d.rows[:], 10, by_loss))
-			mover_table(s, &b, "Biggest gains", top_rows(d.rows[:], 10, by_gain))
+			mover_table(s, &b, "Biggest losers", top_rows(d.rows[:], 10, by_loss))
+			mover_table(s, &b, "Biggest winners", top_rows(d.rows[:], 10, by_gain))
 			fmt.sbprintln(&b, `</div></div>`)
 		}
-		fmt.sbprintln(&b, `<p class="note">Declines and gains in percent of the previous close, among issues that traded 1,000 shares or more. Figures as transcribed, not yet proofread.</p>`)
+		fmt.sbprintln(&b, `<p class="note">Losers and winners are ranked by percent of the previous close, among issues that traded 1,000 shares or more. Figures as transcribed, not yet proofread.</p>`)
 		fmt.sbprintln(&b, `</section>`)
 	}
 
