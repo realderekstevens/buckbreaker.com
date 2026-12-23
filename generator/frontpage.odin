@@ -8,7 +8,8 @@ package generator
 //     articles and the newest posts,
 //   shelves of front pages (site.shelves),
 //   the microfilm reader: one large front page and a film strip of days (site.reel); site.js swaps
-//     the page in place, and without it each frame is a link.
+//     the page in place, and without it each frame is a link,
+//   the featured securities in full: figures, chart, daily tables and stories.
 // Every part whose scans, prices or settings are missing is left out.
 
 import "core:fmt"
@@ -37,6 +38,7 @@ write_front_page :: proc(s: ^Site, b: ^strings.Builder, e: ^Event, quotes: []Quo
 
 	write_shelves(s, b)
 	write_reel(s, b)
+	write_featured_securities(s, b, quotes)
 }
 
 // The issue of "YYYY-MM-DD" from the paper `code` ("" for the day's first paper), or nil.
