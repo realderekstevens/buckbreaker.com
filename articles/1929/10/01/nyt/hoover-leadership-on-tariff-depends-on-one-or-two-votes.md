@@ -3,7 +3,7 @@ title          = "Hoover Leadership on Tariff Depends on One or Two Votes"
 summary        = "The Senate test on the tariff bill's flexible provisions, expected Wednesday, hangs on one or two votes, Kendrick of Wyoming and Schall of Minnesota; the Democratic-Progressive coalition counts 48."
 kind           = "story"
 tags           = ["tariff", "senate", "hoover", "congress"]
-boxes          = [{page = 1, x = 0.495, y = 0.115, w = 0.117, h = 0.695}]
+boxes          = [{page = 1, x = 0.495, y = 0.115, w = 0.117, h = 0.695}, {page = 4, x = 0.406, y = 0.054, w = 0.117, h = 0.219}, {page = 4, x = 0.522, y = 0.054, w = 0.117, h = 0.219}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"
 +++
@@ -40,6 +40,28 @@ Hiram Johnson of California was counted in the coalition poll. Critics of Senato
 
 Other Republicans included in the coalition strength were the insurgents Blaine, Borah, Brookhart, Frazier, Howell, La Follette, McMaster, Norbeck, Norris and Nye, and the near-insurgents Cutting, Pine and Schall.
 
-Pairs were arranged for four Senators expected to be absent, Burton and Sackett, Administration sup-
+Pairs were arranged for four Senators expected to be absent, Burton and Sackett, Administration supporters, with Shipstead and Hawes, who want the present law changed. It was unnecessary to pair Senator Copeland, Democrat, of New York, as he is expected here before the roll call, which was deferred in his absence.
 
-*Continued on Page Four.*
+The situation with respect to the flexible tariff provisions is as tense as it was when the Senate last Spring, by a vote of 38 to 37, defeated the Borah resolution to confine tariff revision to rates on farm products and related subjects.
+
+The issue is quite clear. The Old Guard wishes to retain the present flexible clauses whereby the President, after findings by the Tariff Commission, may proclaim a new rate altered 50 per cent upward or downward.
+
+The opposing coalition supports an amendment by Senator Simmons to have the President transmit the findings, with or without his recommendation, to Congress, which would then fix the rate. To this amendment the insurgents insisted upon two qualifications: That the Tariff Commission report must come to Congress simultaneously with its presentation to the President, and that Congress shall then act only on the specific rate change.
+
+The second of these qualifications was introduced today as an amendment by Senator Norris. It provides that no action on a recommended tariff change shall be considered unless germane. These amendments will be brought up Wednesday as perfections to the Simmons amendment, and will be voted upon first.
+
+Senator Nye also introduced the proposal he has been considering for altering the flexible provisions, in a way radically different from that suggested by the coalition. His scheme is to have the President proclaim a new rate under the flexible provision, but make his action mandatorily reviewable by either branch of Congress within ninety days.
+
+**Nye's Plan an Alternative.**
+
+The coalition expressed some fear when Mr. Nye brought in his plan, but it was later learned that he proposed to urge it only if the Simmons amendment was defeated.
+
+The second announced break from the Democrats on the flexible tariff came late in the afternoon when Senator Steck said he was sorry he could not vote with his party associates, but he was forced to conclude that the present law had generally worked well. Senator Fletcher recently told the Senate he felt the same way.
+
+Senator Borah, who recently called upon President Hoover to declare himself on the industrial rates of the bill, was taken to task in a speech by Senator Robinson, Republican, of Indiana. Senator Hawes, Democrat, urged converting the Tariff Commission into a fact-finding body, whose conclusions should be sent to Congress by the President.
+
+Democratic Senators will hold a conference tomorrow to arrange their strategy when the vote comes.
+
+**Growers' League for Flexible Clause.**
+
+WASHINGTON, Sept. 30 (AP).—Adoption of the flexible provision of the tariff bill was favored in a letter from the Growers' Tariff League of San Francisco to Senator Reed, Republican, of Pennsylvania, which was read in the Senate today.

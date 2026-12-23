@@ -3,7 +3,7 @@ title          = "Mrs. Gann Placed Third at Dinner"
 summary        = "Vice President Curtis yields precedence for his sister, Mrs. Edward Everett Gann, to Lady Isabella Howard at the White House dinner for Premier MacDonald; at all other affairs Mrs. Gann keeps her rank."
 kind           = "story"
 tags           = ["washington society", "protocol", "charles curtis", "ramsay macdonald"]
-boxes          = [{page = 1, x = 0.727, y = 0.335, w = 0.117, h = 0.640}]
+boxes          = [{page = 1, x = 0.727, y = 0.335, w = 0.117, h = 0.640}, {page = 6, x = 0.298, y = 0.047, w = 0.115, h = 0.117}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-5"
 +++
@@ -42,8 +42,12 @@ If the Chief Justice and Mrs. Taft are present, the former probably will be plac
 
 The Speaker of the House and Mrs. Longworth, it is understood, will not return to Washington until the middle of October and neither of them, therefore, will be at the White House dinner. They would, if present, rank immediately after the Secretary of State and Mrs. Stimson.
 
-Both the Vice President and Mrs. Gann will be invited to the reception in honor of the Prime Minister and Miss Ishbel MacDonald, following the embassy dinner, and the Vice Presi-
+Both the Vice President and Mrs. Gann will be invited to the reception in honor of the Prime Minister and Miss Ishbel MacDonald, following the embassy dinner, and the Vice President will be the guest of honor at the luncheon to be given at the British Embassy, at which Mr. MacDonald will entertain as host, no ladies being present.
 
-*Continued on Page Six.*
+At the dinner to be given by the Secretary of State, also a stag affair, it is unlikely that the Vice President will be invited, the ranking guests on that occason being the Prime Minister and the British Ambassador.
+
+No printed protocol setting forth rules of precedence ever has been issued or authorized by the State Department, which, nevertheless, has been the only official guide in regard to matters of precedence.
+
+*"occason" as printed.*
 
 *"the the British Ambassador" as printed.*
