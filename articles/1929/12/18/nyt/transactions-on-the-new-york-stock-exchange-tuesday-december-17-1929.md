@@ -228,7 +228,7 @@ Same period:
 | 105¾ | 70 | Coml. Cred. 1st pf. | (6½)* | 77 | 77 | 77 | 77 | .. | 76½ | 77 | 200 |
 | 95¾ | 65 | Coml. Cr. 1st pf. xw | (6½)* | 76½ | 76½ | 76½ | 76½ | .. | 76½ | 77 | 50 |
 | 28 | 20⅜ | Coml. Cred. pf. B | (2)* | 22½ | 22½ | 22½ | 22½ | +½ | 22 | 24 | 50 |
-| 79 | 28⅝ | Coml. Inv. Tr. | (g1.60) | 39¼ | 40 | 39⅛ | 40 | +¾ | 39⅝ | 40½ | 1,900 |
+| 79 | 28⅛ | Coml. Inv. Tr. | (g1.60) | 39¼ | 40 | 39⅛ | 40 | +¾ | 39⅝ | 40½ | 1,900 |
 | 109 | 96 | Coml. Inv. Tr. pf. | (7)* | 100¼ | 100¼ | 100¼ | 100¼ | +¼ | 100 | 100¾ | 10 |
 | 69½ | 10 | Coml. Inv. Tr. war. |  | 12⅜ | 12⅜ | 12¼ | 12¼ | .. | 11 | 13 | 1,100 |
 | 63 | 20⅛ | Coml. Solvents | (1) | 30 | 31⅜ | 30 | 30⅞ | +⅝ | 30¼ | 31 | 20,800 |
@@ -805,7 +805,7 @@ Same period:
 | 67¾ | 36½ | Westingh. Air B. | (2) | 46⅜ | 46½ | 46¼ | 46¼ | +¼ | 46¼ | 46¾ | 600 |
 | 292⅝ | 100 | Westingh. E. & M. | (5) | 134 | 137⅝ | 133 | 137 | +4 | 137 | 137½ | 24,500 |
 | 284 | 103 | Westingh. 1st pf | (5) | 126½ | 126½ | 126 | 126 | -9  | 125 | 133 | 50 |
-| 64⅞ | 19⅛ | Weston El. Instru. | (1) | 30 | 30½ | 30 | 30½ | -1⅛ | 29½ | 31¼ | 200 |
+| 64⅜ | 19⅛ | Weston El. Instru. | (1) | 30 | 30½ | 30 | 30½ | -1⅛ | 29½ | 31¼ | 200 |
 | 38 | 25 | White Eagle Oil | (2) | 28 | 28 | 28 | 28 | .. | 28 | 28½ | 100 |
 | 53½ | 27¼ | White Motors | (2) | 33¼ | 33¼ | 33 | 33 | -¼ | 32¾ | 33 | 1,000 |
 | 55¾ | 27⅞ | White Rock M. S. | (†4) | 40½ | 40½ | 39¾ | 40 | -1 | 40 | 41 | 2,600 |
@@ -837,7 +837,7 @@ Same period:
 | 3¾ | 3⅛ | Penn. R. R. | Jan. 15 | 3⅜ | 3½ | 3¼ | 3⅜ | .. | .. | .. | 10,900 |
 | 15 | 12½ | Peo. Gas & E. | Jan. 15 | 14 | 14¾ | 13⅝ | 14½ | +1 | 14 | 14½ | 5,500 |
 | 1 | ⅛ | Rey. Spring | Jan. 24 | ¼ | ¼ | ¼ | ¼ | .. | ¼ | ⅜ | 500 |
-| 1⅛ | ½ | Un. Gas Imp. | Dec. 31 | 1 | 1⅛ | 1 | 1⅛ | +⅛ | 1⅛ | 1¼ | 80,700 |
+| 1⅞ | ½ | Un. Gas Imp. | Dec. 31 | 1 | 1⅛ | 1 | 1⅛ | +⅛ | 1⅛ | 1¼ | 80,700 |
 
 Dividend rates as given in the above table are the annual cash payments based on the latest quarterly or half yearly declarations. \*Unit of trading less than 100 shares. †Partly extra. ‡Plus 4% in stock. §Plus $3 in preferred stock. ¶Plus 1/25 in stock. a Paid this year—no regular rate. b Payable in stock. c Plus 5% in stock. d Payable when earned. e Payable in cash or stock. f Plus 10% in stock. g Plus 6% in stock. h Plus 2% in stock. j Plus 8% in stock. k Plus 3% in stock. m Plus 1½% in stock. n Plus 50c in special preferred stock. p Plus 9% in stock.
 
