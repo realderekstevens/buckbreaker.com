@@ -245,7 +245,7 @@ Same period:
 | 82¼ | 20⅛ | Coty, Inc. | (g2) | 25¼ | 25¼ | 24⅜ | 25⅛ | +1¼ | 25 | 25¼ | 7,600 |
 | 31 | 24 | Cream of Wheat | (†2½) | 27 | 27½ | 26½ | 27 | +½ | 26½ | 27⅛ | 600 |
 | 125 | 17 | Crosley Radio | (‡1) | 19½ | 19½ | 18⅛ | 18⅜  | -⅝ | 18¾ | 19 | 1,900 |
-| 121¾ | 71 | Crucible Steel | (k5) | 79¾ | 81½ | 79¾ | 81½[?] | +2¼ | 81 | 82 | 1,100 |
+| 121¾ | 71 | Crucible Steel | (k5) | 79¾ | 81⅝ | 79¾ | 81⅝[?] | +2¼ | 81 | 82 | 1,100 |
 | 116¾ | 103 | Crucible Steel pf. | (7) | 109 | 109 | 109 | 109 | .. | 109 | 114 | 100 |
 | 5½ | ¾ | Cuba Cane Sugar |  | 1 | 1 | 1 | 1 | +⅛ | ⅞ | 1 | 100 |
 | 1⅛ | ⅛ | Cuba Cane Sugar ctfs. |  | ½ | ½ | ½ | ½ | +¼ [?] | ¼ | ½ | 100 |
@@ -314,7 +314,7 @@ Same period:
 | 94¾ | 42¼ | Gen. Asphalt | (4) | 48 | 48½ | 48 | 48 | +¾ | 47¾ | 48½ | 600 |
 | 69¾ | 24 | Gen. Bronze | (2) | 25½ | 25½ | 25½ | 25½ | +¼ | 26 | 27 | 200 |
 | 61 | 23 | Gen. Cable |  | 26⅝ | 27 | 26½ | 27 | +⅜ | 26½ | 27 | 800 |
-| 120½ | 63½ | Gen. Cable, A | (4) | 65 | 65 | 63½ | 63½ | -2 | 63½ | 64 | 1,000 |
+| 120½ | 63⅛ | Gen. Cable, A | (4) | 65 | 65 | 63⅛ | 63⅛ | -2[?] | 63½ | 64 | 1,000 |
 | 74 | 42 | Gen. Cigar | (4) | 51½ | 51½ | 50¾ | 50¾ | -¼ | 50 | 52 | 300 |
 | 403 | 168⅛ | Gen. Electric | (†6) | 223½ | 227 | 223½ | 224 | +3 | 223½ | 224 | 13,000 |
 | 63¼ | 55¼ | Gen. Elec., new w. i. |  | 56½ | 57¾ | 56⅜ | 57 | +½ | 56⅞ | 57 | 26,000 |
@@ -336,7 +336,7 @@ Same period:
 | 94 | 56 | Gimbel Bros. pf. | (7) | 65½ | 66 | 65½ | 66 | +2 | 66 | 67 | 3,600 |
 | 64½ | 26 | Glidden Co. | (h2) | 31½ | 32½ | 31½ | 32 | .. | 32 | 32¼ | 1,000 |
 | 66 | 9⅛ | Gobel (Adolf) |  | 14½ | 15 | 13½ | 14 | .. | 14 | 14½ | 1,900 |
-| 82 | 30½ | Gold Dust | (2½) | 38½ | 38½ | 37½ | 38¼ | +⅞ | 38 | 38⅜ | 8,400 |
+| 82 | 31½ | Gold Dust | (2½) | 38½ | 38½ | 37½ | 38¼ | +⅞ | 38 | 38⅜ | 8,400 |
 | 105¾ | 38¼ | Goodrich (B. F.) | (4) | 41 | 41¾ | 39¾ | 40⅛ | -⅞ | 40 | 40½ | 4,300 |
 | 154½ | 60 | Goodyear Tire & R. | (5) | 64⅝ | 65 | 63¼ | 63½ | -1½ | 63⅝ | 64¼ | 3,100 |
 | 104⅞ | 87 | Good. T. & R. 1st pf. | (7) | 94 | 94 | 94 | 94 | .. | 93⅞ | 94½ | 200 |
@@ -450,7 +450,7 @@ Same period:
 | 72⅝ | 28 | Lou. G. & El. A | (1¾) | 36½ | 39 | 36½ | 37⅝ | +1⅝ | 37 | 37½ | 2,900 |
 | 108⅞ | 22 | Ludlum Steel | (2) | 31¼ | 33 | 31¼ | 32⅞ | +⅜ | 32 | 33 | 3,000 |
 | 46 | 30¼ | MacAnd. & For. | (†2.85) | 32 | 32 | 32 | 32 | -1 | 32 | 35 | 100 |
-| 115½ | 70 | McCrory Stores, B | (2)* | 80½ | 80½ | 80½ | 80½ | -½[?] | 81 | 85 | 60 |
+| 113¾[?] | 80½[?] | McCrory Stores, B | (2)* | 80½ | 80½ | 80½ | 80½[?] | -½[?] | 81 | 85 | 60 |
 | 59 | 21⅛ | McKesson & Rob. | (2) | 32 | 33 | 32 | 33 | +1 | 33 | 35 | 800 |
 | 63 | 40 | McKesson & R. pf. | (3½) | 44 | 44 | 44 | 44 | .. | 45 | 46 | 100 |
 | 59½ | 20 | McLellan Sts. A | (m20) | 20 | 20 | 20 | 20 | -⅛ | 20 | 21 | 100 |
@@ -487,7 +487,7 @@ Same period:
 | 149 | 105 | Mo. Pacific pf. | (5) | 134⅛ | 135 | 134⅛ | 134¼ | +¼ | 134 | 135½ | 600 |
 | 80¼ | 35 | Mohawk Carpet M. | (3) | 37 | 37 | 37 | 37 | +½ | 36½ | 38 | 700 |
 | 80½ | 47 | Monsanto Ch. W. | (g1¼) | 48⅞ | 48⅞ | 48½ | 48½ | +1 | .. | .. | 300 |
-| 156⅞ | 42⅝ | Montgomery Ward | (3) | 47⅞ | 49⅜ | 47 | 47⅛[?] | -⅝ | 47¼ | 47½ | 61,300 |
+| 156⅞ | 42⅝ | Montgomery Ward | (3) | 47⅞ | 49⅜ | 47 | 47⅛ | -⅝ | 47¼ | 47½ | 61,300 |
 | 81⅝ | 42 | Morrel (J.) & Co. | (3.60) | 57 | 57 | 57 | 57 | .. | 56½ | 57½ | 600 |
 | 6½ | 1½ | Mother L. Coal'n | (40c) | 1⅝ | 1⅝ | 1⅝ | 1⅝ | .. | 1⅜ | 1½ | 1,400 |
 | 31¾ | 3¼ | Moto Meter G. & E. |  | 5¼ | 5¼ | 5 | 5 | .. | 5 | 5¼ | 1,300 |
@@ -568,7 +568,7 @@ Same period:
 | 45½ | 18⅛ | Pet Milk | (1½) | 18⅛ | 18⅛ | 18⅛ | 18⅛ | -¾ | 18 | 19 | 100 |
 | 79⅞ | 31 | Phelps Dodge | (3) | 38½ | 39½ | 38¼ | 38¾ | +¼ | 37½ | 39 | 1,100 |
 | 54 | 47½ | Phila. Co. 6% pf. | (3) | 51½ | 51½ | 51½ | 51½ | +½ | 51 | 51½ | 100 |
-| 34 | 9⅛ | Phila. & Read. C. & I. |  | 11½ | 12⅜ | 11¼ | 11¾ | +½ | 11⅝ | 12 | 6,400 |
+| 34 | 9⅛ | Phila. & Read. C. & I. |  | 11½ | 12⅜ | 11¼ | 11⅜ | +⅛ | 11⅝ | 12 | 6,400 |
 | 23¼ | 5¾ | Philip Morris & Co. | (1) | 8½ | 8¾ | 8½ | 8¾ | .. | 8½ | 8¾ | 1,100 |
 | 47 | 24¼ | Phillips Pet. | (c2) | 32¼ | 34 | 32¼ | 34 | +1 | 33⅞ | 34 | 2,600 |
 | 3⅜ | 1 | Pierce Oil |  | 1 | 1 | 1 | 1 | .. | 1 | 1⅛ | 700 |
@@ -593,7 +593,7 @@ Same period:
 | 30¾ | 20 | Pure Oil | (1½) | 22½ | 22⅝ | 22½ | 22½ | .. | 22½ | 23 | 4,200 |
 | 115½ | 108 | Pure Oil pf. | (8)* | 112¾ | 113 | 112¾ | 113 | +¼ | 113 | 114 | 20 |
 | 148⅝ | 55 | Purity Bakeries | (4) | 74¾ | 75⅞ | 73⅝ | 74 | .. | 73½ | 74 | 2,500 |
-| 114¾ | 26 | Radio Corporation |  | 38⅞ | 40¼ | 38½ | 39¼[?] | +½[?] | 39¼ | 39⅜ | 70,300 |
+| 114¾ | 26 | Radio Corporation |  | 38⅞ | 40¼ | 38⅛ | 38¼ | +⅛ | 38¼ | 38⅜ | 70,300 |
 | 82½ | 62 | Radio Corp. pf., B | (5) | 72⅝ | 73 | 72⅝ | 73 | +¼ | 73 | 73¼ | 700 |
 | 57 | 50 | Radio Cor. of A. pf. | (3½) | 54 | 54 | 54 | 54 | .. | 54 | 55 | 100 |
 | 46⅞ | 12 | Radio-Keith-Orph., A |  | 17¼ | 18 | 17¼ | 17½ | +¼ | 17½ | 17⅝ | 9,000 |
@@ -628,14 +628,14 @@ Same period:
 | 41¾ | 16¼ | Seaboard Ail Line pf. |  | 25 | 25 | 25 | 25 | .. | 23¼ | 25 | 500 |
 | 22¼ | 10¼ | Seagrave | (e1.20) | 11¾ | 11¾ | 11¾ | 11¾ | +¼ | 11 | 12 | 500 |
 | 181 | 80 | Sears, Roebuck | (‡2½) | 91 | 95¾ | 90⅝ | 90⅝ | -3⅜ | 90⅝ | 91⅝ | 13,700 |
-| 10½ | 2 | Seneca Copper |  | 2¼ | 2⅜ | 2¼ | 2¼[?] | ..[?] | 2¼ | 2⅜ | 900 |
+| 10½ | 2 | Seneca Copper |  | 2¼ | 2⅝ | 2¼ | 2½ | .. | 2¼ | 2⅜ | 900 |
 | 21¾ | 7¼ | Servel, Inc. |  | 7¾ | 7⅞ | 7⅝ | 7¾ | -¼ | 7¾ | 7⅞ | 3,700 |
 | 53¾ | 20 | Sharon Stl. Hoop | (2) | 23⅜ | 23½ | 23⅜ | 23½ | +½ | 22¾ | 25 | 300 |
 | 71 | 25⅛ | Shattuck (F. G.) | (†1½) | 35½ | 37 | 35½ | 36 | +¾ | 36 | 37 | 2,100 |
 | 31¾ | 19 | Shell Union Oil | (1.40) | 22¾ | 23 | 22½ | 23 | +½ | 22⅝ | 23 | 1,200 |
 | 74½ | 9½ | Shubert Thea. |  | 10½ | 11 | 9½ | 10 | -½ | 9 | 10 | 1,300 |
 | 188 | 59½ | Simmons Co. | (g3) | 80 | 83¾ | 79½ | 81 | +2¾ | 80½ | 81½ | 8,700 |
-| 40⅛ | 15 | Simms Petroleum | (1.60) | 22¼ | 22¼ | 22¼ | 22¼[?] | +¾[?] | 22¼ | 25 | 300 |
+| 40⅛ | 15 | Simms Petroleum | (1.60) | 22½ | 22½ | 22½ | 22½ | +¼[?] | 22¼ | 25 | 300 |
 | 45 | 21 | Sinclair Consol. Oil | (2) | 23⅝ | 23⅞ | 23¼ | 23½ | +¼ | 23¼ | 23½ | 9,200 |
 | 111 | 103 | Sinclair Oil pf. | (8) | 109½ | 109½ | 109½ | 109½ | .. | 109¼ | 109⅝ | 100 |
 | 46½ | 28 | Skelly Oil | (2) | 30½ | 30¾ | 30¼ | 30½ | +¼ | 30½ | 30¾ | 700 |
@@ -657,7 +657,7 @@ Same period:
 | 243¾ | 73½ | Stand. Gas & El. | (3½) | 105¾ | 107¾ | 104 | 105⅛ | +1⅜ | 105½ | 106 | 17,800 |
 | 67 | 58½ | Stand. G. & El. pf. | (4) | 64¾ | 64⅞ | 64½ | 64½ | .. | 64½ | 64¾ | 400 |
 | 48 | 10 | Stand. Invest. Corp. |  | 10½ | 10½ | 10½ | 10½ | -½ | 10½ | 12½ | 100 |
-| 81⅞ | 51½ | Stand. Oil of Cal. | (h2½) | 60 | 60⅞ | 60 | 60¼ | +¼ | 60 | 60½ | 5,300 |
+| 81⅞ | 51½ | Stand. Oil of Cal. | (h2½) | 60 | 60⅞ | 60 | 60⅛ | +⅛ | 60 | 60½ | 5,300 |
 | 83 | 48 | Stand. Oil of N. J. | (†2) | 61⅞ | 62¾ | 61¾ | 62½ | +¾ | 62½ | 62¾ | 15,700 |
 | 48⅛ | 31¾ | Stand. Oil of N. Y. | (1.60) | 32½ | 32⅝ | 31¾ | 32 | .. | 32 | 32⅛ | 23,100 |
 | 31 | 4 | Stand. Plate Glass pf. | * | 6 | 6 | 6 | 6 | +¾ | 5 | 6 | 100 |
@@ -669,7 +669,7 @@ Same period:
 | 201½ | 64 | Stone & Webster | (2) | 74 | 75 | 73½ | 75 | +1¾ | 74½ | 75½ | 3,800 |
 | 98 | 38¼ | Studebaker Co. | (‡5) | 41¼ | 42¾ | 41¼ | 42 | +1 | 42 | 42¼ | 2,900 |
 | 4½ | ⅝ | Submarine Boat |  | ¾ | ¾ | ¾ | ¾ | .. | ¾ | ⅞ | 600 |
-| 86¾ | 55 | Sun Oil |  | 56¼ | 56¼ | 56¼ | 56¼[?] | -¾[?] | 56 | 56½ | 400 |
+| 86¾ | 55 | Sun Oil |  | 56⅛ | 56⅛ | 56⅛ | 56⅛ | -⅛ | 56 | 56½ | 400 |
 | 24 | 5¼ | Superior Oil |  | 6¼ | 6½ | 6⅛ | 6¼ | .. | 6¼ | 6¼ [?] | 2,300 |
 | 73¾ | 15 | Superior Steel |  | 19 | 19 | 19 | 19 | +2½ | 17¼ | 19 | 300 |
 | 25½ | 14⅞ | Telautogr. Corp. | (†1.25) | 16 | 16¼ | 16 | 16¼ | +¼ | 15¼ | 16¼ | 200 |
@@ -692,7 +692,7 @@ Same period:
 | 15¼ | 5⅛ | Transcontinental Oil |  | 8¼ | 8⅜ | 8 | 8¼ | +¼ | 8¼ | 8⅜ | 7,700 |
 | 53⅜ | 15⅜ | Trausue & Wms. | (1) | 15½ | 15½ | 15⅜ | 15⅜ | -⅛ | 15½ | 16 | 600 |
 | 63 | 30 | Trico Products | (2½) | 30 | 30½ | 30 | 30⅜ | +⅜ | 30½ | 31 | 5,100 |
-| 31⅞ | 13½ | Truax-Tra. Coal | (1.60) | 15  | 17¼ | 15 | 17¼[?] | +3¼ | 17 | 18 | 1,100 |
+| 31⅞ | 13½ | Truax-Tra. Coal | (1.60) | 15 | 17¼ | 15 | 17⅛ | +3¼ | 17 | 18 | 1,100 |
 | 61⅝ | 30⅛ | Truscon Steel | (f1.20) | 37 | 37 | 37 | 37 | .. | 36½ | 37½ | 100 |
 | 58¼ | 26 | Twin Cy. Rap. T. | (4) | 27 | 27 | 27 | 27 | -1¾ | 26 | 27¼ | 100 |
 | 100 | 77¾ | Twin C. Rap. T. pf. | (7)* | 77¾ | 77¾ | 77¾ | 77¾ | -¾ | .. | 77¾ | 20 |
@@ -724,7 +724,7 @@ Same period:
 | 243⅝ | 95 | U. S. Indus. Alc. | (†7) | 129 | 131½ | 128 | 129¼ | +1¼ | 129¼ | 130 | 2,100 |
 | 35½ | 5 | U. S. Leather |  | 7¼ | 7¼ | 6⅞ | 6⅞ | -⅜ | 6⅞ | 7 | 4,200 |
 | 61⅞ | 15 | U. S. Leather, Cl. A |  | 16½ | 16⅞ | 15¾ | 16⅜ | +¼ | 16½ | 17 | 1,100 |
-| 107 | 81½ | U. S. Leather, pr. pf. | (7) | 82¼ | 82¼ | 82¼ | 82¼ | -1¼ | 81½ | 83 | 1,000 |
+| 107 | 81½ | U. S. Leather, pr. pf. | (7) | 82⅛ | 82⅛ | 82⅛ | 82⅛ | -1¼ | 81½ | 83 | 1,000 |
 | 55⅞ | 12 | U. S. Pipe & Fdy. | (2) | 18½ | 19 | 18¼ | 18½ | -⅜ | 18½ | 19 | 3,200 |
 | 119½ | 50½ | U. S. Realty & Imp. | (5) | 59½ | 59⅞ | 58½ | 58⅞ | +⅞ | 58¾ | 59 | 2,300 |
 | 65 | 15 | U. S. Rubber |  | 24 | 24¼ | 22½ | 23¾ | -1 | 23¾ | 24 | 17,400 |
@@ -801,4 +801,4 @@ Same period:
 
 Dividend rates as given in the above table are the annual cash payments based on the latest quarterly or half yearly declarations. \*Unit of trading less than 100 shares. †Partly extra. ‡Plus 4% in stock. §Plus $3 in preferred stock. ¶Plus 1/25 in stock. a Paid this year—no regular rate. b Payable in stock. c Plus 5% in stock. d Payable when earned. e Payable in cash or stock. f Plus 10% in stock. g Plus 6% in stock. h Plus 2% in stock. j Plus 8% in stock. k Plus 3% in stock. m Plus 1½% in stock. n Plus 50c in special preferred stock. o Plus 6 2-3% in stock. p Plus 9% in stock.
 
-*The table starts on page 34 in three blocks and ends on page 35 (U. S. Realty & Imp. to Zenith Radio, then the rights). Cells marked [?] are hard to read or disagree with the rest of the row. The doubtful rows were read a second time beside the Dec. 23 and Dec. 26 tables. Where the small type of a 1929 High or Low is worn, it follows the previous day's table. Stock names and dividend marks are as printed; "Div" holds the dividend rate in parentheses and the \* for odd-lot units. ".." means no change, or no bid or ask. The listed stock sales add up to 1,983,490 shares, 12,560 fewer than the printed day's total.*
+*The table starts on page 34 in three blocks and ends on page 35 (U. S. Realty & Imp. to Zenith Radio, then the rights). Cells marked [?] are hard to read or disagree with the rest of the row. The doubtful rows were read a second time beside the Dec. 23 and Dec. 26 tables. The row "McCrory Stores, B" carries the prices of the A shares: its yearly range is theirs, and the A shares closed at 80½ by the next table. Where the small type of a 1929 High or Low is worn, it follows the previous day's table. Stock names and dividend marks are as printed; "Div" holds the dividend rate in parentheses and the \* for odd-lot units. ".." means no change, or no bid or ask. The listed stock sales add up to 1,983,490 shares, 12,560 fewer than the printed day's total.*
