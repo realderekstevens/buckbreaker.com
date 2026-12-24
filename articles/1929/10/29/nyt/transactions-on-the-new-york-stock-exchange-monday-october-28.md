@@ -82,7 +82,7 @@ Same period:
 | 104 | 98 | Am. Pwr. & L. pf. | (6) | 100¼ | 100¼ | 98 | 98 | -2 | 92 | 100 | 800 |
 | 80 | 70 | Am. P. & L. pf., A | (3) | 75 | 75 | 75 | 75 | -⅜ | 74¼ | 75½ | 100 |
 | 84¾ | 78 | Am. P. & L. pf., A sta. | (5) | 82 | 82 | 82 | 82 | .. | 81⅝ | 82⅛ | 200 |
-| 55¾[?] | 28 | Am. Rad. & St. S. | (1½) | 37¾ | 38 | 28 | 28 | -10⅜ | 28 | 30 | 116,600 |
+| 55⅜ | 28 | Am. Rad. & St. S. | (1½) | 37¾ | 38 | 28 | 28 | -10⅜ | 28 | 30 | 116,600 |
 | 64¾ | 20½ | Am. Republics |  | 29⅝ | 29⅝ | 22⅛ | 22⅛ | -5⅞ | 22 | 26 | 2,900 |
 | 144⅝ | 85 | Am. Rolling Mill | (c2) | 105⅛ | 105⅛ | 85 | 85 | -23¾ | 85 | 88½ | 13,000 |
 | 74¾ | 56 | Am. Safety Razor | (†5) | 61 | 61 | 56 | 58 | -6⅝ | 58 | 60 | 2,700 |
@@ -107,7 +107,7 @@ Same period:
 | 112 | 107¼ | Am. Type Fdrs. pf. | (7)* | 110 | 110 | 110 | 110 | +1 | 109 | 111½ | 10 |
 | 199 | 67¼ | Am. Water Works | (c1) | 105¼ | 105¼ | 75 | 80 | -24 | 80 | 86 | 27,000 |
 | 27⅞ | 5⅞ | Am. Woolen |  | 11¼ | 11¼ | 11 | 11⅛ | -⅝ | 11 | 11¾ | 800 |
-| 58⅜ | 28¼ | Am. Woolen pf. |  | 30¼ | 30¼ | 28¼[?] | 28¼[?] | -2⅜ | 28 | 29 | 1,500 |
+| 58⅜ | 28⅛ | Am. Woolen pf. |  | 30¼ | 30¼ | 28⅛ | 28⅛ | -2⅜ | 28 | 29 | 1,500 |
 | 16⅛ | 7½ | Am. Writing Paper cfs. |  | 7½ | 8¾ | 7½ | 8¾ | +¾ | 8 | 8⅞ | 1,400 |
 | 49¼ | 10¼ | Am. Zinc, L. & S. |  | 14½ | 14½ | 10¼ | 11 | -3½ | 10 | 11 | 5,200 |
 | 111¼ | 79¼ | Am. Zinc, L. & S. pf. | (6) | 80 | 80 | 79¼ | 79¼ | -⅞ | 75 | 78 | 500 |
@@ -118,7 +118,7 @@ Same period:
 | 68⅜ | 40¼ | Andes Copper | (3) | 44¼ | 44¼ | 40¼ | 40¼ | -4⅛ | 40 | 41½ | 2,600 |
 | 49½ | 29 | Archer-Dan.-M. | (2) | 34¼ | 34¾ | 30¼ | 30¼ | -4¾ | 30¼ | 32 | 3,000 |
 | 95 | 82 | Armour of Del. pf. | (7) | 83½ | 83½ | 83 | 83 | .. | 83 | 84 | 600 |
-| 18⅜ | 6⅝ | Armour of Ill., A |  | 8⅜ | 8½ | 6⅝ | 7 | -1⅜ | 6¼ | 7 | 22,100[?] |
+| 18⅜ | 6⅝ | Armour of Ill., A |  | 8⅜ | 8½ | 6⅝ | 7 | -1⅜ | 6¼ | 7 | 22,100 |
 | 10¼ | 3½ | Armour of Ill., B |  | 4⅝ | 4⅝ | 4⅛ | 4⅛ | -¼ | 4⅛ | 4⅝[?] | 10,400 |
 | 86 | 67 | Armour of Ill. pf. | (7) | 68 | 68 | 67 | 67 | -1½ | 66 | 68 | 600 |
 | 40⅞ | 12 | Arnold, Constable Co. |  | 16¼ | 16⅞ | 15 | 15⅜ | -1⅞ | 15 | 17¼ | 4,000 |
@@ -131,17 +131,17 @@ Same period:
 | 209½ | 169 | Atl. Coast Line | (†10) | 180 | 180 | 172 | 172 | -8 | 172 | 177 | 1,900 |
 | 86⅞ | 32⅛ | Atl., G. & W. I. |  | 77 | 79 | 70⅛ | 71⅞ | -4⅛ | 71 | 72 | 4,200 |
 | 62⅞ | 45¾ | Atl., G. & W. I. pf. | (4) | 55 | 55 | 55 | 55 | .. | 55 | 59 | 1,300 |
-| 77⅞ | 40 | Atl. Refining | (†2) | 49⅝ | 49⅝ | 40¼ | 40⅝ | -9½[?] | 40⅝ | 41 | 63,500 |
+| 77⅞ | 40 | Atl. Refining | (†2) | 49⅝ | 49⅝ | 40¼ | 40⅝ | -9⅛ | 40⅝ | 41 | 63,500 |
 | 140 | 85 | Atlas Powder | (4) | 117 | 117 | 85 | 85 | -33⅛ | 85 | 95 | 2,700 |
 | 514 | 175 | Auburn Auto | (‡4) | 220 | 220 | 175 | 190 | -25 | 175 | 190 | 2,800 |
 | 11¾ | 5 | Austin, Nichols |  | 5¾ | 5¾ | 5 | 5½ | .. | 5 | 6 | 1,100 |
 | 35½ | 22⅛ | Autosales |  | 27¾ | 27¾ | 26¼ | 26½ | -1⅜ | 26¼ | 27¼ | 2,?00[?] |
-| 45⅞ | 36¼ | Autosales pf. | (3) | 40 | 40 | 38½ | 38½ | -1½[?] | 38 | 40 | 400 |
-| 50 | 38¾ | Auto-St. Saf. R., A | (3) | 39¼[?] | 39¼ | 39 | 39 | -¼[?] | 38¾ | 39½[?] | 200 |
+| 45⅞ | 36¼ | Autosales pf. | (3) | 40 | 40 | 38½ | 38½ | -1½ | 38 | 40 | 400 |
+| 50 | 38¾ | Auto-St. Saf. R., A | (3) | 39¼ | 39¼ | 39 | 39 | -¼[?] | 38¾ | 39½[?] | 200 |
 | 20 | 8½ | Aviation Corp. of Del. | | 10 | 10¼ | 8½ | 8½ | -1⅝ | 8½ | 8¾ | 8,300 |
 | 66⅝ | 15 | Baldwin Loc., new |  | 32¼ | 32½ | 25 | 25 | -7½ | 25 | 28¾ | 13,100 |
 | 125 | 114½ | Baldwin Loc. pf. | (7)* | 118 | 119¾ | 118 | 119¾ | +1¾ | 117¾ | 120 | 170 |
-| 145⅛ | 115⅛ | Balt. & Ohio | (7) | 127¼ | 127¼ | 115¼ | 115¼ | -13⅝ | 115¼ | 115½ | 35,100[?] |
+| 145⅛ | 115⅛ | Balt. & Ohio | (7) | 127¼ | 127¼ | 115¼ | 115¼ | -13⅝ | 115¼ | 115½ | 35,100 |
 | 80½ | 75 | Balt. & Ohio pf. | (4) | 80⅛ | 80⅛ | 80⅛ | 80⅛ | .. | 80 | 81 | 100 |
 | 90⅜ | 60 | Bang. & Aroos. | (3½) | 72 | 72 | 67 | 67 | -5 | 65 | 67 | 800 |
 | 115 | 103¼ | Bang. & Aroos. pf. | (7)* | 110 | 110 | 110 | 110 | .. | 110 | 110¼ | 100 |
@@ -154,7 +154,7 @@ Same period:
 | 131 | 93¼ | Beatrice Creamery | (4) | 106¼ | 106¼ | 100 | 100 | -7⅞ | 98 | 100 | 2,500 |
 | 101 | 70½ | Beech-Nut Packing | (3) | 77 | 77 | 72 | 72 | -3¾ | 72 | 75 | 1,100 |
 | 17¾ | 9 | Belding-Heminway | | 9¾ | 9¾ | 9 | 9 | -¾ | 7 | 9¾ | 1,800 |
-| 85⅝ | 78½ | Belg. N. Ry. pt. pf. | (5.49) | 78½ | 78⅝ | 78½ | 78⅝ | +⅛ | 78½ | 78¾ | ?00[?] |
+| 85⅞[?] | 78½ | Belg. N. Ry. pt. pf. | (5.49) | 78½ | 78⅝ | 78½ | 78⅝ | +⅛ | 78½ | 78¾ | ?00[?] |
 | 104⅜ | 40 | Bendix Aviation | (2) | 45¾ | 46 | 42 | 42 | -6½ | 42 | 43 | 17,300 |
 | 60⅞ | 40⅝ | Best & Co. | | 48¼ | 48¼ | 40⅝ | 40⅝ | -9⅞ | 40½ | 42 | 7,200 |
 | 140¾ | 82½ | Bethlehem Stl. | (6) | 102⅝ | 102⅝ | 94 | 94⅛ | -9⅜ | 94 | 94⅛ | 98,900 |
@@ -172,7 +172,7 @@ Same period:
 | 73⅞ | 20⅜ | Brockway M. T. | (3) | 23¼ | 23½ | 22½ | 22½ | -⅝ | 22 | 23 | 1,700 |
 | 81⅞ | 55½ | Bklyn.-Man. Tr. | (4) | 60¼ | 60¼ | 55½ | 56 | -5 | 56 | 57 | 11,400 |
 | 92⅝ | 79 | Bklyn.-Man. Tr. pf. | (6) | 83 | 83 | 82⅝ | 82⅝ | -¼ | 82½ | 83 | 300 |
-| 12¼ | 8 | Bklyn. & Queens Tran. |  | 9 | 9 | 8 | 9 | -½[?] | 9 | 9½ | 800 |
+| 12¼ | 8 | Bklyn. & Queens Tran. |  | 9 | 9 | 8 | 9 | -½ | 9 | 9½ | 800 |
 | 65 | 51 | Bklyn. & Qu. Tr. pf. | (4) | 51 | 51 | 51 | 51 | -2⅞ | 50 | 54⅞ | 100 |
 | 248½ | 146 | Bklyn. Union Gas | (5) | 154 | 154 | 146 | 146 | -14 | .. | 146 | 1,700 |
 | 51½ | 36 | Brown Shoe | (2½) | 45 | 45 | 43 | 43 | -3 | 42 | 43 | 1,900 |
@@ -260,12 +260,12 @@ Same period:
 | 92⅝ | 50 | Congress Cigar | (†5½) | 58⅛ | 58⅛ | 55 | 55 | -3⅝ | 55 | 57½ | 1,500 |
 | 246 | 107¼ | Comwlth. Power | (4) | 160 | 160 | 160 | 160 | -54 | 111¼ | 200 | 100 |
 | 96¼ | 45 | Consolidated Cigar | (7) | 50¼ | 51 | 48¾ | 48¾ | -1¼ | 48¾ | 49½ | 2,200 |
-| 96 | 75⅜ | Con. Cigar pr. pf. | (6½)* | 79¼ | 79¼[?] | 76 | 76 | +⅝ | 75 | 76 | 560 |
+| 96 | 75⅜ | Con. Cigar pr. pf. | (6½)* | 79¼ | 79¼ | 76 | 76 | +⅝ | 75 | 76 | 560 |
 | 25⅜ | 12 | Con. Film Indus. | (2) | 17⅛ | 17⅛ | 15⅜ | 15⅜ | -2⅛ | 15¼ | 16 | 3,500 |
 | 30¾ | 18¼ | Con. Film Indus. pf. | (2) | 20¾ | 21 | 20 | 20 | -¼ | 20 | 20½ | 2,100 |
 | 183¼ | 95½ | Consolidated Gas | (3) | 115⅞ | 116 | 95½[?] | 97¼ | -20 | 97¼ | 99 | 157,900 |
 | 100⅜ | 96½ | Consol. Gas pf. | (5) | 99[?] | 99 | 98¼[?] | 98½ | -1¼ | 98⅝[?] | 99¾[?] | 1,200 |
-| 70⅝ | 50 | Con. R.R. of Cuba pf. | (6) | 58 | 58¾[?] | 57 | 57 | -2 | 57 | 58 | 1,900 |
+| 70⅝ | 50 | Con. R.R. of Cuba pf. | (6) | 58 | 58¾ | 57 | 57 | -2 | 57 | 58 | 1,900 |
 | 6¼ | 1⅝ | Consol. Textile | | 2 | 2 | 1¾ | 1¾ | .. | 1⅝ | 1⅞ | 1,400 |
 | 23½ | 12 | Container Corp., A | | 16¼ | 16¼ | 16 | 16 | -2 | 15 | 16 | 100 |
 | 11½ | 6 | Container Corp., B | | 6½ | 6¾ | 6½ | 6½ | .. | 6⅛ | 6½ | 1,100 |
@@ -484,8 +484,8 @@ Same period:
 | 159½ | 118 | Int. Silver | (†8) | 137 | 137 | 137 | 137 | -1 | 130 | 134 | 100 |
 | 149¼ | 78 | Int. Tel. & Tel. | (2) | 100 | 100 | 85 | 88 | -15 | 87 | 88 | 110,700 |
 | 93½ | 34½ | Interstate Dept. St. | (2) | 40¾ | 40¾ | 34½ | 34½ | -9 | 33½ | 38 | 3,000 |
-| 150 | 92 | Int. Dept. St. pf. | (7)* | 100 | 100 | 100 | 100 | -5 | 102 | 130 | 190 |
-| 38⅞ | 24⅛ | Intertype Corp. | (f†1¾) | 30 | 30 | 30 | 30 | +2½ | 28½ | 39 | 100 |
+| 150 | 92 | Int. Dept. St. pf. | (7)* | 100 | 100 | 100 | 100 | -5 | 102 | 130 | 100 |
+| 38⅞ | 24⅛ | Intertype Corp. | (f†1¾) | 30 | 30 | 30 | 30 | +2½ | 28½ | 30 | 100 |
 | 72½ | 35¼ | Investors Equity | (2) | 40 | 40 | 35¼ | 35¼ | -6½ | 35¼ | 35½ | 1,100 |
 | 69 | 45 | Island Creek Coal | (4) | 46 | 46 | 45½ | 45½ | -1¾ | 45½ | 46 | 300 |
 | 84½ | 49 | Jewel Tea | (†4) | 56 | 56 | 49 | 49 | -6⅛ | 48½ | 49 | 8,300 |
@@ -510,7 +510,7 @@ Same period:
 | 23 | 12¾ | Kresge Dept. Strs. |  | 15¾ | 15¾ | 15 | 15 | -1½ | 14¾ | 15½ | 500 |
 | 57½ | 38 | Kresge (S. S.) | (1.60) | 41⅛ | 41⅞ | 40 | 40 | -1⅞ | 40 | 40½ | 8,300 |
 | 114 | 77¼ | Kress (S. H.) Co. | (n1) | 81 | 81 | 77¼ | 77¼ | -4¼ | 77 | 80¼ | 800 |
-| 46⅜ | 30⅛ | Kreuger & Toll. | (1.34) | 33 | 33 | 30⅛ | 30⅛ | -3¼ | 30⅛ | 30½ | 32,400[?] |
+| 46⅜ | 30⅛ | Kreuger & Toll. | (1.34) | 33 | 33 | 30⅛ | 30⅛ | -3¼ | 30⅛ | 30½ | 32,400 |
 | 122½ | 56⅛ | Kroger Gr. & Bak. | (c1) | 69 | 69 | 56⅛ | 59¾ | -9¾ | 58 | 60 | 25,500 |
 | 43½ | 34 | Kup. (B.) & Co. | (2)* | 36 | 36 | 36 | 36 | .. | 36 | 46½ | 30 |
 | 38⅜ | 25 | Lago Oil & Transport |  | 27 | 27 | 26 | 26⅞ | -2⅝ | 26½ | 27 | 500 |
@@ -566,7 +566,7 @@ Same period:
 | 18 | 4¾ | Martin-Parry | | 4¾ | 4¾ | 4¾ | 4¾ | -¼ | 4½ | 5½ | 100 |
 | 72⅜ | 40 | Mathieson Alkali | (e2) | 57¾ | 57¾ | 46 | 46⅛ | -10⅜ | 46 | 47 | 6,700 |
 | 108½ | 65 | May Dept. Strs. | (c2) | 75¼ | 76 | 65 | 65 | -11¾ | 65 | 70 | 19,500 |
-| 29½ | 16¼ | Maytag Co. | (†2) | 19¼[?] | 19⅜ | 18¼ | 18¼ | -¾ | 18⅛ | 18½ | 2,200 |
+| 29½ | 16¼ | Maytag Co. | (†2) | 19¼ | 19⅜ | 18¼ | 18¼ | -¾ | 18⅛ | 18½ | 2,200 |
 | 49¼ | 36 | Maytag pf. w. w. | (3) | 37 | 37 | 36 | 36 | -1 | 36 | 36½ | 1,400 |
 | 72 | 49 | Melville Shoe | (1.40) | 49 | 49 | 49 | 49 | -1 | .. | 50 | 100 |
 | 34⅞ | 15 | Mengel Company | (2) | [?] | 20¾ | 18½ | 20 | -¾ | 18½ | 20 | 3,300 |
@@ -589,14 +589,14 @@ Same period:
 | 149 | 120 | Mo. Pac. pf. | (5) | 143 | 143 | 136½ | 137 | -7 | 137 | 138⅛ | 11,100 |
 | 80¼ | 54 | Mohawk C. M. | (†2¾) | 56 | 56 | 54¾ | 54¾ | -2¼ | 54¼ | 55 | 900 |
 | 80½ | 60 | Monsanto C. W. | (g1¼) | 60 | 70 | 60 | 70 | -½ | 69½ | 70 | 1,700 |
-| 156⅞ | 50 | Mont. Ward | (3) | 71½ | 72¼ | 53½[?] | 59½ | -15⅜ | 59 | 60 | 197,100 |
+| 156⅞ | 50 | Mont. Ward | (3) | 71½ | 72¼ | 53½ | 59½ | -15⅜ | 59 | 60 | 197,100 |
 | 5 | 4½ | Moon Motors |  | 4½ | 5 | 4½ | 5 | .. | 4½ | 5¼ | 500 |
 | 81⅜ | 60 | Morell (J.) & Co. | (3.60) | 69 | 69 | 60 | 60 | -9 | .. | 64½ | 1,500 |
 | 6½ | 7⅞[?] | Mother L. C. | (40c) | 2 | 2⅛ | 1⅞ | 1⅞ | -⅛ | 1⅞ | 2 | 6,500 |
 | 60¾ | 12½ | Motion Picture |  | 20 | 21 | 17½ | 18¼ | -3¼ | 18¼ | 19 | 3,000 |
 | 31¾ | 3¼ | Motor M. G. & E. |  | 8⅞ | 8⅞ | 5¼ | 5¼ | -2¾ | 5¼ | 6 | 8,800 |
 | 142 | 68 | Motor Prod. | (†10) | 79 | 79 | 68 | 68 | -12 | 41¼ | 68 | 900 |
-| 55½[?] | 32 | Motor Wheel | (4) | 35¾ | 35¾ | 33⅛ | 33⅛ | -1¼ | 33⅛ | 33⅜ | 2,700 |
+| 55⅛[?] | 32 | Motor Wheel | (4) | 35¾ | 35¾ | 33⅛ | 33⅛ | -1¼ | 33⅛ | 33⅜ | 2,700 |
 | 81⅞ | 10 | Mullins Mfg. |  | 20 | 20 | 16 | 17⅞ | -⅛ | 17⅛ | 18 | 1,600 |
 | 61¾ | 47½ | Munsingwear | (†3½) | 49¾ | 49¾ | 47½ | 47½ | -3¼ | 46½ | 49 | 400 |
 | 100⅞ | 28½ | Murray Corp. | (k3) | 36⅞ | 36⅞ | 28½ | 30¼ | -6⅞ | 29½ | 31 | 13,200 |
@@ -746,7 +746,7 @@ Same period:
 | 16¼ | 6 | Reis (R.) & Co. | | 7⅛ | 7⅝ | 6⅛ | 6⅜ | -⅝ | 6⅞ | 7⅞ | 2,300 |
 | 57¾ | 28 | Remington Rand | | 48⅛ | 48⅛ | 40 | 41⅞ | -6¾ | 41½ | 42 | 13,500 |
 | 96½ | 90 | Rem. Rand 1st pf. | (7) | 93 | 93 | 90 | 90 | -3 | 88⅛ | 90 | 300 |
-| 100¼[?] | 93 | Rem. Rand 2d pf. | (8) | 99 | 100 | 99 | 100 | -⅛ | 99 | 101 | 400 |
+| 100⅛[?] | 93 | Rem. Rand 2d pf. | (8) | 99 | 100 | 99 | 100 | -⅛ | 99 | 101 | 400 |
 | 31⅞ | 11½ | Reo Motor Car | (†1.40) | 15 | 15 | 14 | 14 | -1 | 14 | 14¼ | 9,500 |
 | 111 | 93 | Rep. Brass Corp., A | (4) | 93 | 93 | 93 | 93 | -1 | .. | 92¾ | 100 |
 | 108½ | 105 | Rep. Brass pf. | (7)* | 105½ | 105½ | 105½ | 105½ | .. | 105 | 105½ | 10 |
@@ -828,9 +828,9 @@ Same period:
 | 201½ | 105¼ | Stone & Webster | | 122 | 122 | 105¼ | 110 | -16¾ | 110 | 112 | 8,500 |
 | 98 | 53 | Studebaker Co. | (‡5) | 58¼ | 58½ | 53 | 53 | -6 | 53 | 53¾ | 17,000[?] |
 | 126 | 123 | Studebaker Co. pf. | (7)* | 123 | 123 | 123 | 123 | .. | 123 | 124 | 150 |
-| 4½ | 1 | Submarine Boat | | 1½ | 1½ | 1 | 1 | -¼ | 1⅛ | 1⅜ | 400 |
+| 4½ | 1 | Submarine Boat |  | 1½ | 1½ | 1 | 1 | -¼ | 1¼ | 1⅜ | 400 |
 | 86⅜ | 57 | Sun Oil | (p1) | 73⅛ | 73⅛ | 71½ | 71½ | -2 | 71 | 72 | 800 |
-| 24 | 9½ | Superior Oil | | 14 | 14 | 11⅛ | 12 | -2¼ | 11⅞ | 12¼ | 7,200 |
+| 24 | 9½ | Superior Oil |  | 14 | 14 | 11⅛ | 12 | -2¼ | 11⅛ | 12¼ | 7,200 |
 | 73¾ | 25 | Superior Steel | | 27⅝ | 28 | 27½ | 27½ | +¼ | 27 | 28 | 3,200 |
 | 22¼ | 8¾ | Sweets Co. of Am. | (1) | 10⅜ | 10½ | 10⅜ | 10½ | +⅜ | 10½ | 11½ | 500 |
 | 9 | 4½ | Symington | | 4⅝ | 4⅝ | 4⅝ | 4⅝ | -⅜ | 4½ | 5 | 100 |
@@ -854,8 +854,8 @@ Same period:
 | 22⅛ | 1 | Tobacco Pr. | (1.40) | 6⅜ | 6½ | 1 | 1 | -5⅛ | 1 | 5 | 13,000 |
 | 16 | 3 | Tobacco Pr. ctfs. | (1.40) | 4¼ | 4¼ | 3½ | 4 | .. | 3½ | 4¼ | 13,200 |
 | 22⅝ | 9⅛ | Tobacco Pr., A | (1.40) | 11¼ | 11¼ | 9⅛ | 9⅜ | -2⅛ | 8 | 9 | 15,800 |
-| 19 | 9 | Tob. Pr., A, ctfs. | (1.40) | 9⅝ | 9⅝ | 9¼ | 9¼ | -¼ | 8 | 9⅛ | 400 |
-| 15¼ | 6¼ | Transcont. Oil |  | 9½ | 9½ | 7 | 8 | -1½ | 7¾ | 8 | 121,700 |
+| 19 | 9 | Tob. Pr., A, ctfs. | (1.40) | 9⅜ | 9⅜ | 9¼ | 9¼ | -¼ | 8 | 9⅛ | 400 |
+| 15¼ | 6¼ | Transcont. Oil |  | 9½ | 9½ | 7 | 8 | -1½ | 7¼[?] | 8 | 121,700 |
 | 63 | 38¾ | Trico Products | (2½) | 40 | 40 | 38¾ | 38¾ | -1½ | 38⅝ | 39½ | 1,300 |
 | 31⅞ | 18½ | Truax-Tra. Coal | (1.60) | 21 | 21 | 20½ | 20½ | -½ | 20½ | 21 | 1,000 |
 | 61⅝ | 44 | Truscon Steel | (f1.20) | 45 | 45 | 44 | 44 | .. | 44 | 45 | 200 |
@@ -995,4 +995,4 @@ Same period:
 
 Dividend rates as given in the above table are the annual cash payments based on the latest quarterly or half yearly declarations. \*Unit of trading less than 100 shares. †Partly extra. ‡Plus 4% in stock. §Plus $3 in preferred stock. ¶Plus 1/25 in stock. a Paid this year—no regular rate. b Payable in stock. c Plus 5% in stock. d Payable when earned. e Payable in cash or stock. f Plus 10% in stock. g Plus 6% in stock. h Plus 2% in stock. j Plus 8% in stock. k Plus 3% in stock. m Plus 1% in stock. n Plus 50c in special preferred stock. p Plus [?] in stock.
 
-*Stock names and dividend marks are as printed; "Div" holds the dividend rate in parentheses and the \* for odd-lot units. ".." means no change, or no bid or ask. The table runs Abitibi to Punta Alegre Sugar on page 41 and continues, Pure Oil to Zenith Radio and the rights, on page 43. Every row has been read against the scan and against the tables of the days before and after. Cells still marked [?] are worn or blotted on the page, or do not agree with the next or the previous day's table. Evident misprints are shown corrected: Tide Water Associated Oil net -18 for -1⅝, and Foundation Co. 1929 high 68⅝ for 69⅝. Several stocks are printed with a figure that cannot be right and is left as it stands: Am. Home Products with a day's high of 53 below its first price of 55¾, Mother Lode with a 1929 low of 7⅞, and Safeway Stores 7% pf. with a day's low of 100 below its 1929 low of 101¼. The Sales column adds to 8,895,220 shares, and 93,300 rights, against the printed day's total of 9,212,800.*
+*Stock names and dividend marks are as printed; "Div" holds the dividend rate in parentheses and the \* for odd-lot units. ".." means no change, or no bid or ask. The table runs Abitibi to Punta Alegre Sugar on page 41 and continues, Pure Oil to Zenith Radio and the rights, on page 43. The whole table was read again against enlarged pictures of the page. Cells still marked [?] are worn or blotted there, or are printed clearly but do not agree with the next or the previous day's table. Evident misprints are shown corrected: Tide Water Associated Oil net -18 for -1⅝, and Foundation Co. 1929 high 68⅝ for 69⅝. Several stocks are printed with a figure that cannot be right and is left as it stands: Am. Home Products with a day's high of 53 below its first price of 55¾, Mother Lode with a 1929 low of 7⅞, Manhattan Shirt with a first price of 25 below its day's low, and Safeway Stores 7% pf. with a day's low of 100 below its 1929 low of 101¼. The Sales column adds to 9,190,730 shares, counting unreadable digits as noughts, against the printed day's total of 9,212,800. The rights add to 108,000.*
