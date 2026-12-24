@@ -244,7 +244,8 @@ prices across 1929 (e.g. Hershey Chocolate), compared across papers.
   High/Low may only widen. Only rows mapped in securities.toml are compared across days, so
   adding a day's new spellings to securities.toml is part of transcribing it. A stock that went
   ex-dividend fails the Net check legitimately (Net is measured from the close less the
-  dividend): a row whose printed name carries "x d", "xd", "ex d" or "x rts"/"ex rts" and whose
+  dividend): a row that carries "x d", "xd", "ex d" or "x rts"/"ex rts" after the name or
+  after the dividend rate (in the Div column) and whose
   Net disagrees is counted as explained, not reported. A seller's-option sale ("s. 10 d.") is
   left out of the 1929 range and the Net change by the paper, and so by the checks; so is a cash
   sale ("Seaboard Air L., cash"), which maps to the same security as the regular-way row beside

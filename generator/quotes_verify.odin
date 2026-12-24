@@ -12,8 +12,8 @@ package generator
 // needs the day just before (Saturday for a Monday), so it is skipped across a gap in the
 // transcriptions; the 1929 range check holds across any gap. A stock that went ex-dividend (or ex-rights) that
 // day fails the Net check legitimately, since the paper measures Net from the close less the
-// dividend: when the printed name carries the mark ("x d", "xd", "ex d", "x r", "x rts", "ex rts") a
-// Net that disagrees is counted as explained, not as a problem. A seller's-option sale
+// dividend: when the printed row carries the mark after the name or after the dividend rate ("x d",
+// "xd", "ex d", "x r", "x rts", "ex rts") a Net that disagrees is counted as explained, not as a problem. A seller's-option sale
 // ("s. 10 d.") is outside the regular market: the paper leaves it out of the 1929 range and the
 // Net change, so it is left out of those checks too; so is a cash sale ("Seaboard Air L., cash"),
 // printed beside the regular-way row of the same stock. Other problem lines are things to look at on
@@ -93,7 +93,7 @@ check_quotes :: proc(quotes: []Quote) -> (problems: []Quote_Problem, stats: Quot
 		if prev_date == "" do continue
 		p, found := by_key[fmt.aprintf("%s|%s|%s", q.paper, q.security, prev_date)]
 		if !found do continue // did not trade that day
-		mark := quote_mark(q.resolved)
+		mark := row_mark(&q)
 		if special_delivery(mark) do continue
 		last, has_last := val(&q, .Last)
 		net, has_net := val(&q, .Net)
@@ -184,6 +184,15 @@ quote_mark :: proc(name: string) -> Quote_Mark {
 		}
 	}
 	return .None
+}
+
+// The mark of a whole row. Some tables print "xd" after the dividend rate, "(2.40) xd", and there it
+// stands in the Div column; only the ex-dividend and ex-rights marks are looked for there.
+row_mark :: proc(q: ^Quote) -> Quote_Mark {
+	mark := quote_mark(q.resolved)
+	if mark != .None do return mark
+	div := quote_mark(q.div)
+	return div == .Ex_Dividend || div == .Ex_Rights ? div : .None
 }
 
 verify_quotes :: proc(cfg: archive.Config) -> bool {

@@ -337,6 +337,25 @@ test_quote_marks :: proc(t: ^testing.T) {
 		{"Pub. Svc., N. J. pf.", .None},
 	}
 	for c in cases do testing.expectf(t, quote_mark(c.name) == c.want, "%q: got %v, want %v", c.name, quote_mark(c.name), c.want)
+
+	// The mark may stand after the dividend rate instead, in the Div column.
+	rows := []struct {
+		name, div: string,
+		want:      Quote_Mark,
+	}{
+		{"Am. Seating", "(2) xd", .Ex_Dividend},
+		{"Am. Tel. & Tel.", "(9) x. d.", .Ex_Dividend},
+		{"Web.-Eisen. pf.", "(7) xd*", .Ex_Dividend},
+		{"Kroger G. & B.", "x d. (c1)", .Ex_Dividend},
+		{"Penn. R. R.", "(4) x rts", .Ex_Rights},
+		{"Am. Ice pf. s. 10 d.", "(6)", .Sellers_Option},
+		{"Gen. Motors", "(†3.60)", .None},
+		{"Radio Corp.", "", .None},
+	}
+	for r in rows {
+		q := Quote{resolved = r.name, div = r.div}
+		testing.expectf(t, row_mark(&q) == r.want, "%q %q: got %v, want %v", r.name, r.div, row_mark(&q), r.want)
+	}
 }
 
 @(test)
