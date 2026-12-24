@@ -25,7 +25,7 @@ Same period:
 | 57⅞ | 38⅛ | Abitibi Power & Paper | | 52 | 52⅝ | 51¾ | 51¾ | -⅛ | 51¾ | 52½ | 1,800 |
 | 88⅝ | 79 | Abitibi P. & P. pf. | (6) | 80 | 81 | 80 | 81 | +1 | 80 | 81 | 300 |
 | 123 | 102 | Abraham & Straus ctfs. | | 102 | 102 | 102 | 102 | -1 | 101½ | 119 | 200 |
-| 35⅞ | 27⅜[?] | Adams Millis | (2) | 28 | 28 | 28 | 28 | .. | 28 | 30 | 100 |
+| 35⅞ | 27⅜ | Adams Millis | (2) | 28 | 28 | 28 | 28 | .. | 28 | 30 | 100 |
 | 104⅞ | 15 | Advance Rumely | | 19 | 19 | 17½ | 17½ | -1½ | 17½ | 18 | 400 |
 | 4⅞ | 1⅛ | Ahumada Lead | | 1¼ | 1⅜ | 1¼ | 1⅜ | +⅛ | 1¼ | 1⅜ | 1,000 |
 | 223⅜ | 95⅛ | Air Reduction | (†4½) | 208⅝ | 217¼ | 208⅝ | 212 | +8 | 212 | 213 | 15,000 |
@@ -262,12 +262,12 @@ Same period:
 | 23½ | 12 | Container Corp., A |  | 20⅜ | 20⅜ | 19 | 19⅞ | +1 | 19 | 20 | 1,300 |
 | 11½ | 6 | Container Corp., B | | 7¼ | 7½ | 7¼ | 7½ | .. | 7⅛ | 8⅜ | 1,800 |
 | 90 | 47⅛ | Contl. Baking, Class A | | 61 | 64½ | 61 | 63⅛ | +2⅞ | 63¼ | 64 | 1,200 |
-| 15¼[?] | 8⅛ | Contl. Baking, Class B |  | 9⅛ | 9⅞ | 9⅛ | 9⅞ | +⅞ | 9⅝ | 9¾ | 1,000 |
+| 15¼ | 8⅛ | Contl. Baking, Class B |  | 9⅛ | 9⅞ | 9⅛ | 9⅞ | +⅞ | 9⅝ | 9¾ | 1,000 |
 | 100 | 88½ | Contl. Baking pf. | (8) | 94 | 94 | 94 | 94 | .. | 92½ | 93¼ | 400 |
 | 63¾ | 54 | Contl. Bank N. Y. | (1.20) | 56 | 58¼ | 55¾ | 57½ | +1½ | 57½ | 59 | 1,600 |
 | 92 | 60 | Continental Can | (2½) | 77½ | 78⅝ | 77¼ | 77¼ | +¾ | 77⅛ | 77½ | 14,000 |
-| 110¼[?] | 79[?] | Contl. Insurance | (2) | 93½ | 94 | 90⅛ | 90⅛ | +1⅛ | 90 | 91 | 2,100 |
-| 28⅜[?] | 10¼[?] | Contl. Motors | (80c) | 10⅛[?] | 10⅞[?] | 10⅜[?] | 10⅝[?] | +⅜[?] | [?] | 10⅞[?] | 6,800[?] |
+| 110¼ | 79 | Contl. Insurance | (2) | 93½ | 94 | 90⅛ | 90⅛ | +1⅛ | 90 | 91 | 2,100 |
+| 28⅜ | 10¼ | Contl. Motors | (80c) | 10⅛[?] | 10⅞[?] | 10⅜[?] | 10⅝[?] | +⅜[?] | [?] | 10⅞[?] | 6,800[?] |
 | 47⅛ | 28½ | Contl. Oil of Del. | | 36 | 36¼ | 35¼ | 35⅝ | .. | 35⅝ | 35¾ | 21,500 |
 | 126 | 82 | Corn Prod. Refin. | (†3½) | 122 | 125½ | 121⅝ | 125½ | +5⅛ | 125½ | 125⅝ | 25,100 |
 | 144¾ | 138¼ | Corn Prod. Ref. pf. | (7)* | 140½ | 140½ | 140½ | 140½ | .. | 140½ | 142 | 10 |
@@ -565,7 +565,7 @@ Same period:
 | 60¾ | 12½ | Motion Picture | | 31 | 31 | 30⅝ | 30⅝ | +⅛ | 30⅝ | 31 | 300 |
 | 31¾ | 12 | Moto Meter G. & E. | | 13¼ | 13⅜ | 13 | 13⅜ | -⅛ | 13¼ | 14 | 1,300 |
 | 142 | 80 | Motor Products | (†10) | 90 | 90 | 82½ | 82½ | +½ | 82 | 87 | 1,000 |
-| 55⅛[?] | 37¼ | Motor Wheel | (4) | 37¾ | 38¼ | 37¾ | 38⅛ | +⅞ | 38⅛ | 38½ | 900 |
+| 55⅛ | 37¼ | Motor Wheel | (4) | 37¾ | 38¼ | 37¾ | 38⅛ | +⅞ | 38⅛ | 38½ | 900 |
 | 102¼ | 74 | Mullins Mfg. pf. | (7)* | 80 | 80 | 80 | 80 | .. | 80 | 85 | 30 |
 | 61¾ | 50⅛ | Munsingwear | (†3½) | 52¼ | 53 | 52 | 53 | +1 | 51 | 53½ | 400 |
 | 100⅞ | 44½ | Murray Corp. | (k3) | 46¾ | 47 | 44½ | 45 | -1⅞ | 45 | 45⅛ | 9,000 |
@@ -781,7 +781,7 @@ Same period:
 | 201½ | 128 | Stone & Webster |  | 132½ | 143 | 132½ | 137 | +9 | 137 | 139 | 13,300 |
 | 98 | 58½ | Studebaker Co. | (‡5) | 61⅛ | 62⅝ | 61⅛ | 61¾ | +½ | 61¾ | 62½ | 2,900 |
 | 4½ | 1⅜ | Submarine Boat |  | 1⅜ | 1⅜ | 1⅜ | 1⅜ | -⅛ | 1¼ | 1½ | 600 |
-| 86⅜[?] | 57 | Sun Oil | (p1) | 77½ | 81 | 77½ | 80 | +2¾ | 78½ | 83 | 1,200 |
+| 86⅜ | 57 | Sun Oil | (p1) | 77½ | 81 | 77½ | 80 | +2¾ | 78½ | 83 | 1,200 |
 | 24 | 16½ | Superior Oil | | 17¼ | 17¾ | 17¼ | 17½ | +½ | 17⅜ | 17½ | 3,300 |
 | 73¾ | 34 | Superior Steel | | 38 | 40 | 38 | 40 | +3 | 39½ | 40 | 700 |
 | 22¼ | 9 | Sweets Co. of Am. | (1) | 10 | 10 | 10 | 10 | +¼ | 10 | 10½ | 100 |
@@ -935,4 +935,4 @@ Same period:
 
 Dividend rates as given in the above table are the annual cash payments based on the latest quarterly or half yearly declarations. \*Unit of trading less than 100 shares. †Partly extra. ‡Plus 4% in stock. §Plus $3 in preferred stock. ¶Plus 1-25 in stock. a Paid this year—no regular rate. b Payable in stock. c Plus 5% in stock. d Payable when earned. e Payable in cash or stock. f Plus 10% in stock. g Plus 6% in stock. h Plus 2% in stock. j Plus 8% in stock. k Plus 3% in stock. m Plus 1% in stock.
 
-*The table begins on page 37 and is continued on page 40. Stock names and dividend marks are as printed; "Div" holds the dividend rate in parentheses and the * for odd-lot units. ".." means no change, or no bid or ask. The foot of the first column on page 37 is faint on the scan: the last two rows (Contl. Insurance and the row below it, read as Contl. Motors) are partly guessed, and the footnotes after "h Plus" are cut off at the foot of the page (the rest is given as printed in the other days' tables). Some evident misprints are shown corrected. In the yearly Low: Bendix Aviation (printed 53½, shown 53⅛), Briggs & Stratton (35⅛, shown 33⅛), Grigsby Grunow (52, shown 43½) and Rhine West. El. P. (43¾, shown 48¾); in the yearly High, N. Y. Central (252½, shown 256½). In the Net: Am. Shipbuilding (-1½, shown -7½), Columbian Carb. (-16¾, shown +16¾), Con. Cigar (+1, shown +¼), Mathieson Alkali (+4⅝, shown +4⅜), Producers & Refiners (-¾, shown as no change) and Sol. Am. I. pf. (-3, shown -¾). The Last of Gen. Asphalt pf. is printed 118 and shown 119, and the First prices of the two Wright Aero lines, printed 66 and 65, are shown in each other's place. The bid for Am. Tobacco is printed 275 and shown 225. The Pub. Svc., N. J. pf. line printed (8) is the 7 per cent stock and is shown as (7). Cells marked [?] were hard to read on the scan or do not agree with the days around them; they should be checked against the page.*
+*The table begins on page 37 and is continued on page 40. Stock names and dividend marks are as printed; "Div" holds the dividend rate in parentheses and the * for odd-lot units. ".." means no change, or no bid or ask. The foot of the first column on page 37 is faint on the scan: the last two rows (Contl. Insurance and the row below it, read as Contl. Motors) are partly guessed, and the footnotes after "h Plus" are cut off at the foot of the page (the rest is given as printed in the other days' tables). Some evident misprints are shown corrected. In the yearly Low: Bendix Aviation (printed 53½, shown 53⅛), Briggs & Stratton (35⅛, shown 33⅛), Grigsby Grunow (52, shown 43½) and Rhine West. El. P. (43¾, shown 48¾); in the yearly High, Contl. Baking, Class B (15½, shown 15¼) and N. Y. Central (252½, shown 256½). In the Net: Am. Shipbuilding (-1½, shown -7½), Columbian Carb. (-16¾, shown +16¾), Con. Cigar (+1, shown +¼), Mathieson Alkali (+4⅝, shown +4⅜), Producers & Refiners (-¾, shown as no change) and Sol. Am. I. pf. (-3, shown -¾). The Last of Gen. Asphalt pf. is printed 118 and shown 119, and the First prices of the two Wright Aero lines, printed 66 and 65, are shown in each other's place. The bid for Am. Tobacco is printed 275 and shown 225. The Pub. Svc., N. J. pf. line printed (8) is the 7 per cent stock and is shown as (7). Cells marked [?] were hard to read on the scan or do not agree with the days around them; they were looked at again on enlarged pictures of the page, where the foot of the first column stays partly cut off. Alpha Portland Cement is clearly printed with a yearly High of 30⅛, though it sold at 30¼ that day.*
