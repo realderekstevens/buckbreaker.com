@@ -104,8 +104,8 @@ Same period:
 | 112 | 107¼ | Am. Type Fdrs. pf. | (7)* | 110 | 110 | 109 | 109 | -1 | 109 | 111½ | 60 |
 | 199 | 67¼ | Am. Wat. Wks. xd | (c1) | 105 | 109½ | 102 | 104¾ | +1¼ | 102½ | 105 | 10,000 |
 | 104 | 97 | Am. W. W. 1st pf. | (6) | 102½ | 102½ | 102½ | 102½ | -1½ | 102 | 103 | 200 |
-| 27⅞ | 5⅞ | Am. Woolen |  | 11⅛ | 12½ | 11⅛ | 11⅞ | +⅛ | 11⅞ | 12⅜ | 1,100 |
-| 58⅜ | 30⅛ | Am. Woolen pf. |  | 31⅛ | 31½ | 30⅛ | 30⅞ | +¾ | 30¾ | 31 | 1,500 |
+| 27⅞ | 5⅞ | Am. Woolen |  | 11⅞ | 12½ | 11⅞ | 11⅞ | +⅛ | 11⅞ | 12⅜ | 1,100 |
+| 58⅜ | 30⅛ | Am. Woolen pf. |  | 31⅛ | 31½ | 30⅞ | 30⅞ | +¾ | 30¾ | 31 | 1,500 |
 | 16⅛ | 8 | Am. Writing Paper cfs. | | 8 | 9 | 8 | 9 | .. | 7 | 8⅞ | 2,200 |
 | 46 | 39 | Am. Writ. Pap. pf. | (3) | 39½ | 39½ | 39 | 39 | -1½ | 39 | 39⅞ | 600 |
 | 49¼ | 10⅜ | Am. Zinc, L. & S. | | 16 | 16 | 14¾ | 15 | +⅞ | 14¾ | 15 | 2,900 |
@@ -135,7 +135,7 @@ Same period:
 | 514 | 190 | Auburn Auto | (j4) | 234¼ | 240 | 224 | 225 | -10 | 220 | 225 | 900 |
 | 11¾ | 5¼ | Austin, Nichols | | 5½ | 6 | 5¼ | 5¼ | .. | 5¼ | 6 | 1,800 |
 | 42⅛ | 32 | Austin, Nichols pf. |  | 35 | 35 | 35 | 35 | .. | 33 | 35 | 100 |
-| 35½ | 22¼[?] | Autosales |  | 27⅛ | 28½ | 27⅛ | 28½ | +½ | 28 | 29 | 1,700 |
+| 35½ | 22⅛ | Autosales |  | 27⅛ | 28½ | 27⅛ | 28½ | +½ | 28 | 29 | 1,700 |
 | 45⅞ | 36¼ | Autosales pf. | (3) | 40 | 40 | 40 | 40 | +1¼ | 39 | 40 | 100 |
 | 50 | 38¾ | Auto-St. Saf. R., A | (3) | 41 | 41 | 39½ | 39½ | -½ | 39¼ | 42 | 400 |
 | 20 | 9 | Aviation Corp. of Del. | | 9⅝ | 10½ | 9 | 9¼ | -⅜ | 9⅛ | 9¼ | 21,400 |
@@ -259,12 +259,12 @@ Same period:
 | 51⅝ | 42¼ | Coml. Credit, Cl. A | (3) | 44 | 44 | 43 | 43 | +1¾[?] | 43 | 43½ | 600 |
 | 105¾ | 70 | Coml. Cred. 1st pf. | (6½)* | 80⅛ | 85 | 80⅛ | 85 | +15 | 80 | 86 | 70 |
 | 95¾ | 83⅝ | Coml. C. 1st pf. xw | (6½)* | 86 | 86 | 83⅝ | 83⅝ | -2⅜ | .. | 84 | 180 |
-| 26⅜[?] | 23 | Coml. Credit pf. | (1¾)* | 24 | 24 | 23 | 23 | -2 | 22⅛ | 23¾ | 120 |
+| 26⅜ | 23 | Coml. Credit pf. | (1¾)* | 24 | 24 | 23 | 23 | -2 | 22⅛ | 23¾ | 120 |
 | 28 | 25 | Coml. Credit pf. B | (2)* | 25½ | 25½ | 25½ | 25½ | .. | 25 | 26 | 40 |
 | 79 | 46⅛ | Coml. Inv. Trust |  | 60 | 60 | 52½ | 57 | +⅛ | 55 | 58 | 5,000 |
 | 63 | 36½ | Coml. Solvents, new | | 44⅞ | 45 | 40 | 45 | +1⅛ | 44½ | 45 | 22,900 |
 | 700 | 225¼ | Coml. Solvents | (h8) | 425 | 445 | 425 | 445 | +20 | 440 | 450 | 300 |
-| 24¾ | 13 | C'w'lth & So. | (b5% stk) | 19 | 19 | 17½ | 18½[?] | +1⅜[?] | 18 | 18⅜ | 113,700 |
+| 24¾ | 13 | C'w'lth & So. | (b5% stk) | 19 | 19 | 17½ | 18⅛ | +1⅜ | 18 | 18⅜ | 113,700 |
 | 35¾ | 11 | Congoleum-Nairn |  | 18¼ | 19 | 18⅛ | 18½ | +⅜ | 18½ | 18¾ | 19,700 |
 | 92⅝ | 50 | Congress Cigar | (†5½) | 62 | 62 | 57 | 59⅞ | +9⅞ | 58½ | 60 | 1,100 |
 | 96¼ | 45 | Con. Cigar | (7) | 50 | 51⅛ | 49 | 50 | -3 | 49½ | 53 | 2,100 |
@@ -346,7 +346,7 @@ Same period:
 | 41 | 31¼ | Equitable O. Bldg. | (2½) | 38⅛ | 38⅛ | 38 | 38⅛ | .. | 38 | 38⅛ | 1,400 |
 | 93½ | 60 | Erie R. R. |  | 69 | 70 | 68 | 68¼ | -¾ | 68½ | 68¾ | 2,100 |
 | 66¼ | 57 | Erie R. R. 1st pf. | (4) | 63½ | 64 | 63½ | 64 | +2 | 64 | 64¼ | 2,300 |
-| 63⅞ | 56 | Erie R. R. 2d pf. | (4) | 63 | 63 | 63 | 63 | +½[?] | 62 | 63 | 500 |
+| 63⅞ | 56 | Erie R. R. 2d pf. | (4) | 63 | 63 | 63 | 63 | +½ | 62 | 63 | 500 |
 | 54 | 44½ | Eureka Vac. Clean. | (4) | 46½ | 46½ | 44¾ | 44¾ | .. | 44 | 45 | 200 |
 | 73¾ | 35½ | Evans Auto Ldg. | (‡2½) | 37¾ | 37¾ | 35½ | 35½ | -2 | 35 | 36 | 900 |
 | 27¼ | 22¼ | Exchange Buffet | (1½)* | 26¼ | 26¼ | 26¼ | 26¼ | +¼ | 26 | 26¼ | 20 |
@@ -417,7 +417,7 @@ Same period:
 | 144⅝ | 114½ | Grant (W. T.) | (1) | 122 | 122¼ | 122 | 122¼ | -¾ | 122½ | 125 | 200 |
 | 128¼ | 101 | Great Northern pf. | (5) | 107½ | 108 | 107 | 108 | +¼ | 107 | 108 | 3,700 |
 | 122¼ | 100 | Gt. Nor. pf. ctfs. | (5) | 105⅝ | 107¾ | 105½ | 107¾ | +3⅝ | 106½ | 108 | 4,100 |
-| 39¼ | 19 | G. N. cfs. ore prop. | (a1¼) | 25 | 25¾ | 25 | 25⅛ | +1⅝ | 25½ | 25½ | 13,400 |
+| 39¼ | 19 | G. N. cfs. ore prop. | (a1¼) | 25 | 25¾ | 25 | 25⅛ | +1⅝ | 25⅛ | 25½ | 13,400 |
 | 44 | 32¾ | Great West. Sug. | (2.80) | 33¼ | 34 | 33¼ | 34 | +¾ | 33½ | 34 | 3,600 |
 | 70 | 30 | Grigsby Grunow | (2) | 39 | 40½ | 37½ | 40½ | +8 | 40½ | 41 | 11,800 |
 | 5½ | 2 | Guantanamo Sugar | | 2 | 2 | 2 | 2 | .. | 2 | 3 | 100 |
@@ -437,9 +437,9 @@ Same period:
 | 121 | 120 | Herc. Powder pf. | (7) | 120 | 120 | 120 | 120 | -1 | 120 | .. | 300 |
 | 143⅞ | 64 | Hershey Chocolate |  | 122 | 123½ | 119¼ | 119¼ | +¾ | 119 | 124 | 2,400 |
 | 143¼ | 80 | Hersh. Ch. pf. ex d. | (4) | 122¼ | 124¾ | 120¾ | 123 | +2 | 116 | 123 | 2,800 |
-| 106⅜ | 104 | Hersh. C. pr. pf. ex d. | (6) | 106 | 106 | 106 | 106 | +1⅛[?] | 106 | .. | 200 |
+| 106⅜ | 104 | Hersh. C. pr. pf. ex d. | (6) | 106 | 106 | 106 | 106 | +1⅛ | 106 | .. | 200 |
 | 600 | 375 | Hocking Valley | (10) | 520 | 540 | 520 | 540 | .. | 540 | 556 | 30 |
-| 51 | 29½ | Holland Furnace | (e2½) | 30⅛ | 32 | 30 | 30¼ | +1[?] | 30½ | 33 | 1,700 |
+| 51 | 29½ | Holland Furnace | (e2½) | 30⅛ | 32 | 30 | 30¼ | +1[?] | 30⅛ | 33 | 1,700 |
 | 24⅝ | 13½ | Hollander (A.) & Son | | 15 | 15¼ | 13½ | 15¼ | +¼ | 14½ | 17 | 900 |
 | 93 | 72 | Homestake Mining | (†7) | 84 | 84 | 84 | 84 | +½ | 82½ | 89⅞ | 100 |
 | 52¾ | 25 | Houd. Hershey, B | (1¼) | 28¼ | 29¾ | 26 | 26⅛ | -⅞ | 28 | 28⅞ | 6,000 |
@@ -498,13 +498,13 @@ Same period:
 | 37⅛ | 24⅜ | K'mann Dep. Strs. | (1½) | 25 | 26 | 24⅝ | 25 | .. | 25 | 26 | 800 |
 | 58½ | 45 | Kayser (J.) & Co. | (4) | 45⅛ | 45½ | 45 | 45 | .. | 45 | 45½ | 2,000 |
 | 138 | 94½ | Keith-Albee-O. pf. | (7) | 97 | 97 | 96½ | 96½ | -1¾ | 90 | 95 | 200 |
-| 24 | 5 | Kelly-Spring. Tire | | 6½ | 7½ | 6⅛ | 6½ | .. | 6⅜ | 7 | 10,100 |
+| 24 | 5 | Kelly-Spring. Tire |  | 6⅛ | 7½ | 6⅛ | 6½ | .. | 6⅜ | 7 | 10,100 |
 | 100 | 56½ | Kelly-Spring. T. 6% pf. | * | 56½ | 58⅞ | 56½ | 58⅞ | +1⅞ | 35 | 59 | 200 |
 | 94⅞ | 39⅞ | Kelly-Spring. T. 8% pf. | * | 49 | 49 | 49 | 49 | +9⅛ | 40 | 49 | 20 |
 | 59¾ | 30 | Kelsey Hayes Wh. | (2) | 32 | 32⅜ | 30¼ | 31½ | +½ | 30¼ | 31½ | 3,900 |
-| 19¼[?] | 9¼ | Kelvinator Corp. |  | 10¼ | 10¾ | 10 | 10 | -⅞ | 10⅛ | 10½ | 7,100 |
-| 104⅞[?] | 67 | Kennecott Copper | (5) | 75⅞ | 78 | 75⅛ | 77½ | +2½ | 77¼ | 77⅝ | 73,400 |
-| 57⅞[?] | 45¼ | Kimberly Clark | (2½) | 51 | 51 | 50⅞ | 50⅞ | -½ | 50⅞ | 52 | 700 |
+| 19¼ | 9¼ | Kelvinator Corp. |  | 10¼ | 10¾ | 10 | 10 | -⅞ | 10⅛ | 10½ | 7,100 |
+| 104⅞ | 67 | Kennecott Copper | (5) | 75⅞ | 78 | 75⅛ | 77½ | +2½ | 77¼ | 77⅝ | 73,400 |
+| 57⅜ | 45¼ | Kimberly Clark | (2½) | 51 | 51 | 50⅞ | 50⅞ | -½ | 50⅞ | 52 | 700 |
 | 109¾ | 85 | Kin. (G. R.) Co. pf. | (8)* | 90 | 90¼ | 85 | 85 | -5¼ | .. | 92½ | 180 |
 | 78¾ | 5⅛ | Kolster Radio |  | 10⅜ | 11½ | 10⅛ | 11½ | +1¾ | 11⅜ | 11½ | 14,700 |
 | 76¼ | 32¾ | Kraft Ph. Ch. | (1½) | 60 | 62¾ | 56¼ | 57 | -6⅛ | 58 | 59¾ | 6,900 |
@@ -562,7 +562,7 @@ Same period:
 | 37¾ | 23¼ | Man. Elec. Supply |  | 23¾ | 23⅞ | 23½ | 23½ | .. | 23½ | 23¾ | 1,000 |
 | 87 | 60⅛ | Man. Elev. gt. | (7)* | 62¼ | 62¼ | 62¼ | 62¼ | -1¼ | 63 | 68½ | 100 |
 | 57½ | 31½ | Man. Elev. m. g. | (d5) | 36 | 36 | 35 | 35 | .. | 35 | 36 | 1,600 |
-| 35⅝ | 25¼ | Man. Shirt | (2) | 26 | 27 | 25½ | 26 | .. | 26¼ | 27 | 700 |
+| 35⅝ | 25½ | Man. Shirt | (2) | 26 | 27 | 25½ | 26 | .. | 26¼ | 27 | 700 |
 | 18½ | 11⅝ | Maracaibo Oil Exp. | | 12¼ | 12¾ | 11⅝ | 11⅝ | -1⅛ | 11¾ | 12½ | 1,300 |
 | 15 | 8½ | Market St. Ry. pf. |  | 9 | 9 | 9 | 9 | +½ | 9 | 15 | 200 |
 | 39½ | 20 | Market St. Ry. pr. pf. |  | 21½ | 21½ | 21½ | 21½ | -¼ | 21¼ | 24½ | 100 |
@@ -571,7 +571,7 @@ Same period:
 | 104 | 28 | Marmon Motor Car | (4) | 30½ | 35¼ | 30½ | 35 | +6½ | 32 | 35 | 6,700 |
 | 18 | 4¾ | Martin-Parry | | 5¾ | 5¾ | 5¾ | 5¾ | .. | 5¾ | 6 | 200 |
 | 72⅜ | 40 | Mathieson Alkali | (e2) | 55¼ | 57½ | 53½ | 55⅞ | +4⅛ | 55½ | 56 | 8,400 |
-| 108½ | 73¼ | May D. Strs. x rts | (c2) | 77 | 79¾ | 77 | 78 | -1¾ | 78 | 79 | 2,900 |
+| 108½ | 73½ | May D. Strs. x rts | (c2) | 77 | 79¾ | 77 | 78 | -1¾ | 78 | 79 | 2,900 |
 | 29½ | 16¼ | Maytag Co. | (†2) | 19¾ | 19¾ | 18¼ | 18½ | +2¼ | 18¼ | 18¾ | 1,900 |
 | 49¼ | 36 | Maytag pf., w w | (3) | 36⅛ | 36⅛ | 36 | 36 | -½ | 36 | 36⅜ | 1,300 |
 | 72 | 50 | Melville Shoe | (1.40) | 50 | 50 | 50 | 50 | .. | 45 | 50 | 1,200 |
@@ -606,7 +606,7 @@ Same period:
 | 142 | 76¼ | Motor Products | (†10) | 79 | 80 | 76¼ | 80 | .. | 76 | 80 | 1,700 |
 | 55⅛ | 32 | Motor Wheel | (4) | 34⅞ | 35⅝ | 33⅞ | 34 | +2 | 33 | 34½ | 3,800 |
 | 81⅞ | 10 | Mullins Manufacturing |  | 16¼ | 22¼ | 16¼ | 22¼ | -¾ | 22 | 22½ | 1,400 |
-| 102¼ | 72¼ | Mullins Mfg. pf. | (7)* | 80 | 80 | 72¼ | 72¼ | -7¾ | .. | 80 | 30 |
+| 102¼ | 72¼ | Mullins Mfg. pf. | (7)* | 80 | 80 | 72¼ | 72¼ | -7¾ | .. | 80 | 50 |
 | 61¾ | 50 | Munsingwear | (†3½) | 51 | 51 | 51 | 51 | +1 | 49 | 51 | 100 |
 | 100⅞ | 32½ | Murray Corp. | (k3) | 35¼ | 39¼ | 35¼ | 38⅞ | +3⅜ | 38½ | 39 | 8,200 |
 | 67½ | 30 | Myer (F. E.) & Bro. | (2) | 40⅛ | 46⅞ | 40⅛ | 46⅛ | +4⅛ | 46 | 47¾ | 2,800 |
@@ -836,7 +836,7 @@ Same period:
 | 98 | 55½ | Studebaker Co. | (‡5) | 58½ | 58⅞ | 57 | 58⅞ | +1⅞ | 58¾ | 58⅞ | 9,100 |
 | 126 | 123 | Studebaker Co. pf. | (7)* | 123 | 123 | 123 | 123 | .. | 123 | 125 | 100 |
 | 4½ | 1¼ | Submarine Boat |  | 1¼ | 1¼ | 1¼ | 1¼ | -⅛ | 1⅛[?] | 1¼ | 1,100 |
-| 86⅜ | 57 | Sun Oil | (p1) | 74 | 75 | 72½ | 73½ | -5½ | 73[?] | 74[?] | 700 |
+| 86⅜ | 57 | Sun Oil | (p1) | 74 | 75 | 72⅛ | 73½ | -5½ | 73[?] | 74[?] | 700 |
 | 105½ | 100 | Sun Oil pf. | (6)* | 104½ | 104½ | 104½ | 104½ | .. | 104½[?] | 105[?] | 50 |
 | 24 | 9½ | Superior Oil | | 13¼ | 14 | 13 | 14 | +2½ | 13¾ | 14 | 7,400 |
 | 73¾ | 25 | Superior Steel | | 32 | 32 | 25 | 25 | -8 | 25 | 32 | 2,800 |
@@ -847,7 +847,7 @@ Same period:
 | 20⅞ | 14⅝ | Tenn. Cop. & Ch. | (1) | 15¼ | 15⅞ | 15 | 15⅜ | +⅜ | 15⅜ | 15¾ | 3,400 |
 | 71⅞ | 57¼ | Texas Corp. | (3) | 59¼ | 60 | 58⅞ | 59½ | +1 | 59⅜ | 59¾ | 42,200 |
 | 85¼ | 55 | Texas Gulf Sulphur | (4) | 61⅛ | 63⅞ | 61⅛ | 63⅛ | +2⅝ | 63⅛ | 63½ | 24,000 |
-| 181 | 130 | Texas & Pacific | (5) | 140 | 140 | 131½ | 135 | -2½ | 135 | 140 | 300 |
+| 181 | 130 | Texas & Pacific | (5) | 140 | 140 | 131⅛ | 135 | -2½ | 135 | 140 | 300 |
 | 23⅞ | 11⅜ | Texas P. C. & O. | (b5) | 14⅛ | 14⅜ | 13¾ | 14 | +1⅛ | 14 | 14⅜ | 3,900 |
 | 24½ | 9½ | Texas Pac. Land Tr. | | 10½ | 11⅜ | 10⅜ | 11 | +1 | 11 | 11½ | 22,900 |
 | 35 | 16½ | Thatcher Mfg. | | 26⅞ | 26⅞ | 25½ | 26⅝ | +½ | 25¾ | 26 | 500 |
@@ -928,7 +928,7 @@ Same period:
 | 83 | 60 | Van Raalte 1st pf. | * | 72 | 72 | 72 | 72 | -2 | 75 | 79¾ | 100 |
 | 51⅞ | 40 | Vick Chemical | (2½) | 41⅛ | 41¼ | 40 | 40 | .. | 40 | 40¾ | 5,100 |
 | 24¾ | 8 | Virginia-Car. Chem. | | 8⅜ | 8¾ | 8 | 8 | -⅛ | 8¼ | 8½ | 3,700 |
-| 65½ | 33⅛ | Va. Car. Chem. 6% pf. |  | 33⅛[?] | 34 | 33⅛ | 34 | -1 | 33 | 34 | 600 |
+| 65½ | 33⅛ | Va. Car. Chem. 6% pf. |  | 33⅛ | 34 | 33⅛ | 34 | -1 | 33 | 34 | 600 |
 | 48 | 40 | Va. I., C. & C. pf. | * | 42 | 42 | 42 | 42 | .. | 41 | 42 | 70 |
 | 149⅞ | 50 | Vulcan Detinning | * | 80¼ | 80¼ | 80 | 80 | +5 | 75 | 80 | 250 |
 | 140 | 40 | Vulcan Detinning, A | * | 76¼ | 76¼ | 76¼ | 76¼ | -18¾ | 75 | 84 | 10 |
@@ -940,7 +940,7 @@ Same period:
 | 84¾ | 27 | Ward Baking, A | * | 30 | 40 | 30 | 40 | +13 | 30 | 40 | 40 |
 | 21¼ | 6 | Ward Baking, B | | 7½ | 7½ | 7 | 7 | -⅛ | 7 | 7¾ | 3,200 |
 | 87½ | 71 | Ward Baking pf. | (7) | 73 | 73 | 73 | 73 | .. | 73 | 74 | 300 |
-| 64½ | 40⅛[?] | Warner Bros. Pict. | (†4) | 49⅞ | 50½ | 48¼ | 49⅜ | +⅜ | 49½ | 49¾ | 584,710[?] |
+| 64½ | 40⅛ | Warner Bros. Pict. | (†4) | 49⅞ | 50½ | 48¼ | 49⅜ | +⅜ | 49½ | 49¾ | 584,710[?] |
 | 59¼ | 43¼ | Warner Br. P. pf. | (2.20) | 47 | 47 | 44⅞ | 44⅞ | +⅞ | 44 | 45 | 400 |
 | 42⅞ | 15 | Warner-Quinlan | (2) | 23 | 24½ | 22 | 23 | +4 | 23 | 23¾ | 8,100 |
 | 207¾ | 139 | Warren Brothers | (†5) | 170 | 174½ | 170 | 174½ | +14½ | 170 | 175 | 1,200 |
@@ -954,7 +954,7 @@ Same period:
 | 111¼ | 103 | West Penn El. pf. | (7)* | 105⅝ | 106½ | 105⅝ | 106½ | +1½ | 106½ | 108 | 100 |
 | 110½ | 102 | West Penn Pow. pf. | (6)* | 107⅞ | 108⅞ | 107⅞ | 108⅞ | +2 | 106 | 109 | 210 |
 | 117 | 113 | West Penn Pow. pf. | (7)* | 114¾ | 114¾ | 114¾ | 114¾ | .. | 115 | 115½ | 100 |
-| 40 | 22½ | West. Dairy Pr., B |  | 26½ | 26½ | 26⅛ | 26⅛ | .. | 26½ | 30 | 1,100 |
+| 40 | 22½ | West. Dairy Pr., B |  | 26⅛ | 26½ | 26⅛ | 26⅛ | .. | 26⅛ | 30 | 1,100 |
 | 54 | 20 | Western Maryland | | 27¼ | 29½ | 27 | 27⅝ | -¼ | 27½ | 29 | 9,800 |
 | 53½ | 25 | West. Maryland 2d pf. | | 30 | 30 | 30 | 30 | +5 | 29 | 35 | 500 |
 | 41⅞ | 31¼ | Western Pacific |  | 31⅞ | 31⅞ | 31¼ | 31¼ | -¾ | 31¼ | 32 | 900 |
@@ -978,7 +978,7 @@ Same period:
 | 13½ | 4⅝ | Wilson & Co. |  | 5 | 5⅛ | 5 | 5⅛ | +⅜ | 5 | 5⅜ | 300 |
 | 27 | 7 | Wilson & Co., Cl. A | | 9 | 9¾ | 9 | 9¾ | +¾ | 9¾ | 10 | 2,700 |
 | 79 | 46¼ | Wilson & Co. pf. |  | 48 | 48¼ | 46¼ | 46¼ | -1¾ | 46 | 48 | 1,600 |
-| 103⅞ | 82 | Woolworth Co. | (2.40) | 86¾ | 87½ | 86 | 86½ | +1½ | 86½ | 87 | 19,000 |
+| 103⅞ | 82 | Woolworth Co. | (2.40) | 86¼[?] | 87½ | 86 | 86½ | +1½ | 86½ | 87 | 19,000 |
 | 137⅜ | 43 | Worthington Pump |  | 100 | 100 | 90½ | 95 | -2 | 92 | 98 | 3,300 |
 | 100½ | 77¾ | Worth. Pump. pf. A | (7) | 87¾ | 87¾ | 87¾ | 87¾ | -4¼ | 86¾ | 92 | 100 |
 | 90½ | 66 | Worth. Pump. pf. B | (6) | 84 | 85 | 83 | 83 | -1¼ | 81 | 84 | 900 |
@@ -1012,4 +1012,4 @@ Same period:
 
 Dividend rates as given in the above table are the annual cash payments based on the latest quarterly or half-yearly declarations. \*Unit of trading less than 100 shares. †Partly extra. ‡Plus 4% in stock. §Plus $3 in preferred stock. ¶Plus 1-25 in stock. a Paid this year—no regular rate. b Payable in stock. c Plus 5% in stock. d Payable when earned. e Payable in cash or stock. f Plus 10% in stock. g Plus 6% in stock. h Plus 2% in stock. j Plus 8% in stock. k Plus 3% in stock. m Plus 1% in stock. n Plus 50c in special preferred stock. p Plus 9% in stock.
 
-*The table begins on page 22 and is continued on pages 24 and 25. Stock names and dividend marks are as printed; "Div" holds the dividend rate in parentheses and the * for odd-lot units. ".." means no change, or no bid or ask. A few figures that are plain misprints are shown corrected: the 1929 High of U. S. Industrial Alcohol is printed 234⅝ and shown 243⅝; the 1929 range of Moon Motors is printed 5 and 5 and shown 8 and 1½; the 1929 Low of Mullins Manufacturing is printed 16¼ and shown 10, and that of the Great Northern ore certificates is printed 19¼ and shown 19; the Net of Missouri, Kansas & Texas pf. is printed −⅝ and shown +⅝, and that of Remington Rand 2d pf. is printed +1 and shown −1. The other days' tables, or the day before's close, give the figures shown. The sales of Warner Brothers Pictures are printed 584,710. Cells marked [?] were hard to read on the scan or do not agree with the rest of the table or with the days around it; they should be checked against the page.*
+*The table begins on page 22 and is continued on pages 24 and 25. Stock names and dividend marks are as printed; "Div" holds the dividend rate in parentheses and the * for odd-lot units. ".." means no change, or no bid or ask. A few figures that are plain misprints are shown corrected: the 1929 High of U. S. Industrial Alcohol is printed 234⅝ and shown 243⅝; the 1929 range of Moon Motors is printed 5 and 5 and shown 8 and 1½; the 1929 Low of Mullins Manufacturing is printed 16¼ and shown 10, and that of the Great Northern ore certificates is printed 19¼ and shown 19; the Net of Missouri, Kansas & Texas pf. is printed −⅝ and shown +⅝, and that of Remington Rand 2d pf. is printed +1 and shown −1. The other days' tables, or the day before's close, give the figures shown. The sales of Warner Brothers Pictures are printed 584,710. The whole table was read again against enlarged pictures of the page. Cells still marked [?] are worn or blotted there, or are printed clearly but do not agree with the table's own arithmetic or with the next or the previous day's table.*
