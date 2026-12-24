@@ -25,13 +25,8 @@ odin build generator -o:speed -out:build-tools/generator || fail "generator did 
 
 echo "== upload $(git rev-parse --short HEAD) to $REMOTE"
 # -H keeps hard links (images are linked, not copied).
-# DEPLOY_SKIP names a list of paths to neither send nor delete (pictures held back to save server space).
-skip=()
-if [ -n "${DEPLOY_SKIP:-}" ]; then
-	[ -f "$DEPLOY_SKIP" ] || fail "DEPLOY_SKIP list '$DEPLOY_SKIP' not found"
-	skip=(--exclude-from="$DEPLOY_SKIP")
-fi
-rsync -aH --delete "${skip[@]}" --itemize-changes --info=progress2 build/site/ "$REMOTE:/var/www/buckbreaker/site/"
+# held-scans.txt lists pictures kept off the server to save space: neither sent nor deleted.
+rsync -aH --delete --exclude-from=deploy/held-scans.txt --itemize-changes --info=progress2 build/site/ "$REMOTE:/var/www/buckbreaker/site/"
 rsync -a deploy/buckbreaker.conf "$REMOTE:/tmp/"
 ssh "$REMOTE" 'sudo install -m 644 /tmp/buckbreaker.conf /etc/nginx/conf.d/buckbreaker.conf &&
 	sudo rm -f /etc/nginx/buckbreaker-redirects.map &&
