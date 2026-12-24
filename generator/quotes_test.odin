@@ -325,6 +325,7 @@ test_quote_marks :: proc(t: ^testing.T) {
 		{"Comwlth. & So. ex d", .Ex_Dividend},
 		{"Loew's pf. x w x d", .Ex_Dividend},
 		{"Grigsby Grun. x rts.", .Ex_Rights},
+		{"Bang. & Aroos. x r", .Ex_Rights},
 		{"Reynolds Spring ex rts.", .Ex_Rights},
 		{"Am. Ice pf. s. 10 d.", .Sellers_Option},
 		{"M'Graw H. Pub. s 7d.", .Sellers_Option}, {"Colum. Carb. s-15-days", .Sellers_Option},

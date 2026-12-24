@@ -12,7 +12,7 @@ package generator
 // needs the day just before (Saturday for a Monday), so it is skipped across a gap in the
 // transcriptions; the 1929 range check holds across any gap. A stock that went ex-dividend (or ex-rights) that
 // day fails the Net check legitimately, since the paper measures Net from the close less the
-// dividend: when the printed name carries the mark ("x d", "xd", "ex d", "x rts", "ex rts") a
+// dividend: when the printed name carries the mark ("x d", "xd", "ex d", "x r", "x rts", "ex rts") a
 // Net that disagrees is counted as explained, not as a problem. A seller's-option sale
 // ("s. 10 d.") is outside the regular market: the paper leaves it out of the 1929 range and the
 // Net change, so it is left out of those checks too; so is a cash sale ("Seaboard Air L., cash"),
@@ -149,7 +149,7 @@ check_quotes :: proc(quotes: []Quote) -> (problems: []Quote_Problem, stats: Quot
 Quote_Mark :: enum {
 	None,
 	Ex_Dividend, // "x d", "xd", "ex d": first day without the dividend
-	Ex_Rights, // "x rts", "ex rts"
+	Ex_Rights, // "x r", "x rts", "ex rts"
 	Sellers_Option, // "s. 10 d.", "s 30 d": delivery at the seller's option within N days
 	Cash, // ", cash" (or " cash"): delivery the same day, beside the regular-way row
 }
@@ -176,7 +176,7 @@ quote_mark :: proc(name: string) -> Quote_Mark {
 	for w, i in words {
 		next := i + 1 < len(words) ? words[i + 1] : ""
 		if w == "xd" || ((w == "x" || w == "ex") && next == "d") do return .Ex_Dividend
-		if (w == "x" || w == "ex") && (next == "rts" || next == "rights") do return .Ex_Rights
+		if (w == "x" || w == "ex") && (next == "r" || next == "rts" || next == "rights") do return .Ex_Rights
 		if (w == "s" || w == "seller") && len(next) > 0 && next[0] >= '0' && next[0] <= '9' {
 			// "s. 10 d.", "s-15-days", "s 7d." or "seller 15 days"
 			if i + 2 < len(words) && (words[i + 2] == "d" || words[i + 2] == "days") do return .Sellers_Option
