@@ -358,7 +358,7 @@ Same period:
 | 53 | 13⅛ | Indian Refining |  | 17⅛ | 18¼ | 17 | 18¼ | +1¼ | 17¾ | 18 | 2,600 |
 | 51¼ | 11½ | Indian Refining ctfs. |  | 16¼ | 16¾ | 15¾ | 16 | +¼ | 16¼ | 16½ | 5,100 |
 | 135 | 68½ | Indus. Rayon | (b5% stk.) | 99 | 101½ | 99 | 101½ | +3 | 100 | 102 | 1,400 |
-| 233½ | 120 | Ingersoll Rand | (†7½) | 160½ | 160½ | 160 | 160 | -1 | 158 | 160 | 200 |
+| 223½ | 120 | Ingersoll Rand | (†7½) | 160½ | 160½ | 160 | 160 | -1 | 158 | 160 | 200 |
 | 16 | 13 | Insuranshares, Del. | (45c) | 13 | 14¼ | 13 | 14¼ | +½ | 14¼ | 14½ | 1,100 |
 | 113 | 72 | Inland Steel | (3½) | 72 | 72 | 72 | 72 | .. | 71 | 75 | 500 |
 | 66¾ | 22 | Inspiration Copper | (4) | 28 | 28 | 27¼ | 28 | +1 | 27¾ | 28½ | 900 |
@@ -763,4 +763,4 @@ Same period:
 
 Dividend rates as given in the above table are the annual cash payments based on the latest quarterly or half yearly declarations. \*Unit of trading less than 100 shares. †Partly extra. ‡Plus 4% in stock. §Plus $3 in preferred stock. ¶Plus 1/25 in stock. a Paid this year—no regular rate. b Payable in stock. c Plus 5% in stock. d Payable when earned. e Payable in cash or stock. f Plus 10% in stock. g Plus 6% in stock. h Plus 2% in stock. j Plus 8% in stock. k Plus 3% in stock. m Plus 1½% in stock. n Plus 50c in special preferred stock. o Plus 6 2-3% in stock. p Plus 9% in stock.
 
-*The table starts on page 36 in three blocks and ends on page 37 (Western Pacific to Zenith Radio, then the rights). Cells marked [?] are hard to read or disagree with the rest of the row. The doubtful rows were read a second time beside the Dec. 20 and Dec. 23 tables. Where the small type of a 1929 High or Low is worn, it follows the previous day's table. Stock names and dividend marks are as printed; "Div" holds the dividend rate in parentheses and the \* for odd-lot units. ".." means no change, or no bid or ask. The listed stock sales add up to 1,762,080 shares, 27,160 more than the printed day's total.*
+*The table starts on page 36 in three blocks and ends on page 37 (Western Pacific to Zenith Radio, then the rights). Cells marked [?] are hard to read or disagree with the rest of the row. The doubtful rows were read a second time beside the Dec. 20 and Dec. 23 tables. The 1929 High of Ingersoll Rand is printed as 233½, an evident misprint for 223½. Where the small type of a 1929 High or Low is worn, it follows the previous day's table. Stock names and dividend marks are as printed; "Div" holds the dividend rate in parentheses and the \* for odd-lot units. ".." means no change, or no bid or ask. The listed stock sales add up to 1,762,080 shares, 27,160 more than the printed day's total.*
