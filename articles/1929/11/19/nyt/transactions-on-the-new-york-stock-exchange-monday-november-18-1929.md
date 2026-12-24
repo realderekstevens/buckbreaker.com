@@ -116,7 +116,7 @@ Same period:
 | 80 | 25 | Anchor Cap | (2.40) | 36 | 38 | 36 | 36¼ | -1¼ | 36⅝ | 37¾ | 700 |
 | 154½ | 96 | Anchor Cap pf. | (6½) | 101 | 101 | 100 | 100 | -¾ | 97½ | 100 | 300 |
 | 68⅜ | 30 | Andes Copper | (3) | 37¾ | 37¾ | 36 | 36 | -½ | 36 | 37 | 1,000 |
-| 49½ | 18¼ | Archer-Dan.-Mid. | (2) | 28¼ | 28¼ | 27½ | 28 | +¼ | 27¼ | 27¾ | 700 |
+| 49½ | 18½ | Archer-Dan.-Mid. | (2) | 28¼ | 28¼ | 27½ | 28 | +¼ | 27¼ | 27¾ | 700 |
 | 115 | 102¾ | Archer-Dan.-M. pf. | (7)* | 103¼ | 103½ | 103¼ | 103½ | +½ | 100¼ | 103½ | 40 |
 | 95 | 75 | Armour of Del. pf. | (7) | 76 | 76¼ | 76 | 76¼ | +¼ | 76½ | 77 | 200 |
 | 18⅜ | 5⅛ | Armour of Ill., Cl. A |  | 6⅞ | 6⅞ | 6⅜ | 6⅝ | +⅜ | 6⅜ | 6¾ | 5,200 |
@@ -188,7 +188,7 @@ Same period:
 | 39 | 22⅝ | Burns Bros., Cl. B |  | 23 | 23 | 23 | 23 | .. | 23 | 24 | 200 |
 | 96⅞[?] | 29 | Burr. Add. Mach. | (†1.80) | 44⅜ | 44⅜ | 41 | 43 | .. | 42⅝ | 43 | 4,400 |
 | 89½ | 31¼ | Bush Term. | (g2) | 36⅜ | 37⅛ | 36⅜ | 37⅛ | +⅛ | 36 | 40 | 200 |
-| 110¼[?] | 91⅛ | Bush Term. deb. | (7)* | 94 | 97 | 94 | 97 | +3 | 96 | 97½ | 50 |
+| 110½ | 91⅛ | Bush Term. deb. | (7)* | 94 | 97 | 94 | 97 | +3 | 96 | 97½ | 50 |
 | 118½ | 105¾ | Bush T. Bldgs. pf. | (7)* | 105¾ | 107 | 105¾ | 107 | -1⅛ | 107 | 107½ | 140 |
 | 9½ | 2 | Butte Copper & Z. | (50c) | 4 | 4½ | 4 | 4 | .. | 4 | 4⅛ | 2,500 |
 | 12⅜ | 5 | Butte & Superior | (2) | 6⅝ | 6⅝ | 6⅝ | 6⅝ | +⅝ | 6¼ | 6¾ | 100 |
@@ -218,11 +218,11 @@ Same period:
 | 81½ | 47½ | Cert.-teed Prod. pf. |  | 50 | 50 | 50 | 50 | -10 | 50 | 75 | 100 |
 | 80¾ | 18 | Checker Cab Mfg. |  | 39 | 39 | 37⅛ | 37¾ | +½ | 37⅝ | 38 | 5,000 |
 | 92 | 42⅛ | Chesapeake Corp. | (3) | 57[?] | 56¼ | 54 | 54 | -1 | 54¼ | 55 | 6,400 |
-| 279¾ | 160 | Ches. & Ohio | (10) | 185 | 185¼ | 183¼ | 185¼ | +3¼ | 185 | 186 | 2,000 |
+| 279¾ | 160 | Ches. & Ohio | (10) | 185 | 185½ | 183½ | 185½ | +3½ | 185 | 186 | 2,000 |
 | 19¾ | 4 | Chicago & Alton |  | 4⅞ | 4⅞ | 4⅞ | 4⅞ | +¼ | 4¾ | 5½ | 600 |
 | 25¾ | 3½ | Chi. & Alton pf. |  | 5½ | 6¼ | 5½ | 6¼ | +⅜ | 5¾ | 6½ | 800 |
 | 23⅞ | 7 | Chi. Great Western |  | 10⅛ | 10⅛ | 9¾ | 9¾ | +⅛ | 9¾ | 9⅞ | 1,300 |
-| 63⅝ | 17½ | Chi. Great Western pf. |  | 28⅝ | 28⅝ | 26⅝ | 27¼ | -1 | 27¼ | 27½ | 6,700 |
+| 63⅝ | 17½ | Chi. Great Western pf. |  | 28⅝ | 28⅝ | 26⅝ | 27½ | -1 | 27¼ | 27½ | 6,700 |
 | 44⅞ | 16 | C., M., St. P. & P. |  | 22¼ | 22½ | 21 | 22½ | +⅛ | 21¾ | 22⅞ | 4,200 |
 | 68⅝ | 28½ | C., M., St. P. & P. pf. |  | 38½ | 38½ | 36⅛ | 36¾ | -¼ | 36⅜ | 36¾ | 12,000 |
 | 108½ | 75 | Chi. & N. W. | (5) | 85⅛ | 85¼ | 83 | 83¼ | -1¾ | 83⅛ | 84 | 3,400 |
@@ -388,7 +388,7 @@ Same period:
 | 88½ | 50 | Gen. Refractories | (†4¼) | 64¾ | 64¾ | 62 | 63½ | -1½ | 63 | 65 | 1,300 |
 | 143 | 80 | Gillette Safety Raz. | (c5) | 95 | 95¾ | 92¾ | 95 | .. | 94¾ | 95 | 7,200 |
 | 48⅛ | 10½ | Gimbel Brothers |  | 15⅞ | 15⅞ | 15¼ | 15⅞ | +½ | 15¼ | 16 | 1,600 |
-| 64⅛ | 26 | Glidden Co. | (m2) | 33⅞ | 33⅞ | 32 | 32⅜ | -⅞ | 32 | 32⅝ | 2,800 |
+| 64⅛ | 26 | Glidden Co. | (m2) | 33⅞ | 33⅞ | 32 | 32⅝ | -⅞ | 32 | 32⅝ | 2,800 |
 | 106⅛ | 95 | Glidden Co. pr. pf. | (7)* | 99 | 99 | 99 | 99 | .. | 99 | 99½ | 100 |
 | 66 | 9⅛ | Gobel (Adolf) |  | 14⅜ | 14⅜ | 13½ | 13¾ | +½ | 13½ | 13⅞ | 3,400 |
 | 82 | 31½ | Gold Dust | (2½) | 41⅞ | 42 | 39⅝ | 40⅜ | -1⅜ | 40 | 40½ | 18,400 |
@@ -408,7 +408,7 @@ Same period:
 | 122¼ | 85½ | Gt. North. pf. cfs. | (5) | 94¾ | 94¾ | 92 | 92 | -2½ | 92 | 94 | 1,800 |
 | 39¼ | 19 | Gt. N. cf. Ore. P. | (a3¼) | 24¼ | 24½ | 23¾ | 24 | .. | 23½ | 24 | 2,500 |
 | 44 | 28 | Gt. Western Sug. | (2.80) | 30¼ | 30¾ | 30 | 30 | .. | 30 | 30¼ | 3,500 |
-| 119¼ | 105 | Gt. West. Sug. pf. | (7)* | 105 | 105 | 105 | 105 | -8 | 104 | 110 | 300 |
+| 119½ | 105 | Gt. West. Sug. pf. | (7)* | 105 | 105 | 105 | 105 | -8 | 104 | 110 | 300 |
 | 200½ | 106 | Greene Can Copper | (3) | 115 | 115 | 115 | 115 | +1 | 112 | 115 | 100 |
 | 70 | 14¼ | Grigsby Grunow | (2) | 22 | 22¾ | 20¼ | 21 | -⅝ | 20¼ | 21 | 11,000 |
 | 5½ | 1 | Guantanamo Sugar |  | 1⅝ | 1⅝ | 1⅝ | 1⅝ | .. | 1¾ | 2½ | 100 |
@@ -450,7 +450,7 @@ Same period:
 | 223½ | 120 | Ingersoll Rand | (†6¼) | 152 | 153 | 152 | 153 | -2 | 135 | 153 | 200 |
 | 113 | 75 | Inland Steel | (3½) | 78 | 78 | 77 | 77 | -1 | 77 | 78 | 300 |
 | 66¾ | 22 | Inspiration Copper | (4) | 32 | 32 | 30¼ | 31 | +1 | 31 | 31¼ | 5,500 |
-| 58⅝ | 15 | Interboro Rap. Transit |  | 19¾ | 19¾ | 17¼ | 17¼ | +1¼ | 17 | 17¼ | 1,500 |
+| 58⅜ | 15 | Interboro Rap. Transit |  | 19¾ | 19¾ | 17¼ | 17¼ | +1¼ | 17 | 17¼ | 1,500 |
 | 14¼ | 2 | Intercontl. Rubber |  | 5 | 6⅞ | 5 | 6⅞ | +¾ | 6 | 6⅞ | 1,000 |
 | 17⅞ | 4 | Int. Agricultural |  | 5 | 5⅛ | 4¾ | 5 | +⅜ | 4¾ | 5 | 1,300 |
 | 255 | 109 | Int. Business Mach. | (5) | 131 | 131 | 125¼ | 126 | -3⅞ | 126 | 127 | 1,800 |
@@ -476,7 +476,7 @@ Same period:
 | 149¼ | 53 | Int. Tel. & Tel. | (2) | 72 | 72⅞ | 67¼ | 67½ | -2½ | 67 | 68 | 36,300 |
 | 93½ | 25⅛ | Interstate Dept. St. | (2) | 29⅞ | 31½ | 29⅝ | 30½ | +1½ | 30¼ | 31½ | 1,100 |
 | 38⅞ | 17 | Intertype Corp. | (f†1¾) | 20½ | 21 | 20½ | 21 | +1 | 20⅜ | 21 | 400 |
-| 72⅞[?] | 12½ | Investors Equity | (2) | 21 | 21⅛ | 20 | 21 | +2 | 20½ | 21 | 3,300 |
+| 72½ | 12½ | Investors Equity | (2) | 21 | 21⅛ | 20 | 21 | +2 | 20½ | 21 | 3,300 |
 | 69 | 39 | Island Creek Coal | (4) | 44 | 44 | 44 | 44 | +4 | 42 | 47 | 100 |
 | 84½ | 39 | Jewel Tea | (4) | 48 | 48 | 47½ | 47½ | +½ | 47 | 47¼ | 1,800 |
 | 242¾ | 90 | Johns-Manville | (3) | 117 | 118 | 109 | 111 | -6 | 111 | 112 | 5,900 |
@@ -572,12 +572,12 @@ Same period:
 | 65¾ | 27½ | Mo., Kansas & Texas |  | 35⅞ | 35⅞ | 34⅛ | 34½ | -½ | 34½ | 35 | 4,300 |
 | 107½ | 93⅞ | Mo., Kan. & T. pf. | (7) | 97⅞ | 98 | 96¼ | 97⅞ | .. | 96¼ | 97 | 1,700 |
 | 101⅜ | 46 | Missouri Pacific |  | 62 | 62 | 61 | 61 | -⅝ | 60½ | 61 | 2,600 |
-| 149 | 105 | Missouri Pac. pf. | (5) | 118¼ | 118¼ | 118 | 118¼ | +2⅛ | 118 | 118¼ | 1,400 |
+| 149 | 105 | Missouri Pac. pf. | (5) | 118¾[?] | 118¾[?] | 118 | 118½ | +2⅛ | 118 | 118¼ | 1,400 |
 | 80¼ | 35 | Mohawk Carp. M. | (†2¾) | 39¾ | 39¾ | 38 | 38⅞ | -⅛ | 38½ | 39 | 1,100 |
 | 80½ | 47 | Monsanto Ch. W. | (g1¼) | 50 | 51½ | 49¼ | 51½ | +1¼ | 49 | 50 | 400 |
 | 156⅞ | 49¼ | Montgomery Ward | (3) | 57 | 57 | 54 | 54¾ | +2⅝ | 54¼ | 54¾ | 60,400 |
 | 5 | 1½ | Moon Motors |  | 2½ | 2½ | 2½ | 2½ | +½ | 2½ | 3 | 300 |
-| 81¾ | 42 | Morrell (J.) & Co. | (3.60) | 59 | 59 | 59 | 59 | -1 | 59 | 61 | 300 |
+| 81⅜ | 42 | Morrell (J.) & Co. | (3.60) | 59 | 59 | 59 | 59 | -1 | 59 | 61 | 300 |
 | 6½ | 1½ | Mother L. Coal'n | (40c) | 2 | 2 | 2 | 2 | +¼ | 1⅞ | 2 | 3,100 |
 | 31¾ | 3¼ | Moto Meter G. & E. |  | 6⅝ | 7 | 6½ | 7 | .. | 6¾ | 7 | 500 |
 | 142 | 36 | Motor Products | (†10) | 45 | 48½ | 45 | 48¼ | +2¼ | 43¼ | 48 | 600 |
@@ -612,7 +612,7 @@ Same period:
 | 113 | 35¼ | Newton Steel | (3) | 51 | 51 | 49 | 49½ | -½ | 48½ | 50 | 600 |
 | 49¾ | 35½ | N. Y. Air Brake | (3) | 40⅞ | 40⅞ | 40 | 40 | -1 | 40 | 41 | 1,000 |
 | 256½ | 160 | N. Y. Central | (8) | 171½ | 172 | 167½ | 168¼ | -2¼ | 168½ | 169½ | 6,900 |
-| 192⅝ | 110 | N. Y., Chi. & St. L. | (6) | 128½ | 129 | 128 | 128½ | +½ | 126 | 129 | 700 |
+| 192⅜ | 110 | N. Y., Chi. & St. L. | (6) | 128½ | 129 | 128 | 128½ | +½ | 126 | 129 | 700 |
 | 109¼ | 100 | N. Y., C. & St. L. pf. | (6) | 102 | 102 | 102 | 102 | -2 | 102½ | 104 | 100 |
 | 58⅜ | 33 | N. Y. Dock |  | 40 | 40 | 40 | 40 | +1 | 31 | 41 | 100 |
 | 379 | 155 | N. Y. & Harlem | (5)* | 190 | 195 | 180 | 180 | -½ | 175 | 185 | 180 |
@@ -693,7 +693,7 @@ Same period:
 | 105 | 93 | Postal Tel. & C. pf. | (7) | 95 | 96 | 95 | 96 | +3 | 93 | 97 | 200 |
 | 65⅝ | 40½ | Prairie Oil & Gas | (†2½) | 47¼ | 48¼ | 47 | 47½ | +¾ | 47 | 48 | 2,000 |
 | 65 | 45 | Prairie Pipe Line | (†5) | 56¼ | 56⅞ | 56 | 56 | +½ | 55⅞ | 56½ | 5,000 |
-| 25⅝ | 6⅛ | Pressed Steel Car |  | 8⅜ | 8⅜ | 7½ | 7½ | -½ | 7⅜ | 7¾ | 2,500 |
+| 25⅜ | 6⅛ | Pressed Steel Car |  | 8⅜ | 8⅜ | 7½ | 7½ | -½ | 7⅜ | 7¾ | 2,500 |
 | 81 | 57 | Pressed Stl. Car pf. | (7) | 60 | 60 | 60 | 60 | +2 | 58 | 60 | 200 |
 | 98 | 43⅛ | Procter & Gamble | (2) | 60¼ | 61 | 59 | 60¼ | +1½ | 60 | 61 | 4,400 |
 | 25⅞ | 4 | Producers & Refiners |  | 6⅞ | 6⅞ | 6⅞ | 6⅞ | +⅜ | 6⅝ | 7 | 700 |
@@ -750,7 +750,7 @@ Same period:
 | 181 | 80 | Sears, Roebuck | (‡2½) | 94¼ | 94¼ | 89⅛ | 89⅛ | -3⅞ | 89 | 90 | 10,300 |
 | 60 | 45 | Second Nat. Inv. pf. ctfs. |  | 60 | 60 | 60 | 60 | +2 | 55 | 57 | 200 |
 | 10½ | 2 | Seneca Copper |  | 3⅛ | 3⅛ | 2⅞ | 2⅞ | -¼ | 2⅞ | 3 | 2,100 |
-| 21⅞[?] | 7¼ | Servel, Inc. |  | 9 | 9¼ | 8½ | 8½ | -½ | 8⅜ | 8½ | 9,200 |
+| 21⅜ | 7¼ | Servel, Inc. |  | 9 | 9¼ | 8½ | 8½ | -½ | 8⅜ | 8½ | 9,200 |
 | 53¾ | 20 | Sharon Stl. Hoop | (2) | 21¾ | 22¼ | 20½ | 20½ | .. | 20½ | 21 | 1,500 |
 | 20¼ | 19½ | Sharp & Dohme |  | 19⅞ | 19⅞ | 19⅞ | 19⅞ | -⅛ | 19 | 20 | 300 |
 | 65⅞ | 50 | Sharp & Dohme pf. | (3½) | 56 | 56 | 55 | 55 | +2¼ | 55 | 58 | 300 |
@@ -854,7 +854,7 @@ Same period:
 | 40⅞ | 21 | United Stores pf. |  | 21⅞ | 21⅞ | 21⅞ | 21⅞ | -⅛ | 18 | 22 | 100 |
 | 48⅞ | 15¼ | United Piece Dye Wks. |  | 20½ | 22¾ | 20½ | 21½ | +½ | 20 | 23 | 1,200 |
 | 23 | 9 | U. S. Distributing |  | 11⅜ | 11½ | 11 | 11½ | +½ | 11½ | 12½ | 1,100 |
-| 134½ | 87⅝ | U. S. Freight | (3), x d | 105⅞ | 105⅞ | 102¼ | 102¼ | -2¾ | 102 | 103 | 200 |
+| 134½ | 87⅝ | U. S. Freight | (3), x d | 105⅞ | 105⅞ | 102½ | 102½ | -2¾ | 102 | 103 | 200 |
 | 72 | 17⅛ | U. S. & For. Sec. |  | 28 | 28 | 23½ | 24 | -½ | 23½ | 24 | 2,200 |
 | 92⅞ | 82 | U. S. & For. Sec. pf. | (6) | 82 | 82 | 82 | 82 | .. | 82 | 84⅛ | 300 |
 | 49⅞ | 24⅛ | U. S. Hoffman Mch. | (2) | 26 | 26 | 26 | 26 | -¼ | 25 | 26 | 100 |
@@ -959,4 +959,4 @@ Same period:
 
 Dividend rates as given in the above table are the annual cash payments based on the latest quarterly or half yearly declarations. \*Unit of trading less than 100 shares. †Partly extra. ‡Plus 4% in stock. §Plus $3 in preferred stock. ¶Plus 1-25 in stock. a Paid this year—no regular rate. b Payable in stock. c Plus 5% in stock. d Payable when earned. e Payable in cash or stock. f Plus 10% in stock. g Plus 6% in stock. h Plus 2% in stock. j Plus 8% in stock. k Plus 3% in stock. m Plus 1% in stock. n Plus 50c in special preferred stock. p Plus 9% in stock.
 
-*The table runs from page 38 ("Continued on Page Forty-one") to page 41. Stock names and dividend marks are as printed; "Div" holds the dividend rate in parentheses and the \* for odd-lot units. ".." means no change, or no bid or ask. The year-to-date total, 1,021,427,790, agrees with the 1,014,341,040 the Thursday figure should have read plus Friday's and Monday's sales. Every row has been read against the scan; cells still marked [?] are blotted or broken on it, or do not agree with the rest of the row or with other days' tables. Evident misprints are shown corrected: the page gives Stone & Webster a 1929 high of 101½, Texas Gulf Sulphur one of 85¾, and National Lead pf., A a 1929 low of 135, which stand at 201½, 85¼ and 138 on other days, and Eastman Kodak a closing bid and ask of 190 and 192 against a last price of 170¼. Chesapeake Corp. and Hercules Motors are printed with a first price above the day's high, and are left so. The Sales column adds to 2,750,290 shares, and 346,000 rights, against the printed day's total of 2,746,770.*
+*The table runs from page 38 ("Continued on Page Forty-one") to page 41. Stock names and dividend marks are as printed; "Div" holds the dividend rate in parentheses and the \* for odd-lot units. ".." means no change, or no bid or ask. The year-to-date total, 1,021,427,790, agrees with the 1,014,341,040 the Thursday figure should have read plus Friday's and Monday's sales. Every row has been read against the scan; cells still marked [?] are blotted or broken on it, or do not agree with the rest of the row or with other days' tables. Evident misprints are shown corrected: the page gives Stone & Webster a 1929 high of 101½, Texas Gulf Sulphur one of 85¾, New York, Chicago & St. Louis one of 192⅝, and National Lead pf., A a 1929 low of 135, which stand at 201½, 85¼, 192⅜ and 138 on other days, and Eastman Kodak a closing bid and ask of 190 and 192 against a last price of 170¼. Chesapeake Corp. and Hercules Motors are printed with a first price above the day's high, and are left so. The Sales column adds to 2,750,290 shares, and 346,000 rights, against the printed day's total of 2,746,770.*
