@@ -164,7 +164,7 @@ Same period:
 | 145 | 85 | Boston & Maine | | 131 | 131 | 131 | 131 | -7 | 130 | 140 | 200 |
 | 15½ | 6 | Botany Cons. M., Cl. A | | 7⅞ | 7⅞ | 7⅞ | 7⅞ | +⅞ | 7⅛ | 8¼ | 100 |
 | 63⅛ | 18¼ | Briggs Mfg. | | 21 | 21⅛ | 18¼ | 19 | -2 | 18¾ | 19 | 29,200 |
-| 43½ | 35⅛[?] | Briggs & Stratton | (2) | 37½ | 37⅝ | 36 | 36 | -1⅞ | 36½ | 37½ | 400 |
+| 43½ | 35⅛ | Briggs & Stratton | (2) | 37½ | 37⅝ | 36 | 36 | -1⅞ | 36½ | 37½ | 400 |
 | 6⅞ | 2½ | British Empire Steel | | 2⅞ | 2⅞ | 2⅝ | 2⅝ | -¼ | 2½ | 3 | 200 |
 | 13½ | 5¾ | Brit. Emp. Steel 2d pf. |  | 6¼ | 6¼ | 6⅛ | 6⅛ | -⅜ | 6 | 6½ | 200 |
 | 73⅞ | 22½ | Brockway M. T. | (3) | 26⅛ | 26⅞ | 25 | 25¼ | -1¼ | 25¼ | 26 | 1,900 |
@@ -203,7 +203,7 @@ Same period:
 | 39⅞ | 38 | Capital Adm. pf., A | (3) | 38½ | 38½ | 38½ | 38½ | +½ | 38 | 38⅝ | 100 |
 | 48¾ | 35 | Cannon Mills Co. | (2.80) | 42 | 42 | 40½ | 41½ | -½ | 40½ | 41⅞[?] | 900 |
 | 467 | 222 | Case (J. I.) Co. | (6) | 240 | 240 | 222 | 222 | -46 | 222 | 240 | 300 |
-| 122¼ | 119 | Case (J. I.) Co. pf. | (7) | 120 | 120 | 120 | 120 | +1 | 119 | 121 | 100 |
+| 122½ | 119 | Case (J. I.) Co. pf. | (7) | 120 | 120 | 120 | 120 | +1 | 119 | 121 | 100 |
 | 105½ | 73½ | Cavanagh-D. pf. | (6½)* | 73½ | 75¼ | 73½ | 75¼ | +¼ | 73½ | 75½ | 30 |
 | 79⅜ | 50 | Celotex Co. | (3) | 51½ | 51½ | 50 | 50 | -1½ | 49½ | 50½ | 500 |
 | 48¾ | 30 | Cen. Aguirre Asso. | (1½) | 32¼ | 32¼ | 32¼ | 32¼ | -2⅝ | 32 | 33¾ | 200 |
@@ -251,7 +251,7 @@ Same period:
 | 105¾ | 90⅛ | Coml. Cred. 1st pf. | (6½)* | 90½ | 92⅞ | 90⅛ | 90⅛ | -⅜ | 90 | 93 | 70 |
 | 95¾ | 83¾ | Com. Cr. 1st pf. | (6½) xw* | 86 | 86 | 86 | 86 | +2 | 86 | 87⅞ | 20 |
 | 28 | 25 | Coml. Credit pf. B | (2)* | 25½ | 25½ | 25½ | 25½ | .. | 25½ | 26 | 100 |
-| 79 | 60 | Coml. Inv. Trust |  | 66½ | 66½ | 60 | 60 | -7 | 60 | 61 | 9,100 |
+| 79 | 60 | Coml. Inv. Trust |  | 66⅛ | 66¼ | 60 | 60 | -7 | 60 | 61 | 9,100 |
 | 63 | 45 | Coml. Solvents new | | 55½ | 56½ | 45 | 45 | -10⅞ | 45 | 46 | 41,700 |
 | 700 | 225¼ | Coml. Solvents | (h8) | 515 | 515 | 450 | 450 | -70 | 420 | 450 | 900 |
 | 24¾ | 18 | C'wealth & S. | (b5% stk.) | 20⅛ | 20⅜ | 18 | 18⅜ | -1½ | 18 | 18⅝ | 78,800 |
@@ -266,7 +266,7 @@ Same period:
 | 100⅝ | 96½ | Cons. Gas pf. | (5) | 99½ | 99½ | 98¾ | 98¾ | +⅛ | 98¾ | 99¼ | 1,900 |
 | 70⅝ | 50 | Cons. R.R. Cuba pf. | (6) | 60⅞ | 61⅞[?] | 60⅞ | 61 | +1 | 60½ | 61 | 300 |
 | 6¼ | 2 | Cons. Textile | | 2 | 2⅛ | 2 | 2 | -⅛ | 2 | 2⅛ | 1,400 |
-| 23½[?] | 12 | Container Corp., A |  | 18⅛ | 19¼ | 18 | 18 | -1⅞ | 17 | 19 | 700 |
+| 23½ | 12 | Container Corp., A |  | 18⅛ | 19¼ | 18 | 18 | -1⅞ | 17 | 19 | 700 |
 | 90 | 47⅛ | Contl. Baking, A | | 64 | 66¾ | 61⅝ | 61⅝ | -1½ | 61½ | 62 | 4,500 |
 | 15¼ | 8⅛ | Contl. Baking, B |  | 9¾ | 10⅜ | 8½ | 8½ | -1⅜ | 8½ | 8¾ | 5,900 |
 | 100 | 88½ | Contl. Baking pf. | (8) | 94½ | 96½ | 94½ | 96½ | +2½ | 94½ | 95 | 800 |
@@ -573,7 +573,7 @@ Same period:
 | 60¾ | 12½ | Motion Picture |  | 30½ | 30½ | 27 | 27 | -3⅝ | 26½ | 29 | 900 |
 | 31¾ | 11½ | Moto Meter G. & E. | | 13⅜ | 13⅜ | 11½ | 11⅞ | -1½ | 11½ | 12 | 2,200 |
 | 142 | 80 | Motor Products | (†10) | 90 | 90 | 83 | 83 | +½ | 82 | 83 | 700 |
-| 55⅛[?] | 37¼ | Motor Wheel | (4) | 38½ | 39⅜ | 37¼ | 37¼ | -⅞ | 36 | 37¼ | 2,500 |
+| 55⅛ | 37¼ | Motor Wheel | (4) | 38½ | 39⅜ | 37¼ | 37¼ | -⅞ | 36 | 37¼ | 2,500 |
 | 81⅞ | 25 | Mullins Mfg. | | 27¾ | 28½ | 25 | 27⅜ | -½ | 27 | 27¾ | 1,200 |
 | 102¼ | 74 | Mullins Mfg. pf. | (7)* | 80 | 80 | 80 | 80 | .. | 75½ | 80 | 110 |
 | 61¾ | 50⅛ | Munsingwear | (†3½) | 52¼ | 52¼ | 52¼ | 52¼ | -¾ | 51½ | 52 | 100 |
@@ -663,7 +663,7 @@ Same period:
 | 73 | 33 | Phillips-Jones | (3) | 34 | 34 | 33 | 33¼ | -¾ | .. | 33 | 300 |
 | 96 | 74 | Phillips-Jones pf. | (7)* | 74⅜ | 74⅜ | 74¼ | 74¼ | -⅛ | 74¼ | 74⅜ | 30 |
 | 47 | 35 | Phillips Pet. | (1½) | 40¾ | 40¾ | 37⅜ | 37⅜ | -2⅞ | 37¼ | 37½ | 16,800 |
-| 37⅝[?] | 16 | Phoenix Hosiery |  | 16 | 16 | 16 | 16 | -1 | 16 | 17½ | 100 |
+| 37⅝ | 16 | Phoenix Hosiery |  | 16 | 16 | 16 | 16 | -1 | 16 | 17½ | 100 |
 | 37⅞ | 27½ | Pierce-Arrow, A | | 29¼ | 29½ | 29 | 29 | .. | 29 | 29½ | 400 |
 | 3⅜ | 1½ | Pierce Oil |  | 1⅝ | 1⅝ | 1⅝ | 1⅝ | .. | 1⅝ | 1¾ | 1,700 |
 | 51¾ | 30 | Pierce Oil pf. |  | 38⅞ | 38⅞ | 38⅞ | 38⅞ | -⅛ | 37 | 39 | 200 |
@@ -717,7 +717,7 @@ Same period:
 | 146¼ | 79¼ | Rep. Iron & Steel | (4) | 112½ | 113¾ | 104 | 105¾ | -8 | 105½ | 106 | 9,600 |
 | 12¼ | 6 | Reynolds Spring | | 8½ | 8½ | 7⅝ | 7⅝ | .. | 7⅝ | 7¾ | 700 |
 | 89½ | 70 | Reynolds Tob., A | (2.40)* | 84⅞ | 84⅞ | 84⅞ | 84⅞ | -⅞ | 80 | 85 | 10 |
-| 66 | 53 | Reynolds Tob., B | (2.40) | 57½ | 57½ | 55½ | 55½ | -1¾ | 55⅜ | 56 | 8,200 |
+| 66 | 53 | Reynolds Tob., B | (2.40) | 57⅛ | 57½ | 55½ | 55½ | -1¾ | 55⅜ | 56 | 8,200 |
 | 64 | 48¾ | Rhine West El. P. | (1.92) | 50½ | 51½ | 50½ | 51½ | +1½ | 50 | 51½ | 300 |
 | 49⅝ | 31 | Richfield Oil | (2) | 35⅞ | 35⅞ | 31 | 34½ | -1½ | 34¼ | 34¾ | 5,800 |
 | 42½ | 20¼ | Rio Grande Oil | (k2) | 23⅝ | 23⅝ | 22 | 22 | -1½ | 22 | 22½ | 4,100 |
@@ -905,9 +905,9 @@ Same period:
 | 48 | 12 | White Sewing Mach. |  | 14½ | 14½ | 14½ | 14½ | .. | 14½ | 14⅞ | 400 |
 | 57⅞ | 32 | White Sew. Mch. pf. | (4) | 36 | 36 | 36 | 36 | +1⅝ | 36 | 38½ | 100 |
 | 29¾ | 16 | Wilcox Oil & Gas | | 20 | 20 | 19¼ | 19⅝ | -1⅜ | 19¼ | 20 | 500 |
-| 61¼ | 31 | Wilcox Rich., A | (2½) | [?] | 32⅞ | 31 | 31½ | -1½ | 30 | 30½ | 600 |
+| 61¼ | 31 | Wilcox Rich., A | (2½) | 32⅞[?] | 32⅞ | 31 | 31½ | -1½ | 30 | 30½ | 600 |
 | 62 | 25 | Wilcox Rich., B | (c2) | 29⅞ | 29⅞ | 25 | 25 | -4⅞ | 25 | 27 | 5,000 |
-| 35 | 16⅝ | Willys-Overland | (c1.20) | 17 | 17 | 16⅝ | 16¾ | -¼ | 16⅝ | 16¾ | 32,[?]00 |
+| 35 | 16⅝ | Willys-Overland | (c1.20) | 17 | 17 | 16⅝ | 16¾ | -¼ | 16⅝ | 16¾ | 32,700[?] |
 | 13½ | 4¾ | Wilson & Co. | | 5 | 5 | 4¾ | 4⅞ | +⅛ | 4½ | 4⅞ | 700 |
 | 27 | 10½ | Wilson & Co., Class A | | 11 | 11 | 10½ | 10½ | -1 | 10½ | 11 | 1,400 |
 | 79 | 47¾ | Wilson & Co. pf. |  | 50 | 50 | 48¾ | 48¾ | -⅛ | 48 | 49 | 600 |
@@ -937,4 +937,4 @@ Same period:
 
 Dividend rates as given in the above table are the annual cash payments based on the latest quarterly or half yearly declarations. \*Unit of trading less than 100 shares. †Partly extra. ‡Plus 4% in stock. §Plus $3 in preferred stock. ¶Plus 1-25 in stock. a Paid this year—no regular rate. b Payable in stock. c Plus 5% in stock. d Payable when earned. e Payable in cash or stock. f Plus 10% in stock. g Plus 6% in stock. h Plus 2% in stock. j Plus 8% in stock. k Plus 3% in stock. m Plus 1% in stock.
 
-*The table begins on page 37 and is continued on page 40. Stock names and dividend marks are as printed; "Div" holds the dividend rate in parentheses and the * for odd-lot units. ".." means no change, or no bid or ask. The last line of footnotes on page 37 is cut off at the foot of the scan, and so is one row at the foot of each of the first two columns, below Container Corp., A and below Leh. Val. Coal (the second is Lehn & Fink); neither row can be read. The paper prints "Con. Cigar pr. pf. (6½)" on two rows: the first, with First 79 and High 56⅝, is Consolidated Cigar common, whose prices carry on into the next day's table. "Univ. Lead Tob." is printed for Universal Leaf Tobacco. The Net of Colorado Fuel & Iron is printed -1⅛ and shown -7⅛, which agrees with the closing prices. The sales of Texas Corp. are printed 302,000, but the day's total leaves room for only about 30,200. Cells marked [?] were hard to read on the scan or do not agree with the rest of the table or with the days around it; they should be checked against the page.*
+*The table begins on page 37 and is continued on page 40. Stock names and dividend marks are as printed; "Div" holds the dividend rate in parentheses and the * for odd-lot units. ".." means no change, or no bid or ask. The last line of footnotes on page 37 is cut off at the foot of the scan, and so is one row at the foot of each of the first two columns, below Container Corp., A and below Leh. Val. Coal (the second is Lehn & Fink); neither row can be read. The paper prints "Con. Cigar pr. pf. (6½)" on two rows: the first, with First 79 and High 56⅝, is Consolidated Cigar common, whose prices carry on into the next day's table. "Univ. Lead Tob." is printed for Universal Leaf Tobacco. The Net of Colorado Fuel & Iron is printed -1⅛ and shown -7⅛, which agrees with the closing prices. The sales of Texas Corp. are printed 302,000, but the day's total leaves room for only about 30,200. The whole table was read again against enlarged pictures of the page. Cells still marked [?] are blotted or worn there, or are printed clearly but do not agree with the rest of the table or with the days around it.*

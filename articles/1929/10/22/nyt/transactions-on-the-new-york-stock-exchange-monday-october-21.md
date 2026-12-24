@@ -165,7 +165,7 @@ Same period:
 | 86⅞ | 50 | Borg, Warner | (4) | 53 | 53 | 50 | 50⅛ | -2⅞ | 50⅛ | 51½ | 6,700 |
 | 15½ | 6 | Botany Cons. Mills, A | | 7½ | 8 | 7 | 7 | -⅛ | 7 | 8 | 500 |
 | 63⅛ | 18½ | Briggs Mfg. |  | 21⅝ | 21⅝ | 18½ | 18½ | -3½ | 18½ | 19 | 13,200 |
-| 43½ | 33⅛ | Briggs & Stratton | (2) | 35½ | 36 | 35⅛ | 35⅛ | -⅜ | 35 | 37⅝ | 800 |
+| 43½ | 35⅛ | Briggs & Stratton | (2) | 35½ | 36 | 35⅛ | 35⅛ | -⅜ | 35 | 37⅝ | 800 |
 | 6⅞ | 2½ | British Empire Steel | | 2½ | 2½ | 2½ | 2½ | .. | 2½ | 3 | 100 |
 | 73⅞ | 22½ | Brockway M. T. | (3) | 22⅝ | 23⅜ | 22½ | 23¼ | +¼ | 23⅜ | 23½ | 2,300 |
 | 145 | 85 | Brockway M. T. pf. | (7)* | 85 | 85 | 85 | 85 | -2 | 87 | 90 | 20 |
@@ -961,4 +961,4 @@ Same period:
 
 Dividend rates as given in the above table are the annual cash payments based on the latest quarterly or half yearly declarations. \*Unit of trading less than 100 shares. †Partly extra. ‡Plus 4% in stock. §Plus $3 in preferred stock. ¶Plus 1-25 in stock. a Paid this year—no regular rate. b Payable in stock. c Plus 5% in stock. d Payable when earned. e Payable in cash or stock. f Plus 10% in stock. g Plus 6% in stock. h Plus 2% in stock. j Plus 8% in stock. k Plus 3% in stock. m Plus 1% in stock. n Plus 50c in special preferred stock. p Plus 9% in stock.
 
-*Stock names and dividend marks are as printed; "Div" holds the dividend rate in parentheses and the * for odd-lot units. ".." means no change, or no bid or ask. The whole table was read a second time against the page, and more than four hundred cells were corrected or settled. Cells marked [?] are blotted on the scan, or disagree with a neighbouring day's table, and should be checked against the page. Printed oddities: the closing bid and ask of Brooklyn Union Gas are printed 210 and 212 though the day's last sale was 180 (kept as printed), and the 1929 low of Great Western Sugar preferred is printed 115, an evident misprint for the 112½ of the other days (shown as 112½).*
+*Stock names and dividend marks are as printed; "Div" holds the dividend rate in parentheses and the * for odd-lot units. ".." means no change, or no bid or ask. The whole table was read a second time against the page, and more than four hundred cells were corrected or settled. Cells marked [?] are blotted on the scan, or disagree with a neighbouring day's table, and should be checked against the page. Printed oddities: the closing bid and ask of Brooklyn Union Gas are printed 210 and 212 though the day's last sale was 180 (kept as printed), and the 1929 low of Great Western Sugar preferred is printed 115, an evident misprint for the 112½ of the other days (shown as 112½). The 1929 low of Briggs & Stratton is printed 33⅛, an evident misprint for 35⅛, that day's low (shown as 35⅛).*
