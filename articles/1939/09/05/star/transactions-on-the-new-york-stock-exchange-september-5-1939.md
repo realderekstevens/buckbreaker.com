@@ -477,7 +477,7 @@ NOTE—Owing to the tremendous trading in the market today the individual sales 
 | 51¾ | 25¼ | Intl Paper & Pw pf | | 131 | 36⅝ | 32 | 34¼ | +4¼ |
 | 60½ | 39½ | In Ry CA pf | (4.50k) | 80s | 48 | 47½ | 48 | -¾ |
 | 34 | 29 | Intl Salt | (1.50) | 5 | 34 | 33½ | 34 | +1 |
-| 35⅜ | 31¼ | Intl Shoe | (1.50) | 2 | 33⅞ | 32 | 33⅞ | +1⅞ |
+| 35⅝ | 31¼ | Intl Shoe | (1.50) | 2 | 33⅞ | 32 | 33⅞ | +1⅞ |
 | 31⅞ | 19 | Intl Silver | | 3 | 23½ | 22¾ | 23½ | +2½ |
 | 99 | 84 | Intl Silver pf | (4k) | 3 | 92½ | 92½ | 92½ | -½ |
 | 9⅝ | 4¼ | Intl Tel & Teleg | | 421 | 4½ | 3⅞ | 4¼ | -½ |
@@ -789,7 +789,7 @@ NOTE—Owing to the tremendous trading in the market today the individual sales 
 | 33⅜ | 15½ | Southern Rwy pf | | 176 | 24⅞ | 21⅛ | 24½ | +4¼ |
 | 3⅜ | 1½ | Sparks Withington | | 24 | 2¾ | 1⅞ | 2¾ | +1⅛ |
 | 21½ | 14½ | Spencer Kell | .70g | 5 | 21 | 18 | 21 | +3¼ |
-| 47⅞ | 36 | Sperry Corp | (1g) | 147 | 38½ | 35⅜ | 37½ | -6¼ |
+| 47⅞ | 36 | Sperry Corp | (1g) | 147 | 38½ [?] | 35⅜ [?] | 37½ [?] | -6¼ |
 | 26⅝ | 11 | Spicer Mfg | (.50g) | 41 | 26⅛ | 23 | 25⅞ | +3⅜ |
 | 16½ | 8¼ | Spiegel, Inc | (.15g) | 155 | 10⅝ | 9⅛ | 10¼ | +1 |
 | 75½ | 60 | Spiegel Inc pf | 4.50 | 20s | 62⅞ | 60⅞ | 60⅞ | -2⅜ |
@@ -856,7 +856,7 @@ NOTE—Owing to the tremendous trading in the market today the individual sales 
 | 19¾ | 15⅛ | Union Oil (Cal) | .80g | 26 | 19⅜ | 16½ | 19⅜ | +3⅛ |
 | 104 | 81½ | Union Pacific | (6) | 30 | 101 | 95 | 99 | +4 |
 | 90 | 78 | Union Pac pf | (4) | 3 | 79½ | 79 | 79½ | -2½ |
-| 23⅜ | 20⅛ | Un Tank Car | (1.20) | 10 | 21 | 20¾ | 20¾ | +⅜ |
+| 23⅝ | 20⅛ | Un Tank Car | (1.20) | 10 | 21 | 20¾ | 20¾ | +⅜ |
 | 42⅜ | 31 | Unit Aircraft | (.75g) | 210 | 41⅜ | 39¼ | 39¼ | +2½ [?] |
 | 13½ | 7⅞ | Unit Air Lines | | 149 | 11 | 9⅜ | 10¼ | +⅛ |
 | 18¾ | 15¾ | Unit Biscuit | (.75g) | 6 | 15¾ | 15¼ | 15¾ | .. |
@@ -932,7 +932,7 @@ NOTE—Owing to the tremendous trading in the market today the individual sales 
 | 4⅛ | 2⅜ | Westn Maryland | | 8 | 3 | 2¼ | 3 | .. |
 | 8 | 3½ | Westn Md 2d pf | | 1 | 6¼ | 6 | 6¼ | +1¼ |
 | ¾ | ¼ | Western Pacific | | 2 | ¼ | ¼ | ¼ | .. |
-| 1⅜ | ¾ | Western Pacific pf | | 2 | ⅞ | ½ | ⅞ | +⅛ |
+| 1⅝ | ¾ | Western Pacific pf | | 2 | ⅞ | ½ | ⅞ | +⅛ |
 | 28½ | 16⅞ | Westn Union Tel | | 150 | 26 | 22¾ | 25⅜ | +4 |
 | 31¾ | 18⅛ | Westhse A B | .50g | 76 | 26¼ | 23⅞ | 26 | +3½ |
 | 120 | 82½ | Westhse Elec | 1.75g | 132 | 113¼ | 109 | 112½ | +7½ |
@@ -987,4 +987,4 @@ xd Ex dividend. xr Ex rights. a Also extra or extras. e Paid last year. f Payabl
 
 *The sales column is not a record of this day's trading. The paper had no sales for single stocks after 10:30 in the morning, and for 583 of the 798 stocks that can be compared it printed the same figure as in its table for the whole week ending September 2; from International Silver preferred to the end of the list nearly every figure is the same. They are given here as printed. The prices and the total for the day are not affected.*
 
-*Sales are in hundreds of shares ("Add 00"), except where the figure ends in "s", which is the full number of shares; an "x" before the sales means ex dividend. The first two columns are the highest and lowest prices of 1939 before this day, so a price can fall outside them. Cells marked [?] are printed that way but look wrong: net changes that do not agree with the closing price in the paper of September 2, a high of "22+" for Consolidated Aircraft, a high of 125½ for American Tobacco preferred, and a close above the day's high for Cuban American Sugar. The fractions of the net changes of U. S. Steel, Ohio Oil and United Electric Coal are smudged and were read with the help of the closing prices.*
+*Sales are in hundreds of shares ("Add 00"), except where the figure ends in "s", which is the full number of shares; an "x" before the sales means ex dividend. The first two columns are the highest and lowest prices of 1939 before this day, so a price can fall outside them. Cells marked [?] are printed that way but look wrong: net changes that do not agree with the closing price in the paper of September 2, a high of "22+" for Consolidated Aircraft, a high of 125½ for American Tobacco preferred, a close above the day's high for Cuban American Sugar, and the prices of Sperry, which the paper of September 6 suggests are ten dollars too low. The fractions of the net changes of U. S. Steel, Ohio Oil and United Electric Coal are smudged and were read with the help of the closing prices.*

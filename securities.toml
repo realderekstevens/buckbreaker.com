@@ -3455,7 +3455,7 @@ company  = "archer-daniels-midland"
 class    = "preferred"
 exchange = "NYSE"
 printed  = ["Archer-Dan.-M. pf.", "Archer-Dan-M. pf."]
-printed_star = ["Archer-Dan Mid pf", "Archer Daniels pf", "Archer-Dan pf"]
+printed_star = ["Archer-Dan Mid pf", "Archer Daniels pf", "Archer-Dan pf", "Arch-Dan-M pf"]
 checked  = false
 
 [armour-delaware-pf]
@@ -3755,7 +3755,7 @@ company  = "bayuk-cigars"
 class    = "first-preferred"
 exchange = "NYSE"
 printed  = ["Bayuk Cig. 1st pf.", "Bayuk Cig. 1st pf"]
-printed_star = ["Bayuk 1st pref", "Bayuk Cigars 1st pf", "Bayuk Cig 1st pf"]
+printed_star = ["Bayuk 1st pref", "Bayuk Cigars 1st pf", "Bayuk Cig 1st pf", "Bayuk Cgr 1st"]
 checked  = false
 
 [beech-nut-packing]
@@ -4129,7 +4129,7 @@ company  = "century-ribbon-mills"
 class    = "preferred"
 exchange = "NYSE"
 printed  = ["Century Rib. M. pf.", "Century R. M. pf."]
-printed_star = ["Century Rib Mills pf", "Cent Rib Mills pf", "Century Rib M pf", "Century RibMpf"]
+printed_star = ["Century Rib Mills pf", "Cent Rib Mills pf", "Century Rib M pf", "Century RibMpf", "Century R M pf"]
 checked  = false
 
 [certain-teed-products-pf]
@@ -4444,7 +4444,7 @@ company  = "consolidated-cigar"
 class    = "prior-preferred"
 exchange = "NYSE"
 printed  = ["Con. Cigar pr. pf.", "Cons. Cigar pr. pf.", "Con. Cig. pr. pf.", "Con. Cig. pr. pf. s. 7 d.", "Cons. Cig. pr. pf."]
-printed_star = ["Consol Cig 6½% pf", "Consol Cigars pr pf", "Consol Cgr pr pf", "ConCg pr pf ww", "Con Cg pr pf ww", "Con C pr pf ww"]
+printed_star = ["Consol Cig 6½% pf", "Consol Cigars pr pf", "Consol Cgr pr pf", "ConCg pr pf ww", "Con Cg pr pf ww", "Con C pr pf ww", "Consol C pr pf"]
 checked  = false
 
 [consolidated-gas-new-york-pf]
@@ -4674,7 +4674,7 @@ company  = "denver-rio-grande-western-railroad"
 class    = "preferred"
 exchange = "NYSE"
 printed  = ["Denver & R. Gde. W. pf.", "Denver & R. G. W. pf.", "Den. & R. Gde. W. pf.", "Denv. & Rio Gde. W. pf.", "Denv. & Rio Gr. W. pf.", "D. & R. G. Western pf.", "Denver & R. Gde.W.pf.", "D. & R. G. West. pf."]
-printed_star = ["Denv & R G W pf", "Den Rio Gr & W pf", "Denver & Rio Gde W pf", "Denver & R G W pf", "Den & R G W pf"]
+printed_star = ["Denv & R G W pf", "Den Rio Gr & W pf", "Denver & Rio Gde W pf", "Denver & R G W pf", "Den & R G W pf", "Den R Gr Wn pf"]
 checked  = false
 
 [devoe-raynolds-1st-pf]
@@ -4994,7 +4994,7 @@ company  = "federal-light-traction"
 class    = "preferred"
 exchange = "NYSE"
 printed  = ["Fed. Lt. & Tr. pf.", "Fed. Lt. & Trac. pf.", "Fed. L. & T. pf."]
-printed_star = ["Feder Lt & Tr pf", "Fed Lt & Trac pf", "Fed Lt&Trac pf"]
+printed_star = ["Feder Lt & Tr pf", "Fed Lt & Trac pf", "Fed Lt&Trac pf", "Fed Lt & Tr pf"]
 checked  = false
 
 [federal-mining-smelting]
@@ -5595,7 +5595,7 @@ company  = "hudson-manhattan-railroad"
 class    = "preferred"
 exchange = "NYSE"
 printed  = ["Hud. & Man. pf.", "Hudson & Man. pf."]
-printed_star = ["Hudson Manh pf", "Hudson & Manh pf", "Hudson&Manhat pf"]
+printed_star = ["Hudson Manh pf", "Hudson & Manh pf", "Hudson&Manhat pf", "Hudson & Man pf"]
 checked  = false
 
 [illinois-central-railroad-pf]
@@ -6572,7 +6572,7 @@ company  = "national-lead"
 class    = "preferred class-b"
 exchange = "NYSE"
 printed  = ["Nat. Lead pf. B", "Natl. Lead pf., B", "Nat. Lead pf., B", "Nat. Lead pf., B, x d", "Nat. L. pf., B, s. 14 d.", "Natl. Lead pf. B"]
-printed_star = ["Nat Lead pf B", "Natl Lead pf B", "Nat Lead pf (B)"]
+printed_star = ["Nat Lead pf B", "Natl Lead pf B", "Nat Lead pf (B)", "Natl Lead pf(B)"]
 checked  = false
 
 [national-radiator]
@@ -7225,7 +7225,7 @@ company  = "public-service-corporation-of-new-jersey"
 class    = "preferred"
 exchange = "NYSE"
 printed  = ["Pub. Svc., N. J. pf. (6)", "Pub. Svc. N. J. pf. (6)", "Pub. S., N. J. pf. x d.", "Pub. Ser., N. J. pf. (6)", "Pub. Svc., N. J., pf. (6)", "Pub. Ser. N. J. pf. (6)", "Pub. Svc., N. J. pf., x d. (6)", "Pub. Serv. N. J. pf. (6)", "Pub. Svc. N. J., pf. (6)"]
-printed_star = ["Pub Svc NJ pf (6)", "Pub Ser N J 6%", "Public Serv N J pf (6)", "Public Svc NJ pf (6)", "Pub Serv N J pf (6)", "Pub Svc N J pf (6)", "Pub Svc (NJ) pf", "Pub Svc(N Jpf"]
+printed_star = ["Pub Svc NJ pf (6)", "Pub Ser N J 6%", "Public Serv N J pf (6)", "Public Svc NJ pf (6)", "Pub Serv N J pf (6)", "Pub Svc N J pf (6)", "Pub Svc (NJ) pf", "Pub Svc(N Jpf", "Pub Svc(NJpf"]
 checked  = false
 
 [public-service-new-jersey-pf-8]
@@ -7529,7 +7529,7 @@ company  = "safeway-stores"
 class    = "preferred"
 exchange = "NYSE"
 printed  = ["Safeway Stores pf. (7)", "Safeway Strs. pf. (7)", "Safeway St. pf.", "Safeway Strs., pf. (7)"]
-printed_star = ["Safeway St 7% pf", "Safeway Stores pf (7)", "Safeway Strs pf (7)"]
+printed_star = ["Safeway St 7% pf", "Safeway Stores pf (7)", "Safeway Strs pf (7)", "Safeway S pf"]
 checked  = false
 
 [savage-arms]
@@ -7813,7 +7813,7 @@ company  = "real-silk-hosiery-mills"
 class    = "preferred"
 exchange = "NYSE"
 printed  = ["Real Silk Hos. M. pf.", "Real S. Hos. M. pf.", "Real Silk H. M. pf.", "Real S. H. M. pf.", "Real S. H. Mills pf."]
-printed_star = ["Real Silk Hos pf", "Real Silk Hosiery pf"]
+printed_star = ["Real Silk Hos pf", "Real Silk Hosiery pf", "Real Silk Hose pf"]
 checked  = false
 
 [remington-rand-2d-pf]
@@ -8496,7 +8496,7 @@ company  = "timken-detroit-axle"
 class    = "common"
 exchange = "NYSE"
 printed  = ["Timken Det. Axle", "Timken Det. Ax.", "Timken D. Axle", "Timk. Det. Axle", "Timk. Det. Ax."]
-printed_star = ["Timkn Det Axle", "Timken Axle", "Timken Det Axle", "Timken-Detroit Axle", "Timken-Detroit"]
+printed_star = ["Timkn Det Axle", "Timken Axle", "Timken Det Axle", "Timken-Detroit Axle", "Timken-Detroit", "Timken Det Ax"]
 checked  = false
 
 [timken-roller-bearing]
@@ -8998,7 +8998,7 @@ company  = "united-states-smelting-refining-mining"
 class    = "preferred"
 exchange = "NYSE"
 printed  = ["U. S. Smelt. Ref. pf.", "U. S. Sm. & Ref. pf.", "U. S. Smelt., R. pf.", "U.S. Smelt. Ref. pf.", "U. S. S. & R. pf.", "U. S. Sm. Ref. pf.", "U. S. Sm. & R. pf.", "U. S. Smelt. R. pf.", "U. S. Sm. & Ref.pf.", "U. S. Sm., Ref. pf.", "U. S. Smelt. & R. pf.", "U. S. S. Ref. pf."]
-printed_star = ["U S Smelt Ref pf", "U S Smelt & Ref pf", "U. S. Smelt. pf", "US Smelt & Ref pf", "U S Smtg&Ref pf", "U S Sm & R pf", "U S Smelt pf"]
+printed_star = ["U S Smelt Ref pf", "U S Smelt & Ref pf", "U. S. Smelt. pf", "US Smelt & Ref pf", "U S Smtg&Ref pf", "U S Sm & R pf", "U S Smelt pf", "U S S & R pf"]
 checked  = false
 
 [united-states-steel]
@@ -11023,7 +11023,7 @@ company  = "pittsburgh-fort-wayne-chicago"
 class    = "preferred"
 exchange = "NYSE"
 printed  = ["Pitts., F. W.&C. pf.", "Pitts., F.W. & C. pf.", "P., Ft. W. & C. pf.", "P., F. W. & Co. pf.", "P., F. W. & C. pf.", "Pitts., F. W. & C. pf.", "Pitts. F. W. & C. pf."]
-printed_star = ["Pitts Ft W & Chi pf", "Pitts FW&C pf"]
+printed_star = ["Pitts Ft W & Chi pf", "Pitts FW&C pf", "Pitts FtW&C pf"]
 checked  = false
 
 [british-empire-steel-1st-pf]
@@ -11506,7 +11506,7 @@ name     = "Firestone Tire & Rubber Company"
 class    = "preferred"
 exchange = "NYSE"
 printed  = ["Firestone pf.", "Firestone T. & R. pf.", "Fire. T. & R. pf.", "Firestone T. & R. pf. A", "Firest. T. & R. pf., A", "Firestone T. & R. pf., A", "Fire'ne T. & R. pf., A"]
-printed_star = ["Firestone Tire pf", "Firestone T & R pf", "Firestone T&R pf", "Firestone T&Rpf", "Firestone pf A"]
+printed_star = ["Firestone Tire pf", "Firestone T & R pf", "Firestone T&R pf", "Firestone T&Rpf", "Firestone pf A", "Firestone pf"]
 checked  = false
 
 [general-electric-new-wi]
@@ -11951,7 +11951,7 @@ name     = "General Printing Ink Corporation"
 class    = "preferred"
 exchange = "NYSE"
 printed  = ["Gen. Print. Ink pf."]
-printed_star = ["Gen Printing Ink pf", "Gen Prtg Ink pf"]
+printed_star = ["Gen Printing Ink pf", "Gen Prtg Ink pf", "Gen Print Ink pf"]
 checked  = false
 
 [general-realty-utilities]
@@ -12470,7 +12470,7 @@ checked  = false
 
 [houdaille-hershey-a]
 name     = "Houdaille-Hershey Corporation"
-printed_star = ["Houdaille-Hersh(A)", "Houdaille-Hersh (A)", "Houd-Hshy A", "Houd-Hersh A", "Houd-Her (A)"]
+printed_star = ["Houdaille-Hersh(A)", "Houdaille-Hersh (A)", "Houd-Hshy A", "Houd-Hersh A", "Houd-Her (A)", "Houd-Her(A)"]
 class    = "class-a"
 exchange = "NYSE"
 checked  = false
@@ -12990,7 +12990,7 @@ checked  = false
 name     = "Pure Oil 6% pf."
 class    = "6% preferred"
 exchange = "NYSE"
-printed_star = ["Pure Oil 6% pf"]
+printed_star = ["Pure Oil 6% pf", "Pure Oil pf (6)"]
 checked  = false
 
 [radio-america-1st-pf]
@@ -14657,4 +14657,32 @@ name     = "Worthington Pump & Machinery prior preferred"
 class    = "prior-preferred"
 exchange = "NYSE"
 printed_star = ["Worth P pr pf"]
+checked  = false
+
+[american-chain-cable-5-pf]
+name     = "American Chain & Cable $5 preferred"
+class    = "preferred"
+exchange = "NYSE"
+printed_star = ["Am Chain&C pf"]
+checked  = false
+
+[pittsburgh-coke-iron-pf]
+name     = "Pittsburgh Coke & Iron $5 preferred"
+class    = "preferred"
+exchange = "NYSE"
+printed_star = ["Pitts C & Ir pf"]
+checked  = false
+
+[safeway-stores-5-pf]
+name     = "Safeway Stores 5% preferred"
+class    = "preferred"
+exchange = "NYSE"
+printed_star = ["Safeway pf (5)"]
+checked  = false
+
+[s-s-white-dental]
+name     = "S. S. White Dental Manufacturing"
+class    = "common"
+exchange = "NYSE"
+printed_star = ["White Dental"]
 checked  = false
