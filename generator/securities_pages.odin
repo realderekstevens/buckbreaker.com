@@ -91,12 +91,15 @@ write_security :: proc(s: ^Site, sec: ^Security, quotes: []Quote, company: ^Comp
 	})
 	daily := make([dynamic]Quote)
 	weekly := make([dynamic]Quote)
+	yearly := make([dynamic]Quote)
 	for q in quotes {
 		switch q.period {
 		case "day":
 			append(&daily, q)
 		case "week":
 			append(&weekly, q)
+		case "year":
+			append(&yearly, q)
 		}
 	}
 	title := security_title(sec)
@@ -131,12 +134,16 @@ write_security :: proc(s: ^Site, sec: ^Security, quotes: []Quote, company: ^Comp
 
 	if len(daily) > 0 {
 		fmt.sbprintln(&b, `<h2>Daily</h2>`)
-		quote_table(&b, daily[:], true)
+		quote_table(&b, daily[:], "Date")
 		if s.has_cpi do quote_table_real(&b, daily[:], s.cpi)
 	}
 	if len(weekly) > 0 {
 		fmt.sbprintln(&b, `<h2>Weekly</h2>`)
-		quote_table(&b, weekly[:], false)
+		quote_table(&b, weekly[:], "Week ended")
+	}
+	if len(yearly) > 0 {
+		fmt.sbprintln(&b, `<h2>Whole year</h2>`)
+		quote_table(&b, yearly[:], "Year ended")
 	}
 	fmt.sbprintln(&b, `<p class="note">Figures as printed. A cell marked [?] was hard to read on the scan; a highlighted cell differs from another paper's figure for the same day.</p>`)
 	write_modern(s, &b, sec, daily[:]) or_return
@@ -144,7 +151,7 @@ write_security :: proc(s: ^Site, sec: ^Security, quotes: []Quote, company: ^Comp
 	return emit(s, url, &b)
 }
 
-quote_table :: proc(b: ^strings.Builder, quotes: []Quote, daily: bool) {
+quote_table :: proc(b: ^strings.Builder, quotes: []Quote, date_head: string) {
 	cols := [?]Quote_Field{.Open, .High, .Low, .Last, .Net, .Bid, .Ask, .Sales, .Year_High, .Year_Low}
 	heads := [?]string{"First", "High", "Low", "Last", "Net", "Bid", "Ask", "Sales", "", ""}
 	heads[8], heads[9] = year_heads(quotes)
@@ -152,7 +159,7 @@ quote_table :: proc(b: ^strings.Builder, quotes: []Quote, daily: bool) {
 	show: [len(cols)]bool
 	for q in quotes do for f, i in cols do if q.cells[f].text != "" do show[i] = true
 	fmt.sbprintln(b, `<div class="table"><table class="quotes"><thead><tr>`)
-	fmt.sbprintf(b, `<th>%s</th><th>Paper</th>`, "Date" if daily else "Week ended")
+	fmt.sbprintf(b, `<th>%s</th><th>Paper</th>`, date_head)
 	for h, i in heads do if show[i] do fmt.sbprintf(b, `<th>%s</th>`, h)
 	fmt.sbprintln(b, `</tr></thead><tbody>`)
 	for q, qi in quotes {

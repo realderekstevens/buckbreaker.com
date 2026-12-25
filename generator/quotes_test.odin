@@ -121,6 +121,9 @@ test_quotes_benchmark :: proc(t: ^testing.T) {
 		{W, "week", "Hershey Chocolate", "143.875,64,,137.75,109.5,126.5,-4,,,23400"},
 		{W, "week", "Hershey Chocolate pf", "143.25,80,,138,115,129,-0.5,,,16300"},
 		{W, "week", "Hershey Chocolate pr pf", "106.375,104,,106.375,106,106,1.5,,,800"},
+		{"1929-12-31", "year", "Radio Corp pf B", ",,,82.5,62,72.25,,,,498200"},
+		{"1929-12-31", "year", "Abraham & Straus pf", ",,,112.5,100.5,102,-9.75,,,7110"},
+		{"1929-12-31", "year", "U S Steel", ",,,261.75,150,171,19.75,,,26860700"},
 		{W, "week", "RADIO CORP", "114.75,44.5,,83.5,44.5,58.625,?,,,1200000"},
 		{W, "week", "ABITIBI POW & P pf", "88.625,76,,81.625,76,80,0,,,1700"},
 	}
@@ -256,7 +259,7 @@ test_security_page_parts :: proc(t: ^testing.T) {
 	testing.expect(t, len(daily) >= 1, "no daily Hershey preferred quotes")
 	b := strings.builder_make()
 	security_chart(&b, daily[:], false)
-	quote_table(&b, daily[:], true)
+	quote_table(&b, daily[:], "Date")
 	html := strings.to_string(b)
 	testing.expect(t, strings.contains(html, "<svg") && strings.contains(html, `class="day `), "no chart")
 	testing.expect(t, strings.contains(html, ">1929-10-28</a>") && strings.contains(html, "<td>114⅞</td>") && strings.contains(html, "<td>3,700</td>"), "no Oct 28 row")

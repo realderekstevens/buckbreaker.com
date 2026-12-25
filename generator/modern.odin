@@ -334,7 +334,7 @@ write_featured_panel :: proc(s: ^Site, b: ^strings.Builder, sec: ^Security, dail
 
 	security_chart(b, daily, false)
 	fmt.sbprintln(b, `<details class="fp-table" open><summary>Daily, as printed</summary><div class="scroll">`)
-	quote_table(b, daily, true)
+	quote_table(b, daily, "Date")
 	fmt.sbprintln(b, `</div></details>`)
 	if s.has_cpi {
 		fmt.sbprintfln(b, `<details class="fp-table"><summary>Daily, in %s dollars</summary><div class="scroll">`, s.cpi.last_month[:4])

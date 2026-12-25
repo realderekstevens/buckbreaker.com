@@ -51,7 +51,7 @@ Quote_Cell :: struct {
 Quote :: struct {
 	trade_date: archive.Date,
 	date_found: bool, // false: no date in the title or first lines, trade_date is the paper's date
-	period:     string, // "day" | "week" | "summary" (a table quoted inside a news story)
+	period:     string, // "day" | "week" | "year" | "summary" (a table quoted inside a news story)
 	exchange:   string, // "NYSE" | "Curb" | ""
 	pub_date:   archive.Date,
 	paper:      string,
@@ -157,7 +157,8 @@ quote_cell :: proc(text: string, f: Quote_Field) -> (c: Quote_Cell) {
 	}
 	switch f {
 	case .Sales:
-		if is_whole_number(c.text) {
+		// The Star marks sales given in single shares "7,110s".
+		if is_whole_number(strings.trim_suffix(c.text, "s")) {
 			n := 0
 			for ch in transmute([]u8)c.text do if ch >= '0' && ch <= '9' do n = n * 10 + int(ch - '0')
 			c.value, c.has = f64(n), true
@@ -189,6 +190,7 @@ quote_context :: proc(a: ^archive.Article) -> (date: archive.Date, found: bool, 
 	}
 	lower := strings.to_lower(head)
 	period = "week" if strings.contains(lower, "week ended") || strings.contains(lower, "week ending") else "day"
+	if strings.contains(lower, "year ended") do period = "year"
 	switch {
 	case strings.contains(lower, "curb"):
 		exchange = "Curb"

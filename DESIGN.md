@@ -229,7 +229,7 @@ The build writes them all to `/data/quotes.csv`; the goal is a page per security
 prices across 1929 (e.g. Hershey Chocolate), compared across papers.
 
 - **Trading date** comes from the article title or first lines ("Monday, October 28, 1929",
-  "Week Ended Oct. 26, 1929"), not the paper's date; `period` is `day` or `week`, `exchange`
+  "Week Ended Oct. 26, 1929"), not the paper's date; `period` is `day`, `week` or `year` ("Year ended December 31, 1929"), `exchange`
   `NYSE` or `Curb`. The publication date, paper, page and article are kept.
 - **Names**: `printed` as in the paper, `resolved` with a "Do" ditto replaced by the stock above.
   `security` links the row to an entry in `securities.toml` (one entry per security, with its

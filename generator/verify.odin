@@ -139,7 +139,7 @@ verify_body :: proc(name, body: string, first_line: int) -> (problems, unsure, r
 		if bp && ap && bok && aok && bv > av + 1e-9 do problems += report(name, lno, header, cells, cols.bid, cols.ask, "above")
 		if cols.sales >= 0 {
 			s := cells[cols.sales]
-			if !is_blank_cell(s) && !strings.contains(s, "[?]") && !is_whole_number(s) {
+			if !is_blank_cell(s) && !strings.contains(s, "[?]") && !is_whole_number(strings.trim_suffix(s, "s")) {
 				fmt.printfln("%s:%d: Sales \"%s\" is not a whole number", name, lno, s)
 				problems += 1
 			}
