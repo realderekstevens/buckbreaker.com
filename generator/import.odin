@@ -18,6 +18,7 @@ Paper_Map :: struct {
 	untagged_files: ^archive.Table,
 	codes:          ^archive.Table,
 	odd:            ^archive.Table,
+	misdated:       ^archive.Table, // file named for the wrong day -> the date printed on the page
 }
 
 load_paper_map :: proc(cfg: archive.Config) -> (pm: Paper_Map, ok: bool) {
@@ -37,6 +38,7 @@ load_paper_map :: proc(cfg: archive.Config) -> (pm: Paper_Map, ok: bool) {
 	pm.untagged_files = archive.toml_table(t, "untagged_files")
 	pm.codes = archive.toml_table(t, "codes")
 	pm.odd = archive.toml_table(t, "odd")
+	pm.misdated = archive.toml_table(t, "misdated")
 	return pm, true
 }
 
@@ -94,6 +96,9 @@ plan_scans :: proc(cfg: archive.Config, pm: Paper_Map) -> (plan: [dynamic]Planne
 			if !archive.code_valid(code) {
 				append(&problems, fmt.aprintf("%s: invalid paper code %q", name, code))
 				continue
+			}
+			if real := archive.toml_key_string(pm.misdated, name); real != "" {
+				o.date, _ = archive.parse_date_prefix(real)
 			}
 			if !archive.date_valid(o.date) {
 				append(&problems, fmt.aprintf("%s: impossible date", name))

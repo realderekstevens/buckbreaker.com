@@ -13585,7 +13585,7 @@ checked  = false
 name     = "Pond Creek Pocahontas"
 class    = "common"
 exchange = "NYSE"
-printed_star = ["Pond Creek Poc", "Pond Creek Coal", "Pond CC"]
+printed_star = ["Pond Creek Poc", "Pond Creek Coal", "Pond CC", "Pond Creek C"]
 checked  = false
 
 [pressed-steel-car-2d-pf]
@@ -14285,7 +14285,7 @@ checked  = false
 name     = "General Time Instruments"
 class    = "common"
 exchange = "NYSE"
-printed_star = ["Gen Time Instru"]
+printed_star = ["Gen Time Instru", "Gen Time"]
 checked  = false
 
 [greyhound-pf]
@@ -14313,7 +14313,7 @@ checked  = false
 name     = "Kalamazoo Stove & Furnace"
 class    = "common"
 exchange = "NYSE"
-printed_star = ["Kalamazo Sto", "Kalamazoo Stov", "Kala'zoo S"]
+printed_star = ["Kalamazo Sto", "Kalamazoo Stov", "Kala'zoo S", "Kalamazo Stov"]
 checked  = false
 
 [lion-oil-refining]
@@ -15336,4 +15336,11 @@ name     = "Continental Baking, Preferred, Called"
 class    = "preferred, called"
 exchange = "NYSE"
 printed_star = ["Contl B pf cld"]
+checked  = false
+
+[gaylord-container-pf]
+name     = "Gaylord Container, Preferred"
+class    = "preferred"
+exchange = "NYSE"
+printed_star = ["Gayl'd Cont pf"]
 checked  = false

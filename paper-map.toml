@@ -138,6 +138,11 @@ approved = true
 "irish_times" = "irish-times"
 "sim_classical-world" = "classical-world"
 
+# Single pages whose file name has the wrong day: file -> the date printed on the page.
+[misdated]
+"1939-10-06-18.pdf" = "1939-10-07"
+"1939-10-06-19.pdf" = "1939-10-07"
+
 # Files whose names do not follow the pattern. Each is imported as a whole issue and split into pages.
 [odd]
 # "1929-10-lindsay-daily-post" — 236 pages; name has no full date, so it cannot be imported as one issue. Left out.
