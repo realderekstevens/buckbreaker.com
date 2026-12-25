@@ -364,6 +364,13 @@ test_quote_marks :: proc(t: ^testing.T) {
 		q := Quote{resolved = r.name, div = r.div}
 		testing.expectf(t, row_mark(&q) == r.want, "%q %q: got %v, want %v", r.name, r.div, row_mark(&q), r.want)
 	}
+
+	// The Star prints an "x" before the sales figure.
+	star := Quote{resolved = "Eastman Kodak", div = "(6)"}
+	star.cells[.Sales].text = "x 13"
+	testing.expect_value(t, row_mark(&star), Quote_Mark.Ex_Dividend)
+	star.cells[.Sales].text = "13"
+	testing.expect_value(t, row_mark(&star), Quote_Mark.None)
 }
 
 @(test)

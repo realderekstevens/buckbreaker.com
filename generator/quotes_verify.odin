@@ -189,12 +189,14 @@ quote_mark :: proc(name: string) -> Quote_Mark {
 }
 
 // The mark of a whole row. Some tables print "xd" after the dividend rate, "(2.40) xd", and there it
-// stands in the Div column; only the ex-dividend and ex-rights marks are looked for there.
+// stands in the Div column; only the ex-dividend and ex-rights marks are looked for there. The Star
+// prints a lone "x" before the sales figure instead ("x 15").
 row_mark :: proc(q: ^Quote) -> Quote_Mark {
 	mark := quote_mark(q.resolved)
 	if mark != .None do return mark
 	div := quote_mark(q.div)
-	return div == .Ex_Dividend || div == .Ex_Rights ? div : .None
+	if div == .Ex_Dividend || div == .Ex_Rights do return div
+	return strings.has_prefix(q.cells[.Sales].text, "x ") ? .Ex_Dividend : .None
 }
 
 verify_quotes :: proc(cfg: archive.Config) -> bool {
