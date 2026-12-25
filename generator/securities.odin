@@ -16,7 +16,8 @@ package generator
 //                                            # later trades under the same name); later quotes
 //                                            # fall through to the entry that lists the form plainly
 //   misprinted = ["1929-10-23|Con. Cigar pr. pf.|2800"]   # optional: single rows the paper printed
-//                                            # under another security's name (date|name|sales);
+//                                            # under another security's name (date|name|sales, or
+//                                            # the close where the paper gives no sales);
 //                                            # the article keeps the name as printed
 //   shares   = 13203093                      # optional: shares outstanding, for "Market value"
 //   shares_date   = "1929-12-31"             # the day the count was given for
@@ -60,7 +61,7 @@ Securities :: struct {
 	any_paper: map[string]string, // printed form -> id
 	per_paper: map[string]string, // "<paper>|<printed form>" -> id
 	dated:     map[string][dynamic]string, // printed form -> ids of entries with `until`
-	misprint:  map[string]string, // "<date>|<printed form>|<sales>" -> id
+	misprint:  map[string]string, // "<date>|<printed form>|<sales, or close>" -> id
 }
 
 load_securities :: proc(root: string, names: map[string]^Name = nil) -> (secs: Securities, ok: bool) {
@@ -188,8 +189,10 @@ map_quote :: proc(secs: ^Securities, q: ^Quote) {
 	div := strings.trim_right(strings.trim_space(q.div), "*")
 	names := [2]string{fmt.tprintf("%s %s", q.resolved, div) if div != "" else "", q.resolved}
 	date := iso_date(q.trade_date)
-	if len(secs.misprint) > 0 && q.cells[.Sales].has {
-		if id, has := secs.misprint[fmt.tprintf("%s|%s|%v", date, q.resolved, q.cells[.Sales].value)]; has {
+	// A paper that prints no sales is told apart by its close.
+	figure := q.cells[.Sales] if q.cells[.Sales].has else q.cells[.Last]
+	if len(secs.misprint) > 0 && figure.has {
+		if id, has := secs.misprint[fmt.tprintf("%s|%s|%v", date, q.resolved, figure.value)]; has {
 			q.security = id
 			return
 		}
