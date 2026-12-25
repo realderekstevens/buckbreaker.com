@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Write a blog post for each push to GitHub.
 
-  scripts/push-posts.py new "Title of the post"    one post for the commits not pushed yet:
-                                                   commit the work, run this, commit blog/, push
+  scripts/push-posts.py new "Title of the post"    one post for every commit since the last post,
+                                                   pushed or not: run this, commit blog/, push
   scripts/push-posts.py backfill TITLES            one post for every push git remembers
                                                    (TITLES: "number|title" lines, for better titles)
 
@@ -113,10 +113,11 @@ def backfill(titles_file):
 
 
 def new(title):
-    if not git("log", "--format=%H", "origin/main..HEAD").strip():
-        sys.exit("nothing to post: every commit is pushed already")
+    span = git("log", "-1", "--format=%H", "--", "blog").strip() + "..HEAD"
+    if not git("log", "--format=%H", span).strip():
+        sys.exit("nothing to post: no commit since the last post")
     n = max([int(p[-7:-3]) for p in glob.glob("blog/update-????.md")] or [0]) + 1
-    write(n, datetime.now().isoformat(" "), "origin/main..HEAD", title)
+    write(n, datetime.now().isoformat(" "), span, title)
     print(f"blog/update-{n:04d}.md")
 
 
