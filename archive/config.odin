@@ -26,6 +26,8 @@ Config :: struct {
 	edit_link: string, // article "Edit this page" link; {path} is the file's path from the repo root; "" for none
 	featured_securities: []string, // home page: securities.toml ids featured on it, in order
 	shelves:   []string, // home page with a hero: shelves of front pages, "# Title | note" then "YYYY-MM-DD paper Label"
+	home_stocks: []string, // home page with a hero: securities.toml ids on the small price cards
+	home_stories: []string, // home page with a hero: articles to read ("YYYY/MM/DD/paper/slug")
 	reel:      []string, // home page with a hero: front pages ("YYYY-MM-DD paper") on the microfilm reader
 }
 
@@ -78,6 +80,8 @@ config_load :: proc(allocator := context.allocator) -> (cfg: Config, ok: bool) {
 			cfg.featured_securities = string_list(t, "site.featured_securities")
 			cfg.shelves = string_list(t, "site.shelves")
 			cfg.reel = string_list(t, "site.reel")
+			cfg.home_stocks = string_list(t, "site.home_stocks")
+			cfg.home_stories = string_list(t, "site.home_stories")
 			out := toml_string(t, "site.out", "build/site")
 			cfg.out = out if strings.has_prefix(out, "/") else strings.concatenate({dir, "/", out})
 			if cfg.jobs <= 0 do cfg.jobs = os.get_processor_core_count()

@@ -5,9 +5,11 @@ package generator
 //   the lead: the first featured security's figures and daily chart, beside the newest posts and the
 //     newest transcriptions (stock tables included),
 //   tiles: the market on the hero issue's day and the month's calendar,
-//   shelves of front pages (site.shelves),
+//   price cards for the big stocks (site.home_stocks) and the newest daily stock tables,
+//   shelves of front pages (site.shelves) and stories to read (site.home_stories),
 //   the microfilm reader: one large front page and a film strip of days (site.reel); site.js swaps
 //     the page in place, and without it each frame is a link,
+//   a card per event,
 //   the featured securities: daily tables and stories (figures and chart too, after the first).
 // Every part whose scans, prices or settings are missing is left out.
 
@@ -35,8 +37,12 @@ write_front_page :: proc(s: ^Site, b: ^strings.Builder, e: ^Event, quotes: []Quo
 	if iss != nil do write_calendar_tile(s, b, e, iss.date)
 	fmt.sbprintln(b, `</section>`)
 
+	write_stock_cards(s, b, quotes)
+	write_newest_tables(s, b)
 	write_shelves(s, b)
+	write_home_stories(s, b)
 	write_reel(s, b)
+	write_event_cards(s, b)
 	write_featured_securities(s, b, quotes, true)
 }
 
@@ -178,5 +184,93 @@ write_reel :: proc(s: ^Site, b: ^strings.Builder) {
 		cur := ` aria-current="true"` if i == start else ""
 		fmt.sbprintfln(b, `<a class="frame thumb" href="%s"%s data-page="%s" data-date="%s" data-title="%s" data-paper="%s"><img src="%s" alt="" width="300" height="400" loading="lazy"><span class="label">%s %d</span></a>`, issue_url(iss), cur, publish_image(s, front_stem(iss), "r1600.webp"), esc(long_date(iss.date)), esc(headline(s, iss)), esc(paper_name(s, iss.code)), publish_image(s, front_stem(iss), "t300.webp"), MONTHS[iss.date.month - 1][:3], iss.date.day)
 	}
+	fmt.sbprintln(b, `</div></section>`)
+}
+
+// site.home_stocks: a small card per security with its line of closes, the year's printed high and
+// low, and how far the low was under the high.
+write_stock_cards :: proc(s: ^Site, b: ^strings.Builder, quotes: []Quote) {
+	open := false
+	for id in s.cfg.home_stocks {
+		sec, has := s.securities.by_id[id]
+		if !has do continue
+		daily := one_per_day(featured_days(quotes, id))
+		last, ok := last_printed_close(daily)
+		if !ok do continue
+		hi, lo := last.cells[.Year_High], last.cells[.Year_Low]
+		if !hi.has || !lo.has || hi.unsure || lo.unsure || hi.value <= 0 do continue
+		year := iso_date(last.trade_date)[:4]
+		if !open {
+			fmt.sbprintfln(b, `<section class="shelf"><h2>The big stocks in %s <span>From the year's high to its low, as printed</span></h2><div class="stock-cards">`, year)
+			open = true
+		}
+		fmt.sbprintfln(b, `<a class="tile stock-card" href="%s"><b>%s</b>`, security_url(id), esc(sec.name))
+		sparkline(b, daily)
+		fmt.sbprintfln(b, `<span class="fall"><span>%s → %s</span> <span class="down">%.0f%%</span></span><span class="meta">Last close %s, %s</span></a>`, esc(hi.text), esc(lo.text), (lo.value - hi.value) / hi.value * 100, esc(last.cells[.Last].text), short_iso(iso_date(last.trade_date)))
+	}
+	if open do fmt.sbprintln(b, `</div><p class="more-link"><a href="/securities/">Every stock and its prices →</a></p></section>`)
+}
+
+// The firm closes as one line, evenly spaced by trading day on file.
+sparkline :: proc(b: ^strings.Builder, daily: []Quote) {
+	W :: 240.0
+	H :: 56.0
+	v := make([dynamic]f64, context.temp_allocator)
+	for q in daily do if c := q.cells[.Last]; c.has && !c.unsure do append(&v, c.value)
+	if len(v) < 2 do return
+	lo, hi := slice.min(v[:]), slice.max(v[:])
+	if hi == lo do hi = lo + 1
+	fmt.sbprintf(b, `<svg class="spark" viewBox="0 0 %.0f %.0f" preserveAspectRatio="none" aria-hidden="true"><polyline points="`, W, H)
+	for x, i in v do fmt.sbprintf(b, "%.1f,%.1f ", f64(i) / f64(len(v) - 1) * W, 3 + (hi - x) / (hi - lo) * (H - 6))
+	fmt.sbprintln(b, `"/></svg>`)
+}
+
+NEWEST_TABLES :: 8
+
+// The newest daily stock tables, with their summaries.
+write_newest_tables :: proc(s: ^Site, b: ^strings.Builder) {
+	n := 0
+	for r in recent_articles(s) {
+		if n >= NEWEST_TABLES do break
+		if r.a.kind != "table" || r.a.summary == "" || !strings.has_prefix(r.a.title, "Transactions on the New York Stock Exchange") do continue
+		if n == 0 do fmt.sbprintln(b, `<section class="shelf"><h2>Newest stock tables <span>Every stock traded that day, typed out from the scan</span></h2><div class="read-cards">`)
+		n += 1
+		// The closing prices say more on a card than the sentence every table's summary opens with.
+		text := r.a.summary
+		if i := strings.index(text, "Closes: "); i >= 0 do text = text[i:]
+		fmt.sbprintfln(b, `<a class="tile read-card" href="%s"><b>%s</b><span class="snip">%s</span><span class="meta">%s</span></a>`, article_url(r.iss, r.a), esc(long_date(r.iss.date)), esc(text), esc(paper_name(s, r.iss.code)))
+	}
+	if n > 0 do fmt.sbprintln(b, `</div></section>`)
+}
+
+// site.home_stories: a card per story, in the order given.
+write_home_stories :: proc(s: ^Site, b: ^strings.Builder) {
+	open := false
+	for want in s.cfg.home_stories {
+		iss, a := find_article(s, want)
+		if a == nil {
+			fmt.eprintfln("newsarchive.toml: site.home_stories: no article %q", want)
+			continue
+		}
+		if !open {
+			fmt.sbprintln(b, `<section class="shelf"><h2>Stories worth reading <span>Typed out in full beside the scan</span></h2><div class="read-cards">`)
+			open = true
+		}
+		fmt.sbprintfln(b, `<a class="tile read-card" href="%s"><b>%s</b><span class="snip">%s</span><span class="meta">%s, %s</span></a>`, article_url(iss, a), esc(a.title), esc(a.summary), esc(paper_name(s, iss.code)), short_date(iss.date))
+	}
+	if open do fmt.sbprintln(b, `</div></section>`)
+}
+
+// The article "YYYY/MM/DD/paper/slug", or nil.
+find_article :: proc(s: ^Site, path: string) -> (^Issue, ^archive.Article) {
+	for d in s.days do for iss in d.issues do for a in iss.articles do if strings.trim_suffix(a.path, ".md") == path do return iss, a
+	return nil, nil
+}
+
+// A card per event: what it is and how many articles it holds.
+write_event_cards :: proc(s: ^Site, b: ^strings.Builder) {
+	if len(s.events) == 0 do return
+	fmt.sbprintln(b, `<section class="shelf"><h2>Big events <span>Every article about each one, in order</span></h2><div class="read-cards events">`)
+	for e in s.events do fmt.sbprintfln(b, `<a class="tile read-card" href="%s"><b>%s</b><span class="snip">%s</span><span class="meta">%s · %s</span></a>`, event_url(e), esc(e.title), esc(e.intro), esc(e.span), plural(len(e.hits), "article", "articles"))
 	fmt.sbprintln(b, `</div></section>`)
 }

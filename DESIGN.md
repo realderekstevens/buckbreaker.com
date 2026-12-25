@@ -111,8 +111,9 @@ that day. Code: `generator/events.odin`.
 ## URLs
 
 - `/` — with `site.hero_title`: the first featured security's figures and 1929 chart, beside the newest
-  posts and the newest transcriptions (stock tables included), then the market and calendar tiles, the
-  shelves, the microfilm reader and the featured securities (`generator/frontpage.odin`). Without it:
+  posts and the newest transcriptions (stock tables included), then the market and calendar tiles,
+  price cards (`site.home_stocks`), the newest stock tables, the shelves, stories to read
+  (`site.home_stories`), the microfilm reader, a card per event and the featured securities (`generator/frontpage.odin`). Without it:
   the recent lists, then the feature (`site.feature` in `newsarchive.toml`), then the whole
   archive (years, publications). The feature is an event id from `events.toml` (now `"great-crash"`):
   its title, intro (or `site.feature_intro`), tags, a calendar of the month with the most key dates,

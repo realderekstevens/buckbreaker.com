@@ -48,6 +48,19 @@ shelves = [
   "1929-10-28 st-louis-post-dispatch The crash in St. Louis",
   "1929-10-29 star Black Tuesday",
 ]
+# securities.toml ids on the small price cards: the year's high, low and line of closes.
+home_stocks = ["united-states-steel", "general-electric", "radio-america", "american-telephone-telegraph", "general-motors", "montgomery-ward", "westinghouse-electric-manufacturing", "anaconda-copper-mining"]
+# Stories to read, "YYYY/MM/DD/paper/slug", in order.
+home_stories = [
+  "1929/10/25/nyt/brokers-in-uproar-as-market-boils",
+  "1929/10/30/nyt/crowds-at-tickers-see-fortunes-wane",
+  "1929/10/30/nyt/women-traders-going-back-to-bridge-games",
+  "1929/10/31/nyt/rockefeller-buys-allaying-anxiety",
+  "1937/05/07/star/hindenburg-death-list-set-at-30",
+  "1939/09/03/star/state-of-war-exists-chamberlain-says",
+  "1944/06/06/star/yanks-showed-no-fear-mccallum",
+  "1933/12/05/star/pennsylvania-is-34th-state-to-ratify",
+]
 # Front pages on the microfilm reader, "YYYY-MM-DD paper".
 reel = ["1929-09-04 nyt", "1929-10-04 nyt", "1929-10-20 nyt", "1929-10-24 nyt", "1929-10-25 nyt", "1929-10-28 nyt", "1929-10-29 nyt", "1929-10-30 nyt", "1929-10-31 nyt", "1929-11-14 nyt"]
 # "Edit this page" link under each article; {path} becomes e.g. articles/1929/10/28/nyt/slug.md.
