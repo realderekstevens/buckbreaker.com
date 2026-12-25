@@ -1239,7 +1239,7 @@ Year ended December 31, 1929.
 | 183,000 | Western Pacific | | 41⅞ | 15 | 22¼ | -14¾ |
 | 164,900 | Western Pacific pf | | 67¾ | 37½ | 42 | -17⅝ |
 | 1,644,500 | Western Union Tel | (8) | 272¼ | 155 | 197½ | +16½ |
-| 1,816,200 | Westingh Air Br | (2) | 67¾ | 36½ | 44⅝ | -2⅛ |
+| 1,816,200 | Westingh Air Br | (2) | 67¾ | 36½ | 44⅜ | -2⅛ |
 | 8,301,100 | Westingh El & Mfg | (4) | 292⅝ | 100 | 144½ | -6½ |
 | 23,610s | West El & Mfg 1st pf | (4) | 284 | 103 | 139 | +4½ |
 | 515,000 | Weston Elec Instrument | (1) | 64⅜ | 19⅛ | 31¼ | +9½ |
