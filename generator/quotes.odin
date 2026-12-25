@@ -158,7 +158,7 @@ quote_cell :: proc(text: string, f: Quote_Field) -> (c: Quote_Cell) {
 	switch f {
 	case .Sales:
 		// The Star marks sales given in single shares "7,110s".
-		if is_whole_number(strings.trim_suffix(c.text, "s")) {
+		if is_whole_number(sales_figure(c.text)) {
 			n := 0
 			for ch in transmute([]u8)c.text do if ch >= '0' && ch <= '9' do n = n * 10 + int(ch - '0')
 			c.value, c.has = f64(n), true

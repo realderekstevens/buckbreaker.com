@@ -7,7 +7,7 @@ package generator
 // For each Markdown table it reads the header and checks every row:
 //   - Year Low <= Low <= Last <= High <= Year High   (columns that are present)
 //   - Low <= Close/Last <= High, Bid <= Ask
-//   - Sales are whole numbers ("14,500")
+//   - Sales are whole numbers ("14,500"); a trailing "s" (full shares) or a leading "x" (ex-dividend) is fine
 //   - prices parse ("57⅞", ".08¾", "*112½", "1.15")
 // and lists every cell marked [?]. Then checks the boxes of every page those articles are on
 // (overlaps, coverage per page; boxes_verify.odin). Prints one line per problem; fails if any.
@@ -139,7 +139,7 @@ verify_body :: proc(name, body: string, first_line: int) -> (problems, unsure, r
 		if bp && ap && bok && aok && bv > av + 1e-9 do problems += report(name, lno, header, cells, cols.bid, cols.ask, "above")
 		if cols.sales >= 0 {
 			s := cells[cols.sales]
-			if !is_blank_cell(s) && !strings.contains(s, "[?]") && !is_whole_number(strings.trim_suffix(s, "s")) {
+			if !is_blank_cell(s) && !strings.contains(s, "[?]") && !is_whole_number(sales_figure(s)) {
 				fmt.printfln("%s:%d: Sales \"%s\" is not a whole number", name, lno, s)
 				problems += 1
 			}
@@ -261,4 +261,9 @@ parse_price :: proc(text: string) -> (v: f64, ok: bool) {
 	n, nok := strconv.parse_int(s)
 	if !nok do return 0, false
 	return f64(n) + frac, true
+}
+
+// The digits of a Sales cell: the Star prints "4313s" for a count of single shares and "x 15" for a stock that went ex-dividend.
+sales_figure :: proc(s: string) -> string {
+	return strings.trim_space(strings.trim_suffix(strings.trim_prefix(s, "x"), "s"))
 }
