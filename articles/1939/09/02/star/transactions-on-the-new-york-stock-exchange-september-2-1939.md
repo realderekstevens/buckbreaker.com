@@ -53,7 +53,7 @@ New York Stock Exchange, Saturday, September 2, 1939. By Private Wire Direct to 
 | 55 | 41¾ | Am Home Prod | 2.40 | 1 | 51 | 51 | 51 | +1¼ |
 | 3⅛ | 1⅜ | Am Ice | | 2 | 2⅛ | 2 | 2⅛ | +⅛ |
 | 7¾ | 3¾ | Am International | | 23 | 5⅝ | 4⅝ | 5⅝ | +⅞ |
-| 30⅜ | 13 | Am Locomotive | | 14 | 17½ | 16⅝ | 16⅝ | +⅝ |
+| 30⅜ | 13 | Am Locomotive | | 14 | 17½ | 16⅜ | 16⅜ | +⅜ |
 | 79½ | 41 | Am Locomotive pf | | 1 | 48 | 48 | 48 | +5 |
 | 15¾ | 11 | Am Mach & Fy | .80 | 3 | 12¼ | 12 | 12 | +⅜ |
 | 4½ | 2⅛ | Am Mach & Metals | | 7 | 2⅝ | 2½ | 2⅝ | +⅛ |
@@ -556,7 +556,7 @@ New York Stock Exchange, Saturday, September 2, 1939. By Private Wire Direct to 
 | 39⅜ | 22½ | Pullman Co | (.75g) | 35 | 26¾ | 25 | 26 | +2 |
 | 11¼ | 6⅛ | Pure Oil | | 134 | 8⅞ | 8⅛ | 8½ | +1¼ |
 | 18½ | 10¾ | Purity Baking | .65g | 17 | 14 | 13¼ | 13½ | -¾ |
-| 13 | 11 | Quaker Sta O | (.60g) | 2 | 11 | 11 | 11 | +⅜ |
+| 13 | 11 | Quaker Sta O | (.60g) | 2 | 11 | 11 | 11 | +3/16 [?] |
 | 8½ | 5 | Radio Corp | | 117 | 5⅜ | 5 | 5⅛ | -⅛ |
 | 67⅞ | 53¼ | Radio cv pf | (3.50) | 5 | 57 | 56 | 57 | +½ |
 | 2⅞ | 1½ | Radio-Keith-Or | (r) | 11 | 1⅝ | 1½ | 1½ | .. |
@@ -764,4 +764,4 @@ Rates of dividend in the foregoing table are annual disbursements based on the l
 
 xd Ex dividend. xr Ex rights. a Also extra or extras. e Paid last year. f Payable in stock. g Declared or paid so far this year. h Cash or stock. k Accumulated dividends paid or declared this year.
 
-*Sales are in hundreds of shares ("Add 00"), except where the figure ends in "s", which is the full number of shares; an "x" before the sales means ex dividend. The first two columns are the highest and lowest prices of 1939 before this day, so a price can fall outside them. Cells marked [?] are net changes that do not agree with the closing price in the paper of September 1, the close of Columbia Broadcasting (B), and three prices that look like misprints: the low of Crucible Steel and the highs of Hayes Body and Warren Bros.*
+*Sales are in hundreds of shares ("Add 00"), except where the figure ends in "s", which is the full number of shares; an "x" before the sales means ex dividend. The first two columns are the highest and lowest prices of 1939 before this day, so a price can fall outside them. Cells marked [?] are net changes that do not agree with the closing price in the paper of September 1, the net change of Quaker State in sixteenths, the close of Columbia Broadcasting (B), and three prices that look like misprints: the low of Crucible Steel and the highs of Hayes Body and Warren Bros.*
