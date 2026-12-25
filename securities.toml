@@ -66,6 +66,7 @@ company  = "alaska-juneau-gold-mining"
 class    = "common"
 exchange = "NYSE"
 printed  = ["Alaska Juneau"]
+printed_star = ["Alaska Jun"]
 checked  = false
 
 [alleghany]
@@ -95,7 +96,7 @@ shares   = 2178109
 shares_date = "1929-12-31"
 shares_source = "Poor's 1930, Industrials, page 1395"
 printed  = ["Allied Ch. & Dye", "Allied Chem. & Dye", "Allied Chem. & D.", "Al. Chem. & Dye (6) x d", "Allied Ch. & Dye.", "Allied Ch. & D."]
-printed_star = ["Allied Ch & Dye", "Al Chem & Dye", "Allied Chem & Dye", "Allied Chem & D", "Allied Chemical"]
+printed_star = ["Allied Ch & Dye", "Al Chem & Dye", "Allied Chem & Dye", "Allied Chem & D", "Allied Chemical", "Allied Chem"]
 checked  = false
 
 [allis-chalmers-manufacturing]
@@ -140,7 +141,7 @@ company  = "american-bosch-magneto"
 class    = "common"
 exchange = "NYSE"
 printed  = ["Am. Bosch Magneto", "United Cun. Bosch"]
-printed_star = ["Am Bosch Magneto", "United Amer Bosc", "Utd Am Bosch"]
+printed_star = ["Am Bosch Magneto", "United Amer Bosc", "Utd Am Bosch", "Unit Am Bosch"]
 checked  = false
 
 [american-brake-shoe-foundry]
@@ -456,7 +457,7 @@ company  = "aviation-corporation-delaware"
 class    = "common"
 exchange = "NYSE"
 printed  = ["Aviation Corp. of Del.", "Aviation Corp."]
-printed_star = ["Aviation Corp. Del", "Aviation Corp", "Aviation Corp of Del", "Avation Corp (Del)", "Aviation Corp (Del)"]
+printed_star = ["Aviation Corp. Del", "Aviation Corp", "Aviation Corp of Del", "Avation Corp (Del)", "Aviation Corp (Del)", "Aviation Corp Del"]
 checked  = false
 
 [baldwin-locomotive-works]
@@ -537,7 +538,7 @@ company  = "bohn-aluminum-brass"
 class    = "common"
 exchange = "NYSE"
 printed  = ["Bohn Al. & Brass", "Bohn Al. & Brass.", "Bohn A. & Brass", "Bohn Al. & Br.", "Bohn. Al. & Brass"]
-printed_star = ["Bohn Alumn&B", "Bohn Alum", "Bohn Alum & Br", "Bohn Alumn & Brass", "Bohn Alum'n"]
+printed_star = ["Bohn Alumn&B", "Bohn Alum", "Bohn Alum & Br", "Bohn Alumn & Brass", "Bohn Alum'n", "Bohn Alumn&Br"]
 checked  = false
 
 [booth-fisheries]
@@ -581,7 +582,7 @@ company  = "brooklyn-manhattan-transit"
 class    = "common"
 exchange = "NYSE"
 printed  = ["Bklyn.-Man. Tr.", "Bklyn-Man. Tr.", "Bklyn.-Man. Transit", "Bklyn.-Man. Tran.", "Bklyn.-Man. Tr. x d", "Brooklyn-Man. Tr.", "Bklyn.-Man. Trans.", "Bklyn. Man. Tran.", "Bklyn-Man. Transit", "Bklyn.-Man Tran.", "Bklyn. Man. Tr.", "Blyn.-Man. Tr."]
-printed_star = ["Bklyn-Manhat", "Bklyn-Manh Trans", "Bklyn-Man Tr", "Bkyn Manhat Tran", "Bklyn-Manhat Trans"]
+printed_star = ["Bklyn-Manhat", "Bklyn-Manh Trans", "Bklyn-Man Tr", "Bkyn Manhat Tran", "Bklyn-Manhat Trans", "Bklyn-Manhat Trn"]
 checked  = false
 
 [brunswick-balke-collender]
@@ -607,7 +608,7 @@ company  = "bucyrus-erie"
 class    = "convertible-preferred"
 exchange = "NYSE"
 printed  = ["Bucyrus E. cv. pf.", "Bucy. E. cv. pf.", "Bucyrus-E. cv.pf.", "Bucy. Erie cv. pf."]
-printed_star = ["Bucyrus cv pf", "Bucyrus-Erie cvtpf", "Bucyrus Erie cv", "Bucyrus-Erie cv pf"]
+printed_star = ["Bucyrus cv pf", "Bucyrus-Erie cvtpf", "Bucyrus Erie cv", "Bucyrus-Erie cv pf", "Bucyrus-Erie-cv pf"]
 checked  = false
 
 [burroughs-adding-machine]
@@ -697,7 +698,7 @@ company  = "cerro-de-pasco-copper"
 class    = "common"
 exchange = "NYSE"
 printed  = ["Cerro de Pasco Cop.", "Cer. de Pasco Cop.", "Cerro de Pasco C.", "Cerro de P. Cop. (6), x d.", "Cerro de Pas. Cop.", "Cerro de P. Cop."]
-printed_star = ["Cerro de Pasco"]
+printed_star = ["Cerro de Pasco", "Cerro de Pas"]
 checked  = false
 
 [certain-teed-products]
@@ -724,7 +725,7 @@ company  = "chesapeake"
 class    = "common"
 exchange = "NYSE"
 printed  = ["Chesapeake Corp.", "Chesap. Corp., x d."]
-printed_star = ["Chesapeake Corp", "Chesap Corp"]
+printed_star = ["Chesapeake Corp", "Chesap Corp", "Ches Corp"]
 checked  = false
 
 [chesapeake-ohio-railway]
@@ -772,7 +773,7 @@ company  = "chicago-milwaukee-st-paul-pacific-railroad"
 class    = "preferred"
 exchange = "NYSE"
 printed  = ["C. M., St. P. & P. pf.", "C., M., St. P. & P. pf.", "Chi., M., St. P. & P. pf."]
-printed_star = ["Chi Mil St P&Pac pf", "Chic Mil St P & Pac pf", "Chicago Mil & St Paul pf", "Chi Mil StP & Pac pf"]
+printed_star = ["Chi Mil St P&Pac pf", "Chic Mil St P & Pac pf", "Chicago Mil & St Paul pf", "Chi Mil StP & Pac pf", "Chi Mil St P & P pf"]
 checked  = false
 
 [chicago-north-western-railway]
@@ -855,7 +856,7 @@ company  = "colorado-fuel-iron"
 class    = "common"
 exchange = "NYSE"
 printed  = ["Colorado Fuel & Iron", "Col. Fuel & Iron", "Colo. Fuel & Iron"]
-printed_star = ["Colo Fuel & Iron", "Col Fuel & Iron"]
+printed_star = ["Colo Fuel & Iron", "Col Fuel & Iron", "Colo Fuel&Iron"]
 checked  = false
 
 [columbia-gas-electric]
@@ -894,7 +895,7 @@ company  = "commercial-credit"
 class    = "common"
 exchange = "NYSE"
 printed  = ["Coml. Credit", "Commercial Credit"]
-printed_star = ["Com Credit", "Comm Credit"]
+printed_star = ["Com Credit", "Comm Credit", "Comcl Credit"]
 checked  = false
 
 [commercial-credit-a]
@@ -920,7 +921,7 @@ company  = "commercial-investment-trust"
 class    = "common (new)"
 exchange = "NYSE"
 printed  = ["Coml. Inv. Trust", "Coml. Inv. Trust, new"]
-printed_star = ["Comm Invest Trust", "Comm Inv Trust", "Comcl Inv Trust"]
+printed_star = ["Comm Invest Trust", "Comm Inv Trust", "Comcl Inv Trust", "Comcl Inv Tr"]
 checked  = false
 
 [commercial-solvents]
@@ -941,7 +942,7 @@ shares   = 30764468
 shares_date = "1929-10-28"
 shares_source = "The New York Times, Oct. 29, 1929, page 1, shares listed"
 printed  = ["Comwlth. & So.", "Com. & So.", "Comwlth. & So. ex d", "Com'wealth & S.", "C'w'lth & So.", "C'wealth & S.", "Comw. & So.", "C'm'wlth & So.", "Comwlth. & S.", "C'wlth & So.", "Com'lth & So.", "Com'h & So.", "Com'th & So.", "Com'with & S.", "Com'w'lth & S.", "Com'w. & S.", "Cmwth. & So.", "Comm. & So.", "Com'wealth & So.", "Cwlth. & So.", "Com'w'h & S.", "Com. & S.", "Comw. & S.", "Comwth. & S.", "Cwlth. & S.", "Cmwth. & Co."]
-printed_star = ["Comm&So", "Com'wealth South", "Comwlth & Southn"]
+printed_star = ["Comm&So", "Com'wealth South", "Comwlth & Southn", "Comwlth & South"]
 checked  = false
 
 [congoleum-nairn]
@@ -1053,7 +1054,7 @@ company  = "continental-oil-company-delaware"
 class    = "common"
 exchange = "NYSE"
 printed  = ["Contl. Oil of Del.", "Cont. Oil of Del."]
-printed_star = ["Contl Oil of Del", "Continental Oil of Del", "Contl Oil (Del)"]
+printed_star = ["Contl Oil of Del", "Continental Oil of Del", "Contl Oil (Del)", "Contl Oil(Del)"]
 checked  = false
 
 [corn-products-refining]
@@ -1107,7 +1108,7 @@ company  = "curtiss-wright"
 class    = "class-a"
 exchange = "NYSE"
 printed  = ["Curtiss-Wright, Cl. A", "Curtiss-Wright, A", "Curtiss Wright, A", "Curtiss Wright, Cl. A", "Curtiss Wright Cl. A", "Curtiss Wright A", "Curtiss & Wright, Cl. A", "Curtiss Wright A, cash", "Curtiss Wrgt., Cl. A"]
-printed_star = ["Curt Wright Corp A", "Curtiss Wright \"A\"", "Curtiss Wright (A)", "Curtiss-Wright (A)"]
+printed_star = ["Curt Wright Corp A", "Curtiss Wright \"A\"", "Curtiss Wright (A)", "Curtiss-Wright (A)", "Curtiss-Wright A"]
 checked  = false
 
 [davison-chemical]
@@ -1134,7 +1135,7 @@ company  = "delaware-lackawanna-western-railroad"
 class    = "common"
 exchange = "NYSE"
 printed  = ["Del., Lack. & W.", "Del., Lack. & Wn.", "D., L. & W.", "Del., L. & W. x d.", "D. L. & W."]
-printed_star = ["Del Lack & W", "Del Lack & Wn", "Del Lack & Westn"]
+printed_star = ["Del Lack & W", "Del Lack & Wn", "Del Lack & Westn", "Del Lack & West"]
 checked  = false
 
 [dome-mines]
@@ -1272,7 +1273,7 @@ company  = "f-e-myers-bro"
 class    = "common"
 exchange = "NYSE"
 printed  = ["Myer (F. E.) & Bro.", "Myer (F.E.) & Bro.", "Myer (F. E.) & B.", "Myer (F. E.) & Br."]
-printed_star = ["Myer (FE) & Bro", "Myers & Bro", "Myer (F E) & Bros", "Myer (F E) & Bro"]
+printed_star = ["Myer (FE) & Bro", "Myers & Bro", "Myer (F E) & Bros", "Myer (F E) & Bro", "Myer F E & Bro"]
 checked  = false
 
 [fidelity-phenix-fire-insurance]
@@ -1290,7 +1291,7 @@ company  = "first-national-stores"
 class    = "common"
 exchange = "NYSE"
 printed  = ["First Nat. Stores", "First Natl. Stores", "First Nat. Strs.", "First Nat. St.", "First Ntl. Strs."]
-printed_star = ["First Nat Stores", "First Natl Stores", "First Nat Strs"]
+printed_star = ["First Nat Stores", "First Natl Stores", "First Nat Strs", "First Nat-Strs"]
 checked  = false
 
 [fisk-rubber]
@@ -1409,7 +1410,7 @@ company  = "general-gas-electric"
 class    = "class-a"
 exchange = "NYSE"
 printed  = ["Gen. Gas & El., A", "Gen. G. & E., A", "Gen. Gas & El. A", "Gen. G. & El., A", "Gen. Gas & Elec., A", "Gen. Gas & E., A", "Gen. Gas. & E. A", "Gen. G. E., A", "Gen. Gas & Elec. A", "Gen. Gas & El. A.", "Gen. Gas. & E., A"]
-printed_star = ["Gen Gas&El A", "Gen Gas & El A", "Gen Gas & Elec A", "Gen Gas & Elec (A)"]
+printed_star = ["Gen Gas&El A", "Gen Gas & El A", "Gen Gas & Elec A", "Gen Gas & Elec (A)", "Gen Gas & El (A)"]
 checked  = false
 
 [general-mills]
@@ -1501,7 +1502,7 @@ company  = "goodyear"
 class    = "common"
 exchange = "NYSE"
 printed  = ["Goodyear T. & R.", "Goodyear Tire & R.", "Goodyear Tire&Rub.", "Good. Tire & R.", "Goodyear T. & Rub.", "Goodyr. T. & Rub.", "Good. T. & R. ex d.", "Goodyr. Tire & Rub.", "Good. Tire & Rub.", "Goodyr. T. & R.", "Goody'r Tire & Rub."]
-printed_star = ["Goodyear Tire", "Goodyear Tire & Rub", "Goodyr T & R", "Goodyear Tire&Rub"]
+printed_star = ["Goodyear Tire", "Goodyear Tire & Rub", "Goodyr T & R", "Goodyear Tire&Rub", "Goodyear T & Rub"]
 checked  = false
 
 [gotham-silk-hosiery]
@@ -1545,7 +1546,7 @@ company  = "great-northern-iron-ore-properties"
 class    = "certificates"
 exchange = "NYSE"
 printed  = ["Gt. N. cfs. Ore P", "Gt. N. ctfs. ore p.", "Gt. N. cfs. o. p.", "Gt. N. cfs. ore p.", "Gt. N. ctfs. Ore P.", "Gt. N. cfs. Ore. P.", "G. N. cfs. ore prop.", "Gt. N. ctfs. o. p.", "Gt. N. cfs. Ore P.", "G. N. cfs. for ore p.", "G. N. ctfs. O. P.", "Gt. N. cfs. Ore.P.", "Gt. N. cfs. ore pr.", "Gt. N. Cfs. O. P.", "G. No. ctfs., Ore. P.", "Gt. N. cfs Ore P.", "Gt. N. ctfs. O. P.", "G. N. ctfs., Ore. P.", "Gt. N. cf. Ore. P.", "Gt. N. cfs. O. P.", "Gt. N. Cfs. Ore. P."]
-printed_star = ["Grt Nor Ore", "Gt Nor Ir Ore ctf", "Great Nor Ore", "Great Northern Ore"]
+printed_star = ["Grt Nor Ore", "Gt Nor Ir Ore ctf", "Great Nor Ore", "Great Northern Ore", "Grt North Ore"]
 checked  = false
 
 [great-northern-railway-pf]
@@ -1659,7 +1660,7 @@ company  = "hudson-manhattan-railroad"
 class    = "common"
 exchange = "NYSE"
 printed  = ["Hudson & Man.", "Hudson & M.", "Hud. & Manhattan", "Hud. & Man."]
-printed_star = ["Hud & Man Ry", "Hudson & Manhat", "Hudson & Man Ry", "Hudson & Man"]
+printed_star = ["Hud & Man Ry", "Hudson & Manhat", "Hudson & Man Ry", "Hudson & Man", "Hudson Manhattan"]
 checked  = false
 
 [hudson-motor-car]
@@ -1781,7 +1782,7 @@ company  = "international-hydro-electric-system"
 class    = "class-a"
 exchange = "NYSE"
 printed  = ["Int. Hyd. Elec., A", "Intl. Hyd. El., A", "Int. Hyd. El., A", "Int. Hyd. Elc., A", "Int. Hyde Elec., A", "Int. Hyd. Elec. A", "Int. Hydro Elec., A", "Intl. Hyd. Elec., A"]
-printed_star = ["Int Hydro El A", "In Hydro Electric", "Intl Hydro Elec, A", "Int Hydro-Elec (A)"]
+printed_star = ["Int Hydro El A", "In Hydro Electric", "Intl Hydro Elec, A", "Int Hydro-Elec (A)", "Int Hydro Elec (A)"]
 checked  = false
 
 [international-match-pf]
@@ -1829,7 +1830,7 @@ company  = "international-paper-power"
 class    = "class-b"
 exchange = "NYSE"
 printed  = ["Int. Paper & Pwr., B", "Int. Paper & Power, B", "Intl. P. & P., B", "Int. P. & P., B", "Int. P. & Pwr., B", "Int. Paper & Pow., B", "Int. Pap. & Pow., B", "Intl. Paper & Pwr., B", "Intl. Paper & Power, B", "Int. Pap. & Pwr., B"]
-printed_star = ["Intl Pap & Pwr B", "Int Pap & Pow \"B\"", "Intl Paper & Power, B", "Int Paper & Pwr (B)"]
+printed_star = ["Intl Pap & Pwr B", "Int Pap & Pow \"B\"", "Intl Paper & Power, B", "Int Paper & Pwr (B)", "Int Paper & Pw (B)"]
 checked  = false
 
 [international-paper-power-c]
@@ -1943,7 +1944,7 @@ shares   = 9385849
 shares_date = "1929-12-31"
 shares_source = "Poor's 1930, Industrials, page 2673"
 printed  = ["Kennecott Copper"]
-printed_star = ["Kennecott"]
+printed_star = ["Kennecott", "Kennecott C"]
 checked  = false
 
 [kolster-radio]
@@ -1969,7 +1970,7 @@ company  = "kroger-grocery-baking"
 class    = "common"
 exchange = "NYSE"
 printed  = ["Kroger Gr. & Bak.", "Kroger G. & B.", "Kroger G. & Bak.", "Kroger Gr. & Bk."]
-printed_star = ["Kroger Gr&Bak", "Kroger Grocery", "Kroger Groc & Bak"]
+printed_star = ["Kroger Gr&Bak", "Kroger Grocery", "Kroger Groc & Bak", "Kroger G & B"]
 checked  = false
 
 [lambert]
@@ -1987,6 +1988,7 @@ company  = "lee-rubber-tire"
 class    = "common"
 exchange = "NYSE"
 printed  = ["Lee Rubber & Tire"]
+printed_star = ["Lee Tire & R"]
 checked  = false
 
 [lehigh-valley-coal]
@@ -2004,7 +2006,7 @@ company  = "libbey-owens-glass"
 class    = "common"
 exchange = "NYSE"
 printed  = ["Libb. Owens Glass", "Libbey Owens Gl.", "Libbey Owens Glass", "Libbey-Owens Glass", "Libbey-Owens G. s. 6 d.", "Libby Owens Glass", "Libby-Owens Glass", "Lib. Owens Glass", "Libbey-Owens S. G.", "Libby Owens F. Glass."]
-printed_star = ["Libbey Owens", "Libbey O Ford Glass", "Libby-Ow-G Ill"]
+printed_star = ["Libbey Owens", "Libbey O Ford Glass", "Libby-Ow-G Ill", "Libby-Ow G Ill"]
 checked  = false
 
 [liquid-carbonic]
@@ -2058,7 +2060,7 @@ company  = "louisville-gas-electric"
 class    = "class-a"
 exchange = "NYSE"
 printed  = ["Lou. G. & El., A", "Lou. G. & El. A", "Lou. G. & E., A", "Louis. G. & El., A", "Louisv. G. & E., A", "Lou. G. & E. A"]
-printed_star = ["Lou G & El A", "Louis Gas & Elec A", "Louis Gas & El A", "Lou Gas&El A", "Louis G & El A"]
+printed_star = ["Lou G & El A", "Louis Gas & Elec A", "Louis Gas & El A", "Lou Gas&El A", "Louis G & El A", "Louisv G&E(A)"]
 checked  = false
 
 [ludlum-steel]
@@ -2128,7 +2130,7 @@ company  = "may-department-stores"
 class    = "common"
 exchange = "NYSE"
 printed  = ["May Dept. Strs.", "May D. Strs. x rts", "May Dept. Stores"]
-printed_star = ["May Dept Stors", "May Dept Stores"]
+printed_star = ["May Dept Stors", "May Dept Stores", "May Dept S"]
 checked  = false
 
 [maytag]
@@ -2181,7 +2183,7 @@ company  = "mid-continent-petroleum"
 class    = "common"
 exchange = "NYSE"
 printed  = ["Mid-Cont. Pet.", "Mid-Continent Pet.", "Mid.-Cont. Pet.", "Mid-Cont. Petrol.", "Mid-Cont. Pet. x d.", "Mid-Contl. Pet.", "Mid. Continent Pet."]
-printed_star = ["Mid-Continent P", "Mid-Contin Pet", "Mid-Continent Pet", "Mid Continent Petm", "Mid Continent Pet"]
+printed_star = ["Mid-Continent P", "Mid-Contin Pet", "Mid-Continent Pet", "Mid Continent Petm", "Mid Continent Pet", "Mid-Cont Pet"]
 checked  = false
 
 [middle-states-oil]
@@ -2225,6 +2227,7 @@ company  = "missouri-pacific-railroad"
 class    = "common"
 exchange = "NYSE"
 printed  = ["Mo. Pacific", "Missouri Pacific"]
+printed_star = ["Mo Pacific"]
 checked  = false
 
 [missouri-pacific-railroad-pf]
@@ -2233,7 +2236,7 @@ company  = "missouri-pacific-railroad"
 class    = "preferred"
 exchange = "NYSE"
 printed  = ["Mo. Pac. pf.", "Missouri Pacific pf.", "Missouri Pac. pf.", "Mo. Pacific pf.", "M. Pacific pf."]
-printed_star = ["Missouri Pac pf", "Missouri Pacific pf"]
+printed_star = ["Missouri Pac pf", "Missouri Pacific pf", "Mo Pacific pf"]
 checked  = false
 
 [montgomery-ward]
@@ -2430,7 +2433,7 @@ company  = "new-york-new-haven-hartford-railroad"
 class    = "common"
 exchange = "NYSE"
 printed  = ["N. Y., N. H. & H.", "N. Y., N. H.&H.", "N. Y., N. H. & H., x d."]
-printed_star = ["NY NH & Hart", "N Y N H & H", "N H N H & Hart", "N Y N H & Hartford"]
+printed_star = ["NY NH & Hart", "N Y N H & H", "N H N H & Hart", "N Y N H & Hartford", "N Y N H & Hartfd"]
 checked  = false
 
 [new-york-ontario-western-railway]
@@ -2448,7 +2451,7 @@ company  = "norfolk-western-railway"
 class    = "common"
 exchange = "NYSE"
 printed  = ["Norfolk & West.", "Norfolk & Western", "Norf. & Western", "Norfolk & W.", "Norfolk & West'n", "Norfolk & Westn."]
-printed_star = ["Norfolk&Wstn", "Norfolk & West", "Norfolk&Western"]
+printed_star = ["Norfolk&Wstn", "Norfolk & West", "Norfolk&Western", "Norfolk&Wn"]
 checked  = false
 
 [north-american]
@@ -2460,7 +2463,7 @@ shares   = 5603839
 shares_date = "1929-12-31"
 shares_source = "Poor's 1930, Public Utilities, page 731"
 printed  = ["North Am.", "North. Am.", "N. Am. x rts.", "No. Am.", "No. Am., x. d.", "N. Am."]
-printed_star = ["North Am", "North American", "North Amer", "Nor Amer"]
+printed_star = ["North Am", "North American", "North Amer", "Nor Amer", "North Am Co"]
 checked  = false
 
 [northern-pacific]
@@ -2534,7 +2537,7 @@ company  = "pacific-gas-electric"
 class    = "common"
 exchange = "NYSE"
 printed  = ["Pacific G. & E.", "Pacific G. & E. xd.", "Pac. G. & E.", "Pac. G. & E. s. 10d."]
-printed_star = ["Pacific Gas & E", "Pacific Gas & Elec", "Pacific Gas & El", "Pacific Gas&El"]
+printed_star = ["Pacific Gas & E", "Pacific Gas & Elec", "Pacific Gas & El", "Pacific Gas&El", "Pacific G & E"]
 checked  = false
 
 [pacific-lighting]
@@ -2572,7 +2575,7 @@ company  = "pan-american-petroleum-transport"
 class    = "common"
 exchange = "NYSE"
 printed  = ["Pan-Am. Petroleum", "Pan.-Am. Petroleum"]
-printed_star = ["Pan-Am Petroleum", "Pan-Am Pet"]
+printed_star = ["Pan-Am Petroleum", "Pan-Am Pet", "Pan American Pet"]
 checked  = false
 
 [pan-american-petroleum-transport-b]
@@ -2671,7 +2674,7 @@ shares   = 11495128
 shares_date = "1929-12-31"
 shares_source = "Poor's 1930, Steam Railroads, page 1474"
 printed  = ["Penn. R. R.", "Pen. R. R.", "Penn. R. R., x d."]
-printed_star = ["Pennsylvania RR", "Penn R R", "Penna Railroad", "Penna R R"]
+printed_star = ["Pennsylvania RR", "Penn R R", "Penna Railroad", "Penna R R", "Penn RR"]
 checked  = false
 
 [peoples-gas-light-coke-chicago]
@@ -2881,7 +2884,7 @@ company  = "a-hollander-son"
 class    = "common"
 exchange = "NYSE"
 printed  = ["Hollander (A.) & Son", "Hollander (A.) & Son."]
-printed_star = ["Hollander", "Hollander A & Son", "Hollander Sons"]
+printed_star = ["Hollander", "Hollander A & Son", "Hollander Sons", "Holland & Sons"]
 checked  = false
 
 [a-m-byers-pf]
@@ -2970,7 +2973,7 @@ company  = "alleghany"
 class    = "preferred ex-warrants"
 exchange = "NYSE"
 printed  = ["Alleg. Cp. pf. x w", "Alleg. Corp. pf., x w.", "Alleg. Cp. pf., x w.", "Alg. Corp. pf. x w", "Alleg. Corp. pf. x w.", "Alleg. Cp. pf. x. w.", "Alleg. Cp. pf., x w", "Alleg. pf. x w x d", "Alleg. Cp. pf., x. w.", "Alleg. Cp. pf. x w.", "Alleg. Corp.pf.x.w.", "Alleg. Corp. pf.x.w.", "Alleg. Corp. pf.x w", "Alleg. Corp. pf. xw", "Alleg. C. pf. ex w.", "Alleg. Corp. pf. x w", "Alleg. Cp. pf. ex w.", "Alghy. Corp. pf. x w", "Alleg. Cor. pf., x w", "Alleg. Cp. pf., x.w."]
-printed_star = ["Alleg C pf xw", "Alleghany pf x-war", "Alleg Co pf $30 xw"]
+printed_star = ["Alleg C pf xw", "Alleghany pf x-war", "Alleg Co pf $30 xw", "Alleg Corp pf xw"]
 checked  = false
 
 [allied-chemical-dye-pf]
@@ -3132,7 +3135,7 @@ company  = "american-la-france-foamite"
 class    = "common"
 exchange = "NYSE"
 printed  = ["Am. La F. & Foamite", "Am. La F & Foamite", "Am. La F. & Foamite.", "Am. La. F. & Foamite", "Am. La Fr. & Foamite"]
-printed_star = ["Am La F & Foamite", "Am-La France & Foam", "Am La France & Foam", "Am La France&Fom"]
+printed_star = ["Am La F & Foamite", "Am-La France & Foam", "Am La France & Foam", "Am La France&Fom", "Am La France & F"]
 checked  = false
 
 [american-locomotive-pf]
@@ -3231,7 +3234,7 @@ company  = "american-ship-building"
 class    = "common"
 exchange = "NYSE"
 printed  = ["Am. Shipbuilding", "Am. Shipbuilders", "Am. Shipbldg. x d."]
-printed_star = ["Am Shipbuilding"]
+printed_star = ["Am Shipbuilding", "Am Shipbldg"]
 checked  = false
 
 [american-ship-commerce]
@@ -3351,7 +3354,7 @@ company  = "american-type-founders"
 class    = "preferred"
 exchange = "NYSE"
 printed  = ["Am. Type Fdrs. pf.", "Am. Type F. pf xd", "Am. Type F. pf."]
-printed_star = ["Am Type Fdrs pf", "Am Typefounders pf"]
+printed_star = ["Am Type Fdrs pf", "Am Typefounders pf", "Am Type Fou pf"]
 checked  = false
 
 [american-water-works-electric-1st-pf]
@@ -3360,7 +3363,7 @@ company  = "american-water-works-electric"
 class    = "first-preferred"
 exchange = "NYSE"
 printed  = ["Am. Wat. W. 1st pf.", "Am. W. W. 1st pf.", "Am. W. Wks. 1st pf."]
-printed_star = ["Am Water W 1st", "Am Wat Wks 1st pf", "Am W W & E 1st pf", "Am Wat W 1st pf"]
+printed_star = ["Am Water W 1st", "Am Wat Wks 1st pf", "Am W W & E 1st pf", "Am Wat W 1st pf", "Am Wat W 1st"]
 checked  = false
 
 [american-woolen]
@@ -3426,7 +3429,7 @@ company  = "anaconda-wire-cable"
 class    = "common"
 exchange = "NYSE"
 printed  = ["Anaconda W. & C.", "Anaconda Wire & C.", "Anaconda W. & C. (3) x d"]
-printed_star = ["Anaconda Wire & Cble", "Anaconda W & C", "Anaconda Wire & C"]
+printed_star = ["Anaconda Wire & Cble", "Anaconda W & C", "Anaconda Wire & C", "Anaconda Wire"]
 checked  = false
 
 [anchor-cap-pf]
@@ -3480,7 +3483,7 @@ company  = "art-metal-construction"
 class    = "common"
 exchange = "NYSE"
 printed  = ["Art Metal Constr.", "Art Metal Const.", "Art Metal C."]
-printed_star = ["Art Metal Cons", "Art Metal Construct"]
+printed_star = ["Art Metal Cons", "Art Metal Construct", "Art Metal Constr"]
 checked  = false
 
 [artloom]
@@ -3537,7 +3540,7 @@ shares   = 2416293
 shares_date = "1929-12-31"
 shares_source = "Poor's 1930, Steam Railroads"
 printed  = ["A., T. & S. Fe", "At., T. & S. Fe", "At., T. & S. Fe x d", "At., T. & S. F.", "Atch., Top. & S. Fe", "Atch., T. & S. Fe", "At., Top. & S. Fe.", "A., T. & S. F."]
-printed_star = ["Atch T & S Fe", "Atchison T & S F", "Atch Top & S Fe", "Atchison"]
+printed_star = ["Atch T & S Fe", "Atchison T & S F", "Atch Top & S Fe", "Atchison", "Atch To & S F"]
 checked  = false
 
 [atchison-topeka-santa-fe-railway-pf]
@@ -3546,7 +3549,7 @@ company  = "atchison-topeka-santa-fe-railway"
 class    = "preferred"
 exchange = "NYSE"
 printed  = ["A., T. & S. Fe pf.", "At., T. & S. Fe pf.", "At., T. & S. F. pf.", "At., T.&S. Fe pf. s 7d", "At., T. & S. Fe pf", "A., T. & S. F. pf."]
-printed_star = ["Atch T&SF pf", "Atchison pf", "Atch Top & S Fe pf"]
+printed_star = ["Atch T&SF pf", "Atchison pf", "Atch Top & S Fe pf", "At To & S Fe pf"]
 checked  = false
 
 [atlantic-coast-line-railroad]
@@ -3700,7 +3703,7 @@ company  = "bangor-aroostook-railroad"
 class    = "common"
 exchange = "NYSE"
 printed  = ["Bang. & Aroos.", "Bangor & Aroos.", "Bang. & Aroos. x r", "Bang & Aroos"]
-printed_star = ["Bangor & Aroos", "Bangor & Arostk"]
+printed_star = ["Bangor & Aroos", "Bangor & Arostk", "Bang & Arros"]
 checked  = false
 
 [bangor-aroostook-railroad-pf]
@@ -3709,7 +3712,7 @@ company  = "bangor-aroostook-railroad"
 class    = "preferred"
 exchange = "NYSE"
 printed  = ["Bang. & Aroos. pf.", "Bang. & A. pf. x r", "Bangor & Aroos. pf."]
-printed_star = ["Bangor & Aroo pf", "Bangor & Aroos pf", "Bang & Aroos pf"]
+printed_star = ["Bangor & Aroo pf", "Bangor & Aroos pf", "Bang & Aroos pf", "Bang & Aros pf"]
 checked  = false
 
 [barker-brothers]
@@ -3762,6 +3765,7 @@ company  = "belding-heminway"
 class    = "common"
 exchange = "NYSE"
 printed  = ["Belding-Heminway", "Belding-Hemingway", "Belding Heminway"]
+printed_star = ["Belding-Hemingwy"]
 checked  = false
 
 [belgian-national-railways-pf]
@@ -4028,7 +4032,7 @@ company  = "callahan-zinc-lead"
 class    = "common"
 exchange = "NYSE"
 printed  = ["Callahan Zinc & Lead", "Callahan Zinc & Lead."]
-printed_star = ["Callahan Zinc & L", "Callahan Zinc Lead", "Callihan Zins & Lead", "Callahan Zinc & Ld"]
+printed_star = ["Callahan Zinc & L", "Callahan Zinc Lead", "Callihan Zins & Lead", "Callahan Zinc & Ld", "Callahan Zinc"]
 checked  = false
 
 [campbell-wyant-cannon-foundry]
@@ -4090,7 +4094,7 @@ company  = "central-aguirre-associates"
 class    = "common"
 exchange = "NYSE"
 printed  = ["Cent. Aguirre As.", "Cent. Aguirre Asso.", "Cen. Aguirre Asso.", "Cent. Agu. Asso.", "Cent. Aguirre A.", "Cent. Aguirre Ass.", "Cent. Ag. Asso.", "Cent. Agui. Asso.", "Cent. Aguirre Asso"]
-printed_star = ["Cent Aguirre As", "Central Aguirre", "Cent Aguirre Asso", "Cent Aguirre"]
+printed_star = ["Cent Aguirre As", "Central Aguirre", "Cent Aguirre Asso", "Cent Aguirre", "Cent Aguire"]
 checked  = false
 
 [central-railroad-new-jersey]
@@ -4162,7 +4166,7 @@ company  = "chicago-pneumatic-tool"
 class    = "preferred"
 exchange = "NYSE"
 printed  = ["Chi. P. Tool pf.", "Chicago P. Tool pf.", "Chi. P. T'l pf., cash", "Chi. Pneu. Tool pf.", "Chi. Pneu. T. pf.", "Chicago P. T. pf.", "Chi. Pn. Tool pf."]
-printed_star = ["Chi Pneu T pf", "Chic Pneu Tool pf", "Chicago Pneu T pf", "Chi Pneu Tool pf"]
+printed_star = ["Chi Pneu T pf", "Chic Pneu Tool pf", "Chicago Pneu T pf", "Chi Pneu Tool pf", "Chi-Pneu Tool pf"]
 checked  = false
 
 [chicago-rock-island-pacific-railway-pf]
@@ -4171,7 +4175,7 @@ company  = "chicago-rock-island-pacific-railway"
 class    = "preferred"
 exchange = "NYSE"
 printed  = ["C., R. I. & P. pf. (6)", "Chi., R. I. & P. pf. (6)", "Chi., R. I. & Pac. pf. (6)"]
-printed_star = ["Chi R I & Pac pf (6)", "C R I & P 6% pf", "Chi Rck Isl&Pac pf (6)", "Chi R I & Pac 6% pf"]
+printed_star = ["Chi R I & Pac pf (6)", "C R I & P 6% pf", "Chi Rck Isl&Pac pf (6)", "Chi R I & Pac 6% pf", "C RI&Pac 6% pf"]
 checked  = false
 
 [chicago-rock-island-pacific-railway-pf-7]
@@ -4180,7 +4184,7 @@ company  = "chicago-rock-island-pacific-railway"
 class    = "preferred"
 exchange = "NYSE"
 printed  = ["C., R. I. & P. pf. (7)", "Chi., R. I. & P. pf. (7)", "C., R. I. & P. pf. seller 15 days", "C., R. I. & P. pf. s. 15 d. (7)", "C., R. I. & P. pf. s. 15 d.", "C. R. I. & P. pf.", "Chi., R. I. & Pac. pf. (7)"]
-printed_star = ["Chi R I & Pac pf (7)", "C R I & P 7% pf", "Chi Rck Isl&Pac pf (7)", "Chi R I & Pac 7% pf"]
+printed_star = ["Chi R I & Pac pf (7)", "C R I & P 7% pf", "Chi Rck Isl&Pac pf (7)", "Chi R I & Pac 7% pf", "C RI&Pac 7% pf"]
 checked  = false
 
 [chicago-yellow-cab]
@@ -4286,7 +4290,7 @@ company  = "colorado-fuel-iron"
 class    = "preferred"
 exchange = "NYSE"
 printed  = ["Colorado F. & I. pf.", "Colo. F. & I. pf.", "Col. F. & I. pf."]
-printed_star = ["Colo Fuel & Iron pf", "Colo Fuel & Ir pf"]
+printed_star = ["Colo Fuel & Iron pf", "Colo Fuel & Ir pf", "Colo Fuel&Ir pf"]
 checked  = false
 
 [colorado-southern-railway]
@@ -4295,7 +4299,7 @@ company  = "colorado-southern-railway"
 class    = "common"
 exchange = "NYSE"
 printed  = ["Colorado & South.", "Col. & South.", "Colo. & South.", "Color. & South.", "Colo. & Southern"]
-printed_star = ["Colo & South", "Colorado & Southn", "Colorado & Southern"]
+printed_star = ["Colo & South", "Colorado & Southn", "Colorado & Southern", "Colorado & South"]
 checked  = false
 
 [colorado-southern-railway-1st-pf]
@@ -4358,7 +4362,7 @@ company  = "commercial-credit"
 class    = "preferred"
 exchange = "NYSE"
 printed  = ["Coml. Credit pf.", "Coml. Cred. pf.", "Com. Credit pf."]
-printed_star = ["Com Credit 7% pf", "Com Credit pf"]
+printed_star = ["Com Credit 7% pf", "Com Credit pf", "Comcl Cred pf"]
 checked  = false
 
 [commercial-credit-pf-b]
@@ -4367,7 +4371,7 @@ company  = "commercial-credit"
 class    = "preferred class-b"
 exchange = "NYSE"
 printed  = ["Coml. Cred. pf., B", "Coml. Credit pf., B", "Coml. Credit pf. B", "Com. Credit pf., B", "Coml. Cr. pf., B", "Coml. Cred. pf. B"]
-printed_star = ["Com Credit pf B", "Comcl Cred pf B"]
+printed_star = ["Com Credit pf B", "Comcl Cred pf B", "Comcl Cred (B)"]
 checked  = false
 
 [commercial-investment-trust-pf]
@@ -4431,7 +4435,7 @@ company  = "consolidated-cigar"
 class    = "prior-preferred"
 exchange = "NYSE"
 printed  = ["Con. Cigar pr. pf.", "Cons. Cigar pr. pf.", "Con. Cig. pr. pf.", "Con. Cig. pr. pf. s. 7 d.", "Cons. Cig. pr. pf."]
-printed_star = ["Consol Cig 6½% pf", "Consol Cigars pr pf", "Consol Cgr pr pf"]
+printed_star = ["Consol Cig 6½% pf", "Consol Cigars pr pf", "Consol Cgr pr pf", "ConCg pr pf ww"]
 checked  = false
 
 [consolidated-gas-new-york-pf]
@@ -4520,6 +4524,7 @@ company  = "crown-zellerbach"
 class    = "common"
 exchange = "NYSE"
 printed  = ["Crown Zellerbach", "Crown Zellerb. x d."]
+printed_star = ["Crown-Zellerback"]
 checked  = false
 
 [crucible-steel-america]
@@ -4571,7 +4576,7 @@ company  = "cuban-american-sugar"
 class    = "common"
 exchange = "NYSE"
 printed  = ["Cuban-Amer. Sugar", "Cuban-American Sugar", "Cuban-Am. Sugar", "Cuban-American Sug.", "Cuban Amer. Sugar"]
-printed_star = ["Cuban-Amer Sugar", "Cuban Am Sugar", "Cuban-Am Sugar"]
+printed_star = ["Cuban-Amer Sugar", "Cuban Am Sugar", "Cuban-Am Sugar", "Cuban-Am-Sugar"]
 checked  = false
 
 [cuban-american-sugar-pf]
@@ -4580,7 +4585,7 @@ company  = "cuban-american-sugar"
 class    = "preferred"
 exchange = "NYSE"
 printed  = ["Cuban-Amer. Sug. pf.", "Cuban-Am. Sug. pf.", "Cuban-Am. Sugar pf.", "Cuba-Am. Sugar pf."]
-printed_star = ["Cuban Am Sugar pf", "Cuban-Amer Sugar pf", "Cuban-Am Sugar pf"]
+printed_star = ["Cuban Am Sugar pf", "Cuban-Amer Sugar pf", "Cuban-Am Sugar pf", "Cuban-Am Sug pf"]
 checked  = false
 
 [curtis-publishing]
@@ -4669,7 +4674,7 @@ company  = "devoe-raynolds"
 class    = "first-preferred"
 exchange = "NYSE"
 printed  = ["Devoe & R. 1st pf."]
-printed_star = ["Devoe & Ray pf"]
+printed_star = ["Devoe & Ray pf", "Devoe & R 1st pf"]
 checked  = false
 
 [devoe-raynolds-a]
@@ -4704,7 +4709,7 @@ company  = "duluth-south-shore-atlantic-railway"
 class    = "preferred"
 exchange = "NYSE"
 printed  = ["Duluth, S. S. & Atl. pf.", "Duluth, S.S.&Atl. pf."]
-printed_star = ["Dul S S & At pf"]
+printed_star = ["Dul S S & At pf", "Duluth S S & Atl pf"]
 checked  = false
 
 [dunhill-international]
@@ -4872,7 +4877,7 @@ company  = "engineers-public-service"
 class    = "preferred"
 exchange = "NYSE"
 printed  = ["Eng. Pub. S. pf. (5)", "Eng. Pub. Ser. pf. (5)", "Eng. Pub. Serv. pf. (5)", "Eng. Pub. Svc. pf. (5)", "Eng. Pub. Svce. pf.", "Eng. Pub. Serv. pf"]
-printed_star = ["Eng Pub Svc pf", "Engineers Pub S pf", "Eng Public Serv pf", "Eng Pub Sve pf"]
+printed_star = ["Eng Pub Svc pf", "Engineers Pub S pf", "Eng Public Serv pf", "Eng Pub Sve pf", "Eng Pub Svc $5 pf"]
 checked  = false
 
 [engineers-public-service-pf-5h]
@@ -4890,7 +4895,7 @@ company  = "equitable-office-building"
 class    = "common"
 exchange = "NYSE"
 printed  = ["Equit. Off. Bldg.", "Equit. Off. Bdg.", "Equitable Of. Bldg.", "Equitable Off. B.", "Equitable Of. Bdg.", "Equitable O. Bldg.", "Equitable Off. Bldg.", "Equitable Off. Bg.", "Equit'ble Off. Bldg.", "Eqitable Off. Bldg.", "Equitable O. B.", "Equitable Of. Bg.", "Equit. O. Bldg."]
-printed_star = ["Equitable Bldg", "Equit Off Bldg", "Equit Office Bldg", "Equi Office Bldg", "Equitable Of Bld"]
+printed_star = ["Equitable Bldg", "Equit Off Bldg", "Equit Office Bldg", "Equi Office Bldg", "Equitable Of Bld", "Equit Office B"]
 checked  = false
 
 [erie-railroad-2d-pf]
@@ -4951,7 +4956,7 @@ company  = "fairbanks-morse"
 class    = "preferred"
 exchange = "NYSE"
 printed  = ["Fbks.-Morse pf.", "Fairbanks-M. pf.", "Fairbanks Morse pf.", "Fairb'ks Morse pf.", "Fairbanks M. pf.", "Fairb'ks-Morse pf.", "Fairbanks-Morse pf.", "Fairbanks-Mor. pf.", "Fairbank M. pf.", "Fairbks. Morse pf.", "Fairbanks Mor. pf."]
-printed_star = ["Fairbanks Morse pf", "Fairbanks-Morse pf"]
+printed_star = ["Fairbanks Morse pf", "Fairbanks-Morse pf", "Fairbanks-Mrs pf"]
 checked  = false
 
 [fairbanks-pf]
@@ -5014,7 +5019,7 @@ company  = "federal-water-service"
 class    = "class-a"
 exchange = "NYSE"
 printed  = ["Fed. Wat. Svc., A", "Fed. W. Ser., A x d", "Fed. W. Serv., A", "Fed. Wat. Ser., A", "Fed. Wat. Serv., A", "Fed. W. Serv. A", "Fed. Wat. Sv., A", "Federal Wtr. Ser.", "Fed. Wtr. Ser. s. 7 d.", "Fed. Wat. Ser. A", "Fed. Water Ser., A", "Fed. Water Svc., A", "Fed. Water Serv.", "Federal W. S.", "Fed. W. Ser., A", "Fed. Wat. Serv. A"]
-printed_star = ["Fed Watr Ser A", "Federal Wat Ser", "Fed Water Svc A", "Fed Water Service A"]
+printed_star = ["Fed Watr Ser A", "Federal Wat Ser", "Fed Water Svc A", "Fed Water Service A", "Fed Water Svc (A)"]
 checked  = false
 
 [fifth-avenue-bus-securities]
@@ -5086,7 +5091,7 @@ company  = "frank-g-shattuck"
 class    = "common"
 exchange = "NYSE"
 printed  = ["Shattuck (F. G.)", "Shattuck x rts.", "Shattuck (F.G.)", "Shatt'k (F. G.)", "Shat'k (F. G.)"]
-printed_star = ["Shattuck (F G)", "Shattuck (FG)", "Shattuck(FG)"]
+printed_star = ["Shattuck (F G)", "Shattuck (FG)", "Shattuck(FG)", "Shattuck (F H)"]
 checked  = false
 
 [franklin-simon-pf]
@@ -5095,7 +5100,7 @@ company  = "franklin-simon"
 class    = "preferred"
 exchange = "NYSE"
 printed  = ["Franklin Simon pf.", "Franklin Simons pf", "Frklin. Simon pf."]
-printed_star = ["Franklin Simon pf", "Franklin Smn pf"]
+printed_star = ["Franklin Simon pf", "Franklin Smn pf", "Franklin Sim pf"]
 checked  = false
 
 [fuller-prior-pf]
@@ -5176,7 +5181,7 @@ company  = "general-electric"
 class    = "special"
 exchange = "NYSE"
 printed  = ["Gen. Elec. special", "Gen. Elec. Special", "Gen. Elec. Spec.", "Gen. El. special", "Gen. El. Special", "Gen. El. spec."]
-printed_star = ["Gen Elec spec", "Gen Elec Spl", "Gen Electric Spec"]
+printed_star = ["Gen Elec spec", "Gen Elec Spl", "Gen Electric Spec", "Gen Elec spc"]
 checked  = false
 
 [general-gas-electric-7-pf-a]
@@ -5362,7 +5367,7 @@ company  = "great-western-sugar"
 class    = "preferred guaranteed"
 exchange = "NYSE"
 printed  = ["Gt. West. Sug. pf.", "Gt. W. Sugar. pf.", "Great W. Sug. pf.", "Gt. West. Sug. pf", "Gt. West. Sugar pf."]
-printed_star = ["Great West Sug pf", "Great Wn Sug pf"]
+printed_star = ["Great West Sug pf", "Great Wn Sug pf", "Great W Sug pf"]
 checked  = false
 
 [greene-cananea-copper]
@@ -5469,7 +5474,7 @@ company  = "hahn-department-stores"
 class    = "preferred"
 exchange = "NYSE"
 printed  = ["Hahn Dept. St. pf.", "Hahn D. Strs. pf.", "Hahn D. St. pf.", "Hahn Dept. St.pf.", "Hahn Dept. S. pf.", "Hahn Dep. St. pf.", "Hahn Dept. St. pf", "Hahn Dpt. St. pf."]
-printed_star = ["Hahn Dept S pf", "Hahn Dept Stores pf", "Hahn Dept Strs pf"]
+printed_star = ["Hahn Dept S pf", "Hahn Dept Stores pf", "Hahn Dept Strs pf", "Hahn Dpt Strs pf"]
 checked  = false
 
 [harbison-walker-refractories]
@@ -5478,7 +5483,7 @@ company  = "harbison-walker-refractories"
 class    = "common"
 exchange = "NYSE"
 printed  = ["Harb. Walker R.", "Harb. Walker Ref.", "Harb. Walk. R.", "Harb. Walk. Ref.", "Harb. W. Ref.", "H. Walker Ref.", "Har. Walk. Ref."]
-printed_star = ["Harbison Walker", "Harb Wkr Refrac", "Harbison & Walker"]
+printed_star = ["Harbison Walker", "Harb Wkr Refrac", "Harbison & Walker", "Harbison-Wlk"]
 checked  = false
 
 [hartman-a]
@@ -5585,7 +5590,7 @@ company  = "illinois-central-railroad"
 class    = "preferred"
 exchange = "NYSE"
 printed  = ["Illinois Central pf."]
-printed_star = ["Illinois Cent pf", "Illinois Central pf"]
+printed_star = ["Illinois Cent pf", "Illinois Central pf", "Ill Central pf"]
 checked  = false
 
 [industrial-rayon]
@@ -5628,7 +5633,7 @@ company  = "interborough-rapid-transit"
 class    = "common"
 exchange = "NYSE"
 printed  = ["Interboro Rap. Transit", "Interb. Rap. Trans.", "Interboro. Rap. Transit", "Interboro. Rap. Trans.", "Interborough R. T.", "Interboro Rap. Transit.", "Interboro Rap. Tran.", "Interboro. Rap. Tran.", "Interboro Rapid Trans.", "Interboro Rapid Tran."]
-printed_star = ["Interboro Rap Tran", "Interboro Rapid Trans", "Interboro Rapid Transit", "Interboro Rap Trans"]
+printed_star = ["Interboro Rap Tran", "Interboro Rapid Trans", "Interboro Rapid Transit", "Interboro Rap Trans", "Interboro Rp Tr"]
 checked  = false
 
 [international-agricultural]
@@ -5682,7 +5687,7 @@ company  = "international-paper-power"
 class    = "preferred"
 exchange = "NYSE"
 printed  = ["Intl. P. & P. pf.", "Int. P. & P. pf.", "Int. P. & Pwr. pf.", "Int. Pap. & Pow. pf.", "Int. Paper & P. pf.", "Int. Pap. & Pr. pf.", "Int. Pap. & P. pf.", "Int. P. & Pwr. pf", "Int. Paper & Pow. pf.", "Int. Paper & Pw. pf.", "Intl. Pap. & Pr. pf.", "Int. Pap. & Pw. pf.", "Intl. Pap. & Pow. pf.", "Int. Pap. & Pwr., pf.", "Int. Paper & Pwr. pf."]
-printed_star = ["Intl Pap & Pwr pf", "Int Pap & Pow pf", "Intl Papr&Power pf", "Int Paper & Pwr pf"]
+printed_star = ["Intl Pap & Pwr pf", "Int Pap & Pow pf", "Intl Papr&Power pf", "Int Paper & Pwr pf", "Int Paper & Pw pf"]
 checked  = false
 
 [international-printing-ink]
@@ -5718,7 +5723,7 @@ company  = "international-railways-of-central-america"
 class    = "certificates"
 exchange = "NYSE"
 printed  = ["Int. Rys. of C. A. ctfs.", "Int. Rys. C. A. ctfs."]
-printed_star = ["Int Ry of Cent Amer ctfs", "Int'l R.R. of Cen. Am. cf", "Int Rys Cent Am ctfs"]
+printed_star = ["Int Ry of Cent Amer ctfs", "Int'l R.R. of Cen. Am. cf", "Int Rys Cent Am ctfs", "Int Rys Cnt Am ctfs"]
 checked  = false
 
 [international-railways-central-america-pf]
@@ -5807,7 +5812,7 @@ company  = "j-c-penney"
 class    = "common"
 exchange = "NYSE"
 printed  = ["Penney (J. C.)", "Penny (J. C.)"]
-printed_star = ["Penney (J C)", "Penney (J S)"]
+printed_star = ["Penney (J C)", "Penney (J S)", "Penney J C"]
 checked  = false
 
 [j-c-penney-pf]
@@ -5860,7 +5865,7 @@ company  = "julius-kayser"
 class    = "common"
 exchange = "NYSE"
 printed  = ["Kayser (J.) & Co.", "Kayser (J.) & Co. x d"]
-printed_star = ["Kayser Julius", "Kayser (J)", "Kayser (J) & Co"]
+printed_star = ["Kayser Julius", "Kayser (J)", "Kayser (J) & Co", "Kayser & Co"]
 checked  = false
 
 [kansas-city-southern-railway-pf]
@@ -6106,7 +6111,7 @@ company  = "louisville-nashville-railroad"
 class    = "common"
 exchange = "NYSE"
 printed  = ["Lou. & Nash.", "Louisv. & Nashv.", "Lou. & Nash", "Louisville & Nash.", "Louis. & Nash.", "Louis. & Nashville"]
-printed_star = ["Louis & Nash", "Louisville & Nash"]
+printed_star = ["Louis & Nash", "Louisville & Nash", "Louiv&Nash"]
 checked  = false
 
 [ludlum-steel-pf]
@@ -6186,7 +6191,7 @@ company  = "manhattan-railway-elevated"
 class    = "modified-guaranty"
 exchange = "NYSE"
 printed  = ["Man. Elev. m. g.", "Man. El. m.g. ex d.", "Man. Elev. mod. g.", "Man. El. m. g."]
-printed_star = ["Man Elev mod", "Manhat Elev mod gtd", "Man Elev mod g"]
+printed_star = ["Man Elev mod", "Manhat Elev mod gtd", "Man Elev mod g", "Man Elev m g"]
 checked  = false
 
 [manhattan-shirt]
@@ -6267,7 +6272,7 @@ company  = "mccrory-stores"
 class    = "class-a"
 exchange = "NYSE"
 printed  = ["McCrory Strs., A", "McCrory Strs. A", "McCrory Stores, A"]
-printed_star = ["McCrory Stores", "McCrory Stores A"]
+printed_star = ["McCrory Stores", "McCrory Stores A", "McCrory Strs A"]
 checked  = false
 
 [mccrory-stores-b]
@@ -6329,7 +6334,7 @@ company  = "metro-goldwyn-pictures"
 class    = "preferred"
 exchange = "NYSE"
 printed  = ["Metro-Gld. Pic. pf.", "Metro-Gold. P. pf.", "Met.-Gld. Pic. pf.", "Met.-Gld. Pict. pf.", "Metro-Gld. P. pf.", "Met.-Gold. P. pf.", "Metro-G. Pic. pf.", "Metro-Gold P. pf.", "Met.-Gold. Pic. pf.", "Metro.-Gld. P. pf."]
-printed_star = ["Metro Gold pf", "Metro-Gold pf", "Met Gold Pic pf", "Met-Gold Pic pf"]
+printed_star = ["Metro Gold pf", "Metro-Gold pf", "Met Gold Pic pf", "Met-Gold Pic pf", "M-G-M Pic pf"]
 checked  = false
 
 [mexican-petroleum-pf]
@@ -6381,7 +6386,7 @@ company  = "minneapolis-honeywell-regulator"
 class    = "common"
 exchange = "NYSE"
 printed  = ["Minn. H'well R.", "Minn. Honey. Reg.", "Min. Honeyw. Reg.", "Minn. Hon. Reg.", "Min. Honey. Reg.", "Minn. Honeyw. R.", "Minn.-Hon. Reg.", "Minn.-Honey. Reg.", "Minn. Honey Reg.", "Minn. Honey. R.", "M. Honeyw. Reg.", "Minn. Honey'll R.", "M. Honeywell Reg.", "Min. Hon'well Reg.", "Min. Honeywell R."]
-printed_star = ["Minn Honeywll", "Minn Honeywell", "Min Hon'w Reg", "Min-H'well Reg", "Minn-Hon Reg"]
+printed_star = ["Minn Honeywll", "Minn Honeywell", "Min Hon'w Reg", "Min-H'well Reg", "Minn-Hon Reg", "Minn Hwell"]
 checked  = false
 
 [minneapolis-moline-power-implement-pf]
@@ -6399,7 +6404,7 @@ company  = "minneapolis-st-louis-railroad"
 class    = "common"
 exchange = "NYSE"
 printed  = ["Minn. & St. Louis"]
-printed_star = ["Minneapolis & St. Louis", "Minn & St Louis", "Minne & St Louis"]
+printed_star = ["Minneapolis & St. Louis", "Minn & St Louis", "Minne & St Louis", "Minn & St L"]
 checked  = false
 
 [minneapolis-st-paul-sault-ste-marie-railway-pf]
@@ -6498,7 +6503,7 @@ company  = "national-bellas-hess"
 class    = "preferred"
 exchange = "NYSE"
 printed  = ["Nat. Bellas H. pf.", "Natl. Bellas H. pf."]
-printed_star = ["Nat Bellas Hess pf", "Nat Bella Hess pf"]
+printed_star = ["Nat Bellas Hess pf", "Nat Bella Hess pf", "Nat Bellas H pf"]
 checked  = false
 
 [national-biscuit-pf]
@@ -6838,7 +6843,7 @@ company  = "omnibus"
 class    = "preferred"
 exchange = "NYSE"
 printed  = ["Omnibus Corp. pf."]
-printed_star = ["Omnibus pf", "Omnibus Corp pf A"]
+printed_star = ["Omnibus pf", "Omnibus Corp pf A", "Omnibus pf (A)"]
 checked  = false
 
 [oppenheim-collins]
@@ -6883,7 +6888,7 @@ company  = "owens-illinois-glass"
 class    = "common"
 exchange = "NYSE"
 printed  = ["Owens Ill. Glass", "Owens Ill. Gl., x d."]
-printed_star = ["Owens Ill Glass"]
+printed_star = ["Owens Ill Glass", "Owens-Ill Glass"]
 checked  = false
 
 [p-lorillard-pf]
@@ -6918,7 +6923,7 @@ company  = "pacific-telephone-telegraph"
 class    = "common"
 exchange = "NYSE"
 printed  = ["Pacific T. & T.", "Pac. T. & T. s. 7 d.", "Pac. T. & T.", "Pac. Tel. & Tel."]
-printed_star = ["Pac Tel & Tel", "Pacific Tel & Tel", "Pacific Tel&Teleg"]
+printed_star = ["Pac Tel & Tel", "Pacific Tel & Tel", "Pacific Tel&Teleg", "Pacific Tel&Tel"]
 checked  = false
 
 [pacific-telephone-telegraph-pf]
@@ -6936,7 +6941,7 @@ company  = "panhandle-producing-refining"
 class    = "common"
 exchange = "NYSE"
 printed  = ["Panhandle P. & R.", "Panhandle P. & Ref."]
-printed_star = ["Panhandle P & R", "Panhandle Prod & Refg", "Panhandle Prod & Ref", "Panhandle Pro&Ref"]
+printed_star = ["Panhandle P & R", "Panhandle Prod & Refg", "Panhandle Prod & Ref", "Panhandle Pro&Ref", "Panhandle Prod & R"]
 checked  = false
 
 [panhandle-producing-refining-pf]
@@ -7150,7 +7155,7 @@ company  = "postal-telegraph-cable"
 class    = "preferred"
 exchange = "NYSE"
 printed  = ["Postal Tel. & C. pf.", "Postal T. & C. pf."]
-printed_star = ["Postal Tel & C pf", "Postal Tel & Cab 7% pf", "Postal Tel & Cable pf", "Postal Tel&Cable pf"]
+printed_star = ["Postal Tel & C pf", "Postal Tel & Cab 7% pf", "Postal Tel & Cable pf", "Postal Tel&Cable pf", "Postal Tel & Ca pf"]
 checked  = false
 
 [pressed-steel-car-pf]
@@ -7320,7 +7325,7 @@ company  = "radio-keith-orpheum"
 class    = "class-a"
 exchange = "NYSE"
 printed  = ["Radio-Keith-Orph., A", "Radio-Keith-Orph. A", "Radio-Keith, Orph., A."]
-printed_star = ["Radio-Keith-Orph A", "Radio Keith-Orp", "Radio-Keith-Orph (A)", "Radio-Keith-Orph"]
+printed_star = ["Radio-Keith-Orph A", "Radio Keith-Orp", "Radio-Keith-Orph (A)", "Radio-Keith-Orph", "Radio-Keith-Or"]
 checked  = false
 
 [railway-express-agency]
@@ -7452,7 +7457,7 @@ company  = "robert-reis"
 class    = "common"
 exchange = "NYSE"
 printed  = ["Reis (R.) & Co.", "Reis (R.) & Co"]
-printed_star = ["Reis (R) & Co", "Reis & Co", "Reis (Robert) & Co"]
+printed_star = ["Reis (R) & Co", "Reis & Co", "Reis (Robert) & Co", "Reis (Robert)"]
 checked  = false
 
 [royal-dutch-petroleum]
@@ -7531,7 +7536,7 @@ company  = "schulte-retail-stores"
 class    = "preferred"
 exchange = "NYSE"
 printed  = ["Schulte Ret. St. pf.", "Schulte Ret. S. pf.", "Schulte R. S. pf."]
-printed_star = ["Schulte Ret St pf", "Schulte Stores pf", "Schulte Ret Stor pf"]
+printed_star = ["Schulte Ret St pf", "Schulte Stores pf", "Schulte Ret Stor pf", "Schulte Ret Strs pf"]
 checked  = false
 
 [seagrave]
@@ -7650,7 +7655,7 @@ company  = "st-joseph-lead"
 class    = "common"
 exchange = "NYSE"
 printed  = ["St. Joseph Lead", "St. Joseph Lead x d."]
-printed_star = ["St Joseph Lead"]
+printed_star = ["St Joseph Lead", "St Joseph Ld"]
 checked  = false
 
 [st-louis-san-francisco-railway]
@@ -7762,7 +7767,7 @@ company  = "john-r-thompson"
 class    = "common"
 exchange = "NYSE"
 printed  = ["Thompson (J. R.)", "Thompson (J.R.)", "Thomp. (J.R.)", "Thomp. (J. R.)"]
-printed_star = ["Thompson J R", "Thompson (J R)"]
+printed_star = ["Thompson J R", "Thompson (J R)", "Thomp'n(JR)"]
 checked  = false
 
 [l-a-young-spring-wire]
@@ -7771,7 +7776,7 @@ company  = "l-a-young-spring-wire"
 class    = "common"
 exchange = "NYSE"
 printed  = ["Young Sp. & Wire", "Young. Sp. & Wire", "Young Sp. & W.", "Young S. & W."]
-printed_star = ["Young Spring", "Young (L A) S & W", "Young S & W", "Young Spring&W", "Young Spr & Wire"]
+printed_star = ["Young Spring", "Young (L A) S & W", "Young S & W", "Young Spring&W", "Young Spr & Wire", "Young S&W"]
 checked  = false
 
 [l-s-starrett]
@@ -7842,7 +7847,7 @@ company  = "rossia-insurance-company-of-america"
 class    = "common"
 exchange = "NYSE"
 printed  = ["Rossia Ins. of Am.", "Rossia Ins. of A.", "Rossia Ins., Am.", "Rossia Ins. Am.", "Rossia In. of Am.", "Ros. Ins. of Am.", "Ross. Ins. of Am."]
-printed_star = ["Rossia Ins", "Rossia Ins of Am", "Rossia Ins of Amer"]
+printed_star = ["Rossia Ins", "Rossia Ins of Am", "Rossia Ins of Amer", "Rossia Ins Am"]
 checked  = false
 
 [seaboard-air-line-railway]
@@ -7851,6 +7856,7 @@ company  = "seaboard-air-line-railway"
 class    = "common"
 exchange = "NYSE"
 printed  = ["Seaboard Air Line", "Seaboard Air L., cash"]
+printed_star = ["Seaboard Air L"]
 checked  = false
 
 [second-national-investors]
@@ -7892,7 +7898,7 @@ company  = "sharp-dohme"
 class    = "preferred"
 exchange = "NYSE"
 printed  = ["Sharp & Dohme pf.", "Sharp & D. pf.", "Sharp & Doh. pf.", "Sh. & Dohme pf xd."]
-printed_star = ["Sharp & Do pf", "Sharp & Dohme pf", "Sharp &Dohme pf"]
+printed_star = ["Sharp & Do pf", "Sharp & Dohme pf", "Sharp &Dohme pf", "Sharp & D pf"]
 checked  = false
 
 [sloss-sheffield-steel-iron]
@@ -7937,7 +7943,7 @@ company  = "south-porto-rico-sugar"
 class    = "common"
 exchange = "NYSE"
 printed  = ["So. Por. Rico Sug.", "So. Por. R. Sug.", "So. P. Rico Sug.", "So. P. R. Sugar", "S. Por. Rico Sug.", "So. P. Rico. Sug.", "So. Por. Rico S.", "So. P. R. S.", "So. P. R. Sug.", "S'n. P. Rico Sug.", "So. Por. Sug.", "So. Pto. Rico Sug.", "So. Por. R. Sugar"]
-printed_star = ["So Porto R Sug", "S Porto Rico Sug", "South Porto Sug", "So Port Ric Sug", "So P Rico Sug"]
+printed_star = ["So Porto R Sug", "S Porto Rico Sug", "South Porto Sug", "So Port Ric Sug", "So P Rico Sug", "Sou P Rico Sug"]
 checked  = false
 
 [south-porto-rico-sugar-pf]
@@ -8004,7 +8010,7 @@ company  = "southern-railway"
 class    = "preferred"
 exchange = "NYSE"
 printed  = ["Southern Rwy. pf.", "Southern Ry. pf.", "Southern Rway. pf.", "Southn. Railway pf.", "So. Railway pf", "So. Railway pf.", "South. Rway. pf.", "So. Rway. pf."]
-printed_star = ["Southern Ry pf", "Southern Railway pf"]
+printed_star = ["Southern Ry pf", "Southern Railway pf", "Southern Rwy pf"]
 checked  = false
 
 [spang-chalfant]
@@ -8022,7 +8028,7 @@ company  = "spang-chalfant"
 class    = "preferred"
 exchange = "NYSE"
 printed  = ["Spang-Chalfant pf.", "Spang-Chal. pf.", "Spang-Chalf. pf.", "Spang, Chalf't pf."]
-printed_star = ["Spang Chal pf", "Spang Chalf pf"]
+printed_star = ["Spang Chal pf", "Spang Chalf pf", "Spang-Chalfant pf"]
 checked  = false
 
 [sparks-withington]
@@ -8163,7 +8169,7 @@ shares   = 24843643
 shares_date = "1929-10-28"
 shares_source = "The New York Times, Oct. 29, 1929, page 1, shares listed"
 printed  = ["Stand. Oil of N. J.", "Std. Oil of N. J.", "Stand. Oil N. J.", "Stand. Oil of N.J."]
-printed_star = ["Stand Oil N J", "Stand Oil of NJ"]
+printed_star = ["Stand Oil N J", "Stand Oil of NJ", "Stand Oil of N J"]
 checked  = false
 
 [standard-oil-new-york]
@@ -8390,7 +8396,7 @@ company  = "texas-pacific-land-trust"
 class    = "common"
 exchange = "NYSE"
 printed  = ["Texas Pac. Land Tr.", "Texas Pac. Land Trust", "Texas Pac. Land. Tr."]
-printed_star = ["Texas Pac Land Tr", "Texas Pac Land Trust", "Tex Pacific Land Tr"]
+printed_star = ["Texas Pac Land Tr", "Texas Pac Land Trust", "Tex Pacific Land Tr", "Tex Pac Land Trust"]
 checked  = false
 
 [texas-pacific-railway]
@@ -8470,7 +8476,7 @@ company  = "timken-detroit-axle"
 class    = "common"
 exchange = "NYSE"
 printed  = ["Timken Det. Axle", "Timken Det. Ax.", "Timken D. Axle", "Timk. Det. Axle", "Timk. Det. Ax."]
-printed_star = ["Timkn Det Axle", "Timken Axle", "Timken Det Axle", "Timken-Detroit Axle"]
+printed_star = ["Timkn Det Axle", "Timken Axle", "Timken Det Axle", "Timken-Detroit Axle", "Timken-Detroit"]
 checked  = false
 
 [timken-roller-bearing]
@@ -8479,7 +8485,7 @@ company  = "timken-roller-bearing"
 class    = "common"
 exchange = "NYSE"
 printed  = ["Timken Roll. Bg.", "Timken Roller Bg.", "Timken Roller Brg.", "Timken Roller Br.", "Timken Roller Bear.", "Timk. Roller Bg.", "Timken Roller B."]
-printed_star = ["Timken Roller", "Timken Roll Bearing", "Timk Roll B", "Timken Roller Bg", "Timken Bearing"]
+printed_star = ["Timken Roller", "Timken Roll Bearing", "Timk Roll B", "Timken Roller Bg", "Timken Bearing", "Timken Roll Brg"]
 checked  = false
 
 [tobacco-products]
@@ -8650,7 +8656,7 @@ company  = "underwood-elliott-fisher"
 class    = "common"
 exchange = "NYSE"
 printed  = ["Und.-Ell.-Fish.", "Und-Ell.-Fish.", "Underwd.-Ell.-Fish.", "Und.-Ell.-Fisher", "Underwood-E.-F.", "Und.-Elliott-Fisher"]
-printed_star = ["Underw-El-Fish", "Underwood Elliott", "Underwood Ell", "Underwood-Ell-Fish", "Und-Ell-Fisher"]
+printed_star = ["Underw-El-Fish", "Underwood Elliott", "Underwood Ell", "Underwood-Ell-Fish", "Und-Ell-Fisher", "Underw-Ell-F"]
 checked  = false
 
 [underwood-elliott-fisher-pf]
@@ -8659,7 +8665,7 @@ company  = "underwood-elliott-fisher"
 class    = "preferred"
 exchange = "NYSE"
 printed  = ["Und.-Ell.-Fish. pf.", "Und.-Ell.-Fisher pf.", "Und.-Ell.-F. pf."]
-printed_star = ["Underwood Ell pf"]
+printed_star = ["Underwood Ell pf", "Underw-E-F pf"]
 checked  = false
 
 [union-bag-paper]
@@ -8668,6 +8674,7 @@ company  = "union-bag-paper"
 class    = "common"
 exchange = "NYSE"
 printed  = ["Un. Bag & Paper", "Union Bag & Paper", "Union Bag & Pap."]
+printed_star = ["Un Bag&Paper"]
 checked  = false
 
 [union-carbide-carbon]
@@ -8825,7 +8832,7 @@ company  = "united-electric-coal-companies"
 class    = "common"
 exchange = "NYSE"
 printed  = ["United El. Coal", "United Elec. Coal", "Un. Elec. Coal", "Unit. Elec. Coal"]
-printed_star = ["Utd Electric Coal", "Un Elec Coal", "United Elec Coal", "Unit Electric Coal"]
+printed_star = ["Utd Electric Coal", "Un Elec Coal", "United Elec Coal", "Unit Electric Coal", "Unit Elec Coal"]
 checked  = false
 
 [united-fruit]
@@ -8846,7 +8853,7 @@ shares   = 18646835
 shares_date = "1929-10-28"
 shares_source = "The New York Times, Oct. 29, 1929, page 1, shares listed"
 printed  = ["Un. Gas Imp.", "United Gas Imp.", "Un. Gas Imp. ex rts.", "United Gas I. w. i.", "United Gas Imp. w. i.", "Unit. Gas Imp. w. i.", "United G. Imp., w. i.", "Unit. Gas Imp., w. i.", "United Gas Imp., w. i.", "United Gas. Imp."]
-printed_star = ["Utd Gas & Imp", "United Gas & Imp", "Unit G & Im", "Utd Gas & Improv", "Unit Gas&Im"]
+printed_star = ["Utd Gas & Imp", "United Gas & Imp", "Unit G & Im", "Utd Gas & Improv", "Unit Gas&Im", "Unit Gas & I"]
 checked  = false
 
 [united-gas-improvement-pf]
@@ -8872,7 +8879,7 @@ company  = "united-paperboard"
 class    = "common"
 exchange = "NYSE"
 printed  = ["United Paperboard"]
-printed_star = ["Utd Paperboard", "United Paperbd", "Uni Paperbd"]
+printed_star = ["Utd Paperboard", "United Paperbd", "Uni Paperbd", "Unit Paperb'd"]
 checked  = false
 
 [united-piece-dye-works]
@@ -8917,7 +8924,7 @@ company  = "united-states-pipe-foundry"
 class    = "common"
 exchange = "NYSE"
 printed  = ["U. S. Pipe & Fdy.", "U. S. Pipe & Fdry.", "U. S. Pipe & Fdy. x d", "U. S. Pipe & Fdry"]
-printed_star = ["U S Pipe & Fdry", "U S Pipe & Fdy", "U S Pipe&Fdy"]
+printed_star = ["U S Pipe & Fdry", "U S Pipe & Fdy", "U S Pipe&Fdy", "U S Pipe & F"]
 checked  = false
 
 [united-states-pipe-foundry-1st-pf]
@@ -8926,7 +8933,7 @@ company  = "united-states-pipe-foundry"
 class    = "first-preferred"
 exchange = "NYSE"
 printed  = ["U. S. P. & F. 1st pf.", "U. S. P.&F. 1st pf", "U.S.P. & F. 1st pf.", "U. S. P.&F. 1st pf.", "U. S. P. & F. 1st pf. x d.", "U. S. P.&F.1st pf.", "U. S. P.& F.1st pf."]
-printed_star = ["U S Pipe 1st pf", "U S Ppe & Fd 1st pf", "U S Pipe&Fy 1st pf", "U S Pipe 1st", "U S Pipe & F 1st"]
+printed_star = ["U S Pipe 1st pf", "U S Ppe & Fd 1st pf", "U S Pipe&Fy 1st pf", "U S Pipe 1st", "U S Pipe & F 1st", "U S P&F 1st pf"]
 checked  = false
 
 [united-states-pipe-foundry-2d-pf]
@@ -8962,7 +8969,7 @@ company  = "united-states-smelting-refining-mining"
 class    = "common"
 exchange = "NYSE"
 printed  = ["U. S. Smelt. Ref.", "U. S. Smelt. & Ref.", "U. S. Smelt., Ref.", "U. S. Sm. & Ref.", "U. S. Sm. Ref.", "U. S. Smelt. R., x d", "U. S. Smelt. & R."]
-printed_star = ["U S Smelt Ref", "U S Smelt & Ref", "U. S Smelt. & R.", "U S Smelting & Ref", "U S Smtg & Ref", "U S Sm R&M"]
+printed_star = ["U S Smelt Ref", "U S Smelt & Ref", "U. S Smelt. & R.", "U S Smelting & Ref", "U S Smtg & Ref", "U S Sm R&M", "U S Sm Ref&M"]
 checked  = false
 
 [united-states-smelting-refining-mining-pf]
@@ -9046,7 +9053,7 @@ company  = "universal-leaf-tobacco"
 class    = "preferred"
 exchange = "NYSE"
 printed  = ["Univ. Leaf Tob. pf.", "Univ. Leaf Tob. pf", "Univ. Leaf T. pf."]
-printed_star = ["Univ Leaf Tob pf", "Univ. Leaf pf"]
+printed_star = ["Univ Leaf Tob pf", "Univ. Leaf pf", "Unv Leaf Tob pf"]
 checked  = false
 
 [universal-pipe-radiator]
@@ -9108,7 +9115,7 @@ company  = "van-raalte"
 class    = "first-preferred"
 exchange = "NYSE"
 printed  = ["Van Raalte 1st pf."]
-printed_star = ["Van Raalte 1st pf", "†Van Raalte 1st pf"]
+printed_star = ["Van Raalte 1st pf", "†Van Raalte 1st pf", "VanRaalte1st pf"]
 checked  = false
 
 [vanadium-america]
@@ -9333,7 +9340,7 @@ company  = "warren-foundry-pipe"
 class    = "common"
 exchange = "NYSE"
 printed  = ["Warren Fdry. & Pipe", "Warren Fdy. & Pipe", "Warren Fndry. & Pipe", "Warren Bdry. & Pipe", "Warr. Fdy. & Pipe", "Warren Fdry. & P."]
-printed_star = ["Warren Fdry & Pipe", "Warren Fdy & Pipe", "Warren Fd & P", "Warren Found & P"]
+printed_star = ["Warren Fdry & Pipe", "Warren Fdy & Pipe", "Warren Fd & P", "Warren Found & P", "Warren F&P"]
 checked  = false
 
 [webster-eisenlohr]
@@ -9351,7 +9358,7 @@ company  = "wesson-oil-snowdrift"
 class    = "common"
 exchange = "NYSE"
 printed  = ["Wesson Oil & Snow.", "Wesson Oil & Snow", "Wesson O. & S.", "Wesson Oil & S.", "Wesson Oil & Sno.", "Wessen Oil & Snow", "Wesson Oil & Sn.", "Wesson O. & Sno.", "Wesson Oil & Snw."]
-printed_star = ["Wess Oil & Snow", "Wesson Oil & Snowdrift", "Wesson Oil & S", "Wesson Oil & Sn", "Wesson O & Sn"]
+printed_star = ["Wess Oil & Snow", "Wesson Oil & Snowdrift", "Wesson Oil & S", "Wesson Oil & Sn", "Wesson O & Sn", "Wesson O & S"]
 checked  = false
 
 [wesson-oil-snowdrift-pf]
@@ -9431,7 +9438,7 @@ company  = "western-maryland-railway"
 class    = "common"
 exchange = "NYSE"
 printed  = ["Western Maryland", "West. Maryland"]
-printed_star = ["Western Mary"]
+printed_star = ["Western Mary", "Western Md"]
 checked  = false
 
 [western-maryland-railway-2d-pf]
@@ -9479,7 +9486,7 @@ company  = "westinghouse-air-brake"
 class    = "common"
 exchange = "NYSE"
 printed  = ["Westingh. Air Bke.", "Westingh. A. B.", "Westinghouse A. B.", "Westing. Air Bk. xd", "Westingh. A. Brake", "Westing. Air Bke.", "Westingh. Air Br.", "Westingh. Air B.", "Westingh. Air Bk."]
-printed_star = ["Westngh Air Brk", "Westingh Air Br", "Westingh Air", "Westinghouse Air B", "Westing'se Air B"]
+printed_star = ["Westngh Air Brk", "Westingh Air Br", "Westingh Air", "Westinghouse Air B", "Westing'se Air B", "Westingh'se AB"]
 checked  = false
 
 [westinghouse-electric-manufacturing]
@@ -9659,7 +9666,7 @@ company  = "wilson-co"
 class    = "preferred"
 exchange = "NYSE"
 printed  = ["Wilson & Co. pf.", "Wilson & Co., pf."]
-printed_star = ["Wilson & Co pf", "Wilson pf"]
+printed_star = ["Wilson & Co pf", "Wilson pf", "Wilson&Co pf"]
 checked  = false
 
 [wm-wrigley-jr]
@@ -9668,7 +9675,7 @@ company  = "wm-wrigley-jr"
 class    = "common"
 exchange = "NYSE"
 printed  = ["Wrigley (W. Jr.)", "Wrigley (W.) Jr.", "Wrigley (W., Jr.)", "Wrigley (W. J.)", "Wrigley (Wm. Jr.)"]
-printed_star = ["Wrigley Wm", "Wrigley Jr (Wm)", "Wrigley, jr", "Wrigley (Wm)"]
+printed_star = ["Wrigley Wm", "Wrigley Jr (Wm)", "Wrigley, jr", "Wrigley (Wm)", "Wrigley(W Jr)"]
 checked  = false
 
 [worthington-pump-machinery]
@@ -9677,7 +9684,7 @@ company  = "worthington-pump-machinery"
 class    = "common"
 exchange = "NYSE"
 printed  = ["Worthington Pump"]
-printed_star = ["Worthing Pump & Mach", "Worth P & M"]
+printed_star = ["Worthing Pump & Mach", "Worth P & M", "Worthington Pmp"]
 checked  = false
 
 [worthington-pump-machinery-pf-a]
@@ -9686,7 +9693,7 @@ company  = "worthington-pump-machinery"
 class    = "preferred class-a"
 exchange = "NYSE"
 printed  = ["Worth. Pump pf. A", "Worth. Pump pf., A", "Worth. Pump. pf. A"]
-printed_star = ["Worth Pump & M pf A", "Wor P & M pf A"]
+printed_star = ["Worth Pump & M pf A", "Wor P & M pf A", "Worth Pump pf A"]
 checked  = false
 
 [worthington-pump-machinery-pf-b]
@@ -9704,7 +9711,7 @@ company  = "yale-towne-manufacturing"
 class    = "common"
 exchange = "NYSE"
 printed  = ["Yale & Towne Mfg.", "Yale & Towne M.", "Yale & Towne", "Yale & T. Mfg."]
-printed_star = ["Yale & Towne Mfg"]
+printed_star = ["Yale & Towne Mfg", "Yale&Towne"]
 checked  = false
 
 [yellow-truck-coach-manufacturing]
@@ -9713,7 +9720,7 @@ company  = "yellow-truck-coach-manufacturing"
 class    = "common"
 exchange = "NYSE"
 printed  = ["Yellow Truck & Coach", "Yel. Truck & Coach", "Yellow Tr. & Coach", "Yellow Truck & Coach.", "Yellow T. & C.", "Yel. Tr. & Coach", "Yelloy Truck & Coach"]
-printed_star = ["Yellow Truck & C", "Yellow Trk & Coach", "Yell Tr & C", "Yellow Truck"]
+printed_star = ["Yellow Truck & C", "Yellow Trk & Coach", "Yell Tr & C", "Yellow Truck", "Yelloy Truck"]
 checked  = false
 
 [yellow-truck-coach-manufacturing-pf]
@@ -9731,7 +9738,7 @@ company  = "youngstown-sheet-tube"
 class    = "common"
 exchange = "NYSE"
 printed  = ["Young. Sheet & T.", "Young. S. & T.", "Young. Sh. & T.", "Youngs. Sheet & T.", "Youngstown S. & T.", "Young. Sh. & Tube", "Young Sheet & T.", "Young. Sht. & T."]
-printed_star = ["Young Sheet & T", "Youngstown Sh & Tube", "Young Sh & T", "Youngston Sheet & T", "Youngstown Sh&Tu", "Youngstown Sh & T"]
+printed_star = ["Young Sheet & T", "Youngstown Sh & Tube", "Young Sh & T", "Youngston Sheet & T", "Youngstown Sh&Tu", "Youngstown Sh & T", "Youngstown S & T"]
 checked  = false
 
 [zenith-radio]
@@ -9953,7 +9960,7 @@ company  = "kresge-department-stores"
 class    = "preferred"
 exchange = "NYSE"
 printed  = ["Kresge Dept. Strs. pf.", "Kresge Dept. St. pf.", "Kresge Dept. Stores pf."]
-printed_star = ["Kresge Dept Stores pf", "Kresge Dept Store pf", "Kresge Dept Strs pf"]
+printed_star = ["Kresge Dept Stores pf", "Kresge Dept Store pf", "Kresge Dept Strs pf", "Kresge Dep Strs pf"]
 checked  = false
 
 [laclede-gas-light]
@@ -9962,6 +9969,7 @@ company  = "laclede-gas-light"
 class    = "common"
 exchange = "NYSE"
 printed  = ["Laclede Gas"]
+printed_star = ["Laclede Gas St L"]
 checked  = false
 
 [mccrory-stores-pf]
@@ -10041,7 +10049,7 @@ company  = "pere-marquette-railway"
 class    = "prior-preferred"
 exchange = "NYSE"
 printed  = ["Pere Marq. pr. pf.", "Pere M. pr. pf. x d."]
-printed_star = ["Pere Marq pr pf", "Pere Marquette pr pf"]
+printed_star = ["Pere Marq pr pf", "Pere Marquette pr pf", "Pere Marquet pr pf"]
 checked  = false
 
 [royal-baking-powder]
@@ -10158,7 +10166,7 @@ company  = "consolidated-cigar"
 class    = "preferred"
 exchange = "NYSE"
 printed  = ["Cons. Cigar pf.", "Con. Cigar pf."]
-printed_star = ["Consol Cig pf", "Consol Cigars pf"]
+printed_star = ["Consol Cig pf", "Consol Cigars pf", "Consol Cigar pf"]
 checked  = false
 
 [cuban-dominican-sugar]
@@ -10255,7 +10263,7 @@ company  = "railroad-securities"
 class    = "Illinois Central stock certificates"
 exchange = "NYSE"
 printed  = ["R.R. Sec. Ill. C. stk. c.", "R. R. Sec. Ill. C. stk. c.", "R.R. Sec., Ill. C. stk. c.", "R.R. Sec. I.C. stk. c.", "R. R. Sec. I. C.stk.c.", "R.R. Sec. Ill.C.stk.c.", "R. R. Sec. Ill. C stk. c", "R.R. Sec. Ill. C stk. c.", "R. R. Sec. Ill. C stk. c.", "R. R. Sec. Ill., C stk. c."]
-printed_star = ["R R Sec I C stk C", "Railroad Sec", "R R Sec Ill Cen ctfs", "RR Sec Ill Cent Stk"]
+printed_star = ["R R Sec I C stk C", "Railroad Sec", "R R Sec Ill Cen ctfs", "RR Sec Ill Cent Stk", "R R Sec Ill Central"]
 checked  = false
 
 [republic-brass]
@@ -10337,7 +10345,7 @@ company  = "american-la-france-foamite"
 class    = "preferred"
 exchange = "NYSE"
 printed  = ["Am. La F. & Foam. pf.", "Am. La F. & Fm. pf.", "Am. La F. & Foam. pf", "Am. La F. & F. pf.", "Am. La F. & Foam.pf.", "Am. La F. Foam. pf.", "Am. La F. & Foa. pf.", "Am. La. F. & Foam. pf."]
-printed_star = ["Am-La France & Foam pf", "Am La Fr & Foam pf", "Am La Fr & Fom pf"]
+printed_star = ["Am-La France & Foam pf", "Am La Fr & Foam pf", "Am La Fr & Fom pf", "Am La France pf"]
 checked  = false
 
 [booth-fisheries-1st-pf]
@@ -10418,7 +10426,7 @@ company  = "federal-light-traction"
 class    = "common"
 exchange = "NYSE"
 printed  = ["Fed. Lt. & Trac.", "Fed. Lt. & Tr.", "Fed. L. & T."]
-printed_star = ["Feder Lt & Tr", "Fed Lt&Trac"]
+printed_star = ["Feder Lt & Tr", "Fed Lt&Trac", "Fed Lt & Trac"]
 checked  = false
 
 [general-asphalt-pf]
@@ -10488,7 +10496,7 @@ company  = "robert-reis"
 class    = "first-preferred"
 exchange = "NYSE"
 printed  = ["Reis (R.)&Co. 1st pf.", "Reis (R.) & Co. 1st pf.", "Reis (R.) Co. 1st pf.", "Reis (R.) 1st pf.", "Reis(R.) & Co. 1st pf.", "Reis(R.)&Co. 1st pf.", "Reis (R.) & Co. pf."]
-printed_star = ["Reis (R)&Co 1st", "Reis & Co 1st pf", "Reis (R) & Co 1st pf"]
+printed_star = ["Reis (R)&Co 1st", "Reis & Co 1st pf", "Reis (R) & Co 1st pf", "Reis (Robert) 1st pf"]
 checked  = false
 
 [tide-water-oil]
@@ -10505,7 +10513,7 @@ company  = "universal-pictures"
 class    = "first-preferred"
 exchange = "NYSE"
 printed  = ["Univ. Pict. 1st pf.", "Univ. Pic. 1st pf."]
-printed_star = ["Univ Pict 1st pf", "Univ. Pict. 1st pf", "Univ Pictures 1st pf"]
+printed_star = ["Univ Pict 1st pf", "Univ. Pict. 1st pf", "Univ Pictures 1st pf", "UnivPictures 1st pf"]
 checked  = false
 
 [vulcan-detinning-pf]
@@ -10632,7 +10640,7 @@ company  = "havana-electric-railway-light-power"
 class    = "common"
 exchange = "NYSE"
 printed  = ["Havana Elec. Rway.", "Havana Electric Ry.", "Havana Electric Rwy.", "Havana Electric Rway.", "Havana Elec. Ry.", "Havana Elec. Railway"]
-printed_star = ["Havana El Ry"]
+printed_star = ["Havana El Ry", "Havana Elec Ry"]
 checked  = false
 
 [j-i-case-pf]
@@ -10668,7 +10676,7 @@ company  = "norfolk-western-railway"
 class    = "preferred"
 exchange = "NYSE"
 printed  = ["Norf. & West. pf.", "Norfolk & West. pf.", "Norfolk & W. pf."]
-printed_star = ["Norfolk & West pf", "Norf & Westn pf"]
+printed_star = ["Norfolk & West pf", "Norf & Westn pf", "Norf & West pf"]
 checked  = false
 
 [the-fair-pf]
@@ -10702,7 +10710,7 @@ name     = "Northwestern Telegraph Company"
 class    = "common"
 exchange = "NYSE"
 printed  = ["Northwest Tel."]
-printed_star = ["Northwestern Teleg", "Northwest Tele"]
+printed_star = ["Northwestern Teleg", "Northwest Tele", "Northwest Tel"]
 checked  = false
 
 [pacific-coast]
@@ -10753,7 +10761,7 @@ company  = "hercules-powder"
 class    = "preferred"
 exchange = "NYSE"
 printed  = ["Herc. Powder pf.", "Hercules Powder pf.", "Hercules Powd. pf.", "Hercules Pwdr. pf."]
-printed_star = ["Hercules Pow pf", "Hercules Powder pf"]
+printed_star = ["Hercules Pow pf", "Hercules Powder pf", "Hercules Pw pf"]
 checked  = false
 
 [s-s-kresge-pf]
@@ -10807,7 +10815,7 @@ company  = "eastman-kodak"
 class    = "preferred"
 exchange = "NYSE"
 printed  = ["Eastman Kodak pf.", "East. Kodak pf.", "Eastman Kod. pf."]
-printed_star = ["Eastman Kod pf", "Eastman Kodak pf"]
+printed_star = ["Eastman Kod pf", "Eastman Kodak pf", "Eastman-Kod pf"]
 checked  = false
 
 [harbison-walker-refractories-pf]
@@ -10816,7 +10824,7 @@ company  = "harbison-walker-refractories"
 class    = "preferred"
 exchange = "NYSE"
 printed  = ["Harb. W. Ref. pf.", "Harb. Walk. Ref. pf", "Harb. Walk. Ref. pf.", "Harb. Walk. R. pf."]
-printed_star = ["Harbison Walker pf"]
+printed_star = ["Harbison Walker pf", "Harbison&W pf"]
 checked  = false
 
 [pittsburgh-youngstown-ashtabula-railway-pf]
@@ -10904,7 +10912,7 @@ name     = "McIntyre Porcupine Mines, Limited"
 class    = "common"
 exchange = "NYSE"
 printed  = ["McIntyre Porc. M."]
-printed_star = ["McIntyre Porc Min", "McIntyrePorcMines", "McIntyr Por M", "McIntyre P M"]
+printed_star = ["McIntyre Porc Min", "McIntyrePorcMines", "McIntyr Por M", "McIntyre P M", "McIntyre PM"]
 checked  = false
 
 [market-street-railway]
@@ -11060,7 +11068,7 @@ company  = "mclellan-stores"
 class    = "preferred"
 exchange = "NYSE"
 printed  = ["McClellan Stores pf.", "McLellan Strs. pf.", "McLellan Stores pf."]
-printed_star = ["McLellan Stores pf", "McLellan Stores pf A"]
+printed_star = ["McLellan Stores pf", "McLellan Stores pf A", "McLellan Strs pf"]
 checked  = false
 
 [alleghany-pf-rec]
@@ -11455,7 +11463,7 @@ name     = "Caterpillar Tractor Company"
 class    = "common"
 exchange = "NYSE"
 printed  = ["Caterpillar Tractor", "Caterpillar Trac."]
-printed_star = ["Caterpillar Trac", "Caterp Trac"]
+printed_star = ["Caterpillar Trac", "Caterp Trac", "Caterpillar Tr"]
 checked  = false
 
 [continental-shares]
@@ -11488,7 +11496,7 @@ name     = "W. F. Hall Printing Company"
 class    = "common"
 exchange = "NYSE"
 printed  = ["Hall (W. F.) Ptg.", "Hall (F.W.) Print.", "Hall (W. F.) Print"]
-printed_star = ["Hall Printing", "Hall (W F) Print Co", "Hall W F) Printing"]
+printed_star = ["Hall Printing", "Hall (W F) Print Co", "Hall W F) Printing", "Hall W F Printing"]
 checked  = false
 
 [firestone-tire-rubber]
@@ -11496,7 +11504,7 @@ name     = "Firestone Tire & Rubber Company"
 class    = "common"
 exchange = "NYSE"
 printed  = ["Firestone T. & R."]
-printed_star = ["Firestone Tire", "Firestone Tir & Rub", "Firestone T & R", "Firestone T&R"]
+printed_star = ["Firestone Tire", "Firestone Tir & Rub", "Firestone T & R", "Firestone T&R", "Firestone"]
 checked  = false
 
 [ann-arbor-railroad]
@@ -11646,7 +11654,7 @@ company  = "alleghany"
 class    = "preferred with-$30-warrants"
 exchange = "NYSE"
 printed  = ["Alle. pf. with $30 w"]
-printed_star = ["Alleg Corp $30 ww", "Alleg Corp pf $30ww", "Alleg Cp pf $30 ww"]
+printed_star = ["Alleg Corp $30 ww", "Alleg Corp pf $30ww", "Alleg Cp pf $30 ww", "Alleg-Cp pf $30 ww"]
 checked  = false
 
 [alleghany-pf-40w]
@@ -11806,7 +11814,7 @@ company  = "commonwealth-southern"
 class    = "preferred"
 exchange = "NYSE"
 printed  = ["Cmwth. & S. pf."]
-printed_star = ["Comm & Southn pf", "Comwlth & Sou pf"]
+printed_star = ["Comm & Southn pf", "Comwlth & Sou pf", "Comwlth & S pf"]
 checked  = false
 
 [consolidated-cigar-prior-pf-xw]
@@ -11840,7 +11848,7 @@ name     = "Federal Screw Works"
 class    = "common"
 exchange = "NYSE"
 printed  = ["Fed. Screw Works"]
-printed_star = ["Federal Screw", "Federal Screw Wks"]
+printed_star = ["Federal Screw", "Federal Screw Wks", "Fed Screw Works"]
 checked  = false
 
 [fourth-national-investors]
@@ -11974,7 +11982,7 @@ name     = "Insuranshares Certificates, Inc. (Maryland)"
 class    = "common"
 exchange = "NYSE"
 printed  = ["Ins'sh. ctfs. (Md.)"]
-printed_star = ["Insuransh ctfs (Md)", "Insuranshares (Md)"]
+printed_star = ["Insuransh ctfs (Md)", "Insuranshares (Md)", "Insur Sh ct Md"]
 checked  = false
 
 [interlake-iron]
@@ -11989,7 +11997,7 @@ name     = "International Carriers, Ltd."
 class    = "common"
 exchange = "NYSE"
 printed  = ["Int. Carriers, Ltd."]
-printed_star = ["Intl Carriers, Ltd", "Int Carriers Ltd"]
+printed_star = ["Intl Carriers, Ltd", "Int Carriers Ltd", "Int-Carriers Ltd"]
 checked  = false
 
 [international-combustion-engineering-pf-ctfs]
@@ -12007,7 +12015,7 @@ company  = "international-mercantile-marine"
 class    = "common"
 exchange = "NYSE"
 printed  = ["Int. Mercan. Marine"]
-printed_star = ["Intl Mer Marine", "Int Merchant Marine"]
+printed_star = ["Intl Mer Marine", "Int Merchant Marine", "Int Mercant Marine"]
 checked  = false
 
 [kolster-radio-ctfs]
@@ -12130,7 +12138,7 @@ name     = "Petroleum Corporation of America"
 class    = "common"
 exchange = "NYSE"
 printed  = ["Pet. Corp. of Am."]
-printed_star = ["Petroleum Corp", "Petrol Corp of Am"]
+printed_star = ["Petroleum Corp", "Petrol Corp of Am", "Petrol Corp"]
 checked  = false
 
 [pittsburgh-united]
@@ -12261,7 +12269,7 @@ name     = "Thompson-Starrett Company"
 class    = "preferred"
 exchange = "NYSE"
 printed  = ["Thompson-Star. pf."]
-printed_star = ["Thomp-Starr pf", "Thompson-Staret pf"]
+printed_star = ["Thomp-Starr pf", "Thompson-Staret pf", "Thompson Star pf"]
 checked  = false
 
 [transamerica]
@@ -12270,7 +12278,7 @@ company  = "transamerica-corporation"
 class    = "common"
 exchange = "NYSE"
 printed  = ["Transamerica Corp."]
-printed_star = ["Transamerica", "Transamerica Corp"]
+printed_star = ["Transamerica", "Transamerica Corp", "TransamCp"]
 checked  = false
 
 [tri-continental]
@@ -12320,7 +12328,7 @@ checked  = false
 
 [bigelow-sanford-carpet]
 name     = "Bigelow-Sanford Carpet Company"
-printed_star = ["Bigelow-Sanford"]
+printed_star = ["Bigelow-Sanford", "Bigelow-San"]
 class    = "common"
 exchange = "NYSE"
 checked  = false
@@ -12341,7 +12349,7 @@ checked  = false
 
 [columbia-pictures-ctfs]
 name     = "Columbia Pictures Corporation"
-printed_star = ["Columbia Pic ctfs", "Columbia Pict vtc"]
+printed_star = ["Columbia Pic ctfs", "Columbia Pict vtc", "Colum Pic vtc"]
 class    = "certificates"
 exchange = "NYSE"
 checked  = false
@@ -12355,21 +12363,21 @@ checked  = false
 
 [consolidated-oil]
 name     = "Consolidated Oil Corporation"
-printed_star = ["Consol Oil Corp"]
+printed_star = ["Consol Oil Corp", "Consol Oil"]
 class    = "common"
 exchange = "NYSE"
 checked  = false
 
 [davega-stores]
 name     = "Davega Stores Corporation"
-printed_star = ["Davega Stores"]
+printed_star = ["Davega Stores", "Davega Strs"]
 class    = "common"
 exchange = "NYSE"
 checked  = false
 
 [douglas-aircraft]
 name     = "Douglas Aircraft Company"
-printed_star = ["Doug Aircraft"]
+printed_star = ["Doug Aircraft", "Douglas Aircraft"]
 class    = "common"
 exchange = "NYSE"
 checked  = false
@@ -12397,7 +12405,7 @@ checked  = false
 
 [electric-musical-industries]
 name     = "Electric & Musical Industries, Ltd."
-printed_star = ["Elec & Musical Instr"]
+printed_star = ["Elec & Musical Instr", "Elec & Musical Inst"]
 class    = "common"
 exchange = "NYSE"
 checked  = false
@@ -12467,14 +12475,14 @@ checked  = false
 
 [noranda-mines]
 name     = "Noranda Mines, Ltd."
-printed_star = ["Noranda Min", "Noranda"]
+printed_star = ["Noranda Min", "Noranda", "Noranda Mines"]
 class    = "common"
 exchange = "NYSE"
 checked  = false
 
 [peoples-drug-stores-pf]
 name     = "Peoples Drug Stores, Inc."
-printed_star = ["Peoples D S pf"]
+printed_star = ["Peoples D S pf", "Peop Drug pf"]
 class    = "preferred"
 exchange = "NYSE"
 checked  = false
@@ -12502,7 +12510,7 @@ checked  = false
 
 [seaboard-oil-delaware]
 name     = "Seaboard Oil Company of Delaware"
-printed_star = ["Seaboard Oil Del", "Seab'd O Del"]
+printed_star = ["Seaboard Oil Del", "Seab'd O Del", "Seab'd Oil Del"]
 class    = "common"
 exchange = "NYSE"
 checked  = false
@@ -12595,7 +12603,7 @@ checked  = false
 name     = "Diamond Match Company"
 class    = "preferred"
 exchange = "NYSE"
-printed_star = ["Diamond Mach pf"]
+printed_star = ["Diamond Mach pf", "Diamnd Mch pf"]
 checked  = false
 
 [engineers-public-service-pf-6]
@@ -12658,7 +12666,7 @@ checked  = false
 name     = "Pacific Western Oil Corporation"
 class    = "common"
 exchange = "NYSE"
-printed_star = ["Pac West Oil"]
+printed_star = ["Pac West Oil", "Pacific Western Oil"]
 checked  = false
 
 [paramount-publix-ctfs]
@@ -12679,7 +12687,7 @@ checked  = false
 name     = "Roan Antelope Copper Mines, Ltd."
 class    = "American shares"
 exchange = "NYSE"
-printed_star = ["Roan Antelope C M"]
+printed_star = ["Roan Antelope C M", "Roan Antelope"]
 checked  = false
 
 [schenley-distillers]
@@ -12700,7 +12708,7 @@ checked  = false
 name     = "Standard Gas & Electric Company"
 class    = "preferred ($7)"
 exchange = "NYSE"
-printed_star = ["Stand Gas&El pf"]
+printed_star = ["Stand Gas&El pf", "Stand G&E pf"]
 checked  = false
 
 [sterling-products]
@@ -12736,4 +12744,53 @@ name     = "Wheeling Steel Corporation"
 class    = "common"
 exchange = "NYSE"
 printed_star = ["Wheeling Steel"]
+checked  = false
+
+[american-smelting-refining-2d-pf]
+name     = "American Smelting & Refining Company"
+class    = "second-preferred (6%)"
+exchange = "NYSE"
+printed_star = ["Am Sm & Ref 6% pf"]
+checked  = false
+
+[american-writing-paper]
+name     = "American Writing Paper Company"
+class    = "common"
+exchange = "NYSE"
+printed_star = ["Am Writing Paper"]
+checked  = false
+
+[national-aviation]
+name     = "National Aviation Corporation"
+class    = "common"
+exchange = "NYSE"
+printed_star = ["Nat Aviation"]
+checked  = false
+
+[walgreen]
+name     = "Walgreen Company"
+class    = "common"
+exchange = "NYSE"
+printed_star = ["Walgreen Co"]
+checked  = false
+
+[crown-cork-seal-pf]
+name     = "Crown Cork & Seal Company"
+class    = "preferred"
+exchange = "NYSE"
+printed_star = ["Crown C&S pf"]
+checked  = false
+
+[general-refractories-ctfs]
+name     = "General Refractories Company"
+class    = "voting trust certificates"
+exchange = "NYSE"
+printed_star = ["Gen Refrac vtc"]
+checked  = false
+
+[lily-tulip-cup]
+name     = "Lily-Tulip Cup Corporation"
+class    = "common"
+exchange = "NYSE"
+printed_star = ["Lily Tulip Cup"]
 checked  = false
