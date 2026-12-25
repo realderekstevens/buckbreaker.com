@@ -540,7 +540,7 @@ company  = "bohn-aluminum-brass"
 class    = "common"
 exchange = "NYSE"
 printed  = ["Bohn Al. & Brass", "Bohn Al. & Brass.", "Bohn A. & Brass", "Bohn Al. & Br.", "Bohn. Al. & Brass"]
-printed_star = ["Bohn Alumn&B", "Bohn Alum", "Bohn Alum & Br", "Bohn Alumn & Brass", "Bohn Alum'n", "Bohn Alumn&Br", "Bohn Alumn& Br", "Bon Alum & B"]
+printed_star = ["Bohn Alumn&B", "Bohn Alum", "Bohn Alum & Br", "Bohn Alumn & Brass", "Bohn Alum'n", "Bohn Alumn&Br", "Bohn Alumn& Br", "Bon Alum & B", "Bohn Alum & B"]
 checked  = false
 
 [booth-fisheries]
@@ -2431,7 +2431,7 @@ company  = "new-york-chicago-st-louis-railroad"
 class    = "common"
 exchange = "NYSE"
 printed  = ["N. Y. Chi. & St. L.", "N. Y., Chi. & St. L.", "N. Y., Chi. & StL.", "N. Y., C. & St. L."]
-printed_star = ["N Y Chi & St L", "N Y Chi & St. Louis", "NY Chicago & StL", "N Y Chicago & St L"]
+printed_star = ["N Y Chi & St L", "N Y Chi & St. Louis", "NY Chicago & StL", "N Y Chicago & St L", "N Y Chi & St Louis"]
 checked  = false
 
 [new-york-new-haven-hartford-railroad]
@@ -3464,7 +3464,7 @@ company  = "armour-co-delaware"
 class    = "preferred"
 exchange = "NYSE"
 printed  = ["Armour of Del. pf.", "Arm. of Del. pf.", "Armour of Del pf.", "Armour of Del. pf", "Armour of D. pf."]
-printed_star = ["Armour Del pf", "Armour of Del pf", "Armour(Del) pf"]
+printed_star = ["Armour Del pf", "Armour of Del pf", "Armour(Del) pf", "Armour (Del) pf"]
 checked  = false
 
 [armour-illinois-a]
@@ -6572,7 +6572,7 @@ company  = "national-lead"
 class    = "preferred class-b"
 exchange = "NYSE"
 printed  = ["Nat. Lead pf. B", "Natl. Lead pf., B", "Nat. Lead pf., B", "Nat. Lead pf., B, x d", "Nat. L. pf., B, s. 14 d.", "Natl. Lead pf. B"]
-printed_star = ["Nat Lead pf B", "Natl Lead pf B", "Nat Lead pf (B)", "Natl Lead pf(B)"]
+printed_star = ["Nat Lead pf B", "Natl Lead pf B", "Nat Lead pf (B)", "Natl Lead pf(B)", "Natl Lead pf (B)"]
 checked  = false
 
 [national-radiator]
@@ -7216,7 +7216,7 @@ company  = "public-service-corporation-of-new-jersey"
 class    = "preferred"
 exchange = "NYSE"
 printed  = ["Pub. Svc., N. J. pf. (7)", "Pub. Svc. N. J. pf. (7)", "Pub. Ser., N. J. pf. (7)", "Pub. Svc., N. J., pf. (7)", "Pub. Svc., N. J. pf., x d. (7)", "Pub. Svc. N. J., pf. (7)"]
-printed_star = ["Pub Svc NJ pf (7)", "Pub Ser N J 7% pf", "Public Serv N J pf (7)", "Public Svc NJ pf (7)", "PubServ N J pf", "Pub Svc (N J)pf"]
+printed_star = ["Pub Svc NJ pf (7)", "Pub Ser N J 7% pf", "Public Serv N J pf (7)", "Public Svc NJ pf (7)", "PubServ N J pf", "Pub Svc (N J)pf", "Pub Svc (N J) pf"]
 checked  = false
 
 [public-service-new-jersey-pf-6]
@@ -10279,7 +10279,7 @@ company  = "public-service-corporation-of-new-jersey"
 class    = "preferred ($5)"
 exchange = "NYSE"
 printed  = ["Pub. Svc., N. J. pf. (5)", "Pub. Svc., N. J., pf. (5)", "Pub. Svc. N. J. pf.", "Pub. Serv. N. J. pf. (5)"]
-printed_star = ["Pub Svc NJ pf (5)", "Pub Ser N J 5%", "Public Serv N J pf (5)", "Public Svc NJ pf (5)", "Pub Svc N J pf", "Pub Serv N J pf (5)", "Pub Svc(NJ)pf (5)"]
+printed_star = ["Pub Svc NJ pf (5)", "Pub Ser N J 5%", "Public Serv N J pf (5)", "Public Svc NJ pf (5)", "Pub Svc N J pf", "Pub Serv N J pf (5)", "Pub Svc(NJ)pf (5)", "Pub Svc (NJ) pf (5)"]
 checked  = false
 
 [railroad-securities-illinois-central-stock-ctfs]
@@ -11171,6 +11171,7 @@ company  = "green-bay-western-railroad"
 class    = "common"
 exchange = "NYSE"
 printed  = ["Green Bay & W."]
+printed_star = ["Green Bay & Wn"]
 checked  = false
 
 [george-w-helme-pf]
@@ -13011,7 +13012,7 @@ checked  = false
 name     = "Tide Water Associated Oil $4.50 pf."
 class    = "preferred"
 exchange = "NYSE"
-printed_star = ["Tide Wat A O pf", "Tide W AO pf"]
+printed_star = ["Tide Wat A O pf", "Tide W AO pf", "Tide W A O pf"]
 checked  = false
 
 [mengel-1st-pf]
@@ -13452,7 +13453,7 @@ checked  = false
 name     = "National Malleable & Steel Castings"
 class    = "common"
 exchange = "NYSE"
-printed_star = ["Natl Mall & S C", "Natl Malleable Stl"]
+printed_star = ["Natl Mall & S C", "Natl Malleable Stl", "Natl Malleable"]
 checked  = false
 
 [natomas]
@@ -13606,7 +13607,7 @@ checked  = false
 name     = "South American Gold & Platinum"
 class    = "common"
 exchange = "NYSE"
-printed_star = ["South Am G & P", "So Am Gold"]
+printed_star = ["South Am G & P", "So Am Gold", "So Amer Gold"]
 checked  = false
 
 [spiegel-pf]
@@ -14734,4 +14735,18 @@ name     = "National Supply 6% prior preferred"
 class    = "prior preferred"
 exchange = "NYSE"
 printed_star = ["Nat Sup 6% pf"]
+checked  = false
+
+[anchor-hocking-glass-6-50-pf]
+name     = "Anchor Hocking Glass $6.50 preferred"
+class    = "preferred"
+exchange = "NYSE"
+printed_star = ["Anchor H G pf"]
+checked  = false
+
+[hiram-walker-gooderham-worts-pf]
+name     = "Hiram Walker-Gooderham & Worts preferred"
+class    = "preferred"
+exchange = "NYSE"
+printed_star = ["Walker (H) pf"]
 checked  = false
