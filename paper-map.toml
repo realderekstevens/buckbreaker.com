@@ -142,6 +142,10 @@ approved = true
 [misdated]
 "1939-10-06-18.pdf" = "1939-10-07"
 "1939-10-06-19.pdf" = "1939-10-07"
+"1929-06-01-01.pdf" = "1929-07-01"
+"1929-06-01-13.pdf" = "1929-07-01"
+"1929-06-01-14.pdf" = "1929-07-01"
+"1929-06-01-15.pdf" = "1929-07-01"
 
 # Files whose names do not follow the pattern. Each is imported as a whole issue and split into pages.
 [odd]
