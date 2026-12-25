@@ -1,6 +1,6 @@
 +++
 title          = "Weekly Summary of the New York Stock Exchange: Week Ending December 24, 1932"
-summary        = "The Evening Star's weekly table for Christmas week of 1932, 1003 stocks: 128 rose, 738 fell. U. S. Steel closed at 26⅝, down 3½; American Telephone 102⅝, down ⅝; General Electric 14⅝, down ⅞; New York Central 15⅝, down 6; General Motors 12⅞, up 1⅛."
+summary        = "The Evening Star's weekly table for Christmas week of 1932, 1003 stocks: 128 rose, 738 fell. U. S. Steel closed at 26⅝, down 3½; American Telephone 102⅝, down ⅝; General Electric 14⅝, down ⅞; New York Central 15⅝, down 6."
 kind           = "table"
 tags           = ["great depression", "new york stock exchange", "stock quotations", "trading volume"]
 boxes          = [{page = 5, x = 0.255, y = 0.030, w = 0.715, h = 0.044}, {page = 5, x = 0.255, y = 0.074, w = 0.715, h = 0.915}, {page = 7, x = 0.490, y = 0.030, w = 0.350, h = 0.035}, {page = 7, x = 0.490, y = 0.065, w = 0.350, h = 0.325}]
@@ -394,7 +394,7 @@ New York Stock Exchange, week ending December 24, 1932.
 | 25 | 18⅛ | Gen Ital Edis | (2.06) | 1 | 23½ | 23½ | 23½ | +⅛ |
 | 48½ | 28 | Gen Mills | (3) | 30 | 40½ | 37⅝ | 37¾ | -2¾ |
 | 96½ | 76 | Gen Mills pf | (6) | 4 | 96½ | 95 | 95 | -1½ |
-| 24⅝ | 7⅝ | Gen Motors | (1) | 666 | 14⅛ | 12⅞ | 12⅞ | +1⅛ |
+| 24⅝ | 7⅝ | Gen Motors | (1) | 666 | 14⅛ | 12⅞ | 12⅞ | +1⅛ [?] |
 | 87¼ | 56¼ | Gen Motors pf | (5) | 1370s | 73½ | 72¾ | 73 | -1 |
 | 4 | 2⅝ | Gen Outdoor Adv | | 18 | 3 | 2¾ | 2⅞ | -⅛ |
 | 9 | 4 | Gen Outdoor Adv (A) | | 10 | 5¼ | 5 | 5¼ | +⅛ |
@@ -1020,4 +1020,4 @@ Dividend rates as given in the above table are the annual cash payments based on
 
 * Unit of trading less than 100 shares. † Partly extra. ‡ Plus 4% in stock. a Paid this year—no regular rate. b Payable in stock. e Payable in cash or stock. f Plus 8% in stock. h Plus 2% in stock. j Plus $1 in special preferred stock. k Plus 3% in stock. m Paid last year—no regular rate. n Plus 5% in stock. p Payable in scrip.
 
-*Sales are in hundreds of shares ("Add 00"), except where the figure ends in "s", which is the full number of shares. An x before the sales marks a stock that sold ex-dividend during the week. The first two columns are the highest and lowest prices of 1932 as printed; those marked [?] had not yet been brought up to date for this week's own prices. The small fractions are worn, and where the print does not settle ⅜ from ⅝ or ⅛ from ½, the reading follows the Star's next weekly table, whose close less net change gives this week's close. The week's high of Shell Union Oil is printed below its low. Cells marked [?] are doubtful.*
+*Sales are in hundreds of shares ("Add 00"), except where the figure ends in "s", which is the full number of shares. An x before the sales marks a stock that sold ex-dividend during the week. The first two columns are the highest and lowest prices of 1932 as printed; those marked [?] had not yet been brought up to date for this week's own prices. The small fractions are worn, and where the print does not settle ⅜ from ⅝ or ⅛ from ½, the reading follows the Star's next weekly table, whose close less net change gives this week's close. The week's high of Shell Union Oil is printed below its low. The rise of 1⅛ in General Motors is as printed; it closed at the week's low, so the sign is probably a misprint for a fall. Cells marked [?] are doubtful.*

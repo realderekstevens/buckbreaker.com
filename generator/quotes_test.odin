@@ -187,7 +187,10 @@ test_securities_benchmark :: proc(t: ^testing.T) {
 	for q in quotes {
 		if q.period != "day" || q.exchange == "Curb" do continue
 		rows += 1
-		if q.security == "" do continue
+		if q.security == "" {
+			testing.expectf(t, false, "%s %s: %q %q maps to no security", q.paper, iso_date(q.trade_date), q.resolved, q.div)
+			continue
+		}
 		rows_mapped += 1
 		if special_delivery(quote_mark(q.resolved)) do continue // beside the regular row
 		k := fmt.tprintf("%s|%s|%s", q.paper, iso_date(q.trade_date), q.security)
