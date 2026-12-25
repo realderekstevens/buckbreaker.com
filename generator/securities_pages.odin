@@ -324,7 +324,8 @@ price_text :: proc(v: f64) -> string {
 security_head :: proc(s: ^Site, sec: ^Security, title, url: string, quotes, daily: []Quote, crumbs: []Crumb) -> Page_Head {
 	h := Page_Head{title = title, url = url, crumbs = crumbs}
 	year := "1929"
-	if len(quotes) > 0 do year = fmt.aprintf("%d", quotes[len(quotes) - 1].trade_date.year)
+	if len(quotes) > 0 do year = fmt.aprintf("%d", main_year(quotes)[0].trade_date.year)
+	daily := main_year(daily) if len(daily) > 0 else daily
 	kind := "stock" if sec.class == "" || sec.class == "common" else fmt.aprintf("%s stock", strings.join(strings.split(sec.class, "-", context.temp_allocator), " ", context.temp_allocator))
 	h.full_title = fmt.aprintf("%s %s in %s: daily prices and chart — %s", sec.name, kind, year, s.cfg.site_title)
 	h.description = fmt.aprintf("%s: %s from the archive's quotation tables.", title, plural(len(quotes), "printed quote", "printed quotes"))
