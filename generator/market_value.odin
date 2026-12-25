@@ -2,7 +2,8 @@ package generator
 
 // "Market value" on a security page (DESIGN.md, X8): the closing price times the shares
 // outstanding, and the net change times the shares, which is what the holders as a group gained
-// or lost that day. In 1929 dollars and in today's (CPI-U). One share count is used for every day.
+// or lost that day. In 1929 dollars and in today's (CPI-U). One share count is used for every day
+// of the year it was given for; other years are left out (splits, new issues).
 // [?] cells are left out.
 
 import "core:fmt"
@@ -32,7 +33,7 @@ write_market_value :: proc(s: ^Site, b: ^strings.Builder, sec: ^Security, daily:
 	if sec.shares <= 0 do return
 	n := f64(sec.shares)
 	days := make([dynamic]Quote)
-	for q in one_per_day(daily) do if q.cells[.Last].has && !q.cells[.Last].unsure do append(&days, q)
+	for q in one_per_day(daily) do if strings.has_prefix(sec.shares_date, quote_year(q)) && q.cells[.Last].has && !q.cells[.Last].unsure do append(&days, q)
 	if len(days) == 0 do return
 
 	net_of :: proc(q: Quote) -> (f64, bool) {

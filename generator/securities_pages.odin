@@ -121,9 +121,12 @@ write_security :: proc(s: ^Site, sec: ^Security, quotes: []Quote, company: ^Comp
 	}
 	if !sec.checked do fmt.sbprintln(&b, `<p class="note">Which security these printed names refer to has not been reviewed yet.</p>`)
 
-	chart := daily[:] if len(daily) > 0 else weekly[:]
+	chart := main_year(daily[:]) if len(daily) > 0 else main_year(weekly[:])
+	if len(chart) > 0 && len(chart) < (len(daily) if len(daily) > 0 else len(weekly)) {
+		fmt.sbprintfln(&b, `<p class="note">The chart and the statistics cover %s, the year with the most days on file; the tables list every year. Prices of different years are not joined, because the stock may have been split in between.</p>`, quote_year(chart[0]))
+	}
 	security_chart(&b, chart, len(daily) == 0)
-	write_security_stats(&b, daily[:], market)
+	write_security_stats(&b, main_year(daily[:]), market)
 	write_market_value(s, &b, sec, daily[:])
 
 	if len(daily) > 0 {
@@ -143,7 +146,8 @@ write_security :: proc(s: ^Site, sec: ^Security, quotes: []Quote, company: ^Comp
 
 quote_table :: proc(b: ^strings.Builder, quotes: []Quote, daily: bool) {
 	cols := [?]Quote_Field{.Open, .High, .Low, .Last, .Net, .Bid, .Ask, .Sales, .Year_High, .Year_Low}
-	heads := [?]string{"First", "High", "Low", "Last", "Net", "Bid", "Ask", "Sales", "1929 High", "1929 Low"}
+	heads := [?]string{"First", "High", "Low", "Last", "Net", "Bid", "Ask", "Sales", "", ""}
+	heads[8], heads[9] = year_heads(quotes)
 	// Only columns that some row has.
 	show: [len(cols)]bool
 	for q in quotes do for f, i in cols do if q.cells[f].text != "" do show[i] = true
@@ -168,7 +172,7 @@ quote_table :: proc(b: ^strings.Builder, quotes: []Quote, daily: bool) {
 
 // One candle per trading day, spaced evenly (a dotted line marks days with no figures): the wick
 // runs low to high, the body first to last, green when the stock rose on the day and red when it
-// fell. The scale fits the days shown, with the 1929 range in the corner (and as dashed lines
+// fell. The scale fits the days shown, with the year's range in the corner (and as dashed lines
 // when it falls inside the scale). The closing prices are joined by a faint line, sales are in a
 // panel underneath, and each day has a tooltip with its figures. Days with an unsure cell are faded.
 security_chart :: proc(b: ^strings.Builder, quotes: []Quote, weekly: bool) {
@@ -185,6 +189,7 @@ security_chart :: proc(b: ^strings.Builder, quotes: []Quote, weekly: bool) {
 	lo, hi := math.INF_F64, -math.INF_F64
 	max_sales := 0.0
 	yr_hi, yr_lo := 0.0, 0.0
+	year := quote_year(days[len(days) - 1]) if len(days) > 0 else ""
 	for q in days {
 		for f in ([]Quote_Field{.Low, .High, .Last, .Open}) {
 			if q.cells[f].has {
@@ -221,14 +226,14 @@ security_chart :: proc(b: ^strings.Builder, quotes: []Quote, weekly: bool) {
 		y := y_of(v, axis_lo, axis_hi)
 		fmt.sbprintfln(b, `<line class="grid" x1="%d" x2="%d" y1="%.1f" y2="%.1f"/><text class="axis" x="%d" y="%.1f" text-anchor="end">%s</text>`, int(L), int(W - R), y, y, int(L - 6), y + 4, price_text(v))
 	}
-	// The 1929 range: in the corner, and as dashed lines where it is inside the scale.
+	// The year's range: in the corner, and as dashed lines where it is inside the scale.
 	if yr_hi > 0 && yr_lo > 0 {
-		fmt.sbprintfln(b, `<text class="axis dim" x="%d" y="16" text-anchor="end">1929 range %s – %s</text>`, int(W - R), price_text(yr_lo), price_text(yr_hi))
+		fmt.sbprintfln(b, `<text class="axis dim" x="%d" y="16" text-anchor="end">%s range %s – %s</text>`, int(W - R), year, price_text(yr_lo), price_text(yr_hi))
 	}
 	for v, i in ([]f64{yr_hi, yr_lo}) {
 		if v <= 0 || v < axis_lo || v > axis_hi do continue
 		y := y_of(v, axis_lo, axis_hi)
-		fmt.sbprintfln(b, `<line class="range" x1="%d" x2="%d" y1="%.1f" y2="%.1f"/><text class="axis dim" x="%d" y="%.1f" text-anchor="end">1929 %s</text>`, int(L), int(W - R), y, y, int(W - R - 4), y - 4, "high" if i == 0 else "low")
+		fmt.sbprintfln(b, `<line class="range" x1="%d" x2="%d" y1="%.1f" y2="%.1f"/><text class="axis dim" x="%d" y="%.1f" text-anchor="end">%s %s</text>`, int(L), int(W - R), y, y, int(W - R - 4), y - 4, year, "high" if i == 0 else "low")
 	}
 	// Dotted lines where trading days are missing. Weekdays and Saturday traded; 1970-01-01 was a Thursday.
 	for i in 1 ..< n {

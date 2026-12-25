@@ -180,7 +180,7 @@ write_company :: proc(s: ^Site, c: ^Company) -> bool {
 		if q, ok := last_printed_close(daily[:]); ok {
 			fmt.sbprintfln(&b, `<span class="v">%s</span><span class="meta">last close, %s</span>`, esc(q.cells[.Last].text), iso_date(q.trade_date))
 			hi, lo := q.cells[.Year_High], q.cells[.Year_Low]
-			if hi.text != "" && lo.text != "" do fmt.sbprintfln(&b, `<span class="meta">1929 range %s – %s</span>`, esc(lo.text), esc(hi.text))
+			if hi.text != "" && lo.text != "" do fmt.sbprintfln(&b, `<span class="meta">%s range %s – %s</span>`, quote_year(q), esc(lo.text), esc(hi.text))
 		}
 		extra := ""
 		if sec.ticker != "" do extra = fmt.aprintf(" · %s today", sec.ticker)

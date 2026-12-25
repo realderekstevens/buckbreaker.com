@@ -59,8 +59,8 @@ check_quotes :: proc(quotes: []Quote) -> (problems: []Quote_Problem, stats: Quot
 			if has_lo && v < lo - EPS do add(&out, &q, "day", "%s %s is below Low %s", QUOTE_FIELD_NAMES[f], q.cells[f].text, q.cells[.Low].text)
 			if has_hi && v > hi + EPS do add(&out, &q, "day", "%s %s is above High %s", QUOTE_FIELD_NAMES[f], q.cells[f].text, q.cells[.High].text)
 		}
-		if yl, ok := val(&q, .Year_Low); ok && has_lo && yl > lo + EPS do add(&out, &q, "day", "1929 Low %s is above Low %s", q.cells[.Year_Low].text, q.cells[.Low].text)
-		if yh, ok := val(&q, .Year_High); ok && has_hi && yh < hi - EPS do add(&out, &q, "day", "1929 High %s is below High %s", q.cells[.Year_High].text, q.cells[.High].text)
+		if yl, ok := val(&q, .Year_Low); ok && has_lo && yl > lo + EPS do add(&out, &q, "day", "%s Low %s is above Low %s", quote_year(q), q.cells[.Year_Low].text, q.cells[.Low].text)
+		if yh, ok := val(&q, .Year_High); ok && has_hi && yh < hi - EPS do add(&out, &q, "day", "%s High %s is below High %s", quote_year(q), q.cells[.Year_High].text, q.cells[.High].text)
 		b, has_b := val(&q, .Bid)
 		a, has_a := val(&q, .Ask)
 		if has_b && has_a && b > a + EPS do add(&out, &q, "day", "Bid %s is above Ask %s", q.cells[.Bid].text, q.cells[.Ask].text)
@@ -115,8 +115,8 @@ check_quotes :: proc(quotes: []Quote) -> (problems: []Quote_Problem, stats: Quot
 			yl, l1 := val(&q, .Year_Low)
 			pyl, l2 := val(p, .Year_Low)
 			if (h1 && h2) || (l1 && l2) do stats.range_checked += 1
-			if h1 && h2 && yh < pyh - EPS do add(&out, &q, "cross-day", "1929 High %s is below %s's %s", q.cells[.Year_High].text, prev_date, p.cells[.Year_High].text, other = p)
-			if l1 && l2 && yl > pyl + EPS do add(&out, &q, "cross-day", "1929 Low %s is above %s's %s", q.cells[.Year_Low].text, prev_date, p.cells[.Year_Low].text, other = p)
+			if h1 && h2 && yh < pyh - EPS do add(&out, &q, "cross-day", "%s High %s is below %s's %s", quote_year(q), q.cells[.Year_High].text, prev_date, p.cells[.Year_High].text, other = p)
+			if l1 && l2 && yl > pyl + EPS do add(&out, &q, "cross-day", "%s Low %s is above %s's %s", quote_year(q), q.cells[.Year_Low].text, prev_date, p.cells[.Year_Low].text, other = p)
 		}
 	}
 
@@ -152,16 +152,18 @@ Quote_Mark :: enum {
 	Ex_Rights, // "x r", "x rts", "ex rts"
 	Sellers_Option, // "s. 10 d.", "s 30 d": delivery at the seller's option within N days
 	Cash, // ", cash" (or " cash"): delivery the same day, beside the regular-way row
+	Odd_Lot, // ", odd lot": a sale of fewer shares than the trading unit
 }
 
-// A row outside the regular market (seller's option, cash): it sits beside the stock's regular row
-// on the same day and stays out of the Net and 1929 range checks.
-special_delivery :: proc(m: Quote_Mark) -> bool {return m == .Sellers_Option || m == .Cash}
+// A row outside the regular market (seller's option, cash, odd lot): it sits beside the stock's regular row
+// on the same day and stays out of the Net and yearly range checks.
+special_delivery :: proc(m: Quote_Mark) -> bool {return m == .Sellers_Option || m == .Cash || m == .Odd_Lot}
 
 // The trading mark printed after a stock's name, if any. "x w" (without warrants) names a
 // separate security, not a day's event, so it is no mark here.
 quote_mark :: proc(name: string) -> Quote_Mark {
 	if strings.has_suffix(strings.to_lower(strings.trim_space(name), context.temp_allocator), " cash") do return .Cash
+	if strings.has_suffix(strings.trim_right(strings.to_lower(strings.trim_space(name), context.temp_allocator), ")"), "odd lot") do return .Odd_Lot
 	words := make([dynamic]string, context.temp_allocator)
 	start := -1
 	for i in 0 ..= len(name) {
@@ -222,7 +224,7 @@ verify_quotes :: proc(cfg: archive.Config) -> bool {
 		if p.other != nil do fmt.printf(" (articles/%s:%d)", p.other.article, file_line(cfg, &offsets, p.other))
 		fmt.println()
 	}
-	fmt.printfln("checked %s: %d of %d Net changes agree with the previous day's close (%d more explained by an ex-dividend or ex-rights mark), %d 1929 ranges compared, %d cross-paper pairs; %s (%d rows unmapped, not compared across days)",
+	fmt.printfln("checked %s: %d of %d Net changes agree with the previous day's close (%d more explained by an ex-dividend or ex-rights mark), %d yearly ranges compared, %d cross-paper pairs; %s (%d rows unmapped, not compared across days)",
 		plural(len(quotes), "quote", "quotes"), stats.net_agree, stats.net_checked, stats.net_ex, stats.range_checked, stats.paper_pairs, plural(len(problems), "problem", "problems"), unmapped)
 	return len(problems) == 0
 }

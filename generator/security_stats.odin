@@ -63,6 +63,27 @@ one_per_day :: proc(daily: []Quote) -> []Quote {
 	return out[:]
 }
 
+quote_year :: proc(q: Quote) -> string {return fmt.aprintf("%d", q.trade_date.year)}
+
+// The quotes of the year with the most of them (the earlier year in a tie). Charts and statistics
+// stay inside one year: a split between two years would look like a crash.
+main_year :: proc(quotes: []Quote) -> []Quote {
+	count := make(map[int]int, context.temp_allocator)
+	best := 0
+	for q in quotes do count[q.trade_date.year] += 1
+	for y, n in count do if best == 0 || n > count[best] || (n == count[best] && y < best) do best = y
+	out := make([dynamic]Quote)
+	for q in quotes do if q.trade_date.year == best do append(&out, q)
+	return out[:]
+}
+
+// The headings of the yearly range columns: "1929 High", or "Year High" when the rows are of several years.
+year_heads :: proc(quotes: []Quote) -> (high, low: string) {
+	year := quote_year(quotes[0]) if len(quotes) > 0 else "Year"
+	for q in quotes do if q.trade_date.year != quotes[0].trade_date.year do year = "Year"
+	return fmt.aprintf("%s High", year), fmt.aprintf("%s Low", year)
+}
+
 // "(4)" or "$2.50" or "6a" -> 4, 2.5, 6.
 dividend_rate :: proc(div: string) -> (rate: f64, ok: bool) {
 	t := strings.trim(div, "()$ ")
@@ -209,7 +230,7 @@ write_security_stats :: proc(b: ^strings.Builder, daily: []Quote, market: map[st
 	dollar_volume := 0.0
 	for q in days do if q.cells[.Sales].has && q.cells[.Last].has do dollar_volume += q.cells[.Sales].value * q.cells[.Last].value
 
-	// The 1929 range as last printed.
+	// The year's range as last printed.
 	year_hi, year_lo: Quote
 	has_year := false
 	for q in days do if q.cells[.Year_High].has && q.cells[.Year_Low].has do year_hi, has_year = q, true
@@ -223,7 +244,7 @@ write_security_stats :: proc(b: ^strings.Builder, daily: []Quote, market: map[st
 	fmt.sbprintfln(b, `<div class="tile"><span class="v %s">%s</span><span class="k">since %s (%s)</span></div>`, up_down(change), pct_text(change_pct), iso_date(first.trade_date), signed_price(change))
 	if has_year {
 		off := 100 * (last.cells[.Last].value - year_hi.cells[.Year_High].value) / year_hi.cells[.Year_High].value
-		fmt.sbprintfln(b, `<div class="tile"><span class="v down">%s</span><span class="k">below the 1929 high of %s</span></div>`, pct_text(off), esc(year_hi.cells[.Year_High].text))
+		fmt.sbprintfln(b, `<div class="tile"><span class="v down">%s</span><span class="k">below the %s high of %s</span></div>`, pct_text(off), quote_year(year_hi), esc(year_hi.cells[.Year_High].text))
 	}
 	fmt.sbprintfln(b, `<div class="tile"><span class="v down">%s</span><span class="k">deepest fall, close to close</span></div>`, pct_text(dd))
 	fmt.sbprintfln(b, `<div class="tile"><span class="v">%.1f%%</span><span class="k">typical daily move</span></div>`, mean_abs)
@@ -246,7 +267,7 @@ write_security_stats :: proc(b: ^strings.Builder, daily: []Quote, market: map[st
 		row(b, "Range of the days on file", fmt.aprintf("%s to %s, the high %.0f%% above the low", price_text(lo_day.cells[.Low].value), price_text(hi_day.cells[.High].value), 100 * (hi_day.cells[.High].value / lo_day.cells[.Low].value - 1)))
 	}
 	if has_year {
-		row(b, "1929 range as last printed", fmt.aprintf("%s to %s (%s)", esc(year_lo.cells[.Year_Low].text), esc(year_hi.cells[.Year_High].text), day_link(year_hi)))
+		row(b, fmt.aprintf("%s range as last printed", quote_year(year_hi)), fmt.aprintf("%s to %s (%s)", esc(year_lo.cells[.Year_Low].text), esc(year_hi.cells[.Year_High].text), day_link(year_hi)))
 	}
 	if dd < 0 do row(b, "Deepest fall", fmt.aprintf(`<span class="down">%s</span>, from %s on %s to %s on %s`, pct_text(dd), esc(dd_peak.cells[.Last].text), day_link(dd_peak), esc(dd_trough.cells[.Last].text), day_link(dd_trough)))
 	if rise > 0 do row(b, "Biggest climb", fmt.aprintf(`<span class="up">%s</span>, from %s on %s to %s on %s`, pct_text(rise), esc(rise_low.cells[.Last].text), day_link(rise_low), esc(rise_high.cells[.Last].text), day_link(rise_high)))

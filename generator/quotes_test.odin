@@ -331,6 +331,8 @@ test_quote_marks :: proc(t: ^testing.T) {
 		{"M'Graw H. Pub. s 7d.", .Sellers_Option}, {"Colum. Carb. s-15-days", .Sellers_Option},
 		{"Seaboard Air L., cash", .Cash},
 		{"Tobacco Pr., A cash", .Cash},
+		{"E. P. & L. pf., odd lot", .Odd_Lot},
+		{"Macy (R. H.) & Co. (odd lot)", .Odd_Lot},
 		{"Nat. Cash Reg., A", .None},
 		{"Alg. Corp. pf. x w", .None},
 		{"Federal Screw Works", .None},
@@ -368,4 +370,24 @@ test_next_trading_day :: proc(t: ^testing.T) {
 	testing.expect(t, next_trading_day(d(1929, 12, 24), d(1929, 12, 26)), "Christmas Eve -> the day after Christmas")
 	testing.expect(t, next_trading_day(d(1929, 12, 31), d(1930, 1, 2)) == false, "New Year's Day is a gap")
 	testing.expect(t, days_from_civil(d(1970, 1, 1)) == 0, "epoch")
+}
+
+// Charts and statistics stay inside the year with the most days; mixed tables say "Year High".
+@(test)
+test_main_year :: proc(t: ^testing.T) {
+	context.allocator = context.temp_allocator
+	day :: proc(y, m, d: int) -> (q: Quote) {
+		q.trade_date = {year = y, month = m, day = d}
+		return
+	}
+	quotes := []Quote{day(1929, 12, 30), day(1929, 12, 31), day(1930, 12, 30)}
+	got := main_year(quotes)
+	testing.expect(t, len(got) == 2 && got[1].trade_date.year == 1929, "1929 has the most days")
+	tie := main_year(quotes[1:])
+	testing.expect(t, len(tie) == 1 && tie[0].trade_date.year == 1929, "a tie takes the earlier year")
+	testing.expect(t, len(main_year(nil)) == 0, "no quotes")
+	hi, lo := year_heads(quotes)
+	testing.expect(t, hi == "Year High" && lo == "Year Low", "several years")
+	hi, lo = year_heads(quotes[2:])
+	testing.expect(t, hi == "1930 High" && lo == "1930 Low", "one year")
 }

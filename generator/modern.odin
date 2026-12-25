@@ -121,7 +121,7 @@ dollars :: proc(v: f64) -> string {
 	return fmt.aprintf("$%s%s", thousands(n), whole[dot:])
 }
 
-// The last firm closing price printed in 1929, preferring the NYT's.
+// The last firm closing price printed, preferring the NYT's.
 last_printed_close :: proc(daily: []Quote) -> (q: Quote, ok: bool) {
 	for i := len(daily) - 1; i >= 0; i -= 1 {
 		c := daily[i].cells[.Last]
@@ -171,7 +171,7 @@ write_modern :: proc(s: ^Site, b: ^strings.Builder, sec: ^Security, daily: []Quo
 		yr.n += 1
 	}
 
-	fmt.sbprintln(b, `<h2>Since 1929</h2>`)
+	fmt.sbprintfln(b, `<h2>Since %s</h2>`, quote_year(daily[0]) if len(daily) > 0 else "1929")
 	fmt.sbprintfln(b, `<p>The same stock today trades as <strong>%s</strong>. Daily prices for %s to %s (<a href="/data/market/%s">%s</a>, from Nasdaq), one row per year.</p>`, esc(ticker), days[0].date, days[len(days) - 1].date, price_file, price_file)
 	fmt.sbprintln(b, `<div class="table"><table class="quotes"><thead><tr><th>Year</th><th>Days</th><th>High</th><th>Low</th><th>Last close</th><th>Average volume</th></tr></thead><tbody>`)
 	for i := len(years) - 1; i >= 0; i -= 1 {
@@ -184,11 +184,12 @@ write_modern :: proc(s: ^Site, b: ^strings.Builder, sec: ^Security, daily: []Quo
 
 	// Real values: every price brought to the latest CPI month.
 	base_month := cpi.last_month
-	q29, has29 := last_printed_close(daily)
+	q29, has29 := last_printed_close(main_year(daily))
 	date29 := iso_date(q29.trade_date) if has29 else "1929-12-31"
+	then := date29[:4]
 	fmt.sbprintfln(b, `<h3>In %s dollars</h3>`, base_month[:4])
 	fmt.sbprintfln(b, `<p>Each price times the rise in consumer prices since its month: CPI-U for %s divided by CPI-U for the month of the price (U.S. Bureau of Labor Statistics, all items, not seasonally adjusted; <a href="/data/market/cpi-u.csv">cpi-u.csv</a>, from the St. Louis Fed's FRED).</p>`, base_month)
-	fmt.sbprintfln(b, `<div class="table"><table class="quotes"><thead><tr><th>Date</th><th>Price</th><th>CPI-U</th><th>Multiplier</th><th>Price in %s dollars</th><th>Shares per 1929 share</th><th>One 1929 share, %s dollars</th></tr></thead><tbody>`, base_month[:4], base_month[:4])
+	fmt.sbprintfln(b, `<div class="table"><table class="quotes"><thead><tr><th>Date</th><th>Price</th><th>CPI-U</th><th>Multiplier</th><th>Price in %s dollars</th><th>Shares per %s share</th><th>One %s share, %s dollars</th></tr></thead><tbody>`, base_month[:4], then, then, base_month[:4])
 	row :: proc(b: ^strings.Builder, cpi: Cpi, base_month, label, date: string, price, shares: f64) {
 		c, month := cpi_at(cpi, date)
 		mult := cpi.by_month[base_month] / c
@@ -209,7 +210,7 @@ write_modern :: proc(s: ^Site, b: ^strings.Builder, sec: ^Security, daily: []Quo
 	} else {
 		fmt.sbprint(b, `<p class="note">No share splits are recorded for this stock.`)
 	}
-	if !sec.splits_complete do fmt.sbprint(b, ` Splits and recapitalisations before the first of these are not yet known, so a 1929 share may have become more shares than shown, and the last column is a lower bound.`)
+	if !sec.splits_complete do fmt.sbprintf(b, ` Splits and recapitalisations before the first of these are not yet known, so a %s share may have become more shares than shown, and the last column is a lower bound.`, then)
 	fmt.sbprintln(b, ` Dividends are not counted. Real values use consumer prices only; other measures of inflation give other numbers.</p>`)
 	return true
 }
@@ -218,7 +219,8 @@ write_modern :: proc(s: ^Site, b: ^strings.Builder, sec: ^Security, daily: []Quo
 // CPI-U(latest month) / CPI-U(month of the trading day). Sales are shares, so they are left out.
 quote_table_real :: proc(b: ^strings.Builder, quotes: []Quote, cpi: Cpi, heading := true) {
 	cols := [?]Quote_Field{.Open, .High, .Low, .Last, .Net, .Bid, .Ask, .Year_High, .Year_Low}
-	heads := [?]string{"First", "High", "Low", "Last", "Net", "Bid", "Ask", "1929 High", "1929 Low"}
+	heads := [?]string{"First", "High", "Low", "Last", "Net", "Bid", "Ask", "", ""}
+	heads[7], heads[8] = year_heads(quotes)
 	show: [len(cols)]bool
 	for q in quotes do for f, i in cols do if q.cells[f].has do show[i] = true
 	base := cpi.by_month[cpi.last_month]
@@ -270,14 +272,15 @@ write_featured_securities :: proc(s: ^Site, b: ^strings.Builder, quotes: []Quote
 			if a != b do return a < b
 			return x.paper < y.paper
 		})
-		q29, ok := last_printed_close(daily[:])
+		shown := main_year(daily[:])
+		q29, ok := last_printed_close(shown)
 		if !ok do continue
 		if !started {
 			fmt.sbprintln(b, `<section class="recent featured-securities">`)
 			fmt.sbprintfln(b, `<p class="kicker">%s</p>`, "Featured securities" if len(s.cfg.featured_securities) > 1 else "Featured security")
 			started = true
 		}
-		write_featured_panel(s, b, sec, daily[:], q29)
+		write_featured_panel(s, b, sec, shown, q29)
 	}
 	if started do fmt.sbprintln(b, `</section>`)
 }
@@ -288,7 +291,7 @@ write_featured_panel :: proc(s: ^Site, b: ^strings.Builder, sec: ^Security, dail
 	fmt.sbprintln(b, `<article class="featured-panel">`)
 	fmt.sbprintfln(b, `<h3><a href="%s">%s</a></h3>`, security_url(sec.id), esc(title))
 	meta := make([dynamic]string, context.temp_allocator)
-	if sec.exchange != "" do append(&meta, fmt.aprintf("%s, 1929", sec.exchange))
+	if sec.exchange != "" do append(&meta, fmt.aprintf("%s, %s", sec.exchange, date29[:4]))
 	if sec.ticker != "" do append(&meta, fmt.aprintf("today %s", sec.ticker))
 	append(&meta, plural(len(daily), "transcribed trading day", "transcribed trading days"))
 	fmt.sbprintfln(b, `<p class="meta">%s</p>`, esc(strings.join(meta[:], " · ")))
@@ -307,7 +310,7 @@ write_featured_panel :: proc(s: ^Site, b: ^strings.Builder, sec: ^Security, dail
 		fmt.sbprintfln(b, `<div><span class="v">%s</span><span class="k">close %s</span></div>`, esc(q29.cells[.Last].text), short_iso(date29))
 	}
 	hi, lo := q29.cells[.Year_High], q29.cells[.Year_Low]
-	if hi.text != "" && lo.text != "" do fmt.sbprintfln(b, `<div><span class="v">%s – %s</span><span class="k">1929 low – high</span></div>`, esc(lo.text), esc(hi.text))
+	if hi.text != "" && lo.text != "" do fmt.sbprintfln(b, `<div><span class="v">%s – %s</span><span class="k">%s low – high</span></div>`, esc(lo.text), esc(hi.text), date29[:4])
 	if worst_pct < 0 do fmt.sbprintfln(b, `<div><span class="v down">%s (%.1f%%)</span><span class="k">worst day, %s</span></div>`, esc(worst.cells[.Net].text), worst_pct, short_iso(iso_date(worst.trade_date)))
 	fmt.sbprintln(b, `</div>`)
 
@@ -322,7 +325,7 @@ write_featured_panel :: proc(s: ^Site, b: ^strings.Builder, sec: ^Security, dail
 				last := days[len(days) - 1]
 				shares := split_factor(sec.splits, date29, last.date)
 				fmt.sbprintf(b, ` Today %s closed at %s`, esc(sec.ticker), dollars(last.close))
-				if shares != 1 do fmt.sbprintf(b, `; one 1929 share has become %s%s shares, worth %s%s`, "at least " if !sec.splits_complete else "", quote_number(shares), "at least " if !sec.splits_complete else "", dollars(last.close * shares))
+				if shares != 1 do fmt.sbprintf(b, `; one %s share has become %s%s shares, worth %s%s`, date29[:4], "at least " if !sec.splits_complete else "", quote_number(shares), "at least " if !sec.splits_complete else "", dollars(last.close * shares))
 				fmt.sbprint(b, `.`)
 			}
 		}
