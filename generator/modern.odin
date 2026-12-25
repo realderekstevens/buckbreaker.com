@@ -259,36 +259,44 @@ quote_table_real :: proc(b: ^strings.Builder, quotes: []Quote, cpi: Cpi, heading
 // stock's 1929 story in the printed figures (last close, the year's range, its worst day), what
 // the last close is in today's dollars and what one 1929 share became, then the chart, the daily
 // table and the same in today's dollars (scrolling boxes), and the stories that name the company.
-write_featured_securities :: proc(s: ^Site, b: ^strings.Builder, quotes: []Quote) {
+// With `led` the first panel leaves out its figures and chart: the page's lead already shows them.
+write_featured_securities :: proc(s: ^Site, b: ^strings.Builder, quotes: []Quote, led := false) {
 	if len(s.cfg.featured_securities) == 0 do return
 	started := false
 	for id in s.cfg.featured_securities {
 		sec, has := s.securities.by_id[id]
 		if !has do continue
-		daily := make([dynamic]Quote)
-		for q in quotes do if q.security == sec.id && q.period == "day" do append(&daily, q)
-		slice.stable_sort_by(daily[:], proc(x, y: Quote) -> bool {
-			a, b := iso_date(x.trade_date), iso_date(y.trade_date)
-			if a != b do return a < b
-			return x.paper < y.paper
-		})
-		shown := main_year(daily[:])
+		shown := featured_days(quotes, id)
 		q29, ok := last_printed_close(shown)
 		if !ok do continue
+		head := !led || started
 		if !started {
 			fmt.sbprintln(b, `<section class="recent featured-securities">`)
 			fmt.sbprintfln(b, `<p class="kicker">%s</p>`, "Featured securities" if len(s.cfg.featured_securities) > 1 else "Featured security")
 			started = true
 		}
-		write_featured_panel(s, b, sec, shown, q29)
+		write_featured_panel(s, b, sec, shown, q29, head)
 	}
 	if started do fmt.sbprintln(b, `</section>`)
 }
 
-write_featured_panel :: proc(s: ^Site, b: ^strings.Builder, sec: ^Security, daily: []Quote, q29: Quote) {
+// The security's daily quotes, oldest first, from its main year only: a chart over every year on
+// file would squeeze the crash into a sliver.
+featured_days :: proc(quotes: []Quote, id: string) -> []Quote {
+	daily := make([dynamic]Quote)
+	for q in quotes do if q.security == id && q.period == "day" do append(&daily, q)
+	slice.stable_sort_by(daily[:], proc(x, y: Quote) -> bool {
+		a, b := iso_date(x.trade_date), iso_date(y.trade_date)
+		if a != b do return a < b
+		return x.paper < y.paper
+	})
+	return main_year(daily[:])
+}
+
+// Name, printed figures and chart.
+write_featured_head :: proc(b: ^strings.Builder, sec: ^Security, daily: []Quote, q29: Quote) {
 	date29 := iso_date(q29.trade_date)
 	title := security_title(sec)
-	fmt.sbprintln(b, `<article class="featured-panel">`)
 	fmt.sbprintfln(b, `<h3><a href="%s">%s</a></h3>`, security_url(sec.id), esc(title))
 	meta := make([dynamic]string, context.temp_allocator)
 	if sec.exchange != "" do append(&meta, fmt.aprintf("%s, %s", sec.exchange, date29[:4]))
@@ -313,6 +321,17 @@ write_featured_panel :: proc(s: ^Site, b: ^strings.Builder, sec: ^Security, dail
 	if hi.text != "" && lo.text != "" do fmt.sbprintfln(b, `<div><span class="v">%s – %s</span><span class="k">%s low – high</span></div>`, esc(lo.text), esc(hi.text), date29[:4])
 	if worst_pct < 0 do fmt.sbprintfln(b, `<div><span class="v down">%s (%.1f%%)</span><span class="k">worst day, %s</span></div>`, esc(worst.cells[.Net].text), worst_pct, short_iso(iso_date(worst.trade_date)))
 	fmt.sbprintln(b, `</div>`)
+	security_chart(b, daily, false)
+}
+
+write_featured_panel :: proc(s: ^Site, b: ^strings.Builder, sec: ^Security, daily: []Quote, q29: Quote, head := true) {
+	date29 := iso_date(q29.trade_date)
+	fmt.sbprintln(b, `<article class="featured-panel">`)
+	if head {
+		write_featured_head(b, sec, daily, q29)
+	} else {
+		fmt.sbprintfln(b, `<h3><a href="%s">%s</a></h3>`, security_url(sec.id), esc(security_title(sec)))
+	}
 
 	// Then and now, in one sentence.
 	if s.has_cpi {
@@ -332,7 +351,6 @@ write_featured_panel :: proc(s: ^Site, b: ^strings.Builder, sec: ^Security, dail
 		fmt.sbprintln(b, `</p>`)
 	}
 
-	security_chart(b, daily, false)
 	fmt.sbprintln(b, `<details class="fp-table" open><summary>Daily, as printed</summary><div class="scroll">`)
 	quote_table(b, daily, "Date")
 	fmt.sbprintln(b, `</div></details>`)

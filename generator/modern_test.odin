@@ -38,3 +38,21 @@ test_modern_prices :: proc(t: ^testing.T) {
 		testing.expect(t, days[len(days) - 1].date == "2026-12-21" && math.abs(days[len(days) - 1].close - 167.93) < 1e-9, "newest row")
 	}
 }
+
+// The home page's chart keeps to the crash year however many other years are transcribed.
+@(test)
+test_featured_days_one_year :: proc(t: ^testing.T) {
+	arena: virtual.Arena
+	if err := virtual.arena_init_growing(&arena); err != nil do testing.fail_now(t, "out of memory")
+	defer virtual.arena_destroy(&arena)
+	context.allocator = virtual.arena_allocator(&arena)
+
+	day :: proc(year, month, day: int, security := "hershey") -> Quote {
+		q := Quote{security = security, period = "day"}
+		q.trade_date.year, q.trade_date.month, q.trade_date.day = year, month, day
+		return q
+	}
+	days := featured_days({day(1939, 10, 6), day(1929, 10, 29), day(1929, 10, 28), day(1932, 12, 31), day(1929, 10, 30, "other")}, "hershey")
+	testing.expect_value(t, len(days), 2)
+	if len(days) == 2 do testing.expect(t, days[0].trade_date.day == 28 && days[1].trade_date.day == 29, "days out of order")
+}

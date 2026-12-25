@@ -25,7 +25,6 @@ Config :: struct {
 	analytics: string, // Google Analytics measurement ID (G-...); "" for none
 	edit_link: string, // article "Edit this page" link; {path} is the file's path from the repo root; "" for none
 	featured_securities: []string, // home page: securities.toml ids featured on it, in order
-	crash_chart: string, // home page with a hero: the securities.toml id its chart draws; "" for no chart
 	shelves:   []string, // home page with a hero: shelves of front pages, "# Title | note" then "YYYY-MM-DD paper Label"
 	reel:      []string, // home page with a hero: front pages ("YYYY-MM-DD paper") on the microfilm reader
 }
@@ -76,7 +75,6 @@ config_load :: proc(allocator := context.allocator) -> (cfg: Config, ok: bool) {
 			cfg.hero_issue = toml_string(t, "site.hero_issue")
 			cfg.edit_link = toml_string(t, "site.edit_link")
 			cfg.analytics = toml_string(t, "site.analytics")
-			cfg.crash_chart = toml_string(t, "site.crash_chart")
 			cfg.featured_securities = string_list(t, "site.featured_securities")
 			cfg.shelves = string_list(t, "site.shelves")
 			cfg.reel = string_list(t, "site.reel")

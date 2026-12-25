@@ -110,10 +110,10 @@ that day. Code: `generator/events.odin`.
 
 ## URLs
 
-- `/` — the hero (`site.hero_title`, `site.hero_lede`, and the card of `site.hero_issue` with its front
-  page, lead story and that day's NYSE figures; the welcome sits under its buttons), then the recent
-  lists (recent uploads; recent transcriptions as a card per page, its lead story first, and a card per
-  stock table), then the feature (`site.feature` in `newsarchive.toml`), then the whole
+- `/` — with `site.hero_title`: the first featured security's figures and 1929 chart, beside the newest
+  posts and the newest transcriptions (stock tables included), then the market and calendar tiles, the
+  shelves, the microfilm reader and the featured securities (`generator/frontpage.odin`). Without it:
+  the recent lists, then the feature (`site.feature` in `newsarchive.toml`), then the whole
   archive (years, publications). The feature is an event id from `events.toml` (now `"great-crash"`):
   its title, intro (or `site.feature_intro`), tags, a calendar of the month with the most key dates,
   and the front page of every paper on each key date, labelled with that day's tags. It can instead
