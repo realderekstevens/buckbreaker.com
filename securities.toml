@@ -1930,7 +1930,7 @@ company  = "kelsey-hayes-wheel"
 class    = "common"
 exchange = "NYSE"
 printed  = ["Kelsey Hayes Wh.", "Kelsey-Hayes Wh.", "Kelsey-Hayes Whl.", "Kelsey Hayes Whe.", "Kels. Hayes Wh.", "Kelsey-H. Wheel", "Kelsey-Hayes Wheel"]
-printed_star = ["Kelsey Hayes", "Kelsey Hayes Wh", "Kelsey-H A", "Kelsey-Hayes (A)"]
+printed_star = ["Kelsey Hayes", "Kelsey Hayes Wh", "Kelsey-H A", "Kelsey-Hayes (A)", "Kelsey Hayes (A)"]
 checked  = false
 
 [kelvinator]
@@ -2981,7 +2981,7 @@ company  = "alleghany"
 class    = "preferred ex-warrants"
 exchange = "NYSE"
 printed  = ["Alleg. Cp. pf. x w", "Alleg. Corp. pf., x w.", "Alleg. Cp. pf., x w.", "Alg. Corp. pf. x w", "Alleg. Corp. pf. x w.", "Alleg. Cp. pf. x. w.", "Alleg. Cp. pf., x w", "Alleg. pf. x w x d", "Alleg. Cp. pf., x. w.", "Alleg. Cp. pf. x w.", "Alleg. Corp.pf.x.w.", "Alleg. Corp. pf.x.w.", "Alleg. Corp. pf.x w", "Alleg. Corp. pf. xw", "Alleg. C. pf. ex w.", "Alleg. Corp. pf. x w", "Alleg. Cp. pf. ex w.", "Alghy. Corp. pf. x w", "Alleg. Cor. pf., x w", "Alleg. Cp. pf., x.w."]
-printed_star = ["Alleg C pf xw", "Alleghany pf x-war", "Alleg Co pf $30 xw", "Alleg Corp pf xw", "Alleg Cp xw", "Alleghany pf xw"]
+printed_star = ["Alleg C pf xw", "Alleghany pf x-war", "Alleg Co pf $30 xw", "Alleg Corp pf xw", "Alleg Cp xw", "Alleghany pf xw", "Allegh'y pf xw"]
 checked  = false
 
 [allied-chemical-dye-pf]
@@ -6056,7 +6056,7 @@ shares   = 1754382
 shares_date = "1929-12-31"
 shares_source = "Poor's 1930, Industrials, page 461"
 printed  = ["Liggett & My., B", "Liggett & My. B", "Liggett & Myers, B", "Lig. & Myers, B", "Ligg. & My., B"]
-printed_star = ["Liggett & My B", "Ligg & Myers Tob B", "Liggett & Myers B", "Ligg & Myers B", "Ligg & My (B)", "Ligg & My(B)"]
+printed_star = ["Liggett & My B", "Ligg & Myers Tob B", "Liggett & Myers B", "Ligg & Myers B", "Ligg & My (B)", "Ligg & My(B)", "Ligg & Myers (B)"]
 checked  = false
 
 [lima-locomotive-works]
@@ -6563,7 +6563,7 @@ company  = "national-lead"
 class    = "preferred class-a"
 exchange = "NYSE"
 printed  = ["Nat. Lead pf. A", "Nat. Lead pf. (A)", "Natl. Lead pf., A", "Nat. Lead pf., A", "Natl. Lead pf. A", "Nat. Lead, A", "Natl. Lead. pf., A"]
-printed_star = ["Nat Lead pf A", "Natl Lead pf A", "Nat Lead pf (A)", "Natl Lead pf(A)"]
+printed_star = ["Nat Lead pf A", "Natl Lead pf A", "Nat Lead pf (A)", "Natl Lead pf(A)", "Natl Lead pf (A)"]
 checked  = false
 
 [national-lead-pf-b]
@@ -8980,7 +8980,7 @@ company  = "united-states-rubber"
 class    = "first-preferred"
 exchange = "NYSE"
 printed  = ["U. S. Rubber 1st pf.", "U. S. Rub. 1st pf."]
-printed_star = ["U S Rubber 1st pf", "U. S. Rub 1st pf"]
+printed_star = ["U S Rubber 1st pf", "U. S. Rub 1st pf", "U S Rub 1st pf"]
 checked  = false
 
 [united-states-smelting-refining-mining]
@@ -9607,7 +9607,7 @@ company  = "white-sewing-machine"
 class    = "common"
 exchange = "NYSE"
 printed  = ["White Sewing Mach.", "White Sewing Machine", "White Sewing Mch."]
-printed_star = ["White Sewing Mach", "White Sew Machine", "White Sew M", "White Sew Mch", "White Sew M new"]
+printed_star = ["White Sewing Mach", "White Sew Machine", "White Sew M", "White Sew Mch", "White Sew M new", "White Sewing Mch"]
 checked  = false
 
 [white-sewing-machine-pf]
@@ -11682,7 +11682,7 @@ company  = "alleghany"
 class    = "preferred with-$30-warrants"
 exchange = "NYSE"
 printed  = ["Alle. pf. with $30 w"]
-printed_star = ["Alleg Corp $30 ww", "Alleg Corp pf $30ww", "Alleg Cp pf $30 ww", "Alleg-Cp pf $30 ww", "Alleg Cp w$30w", "Alleg pf ww $30", "Alleghany $30 ww"]
+printed_star = ["Alleg Corp $30 ww", "Alleg Corp pf $30ww", "Alleg Cp pf $30 ww", "Alleg-Cp pf $30 ww", "Alleg Cp w$30w", "Alleg pf ww $30", "Alleghany $30 ww", "Allegh'y $30 pf ww"]
 checked  = false
 
 [alleghany-pf-40w]
@@ -14292,7 +14292,7 @@ checked  = false
 name     = "Kalamazoo Stove & Furnace"
 class    = "common"
 exchange = "NYSE"
-printed_star = ["Kalamazo Sto"]
+printed_star = ["Kalamazo Sto", "Kalamazoo Stov"]
 checked  = false
 
 [lion-oil-refining]
@@ -14551,7 +14551,7 @@ checked  = false
 name     = "Chain Belt"
 class    = "common"
 exchange = "NYSE"
-printed_star = ["Chain Belt Co"]
+printed_star = ["Chain Belt Co", "Chain Belt"]
 checked  = false
 
 [columbia-pictures-pf]
@@ -14621,7 +14621,7 @@ checked  = false
 name     = "W. A. Sheaffer Pen"
 class    = "common"
 exchange = "NYSE"
-printed_star = ["Sheaffer Pen"]
+printed_star = ["Sheaffer Pen", "Sheaffer Penn"]
 checked  = false
 
 [simonds-saw-steel]
@@ -14635,7 +14635,7 @@ checked  = false
 name     = "L. C. Smith & Corona Typewriters"
 class    = "common"
 exchange = "NYSE"
-printed_star = ["Smith & Corona"]
+printed_star = ["Smith & Corona", "Smith&Corona"]
 checked  = false
 
 [james-talcott]
