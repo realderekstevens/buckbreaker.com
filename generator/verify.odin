@@ -159,6 +159,8 @@ column_roles :: proc(header: []string) -> Columns {
 	for h, i in header {
 		l := strings.to_lower(h, context.temp_allocator)
 		switch {
+		case strings.has_prefix(l, "prev"):
+		// "Prev. 1929 High", "Prev. Close" (Evening Star): figures from before the day, no role
 		case strings.has_suffix(l, " high") && l != "high":
 			c.yr_high = i // "1929 High", "Year High"
 		case strings.has_suffix(l, " low") && l != "low":
