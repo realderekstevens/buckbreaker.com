@@ -1,0 +1,31 @@
++++
+title          = "Notable Story of the Past Financial Year"
+summary        = "The Times adds up 1930: stocks down 44 per cent since April, wheat at its lowest since 1906, a million fewer cars built, and \"a spirit of absolute hopelessness.\""
+kind           = "story"
+tags           = ["great depression", "new york stock exchange", "commodity prices", "farm board", "wheat", "cotton", "silver", "railroads", "unemployment", "federal deficit"]
+boxes          = [{page = 21, x = 0.243, y = 0.057, w = 0.472, h = 0.289}]
+status         = "ocr"
+transcribed_by = "claude-opus-5-6"
++++
+
+**High Spots in a Period of Extraordinary Developments—Early Illusions of 1930, Followed by The Prolonged Economic Readjustment.**
+
+The scope and violence of business reaction in 1930 unquestionably took the financial community completely by surprise. It was widely believed, even during the Stock Exchange panic of last year, that prudent policies long pursued by manufacturing industries would save them from sharing in the Wall Street reckoning. When the present year began, few financiers believed that we were confronted with a "major depression" such as occurred in 1921 and 1894. There had been a frightened and severe curtailment of production in the last two months of 1929, but in the three first months of 1930, prevalent ideas were reflected by increase of 43% in monthly steel production, a larger ratio of increase over December than in any year since 1922. The Stock Exchange "averages" rose 21% between Jan. 2 and April 10. By the end of April, even brokers' borrowings were $1,078,000,000 larger than in January. Prediction that definite and continuing revival would begin with the Spring season became familiar.
+
+These ideas turned out to be founded on illusion. During that three-month period, the decline in prices of staple products had continued with little interruption. Wheat went from $1.33⅞ per bushel to 98¾ cents, cotton from 17½ cents a pound to 14. Movement of railway freight fell to the smallest weekly volume for the three-months' period since 1922.
+
+The earlier false start came to an end in April. Between April 10 and the low point of December, stock market averages declined 44¾[?]%. They went in October below the lowest point of last year's autumn panic, and then fell to the lowest since January, 1927. Average commodity prices (December not yet estimated) fell 18¾[?]%, reaching the average of April, 1916; with such particular declines as 45¾[?]% in wheat, 45⅜[?]% in cotton, 47¼[?]% in copper, 55% in rubber, and 32¼[?]% in silver bullion. What this meant to producers' earnings was shown by the government's year-end estimate of money value for our farm crops, which was reduced $2,400,596,000 from 1929, or 27½%. Except for 1921, this year's valuation was the smallest since 1914. The year's loadings of railway freight decreased from 1929 by nearly 7,000,000 cars, or more than 13%; late in the year the rate of decrease was 18 to 20%. Steel production declined about 14,000,000 tons, or 27%. Total car loadings were the smallest since 1922, total steel output the smallest since 1924. Production of automobiles decreased more than a million cars, or 38½%. Payments by bank checks during eleven months decreased in the whole United States $161,503,000,000, or 24½%.
+
+When the industrial picture darkened after the first three months, and especially when Stock Exchange prices, which had until then been supported, suddenly broke 20 per cent in June, a spirit of absolute hopelessness began to prevail. It continued until the year-end, having been stimulated by absence of even "seasonal" Autumn recovery, by the uninterrupted Autumn fall in prices and by increasingly bad comparisons made by railway traffic. In October the first large Stock Exchange failure was announced. The first important New York bank failure came in December.
+
+Reviewing the year as a whole, the particularly outstanding economic events outside the fall in stocks may be thus summarized:
+
+(1). The fall in wheat and cotton. The decline of 58 cents a bushel in wheat was less than the fall of $1.06 in 1921, and the decline of 8 cents a pound in cotton less than the 29¼-cent fall in 1920. But wheat reached the lowest price since August, 1906, and cotton the lowest since the 1914 "war panic." In purchases to support these markets the Farm Board used $303,000,000 government money, but without effect until December. Both markets were forced down by the unwieldy unsold surplus of America and Canada; wheat by the harvesting of a world crop not far below high record and by the throwing of Russian grain on the market regardless of price, cotton by the year's decrease of 1,280,000 bales, or 22 per cent, in home spinners' takings.
+
+(2). The break in silver. Its decline of 7 pence an ounce this year at London was less than the fall of 8 pence in 1921, of 46⅛ pence in 1920 and of 8¼ pence in a single month of 1893; but this December's low price of 14½ pence an ounce was the lowest in the market's records. Primarily, the cause for this year's persistent break was the anarchy in China and the protective barriers raised in India against import of the depreciating silver for use as currency.
+
+(3). The decline in bond prices on the New York market, after a rise in the first three months of 1930; this despite abnormally easy money and, in the case of foreign bonds, an increase of $280,000,000 over 1929 in American subscriptions to new issues. The Autumn fall in foreign bonds resulted from South American revolutions and a reactionary vote at Germany's September elections.
+
+(4). The sweeping reduction of railway earnings, which, so far as reported and compiled (up to the end of October) were the smallest for both gross receipts and net operating income since 1923; this year's reduction in gross being $825,000,000 or 15¼ per cent, and in net $344,000,000 or 30 per cent.
+
+(5). To this might finally be added a decrease of employment in American manufacture amounting to 15¼ per cent, and bringing the indicated total to much the smallest since the Labor Bureau compilations began at the end of 1922. The United States Treasury also reported for the present fiscal year a probable deficit of $180,000,000, the first deficit since 1920.
