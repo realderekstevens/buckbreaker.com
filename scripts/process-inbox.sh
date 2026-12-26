@@ -11,6 +11,7 @@
 #
 # Names it understands:
 #   sim_new-york-times_1929-11-01_79_26214.pdf   (archive.org download)  -> 1929-11-01-nyt.pdf
+#   per_atlanta-constitution_1929-10-24_62_131.pdf   (also archive.org) -> 1929-10-24-atlanta-constitution.pdf
 #   1929-11-01-nyt.pdf                           (already in the archive's pattern)
 # Anything else stays in the inbox with a note. Log: ~/newsarchive-data/inbox.log
 set -u
@@ -42,6 +43,8 @@ paper_code() {
 	case "$1" in
 		new-york-times) echo nyt ;;
 		los-angeles-times) echo los-angeles-times ;;
+		atlanta-constitution) echo atlanta-constitution ;;
+		chicago-daily-tribune) echo chicago-daily-tribune ;;
 		*) echo "" ;;
 	esac
 }
@@ -52,11 +55,11 @@ say "== inbox run $(date)"
 declare -A moved   # inbox file -> page-name prefix (YYYY-MM-DD_code)
 for f in "${pending[@]}"; do
 	name=$(basename "$f")
-	if [[ $name =~ ^sim_(.+)_([0-9]{4}-[0-9]{2}-[0-9]{2})(_.*)?\.pdf$ ]]; then
+	if [[ $name =~ ^(sim|per)_(.+)_([0-9]{4}-[0-9]{2}-[0-9]{2})(_.*)?\.pdf$ ]]; then
 		# Newer archive.org names repeat the title: sim_new-york-times_the-new-york-times_<date>_...
-		pub=${BASH_REMATCH[1]%%_*}
+		pub=${BASH_REMATCH[2]%%_*}
 		code=$(paper_code "$pub")
-		date=${BASH_REMATCH[2]}
+		date=${BASH_REMATCH[3]}
 		if [ -z "$code" ]; then
 			say "skip $name: unknown paper '$pub' (add it to paper_code in this script)"
 			continue
