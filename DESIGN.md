@@ -218,10 +218,10 @@ fresh build and a clean link check; then rsyncs `build/site/` and reloads nginx.
 this machine straight to the VPS (never through GitHub). Space: ~15 GB of scans + growth; a bigger
 server if needed.
 
-**Pictures held back (2026-12-24).** The upload of the 1860s New York Times scans was stopped partway to
-save server space. 784 pages in 98 issues (Nov 7, 1860 to Mar 28, 1861, and Jan 11 to Aug 31, 1865) have
-their text on the site but no picture. `deploy/held-scans.txt` lists every one and says how to send them
-later; `deploy.sh` skips whatever is in it.
+**Years kept off the site (2026-12-26).** The owner took the 1851-1865 New York Times (701 issues, 5,127 pages)
+off the site. `offline_years` in `newsarchive.toml` makes the build skip them; originals, scans, pictures and OCR
+text stay in `~/newsarchive-data/`, with notes in `saved-1851-1865/`. Take the setting out to put them back
+(about 44 GB on the server). `deploy/held-scans.txt` can still hold back single pages' pictures.
 
 ## Stock quotes
 

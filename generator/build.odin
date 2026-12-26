@@ -146,7 +146,7 @@ load_scans :: proc(s: ^Site) -> bool {
 	days := make(map[string]^Day)
 	for name in names {
 		pg, ok := archive.parse_page_name(name)
-		if !ok do continue
+		if !ok || archive.is_offline(s.cfg.offline_years, pg.date.raw) do continue
 		key := fmt.aprintf("%s|%s", pg.date.raw, pg.code)
 		iss, found := issues[key]
 		if !found {

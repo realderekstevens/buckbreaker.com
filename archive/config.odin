@@ -5,6 +5,7 @@ package archive
 import "core:fmt"
 import "core:os"
 import "core:path/filepath"
+import "core:strconv"
 import "core:strings"
 
 Config :: struct {
@@ -13,6 +14,7 @@ Config :: struct {
 	scans:     string, // canonical single-page PDFs (+ issues/)
 	cache:     string, // derived images and OCR text
 	jobs:      int,
+	offline_years: []string, // years kept on this computer but off the site: "1865" or "1851-1865"
 	site_title: string,
 	base_url:  string, // no trailing slash
 	out:       string, // absolute output folder for the site
@@ -80,6 +82,11 @@ config_load :: proc(allocator := context.allocator) -> (cfg: Config, ok: bool) {
 			cfg.featured_securities = string_list(t, "site.featured_securities")
 			cfg.shelves = string_list(t, "site.shelves")
 			cfg.reel = string_list(t, "site.reel")
+			cfg.offline_years = string_list(t, "site.offline_years")
+			for r in cfg.offline_years do if _, _, good := year_range(r); !good {
+				fmt.eprintfln("%s: offline_years: %q is not a year or a range like \"1851-1865\"", candidate, r)
+				return {}, false
+			}
 			cfg.home_stocks = string_list(t, "site.home_stocks")
 			cfg.home_stories = string_list(t, "site.home_stories")
 			out := toml_string(t, "site.out", "build/site")
@@ -98,6 +105,27 @@ config_load :: proc(allocator := context.allocator) -> (cfg: Config, ok: bool) {
 		}
 		dir = parent
 	}
+}
+
+// "1865" or "1851-1865".
+year_range :: proc(s: string) -> (first, last: int, ok: bool) {
+	a, _, b := strings.partition(s, "-")
+	if b == "" do b = a
+	first = strconv.parse_int(strings.trim_space(a), 10) or_return
+	last = strconv.parse_int(strings.trim_space(b), 10) or_return
+	return first, last, first <= last
+}
+
+// True when an issue dated "YYYY-MM-DD" falls in years the owner keeps off the site.
+is_offline :: proc(ranges: []string, date: string) -> bool {
+	if len(date) < 4 do return false
+	year, good := strconv.parse_int(date[:4], 10)
+	if !good do return false
+	for r in ranges {
+		first, last, ok := year_range(r)
+		if ok && year >= first && year <= last do return true
+	}
+	return false
 }
 
 expand_home :: proc(p: string, allocator := context.allocator) -> string {

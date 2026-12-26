@@ -18,6 +18,8 @@ home_title = "BuckBreaker: the 1929 stock market crash, day by day in the newspa
 base_url = "https://buckbreaker.com"
 # Google Analytics measurement ID; leave out for no analytics.
 analytics = "G-DMP00GW1RZ"
+# Years kept on this computer but left off the site ("1865" or "1851-1865"). Take a line out to put them back.
+offline_years = ["1851-1865"]
 # Output folder for `generator build`, relative to this file.
 out = "build/site"
 # What the home page features: an event id from events.toml ("great-crash") or a month (YYYY-MM).

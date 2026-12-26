@@ -169,3 +169,16 @@ test_article :: proc(t: ^testing.T) {
 	_, err = parse_article("1963/11/22/star/x.md", "+++\ntitle = \"x\"\nkind = \"advert\"\npage = 1\n+++\n")
 	testing.expect(t, err != "")
 }
+
+@(test)
+test_offline_years :: proc(t: ^testing.T) {
+	r := []string{"1851-1865", "1900"}
+	testing.expect(t, is_offline(r, "1851-01-01"))
+	testing.expect(t, is_offline(r, "1865-08-31"))
+	testing.expect(t, is_offline(r, "1900-01-01"))
+	testing.expect(t, !is_offline(r, "1866-01-01"))
+	testing.expect(t, !is_offline(r, "1912-04-16"))
+	testing.expect(t, !is_offline({}, "1865-08-31"))
+	_, _, ok := year_range("1865-1851")
+	testing.expect(t, !ok)
+}
