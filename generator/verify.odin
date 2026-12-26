@@ -49,7 +49,7 @@ verify_articles :: proc(cfg: archive.Config, args: []string) -> bool {
 		text := string(data)
 		body_at := strings.index(text, a.body)
 		first_line := strings.count(text[:max(body_at, 0)], "\n") + 1
-		p, u, r := verify_body(fmt.aprintf("articles/%s", rel), a.body, first_line)
+		p, u, r := verify_body(fmt.aprintf("articles/%s", rel), a.body, first_line, trading_year(&a))
 		problems += p
 		unsure += u
 		rows += r
@@ -64,7 +64,7 @@ Columns :: struct {
 	yr_high, yr_low, high, low, last, open, sales, bid, ask: int,
 }
 
-verify_body :: proc(name, body: string, first_line: int) -> (problems, unsure, rows: int) {
+verify_body :: proc(name, body: string, first_line: int, year := 0) -> (problems, unsure, rows: int) {
 	cols := Columns{-1, -1, -1, -1, -1, -1, -1, -1, -1}
 	header: []string
 	in_table := false
@@ -79,7 +79,7 @@ verify_body :: proc(name, body: string, first_line: int) -> (problems, unsure, r
 		if !in_table {
 			in_table = true
 			header = cells
-			cols = column_roles(cells)
+			cols = column_roles(cells, year)
 			continue
 		}
 		if is_separator_row(cells) do continue
@@ -153,12 +153,14 @@ report :: proc(name: string, lno: int, header, cells: []string, a, b: int, rel: 
 	return 1
 }
 
-// Header names -> roles. Names are listed in TRANSCRIBING.md.
-column_roles :: proc(header: []string) -> Columns {
+// Header names -> roles. Names are listed in TRANSCRIBING.md. With the trading year given, a range of
+// another year ("1928 High" in the tables of January 1929) gets no role: the day may pass it.
+column_roles :: proc(header: []string, year := 0) -> Columns {
 	c := Columns{-1, -1, -1, -1, -1, -1, -1, -1, -1}
 	for h, i in header {
 		l := strings.to_lower(h, context.temp_allocator)
 		switch {
+		case year != 0 && other_year_range(l, year):
 		case strings.has_prefix(l, "prev"):
 		// "Prev. 1929 High", "Prev. Close" (Evening Star): figures from before the day, no role
 		case strings.has_suffix(l, " high") && l != "high":
@@ -182,6 +184,20 @@ column_roles :: proc(header: []string) -> Columns {
 		}
 	}
 	return c
+}
+
+// The year of a day's table, 0 for any other table (a yearly review in January is about the year before).
+trading_year :: proc(a: ^archive.Article) -> int {
+	date, found, period, _ := quote_context(a)
+	return date.year if found && period == "day" else 0
+}
+
+// "1928 high" or "1928 low" when the table's trading year is not 1928.
+other_year_range :: proc(l: string, year: int) -> bool {
+	if len(l) < 5 || l[4] != ' ' do return false
+	if tail := l[5:]; tail != "high" && tail != "low" do return false
+	y, ok := strconv.parse_int(l[:4], 10)
+	return ok && y != year
 }
 
 // "2:20", "2:30": an afternoon paper that went to press before the Exchange closed heads its last

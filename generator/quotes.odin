@@ -95,7 +95,7 @@ extract_quotes :: proc(a: ^archive.Article, out: ^[dynamic]Quote) {
 			}
 			quoting = stock_col >= 0
 			if quoting {
-				c := column_roles(header)
+				c := column_roles(header, date.year if found && period == "day" else 0)
 				roles = {
 					.Year_High = c.yr_high,
 					.Year_Low  = c.yr_low,

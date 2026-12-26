@@ -190,7 +190,7 @@ One Markdown table per printed table, in printed order. Column headers the check
 
 | Header | Meaning |
 |---|---|
-| `1929 High`, `1929 Low` (any "<year> High/Low", or `Year High/Low`) | range for the year |
+| `1929 High`, `1929 Low` (any "<year> High/Low", or `Year High/Low`) | range for the year; a day's table headed with another year (`1928 High` in January 1929) is shown as printed and not compared with the day's prices |
 | `High`, `Low`, `Last` (or `Close`), `Open` | the period's prices |
 | an hour, such as `2:20` | the last price in an afternoon paper that went to press before the close; counts as `Last`, shown with its hour, and the next day's `Net` is not compared with it |
 | `Sales` | shares traded, whole number with commas |
