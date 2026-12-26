@@ -421,7 +421,7 @@ name     = "Associated Dry Goods Corporation"
 company  = "associated-dry-goods"
 class    = "common"
 exchange = "NYSE"
-printed  = ["Assoc. D. G.", "Asso. D. G.", "Assoc. Dry Goods", "Asso. Dry Goods", "Asso. D. G. (2½) x d.", "Asso. Dry Gds. x d"]
+printed  = ["Assoc. D. G.", "Asso. D. G.", "Assoc. Dry Goods", "Asso. Dry Goods", "Asso. D. G. (2½) x d.", "Asso. Dry Gds. x d", "Associated Dry G."]
 printed_star = ["Asso Dry G", "Asso Dry Gds", "Assoc D G", "Asso Dry Goods", "Assoc Dry Goods", "AssoDryG", "AssdDG", "Asso DryG"]
 checked  = false
 
@@ -767,7 +767,7 @@ name     = "Chicago, Milwaukee, St. Paul & Pacific Railroad"
 company  = "chicago-milwaukee-st-paul-pacific-railroad"
 class    = "common"
 exchange = "NYSE"
-printed  = ["C., M., St. P. & P.", "Chi., M., St. P. & P.", "C., M. & St. P. & P.", "Chi., Mil. & St. Paul", "Chi., Milw. & St. Paul", "Chicago, Mil. & St. Paul", "Chi., Mil. & St. P.", "Chi., Mil., St. P. & P.", "Chi., M., St. P. & Pac.", "C., M., St. P. & Pacific", "C., M., St. P. & Pac.", "Chi., Mil., St. P. & Pac."]
+printed  = ["C., M., St. P. & P.", "Chi., M., St. P. & P.", "C., M. & St. P. & P.", "Chi., Mil. & St. Paul", "Chi., Milw. & St. Paul", "Chicago, Mil. & St. Paul", "Chi., Mil. & St. P.", "Chi., Mil., St. P. & P.", "Chi., M., St. P. & Pac.", "C., M., St. P. & Pacific", "C., M., St. P. & Pac.", "Chi., Mil., St. P. & Pac.", "Chi., M. & St. Paul"]
 printed_star = ["Chi Mil St P&Pac", "Chic Mil St P & Pac", "Chicago Mil & St Paul", "Chi Mil StP & Pac", "Chi Mil St P & Pac", "Chi Mil St P&P", "Chi M StP & P", "Chi Mil & St P", "Chi M & St P", "Chi MStP P"]
 checked  = false
 
@@ -1787,7 +1787,7 @@ exchange = "NYSE"
 shares   = 4409185
 shares_date = "1929-12-31"
 shares_source = "Poor's 1930, Industrials, page 2820"
-printed  = ["Int. Harvester", "Intl. Harvester", "Int. Harv. ex d.", "Int Harvester", "Internat. Harvester", "Internatl. Harvester", "Int. Harv. new", "Int. Harvester, N.J.", "Int. Harvester, new", "Inter. Harvester", "Internat. Harvest.", "Interntl Harvester"]
+printed  = ["Int. Harvester", "Intl. Harvester", "Int. Harv. ex d.", "Int Harvester", "Internat. Harvester", "Internatl. Harvester", "Int. Harv. new", "Int. Harvester, N.J.", "Int. Harvester, new", "Inter. Harvester", "Internat. Harvest.", "Interntl Harvester", "Int. Harv., new"]
 printed_star = ["Intl Harvester", "Int Harvest", "Int Harvester", "Intl Harv", "Int Harv", "IntlHarv"]
 checked  = false
 
@@ -2861,7 +2861,7 @@ exchange = "NYSE"
 shares   = 5355785
 shares_date = "1929-12-31"
 shares_source = "Poor's 1930, Public Utilities, page 379"
-printed  = ["Pub. Svc., N. J.", "Public Svc., N.J.", "Pub. Svc. N. J.", "Public Svc., N. J.", "Pub. Ser., N. J.", "Public Svc. N. J.", "Public Ser. N. J.", "Pub. Sc., N. J.", "Pub. Svc., N. J., x d.", "Pub. Serv. N. J.", "Public Scv., N. J.", "Pub. Sv., N. J.", "Pub. Serv., N. J.", "Pub. Serv. Corp., N. J.", "Public Service, N. J.", "Pub. Service N. J.", "Pub. Serv. Corp.,N.J.", "Public Serv. N. J.", "Public Serv., N. J.", "Pub. S. N. J. ex r"]
+printed  = ["Pub. Svc., N. J.", "Public Svc., N.J.", "Pub. Svc. N. J.", "Public Svc., N. J.", "Pub. Ser., N. J.", "Public Svc. N. J.", "Public Ser. N. J.", "Pub. Sc., N. J.", "Pub. Svc., N. J., x d.", "Pub. Serv. N. J.", "Public Scv., N. J.", "Pub. Sv., N. J.", "Pub. Serv., N. J.", "Pub. Serv. Corp., N. J.", "Public Service, N. J.", "Pub. Service N. J.", "Pub. Serv. Corp.,N.J.", "Public Serv. N. J.", "Public Serv., N. J.", "Pub. S. N. J. ex r", "Public Service N. J."]
 printed_star = ["Pub Svc NJ", "Pub Ser Corp N J", "Public Serv, NJ", "Public Svc N J", "Pub Svc N J", "Pub Serv N J", "Pub Svc (NJ)", "Pub S NJ", "Pub SerNJ", "Pubic SerNJ", "Public Serv"]
 checked  = false
 
@@ -3917,7 +3917,7 @@ name     = "Brooklyn Union Gas Company"
 company  = "brooklyn-union-gas"
 class    = "common"
 exchange = "NYSE"
-printed  = ["Bklyn. Union Gas", "Bklyn Union Gas", "Bklyn. Union G.", "Brooklyn Union Gas", "Brooklyn Un. Gas"]
+printed  = ["Bklyn. Union Gas", "Bklyn Union Gas", "Bklyn. Union G.", "Brooklyn Union Gas", "Brooklyn Un. Gas", "Brook. Union Gas"]
 printed_star = ["Bklyn Un Gas", "BklynUnGas", "Brooklyn Un G", "BklyUG", "Bklyn U G", "Bklyn Un G", "BklynUnG"]
 checked  = false
 
@@ -5454,7 +5454,7 @@ name     = "Gulf, Mobile & Northern Railroad"
 company  = "gulf-mobile-northern-railroad"
 class    = "preferred"
 exchange = "NYSE"
-printed  = ["Gulf, Mob. & No. pf.", "Gulf, Mob. & N. pf.", "Gulf, M. & N. pf.", "Gulf, Mob. & No. pf", "Gulf, M. & No. pf.", "Gulf, Mob. & North. pf.", "Gulf, Mobile & N. pf.", "Gulf, Mob. & N. pf"]
+printed  = ["Gulf, Mob. & No. pf.", "Gulf, Mob. & N. pf.", "Gulf, M. & N. pf.", "Gulf, Mob. & No. pf", "Gulf, M. & No. pf.", "Gulf, Mob. & North. pf.", "Gulf, Mobile & N. pf.", "Gulf, Mob. & N. pf", "Gulf., Mob. & N.pf"]
 printed_star = ["Gulf Mo & N pf", "Gulf Mob & Nor pf", "Gulf Mobile&Nor pf", "Gulf Mobile&N pf", "Gulf M-O pf", "GulfM-O pf", "Gu M & N pf"]
 checked  = false
 
@@ -6457,7 +6457,7 @@ name     = "Minneapolis & St. Louis Railroad"
 company  = "minneapolis-st-louis-railroad"
 class    = "common"
 exchange = "NYSE"
-printed  = ["Minn. & St. Louis", "Minn. & St Louis", "Minneapolis & St. Louis", "Minneapolis & St. L."]
+printed  = ["Minn. & St. Louis", "Minn. & St Louis", "Minneapolis & St. Louis", "Minneapolis & St. L.", "Minn. & St. L. new"]
 printed_star = ["Minneapolis & St. Louis", "Minn & St Louis", "Minne & St Louis", "Minn & St L", "Minn & StL new"]
 checked  = false
 
@@ -8427,7 +8427,7 @@ name     = "Tennessee Copper & Chemical Corporation"
 company  = "tennessee-copper-chemical"
 class    = "common"
 exchange = "NYSE"
-printed  = ["Tenn. Cop. & Ch.", "Tenn. Cop. & Chem.", "Tenn Cop. & Ch.", "Tenn. Corp.", "Tenn. Cop. & Ch. x d"]
+printed  = ["Tenn. Cop. & Ch.", "Tenn. Cop. & Chem.", "Tenn Cop. & Ch.", "Tenn. Corp.", "Tenn. Cop. & Ch. x d", "Tenn. C. & C."]
 printed_star = ["Tenn Cop & Ch", "Tennessee Cop & Ch", "Tennessee Corp", "Tenn Corp", "Tenn Copper"]
 checked  = false
 
@@ -8466,7 +8466,7 @@ name     = "Texas Pacific Land Trust"
 company  = "texas-pacific-land-trust"
 class    = "common"
 exchange = "NYSE"
-printed  = ["Texas Pac. Land Tr.", "Texas Pac. Land Trust", "Texas Pac. Land. Tr.", "Tex. Pac. Land Trust", "Texas Pacific Land Trust", "Texas Pacific Land Tr."]
+printed  = ["Texas Pac. Land Tr.", "Texas Pac. Land Trust", "Texas Pac. Land. Tr.", "Tex. Pac. Land Trust", "Texas Pacific Land Trust", "Texas Pacific Land Tr.", "Texas Pacific L. T."]
 printed_star = ["Texas Pac Land Tr", "Texas Pac Land Trust", "Tex Pacific Land Tr", "Tex Pac Land Trust", "Texas P L T", "Texas Pac Ld Tr", "Tex Pac LT", "Tex Ld Tr (new)", "Tex Ld Tr(new)", "Tex Land Trust", "TexPLd", "TexPac LT", "Texas PLT"]
 checked  = false
 
@@ -10833,7 +10833,7 @@ name     = "Minneapolis, St. Paul & Sault Ste. Marie Railway"
 company  = "minneapolis-st-paul-sault-ste-marie-railway"
 class    = "common"
 exchange = "NYSE"
-printed  = ["Minn., St. P. & S. S. M.", "M., St. P. & S. S. M.", "Minn. St. P. & S. S.M.", "Minn., St.P. & S.S.M."]
+printed  = ["Minn., St. P. & S. S. M.", "M., St. P. & S. S. M.", "Minn. St. P. & S. S.M.", "Minn., St.P. & S.S.M.", "M., St. P. & S. S. M"]
 printed_star = ["Minn St P & S S M", "M StP & S S Marie", "M St P & S S Marie", "Minn StP&SSM", "M St P & S S M", "M StP & SSM"]
 checked  = false
 
@@ -15690,7 +15690,7 @@ name     = "International Mercantile Marine Company"
 company  = "international-mercantile-marine"
 class    = "preferred"
 exchange = "NYSE"
-printed  = ["Mercantile Marine pf.", "Internat. Mer. Mar. pf.", "Internatl. Mer. Marine pf.", "Int. Mer. Marine pf.", "Int. Merc. Marine pf.", "Int. Mercantile Ma. pf.", "Inter. Mer. Marine pf.", "Intl. Mer. Marine pf.", "Intl. Merc. Mar. pf.", "Intl. Merc. Marine pf.", "Interntl Merc. M. pf"]
+printed  = ["Mercantile Marine pf.", "Internat. Mer. Mar. pf.", "Internatl. Mer. Marine pf.", "Int. Mer. Marine pf.", "Int. Merc. Marine pf.", "Int. Mercantile Ma. pf.", "Inter. Mer. Marine pf.", "Intl. Mer. Marine pf.", "Intl. Merc. Mar. pf.", "Intl. Merc. Marine pf.", "Interntl Merc. M. pf", "Int. Mer. Mar. pf."]
 printed_star = ["Int Mer Mar pf", "Intl Mer Marine pf", "Int Mer M pr", "Int Mer Ma pf"]
 checked  = false
 
@@ -16450,7 +16450,7 @@ company  = "f-w-woolworth"
 class    = "common (before the 1929 split)"
 exchange = "NYSE"
 until    = "1929-07-31"
-printed  = ["Woolworth (5)", "Woolworth (6)", "Woolworth Co (6)", "Woolworth (F.W.) Co.", "W'lworth (F. W.) Co.", "Woolworth (F. W.)", "Woolworth(F.W.)Co.", "Woolw'h (F.W.) Co.", "W'worth (F. W.) Co.", "Woolw'h (F. W.) Co.", "Woolw'th (F. W.) Co.", "Wool. (F. W.) Co."]
+printed  = ["Woolworth (5)", "Woolworth (6)", "Woolworth Co (6)", "Woolworth (F.W.) Co.", "W'lworth (F. W.) Co.", "Woolworth (F. W.)", "Woolworth(F.W.)Co.", "Woolw'h (F.W.) Co.", "W'worth (F. W.) Co.", "Woolw'h (F. W.) Co.", "Woolw'th (F. W.) Co.", "Wool. (F. W.) Co.", "Woolw. (F. W.) Co."]
 checked  = false
 
 [republic-iron-steel-rights]
@@ -17014,6 +17014,7 @@ checked  = false
 name     = "Haskell & Barker Car Company"
 class    = "common"
 exchange = "NYSE"
+printed  = ["Haskell & Barker"]
 printed_star = ["Haskell & Bar"]
 checked  = false
 
@@ -17398,7 +17399,7 @@ checked  = false
 name     = "Distillers' Securities Corporation"
 class    = "common"
 exchange = "NYSE"
-printed  = ["Distillers' Securities", "Distillers' Secur.", "Distillers Secur.", "Dist. Sec., ex div."]
+printed  = ["Distillers' Securities", "Distillers' Secur.", "Distillers Secur.", "Dist. Sec., ex div.", "Distillers Securities"]
 checked  = false
 
 [general-chemical-rights]
@@ -25057,4 +25058,18 @@ name     = "American Radiator Company"
 class    = "preferred"
 exchange = "NYSE"
 printed  = ["Am. Radiator pf."]
+checked  = false
+
+[computing-tabulating-recording]
+name     = "Computing-Tabulating-Recording Company (later I.B.M.)"
+class    = "common"
+exchange = "NYSE"
+printed  = ["Comput. Tab. Rec."]
+checked  = false
+
+[general-motors-rights-1919]
+name     = "General Motors Corporation"
+class    = "rights"
+exchange = "NYSE"
+printed  = ["Gen. Motors rights"]
 checked  = false
