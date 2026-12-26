@@ -30,7 +30,7 @@ also  = ["crash of 1929", "great depression"]
 id    = "bull-market"
 label = "Bull Market"
 dates = [1929-09-03]
-about = "The 1929 boom: record prices, buying on margin, and the market's peak on September 3."
+about = "The 1929 boom: record prices, buying on margin, and the Dow's peak on September 3, when it closed at 381.17."
 
 [[event.tag]]
 id    = "october-breaks"
