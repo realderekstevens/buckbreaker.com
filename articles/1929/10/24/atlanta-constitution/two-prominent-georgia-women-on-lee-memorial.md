@@ -1,0 +1,13 @@
++++
+title          = "Two Prominent Georgia Women on Lee Memorial"
+summary        = "Two Mrs. Lamars, not the same one twice, are helping buy the house where Robert E. Lee was born."
+kind           = "story"
+tags           = ["robert e. lee", "stratford hall", "robert e. lee memorial foundation", "mrs. walter d. lamar", "mrs. joseph rucker lamar", "colonial dames", "sidney lanier", "virginia", "historic preservation"]
+boxes          = [{page = 19, x = 0.500, y = 0.300, w = 0.113, h = 0.325}]
+status         = "ocr"
+transcribed_by = "claude-opus-5-6"
++++
+
+Fredericksburg, Va., October 23.—Prominent among those attending the Stratford Day exercises at the ancestral home of the Lees, in Westmoreland county, Virginia, which were held under auspices of the Robert E. Lee Memorial Foundation, which is raising a great fund to make General Lee's home a national shrine, was Mrs. Walter D. Lamar, of Macon, Ga., who is chairman for Georgia in the movement to preserve Stratford Hall, in Virginia. Mrs. Lamar is a past president of Georgia division, U. D. C.; member of the Colonial Dames and has written a book on Sidney Lanier, the beloved poet whose home was in Macon. The purchase of the birthplace of Robert E. Lee, Stratford hall, in Virginia, will mark the capture from oblivion of another great landmark and not only because of its individual association with Lee but with many other famous Lees born there who achieved distinction in the period between 1729 and 1807.
+
+Mrs. Joseph Rucker Lamar, of Atlanta, is a member of the board of directors of the Robert E. Lee Memorial Foundation, making the second well-known Georgia woman to be signally honored in being invited to serve in this patriotic organization. The genealogical history of Mrs. Lamar, former national president of the Colonial Dames of America, represents on the board of Lee Foundation the colonial ancestry of General Lee, is closely connected with persons and events linked with the growth of the United States. She was, before her marriage, Miss Clarinda Pendleton, of Bethany, W. Va., and is a widow of Joseph Rucker Lamar, who was associate justice of the supreme court of the United States from 1911 to 1916. As a tribute to her distinguished husband, Mrs. Lamar was made a life member of the Georgia Bar Association. She was active in the fund-raising of the National Society of Colonial Dames to raise $100,000 endowment fund for the maintenance of Sulgrave Manor in England. Mrs. Lamar was chairman of the committee to purchase Bellevue in Washington, as headquarters of the national society and a museum of colonial history of the United States.
