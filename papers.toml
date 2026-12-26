@@ -241,3 +241,21 @@ name = "The Jeffersonian"
 kind = "newspaper"
 place = "Thomson, Georgia"
 ocr_lang = "eng"
+
+[papers.united-states-daily]
+name = "The United States Daily"
+kind = "newspaper"
+place = "Washington, D.C."
+ocr_lang = "eng"
+
+[papers.rushville-daily-republican]
+name = "The Daily Republican (Rushville)"
+kind = "newspaper"
+place = "Rushville, Indiana"
+ocr_lang = "eng"
+
+[papers.boletin-oficial]
+name = "Boletín Oficial de la República Argentina"
+kind = "newspaper"
+place = "Buenos Aires"
+ocr_lang = "eng"

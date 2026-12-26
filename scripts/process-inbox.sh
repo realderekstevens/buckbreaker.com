@@ -45,6 +45,7 @@ paper_code() {
 		los-angeles-times) echo los-angeles-times ;;
 		atlanta-constitution) echo atlanta-constitution ;;
 		chicago-daily-tribune) echo chicago-daily-tribune ;;
+		united-states-daily) echo united-states-daily ;;
 		*) echo "" ;;
 	esac
 }
