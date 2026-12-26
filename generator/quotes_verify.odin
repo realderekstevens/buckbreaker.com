@@ -98,7 +98,8 @@ check_quotes :: proc(quotes: []Quote) -> (problems: []Quote_Problem, stats: Quot
 		last, has_last := val(&q, .Last)
 		net, has_net := val(&q, .Net)
 		prev_last, has_prev := val(p, .Last)
-		if has_last && has_net && has_prev && next_trading_day(p.trade_date, q.trade_date) {
+		// A table that stops before the close has no closing price to compare the next day's Net with.
+		if has_last && has_net && has_prev && !p.partial && next_trading_day(p.trade_date, q.trade_date) {
 			stats.net_checked += 1
 			if abs(last - net - prev_last) < EPS {
 				stats.net_agree += 1
@@ -132,7 +133,7 @@ check_quotes :: proc(quotes: []Quote) -> (problems: []Quote_Problem, stats: Quot
 	for _, g in groups {
 		for i in 0 ..< len(g) do for j in i + 1 ..< len(g) {
 			a, b := g[i], g[j]
-			if a.paper == b.paper do continue
+			if a.paper == b.paper || a.partial != b.partial do continue
 			stats.paper_pairs += 1
 			for f in Quote_Field {
 				va, ha := val(a, f)
@@ -196,7 +197,9 @@ row_mark :: proc(q: ^Quote) -> Quote_Mark {
 	if mark != .None do return mark
 	div := quote_mark(q.div)
 	if div == .Ex_Dividend || div == .Ex_Rights do return div
-	return strings.has_prefix(q.cells[.Sales].text, "x ") ? .Ex_Dividend : .None
+	sales := q.cells[.Sales].text
+	if strings.has_prefix(sales, "xr") do return .Ex_Rights
+	return strings.has_prefix(sales, "x") || strings.has_prefix(sales, "y") ? .Ex_Dividend : .None
 }
 
 verify_quotes :: proc(cfg: archive.Config) -> bool {

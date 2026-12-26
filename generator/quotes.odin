@@ -62,6 +62,7 @@ Quote :: struct {
 	resolved:   string, // with "Do" replaced by the stock above
 	div:        string,
 	security:   string, // securities.toml id, "" when unmapped
+	partial:    bool, // the table stops before the close (header "2:20"): Last is that hour's price
 	cells:      [Quote_Field]Quote_Cell,
 }
 
@@ -137,6 +138,11 @@ extract_quotes :: proc(a: ^archive.Article, out: ^[dynamic]Quote) {
 			col := roles[f]
 			if col < 0 || col >= len(cells) do continue
 			q.cells[f] = quote_cell(cells[col], f)
+		}
+		// The site calls Last the close, so a price from before the close carries its hour.
+		if c := roles[.Last]; c >= 0 && c < len(header) && is_clock_time(header[c]) {
+			q.partial = true
+			if q.cells[.Last].text != "" do q.cells[.Last].text = fmt.aprintf("%s (%s)", q.cells[.Last].text, header[c])
 		}
 		append(out, q)
 	}

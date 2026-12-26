@@ -404,3 +404,36 @@ test_main_year :: proc(t: ^testing.T) {
 	hi, lo = year_heads(quotes[2:])
 	testing.expect(t, hi == "1930 High" && lo == "1930 Low", "one year")
 }
+
+// An afternoon paper's table that stops at 2:20: the hour's price is Last, marked with its hour,
+// and the next day's Net is not compared with it.
+@(test)
+test_partial_day :: proc(t: ^testing.T) {
+	arena: virtual.Arena
+	if err := virtual.arena_init_growing(&arena); err != nil do testing.fail_now(t, "out of memory")
+	defer virtual.arena_destroy(&arena)
+	context.allocator = virtual.arena_allocator(&arena)
+
+	for h in ([]string{"2:20", "2:00", "11:30"}) do testing.expectf(t, is_clock_time(h), "%s is an hour", h)
+	for h in ([]string{"close", "2:2", ":20", "2:200", "a:20", ""}) do testing.expectf(t, !is_clock_time(h), "%q is no hour", h)
+	for s in ([]string{"x 1", "x31", "xr 17", "z50", "y50", "10s", "1,200"}) do testing.expectf(t, is_whole_number(sales_figure(s)), "sales %q", s)
+
+	table := "New York Stock Exchange, Thursday, November 21, 1963.\n\n| Stock | Div | Sales | High | Low | %s | Net |\n|---|---|---:|---:|---:|---:|---:|\n| Adams Exp | | 5 | 28 | 27 | 27½ | +¼ |"
+	for header in ([]string{"2:20", "Close"}) {
+		quotes := make([dynamic]Quote)
+		first := archive.Article{code = "star", title = "Transactions on the New York Stock Exchange, November 21, 1963", body = fmt.aprintf(table, header), date = {year = 1963, month = 11, day = 21}}
+		body, _ := strings.replace_all(fmt.aprintf(table, header), "November 21", "November 22")
+		second := first
+		second.title, second.body, second.date = "Transactions on the New York Stock Exchange, November 22, 1963", body, {year = 1963, month = 11, day = 22}
+		extract_quotes(&first, &quotes)
+		extract_quotes(&second, &quotes)
+		testing.expect_value(t, len(quotes), 2)
+		for &q in quotes do q.security = "adams-express"
+		partial := header == "2:20"
+		testing.expect_value(t, quotes[0].partial, partial)
+		testing.expect_value(t, quotes[0].cells[.Last].value, 27.5)
+		testing.expect_value(t, quotes[0].cells[.Last].text, partial ? "27½ (2:20)" : "27½")
+		problems, _ := check_quotes(quotes[:])
+		testing.expect_value(t, len(problems), partial ? 0 : 1)
+	}
+}

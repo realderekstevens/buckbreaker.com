@@ -169,7 +169,7 @@ column_roles :: proc(header: []string) -> Columns {
 			c.high = i
 		case l == "low":
 			c.low = i
-		case l == "last" || l == "close":
+		case l == "last" || l == "close" || is_clock_time(l):
 			c.last = i
 		case l == "open" || l == "first":
 			c.open = i
@@ -182,6 +182,15 @@ column_roles :: proc(header: []string) -> Columns {
 		}
 	}
 	return c
+}
+
+// "2:20", "2:30": an afternoon paper that went to press before the Exchange closed heads its last
+// price with the hour instead of "Close".
+is_clock_time :: proc(h: string) -> bool {
+	colon := strings.index_byte(h, ':')
+	if colon < 1 || colon > 2 || len(h) != colon + 3 do return false
+	for ch, i in transmute([]u8)h do if i != colon && (ch < '0' || ch > '9') do return false
+	return true
 }
 
 // "", "..", "....", "…": the paper printed no figure.
@@ -265,5 +274,12 @@ parse_price :: proc(text: string) -> (v: f64, ok: bool) {
 
 // The digits of a Sales cell: the Star prints "4313s" for a count of single shares and "x 15" for a stock that went ex-dividend.
 sales_figure :: proc(s: string) -> string {
-	return strings.trim_space(strings.trim_suffix(strings.trim_prefix(s, "x"), "s"))
+	// Letters before the figure: xr ex rights, x ex dividend; in 1963 also z (sales in full) and
+	// y (ex dividend and sales in full).
+	t := s
+	for mark in ([]string{"xr", "x", "z", "y"}) do if strings.has_prefix(t, mark) {
+		t = t[len(mark):]
+		break
+	}
+	return strings.trim_space(strings.trim_suffix(t, "s"))
 }
