@@ -1,6 +1,6 @@
 +++
 title          = "Daily Calendar of Social Events"
-summary        = "The social schedule for October 24, 1929: four parties for brides, three for one girl from Richmond, and a turkey dinner."
+summary        = "The social schedule for October 24, 1929: three parties for brides, three for one girl from Richmond, and a turkey dinner."
 kind           = "story"
 tags           = ["society", "atlanta", "parties", "bridge", "debutantes", "luncheons", "churches"]
 boxes          = [{page = 18, x = 0.413, y = 0.080, w = 0.223, h = 0.290}]
