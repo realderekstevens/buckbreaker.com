@@ -10,7 +10,8 @@ package generator
 // Only rows mapped to a security (securities.toml) are compared across days and papers.
 // "Previous trading day" is the previous date with a day table in the same paper. The Net check
 // needs the day just before (Saturday for a Monday), so it is skipped across a gap in the
-// transcriptions; the 1929 range check holds across any gap. A stock that went ex-dividend (or ex-rights) that
+// transcriptions; the 1929 range check holds across any gap, except where the paper itself restated
+// a stock's range after a split, rights or a stock dividend (RANGE_RESTATED). A stock that went ex-dividend (or ex-rights) that
 // day fails the Net check legitimately, since the paper measures Net from the close less the
 // dividend: when the printed row carries the mark after the name or after the dividend rate ("x d",
 // "xd", "ex d", "x r", "x rts", "ex rts") a Net that disagrees is counted as explained, not as a problem. A seller's-option sale
@@ -31,6 +32,31 @@ Quote_Problem :: struct {
 	kind:    string, // "day" | "cross-day" | "cross-paper"
 	message: string,
 	other:   ^Quote, // the row compared with (previous day, other paper), or nil
+}
+
+// Stocks whose printed range for the year was restated by the paper in a gap between two tables, each
+// looked up on both pages. The range is not compared from the first date to the second.
+Range_Restated :: struct {
+	security, from, to: string,
+}
+RANGE_RESTATED := []Range_Restated {
+	{"coca-cola", "1929-01-31", "1929-02-27"},
+	{"ludlum-steel", "1929-01-31", "1929-02-27"},
+	{"anaconda-copper-mining", "1929-02-28", "1929-09-03"},
+	{"calumet-arizona-mining", "1929-02-28", "1929-09-03"},
+	{"j-i-case", "1929-02-28", "1929-09-03"},
+	{"gotham-silk-hosiery", "1929-02-28", "1929-09-03"},
+	{"kelsey-hayes-wheel", "1929-02-28", "1929-09-03"},
+	{"rossia-insurance-america", "1929-02-28", "1929-09-03"},
+	{"savage-arms", "1929-02-28", "1929-09-03"},
+	{"superior-oil", "1929-02-28", "1929-09-03"},
+	{"united-states-steel", "1929-02-28", "1929-09-03"},
+	{"l-a-young-spring-wire", "1929-02-28", "1929-09-03"},
+}
+
+range_restated :: proc(security, from, to: string) -> bool {
+	for r in RANGE_RESTATED do if r.security == security && r.from == from && r.to == to do return true
+	return false
 }
 
 Quote_Check_Stats :: struct {
@@ -110,7 +136,7 @@ check_quotes :: proc(quotes: []Quote) -> (problems: []Quote_Problem, stats: Quot
 					q.cells[.Last].text, q.cells[.Net].text, prev_date, quote_number(last - net), p.cells[.Last].text, other = p)
 			}
 		}
-		if q.trade_date.year == p.trade_date.year {
+		if q.trade_date.year == p.trade_date.year && !range_restated(q.security, prev_date, iso_date(q.trade_date)) {
 			yh, h1 := val(&q, .Year_High)
 			pyh, h2 := val(p, .Year_High)
 			yl, l1 := val(&q, .Year_Low)
@@ -179,7 +205,7 @@ quote_mark :: proc(name: string) -> Quote_Mark {
 	for w, i in words {
 		next := i + 1 < len(words) ? words[i + 1] : ""
 		if w == "xd" || ((w == "x" || w == "ex") && next == "d") do return .Ex_Dividend
-		if (w == "x" || w == "ex") && (next == "r" || next == "rts" || next == "rights") do return .Ex_Rights
+		if w == "xr" || (w == "x" || w == "ex") && (next == "r" || next == "rts" || next == "rights") do return .Ex_Rights
 		if (w == "s" || w == "seller") && len(next) > 0 && next[0] >= '0' && next[0] <= '9' {
 			// "s. 10 d.", "s-15-days", "s 7d." or "seller 15 days"
 			if i + 2 < len(words) && (words[i + 2] == "d" || words[i + 2] == "days") do return .Sellers_Option

@@ -7391,7 +7391,7 @@ name     = "Railway Express Agency"
 company  = "railway-express-agency"
 class    = "common"
 exchange = "NYSE"
-printed  = ["Railway & Express", "Railway & Expr.", "Rwy. & Express", "Railway & Exp.", "Am. Railway Express", "Am. Rwy. Express", "Am. Ry. Express", "Am. Railway Exp."]
+printed  = ["Railway & Express", "Railway & Expr.", "Rwy. & Express", "Railway & Exp."]
 printed_star = ["Railway & Exp", "Railway Express"]
 checked  = false
 
@@ -10842,7 +10842,7 @@ name     = "American Radiator & Standard Sanitary Corporation"
 company  = "american-radiator-standard-sanitary"
 class    = "preferred"
 exchange = "NYSE"
-printed  = ["Am. Rad. & S. S. pf.", "Am. R. & S. S. pf.", "Am. Rad. & S. S.pf.", "Am. Rad.&S. S. pf.", "Am. Radiator pf."]
+printed  = ["Am. Rad. & S. S. pf.", "Am. R. & S. S. pf.", "Am. Rad. & S. S.pf.", "Am. Rad.&S. S. pf."]
 printed_star = ["Am Rad St San pf", "Am Radiator pf", "Am Rad pf", "AmStd pf"]
 checked  = false
 
@@ -15593,6 +15593,7 @@ checked  = false
 name     = "American Railway Express Company"
 class    = "common"
 exchange = "NYSE"
+printed  = ["Am. Railway Express", "Am. Rwy. Express", "Am. Ry. Express", "Am. Railway Exp."]
 printed_star = ["Am Ry Ex"]
 checked  = false
 
@@ -25049,4 +25050,11 @@ class    = "class-b (before the 1929 split)"
 exchange = "NYSE"
 until    = "1929-01-12"
 printed  = ["City Stores, B", "City S., Cl. B", "City Stores, Cl. B", "City Stores, Class B"]
+checked  = false
+
+[american-radiator-pf]
+name     = "American Radiator Company"
+class    = "preferred"
+exchange = "NYSE"
+printed  = ["Am. Radiator pf."]
 checked  = false
