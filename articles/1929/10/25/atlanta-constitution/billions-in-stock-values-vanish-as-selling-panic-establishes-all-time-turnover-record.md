@@ -114,7 +114,7 @@ The following table illustrates the net change in prices at closing levels. Bott
 | S. Am. W. W. | off 18.50 | 101.75 | 93.00 | 67.25 |
 | C. & O. | off 15.50 | 242.00 | 231.00 | 195.00 |
 | Atchison | off .12 | 261.00 | 253.25 | 195.12 |
-| N. Y. Cent. | off 2.12 | 108.00 | 197.00 | 178.50 |
+| N. Y. Cent. | off 2.12 | 108.00 [?] | 197.00 | 178.50 |
 | Rock I. | off 22.50 | 107.50 | 106.00 | 115.00 |
 
 *The last column is headed "Year's low" in the paper and means the lowest price before this day. The story gives two totals for the Curb Exchange, as printed. New York Central's close is printed 108; the paper's other table on the same page has 208. The brokers' loan period "ended Thursday" is as printed. Small notices from London, Toronto and Montreal printed below are given separately.*
