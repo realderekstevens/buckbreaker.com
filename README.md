@@ -1,30 +1,48 @@
-# BuckBreaker
+# BuckBreaker: the 1929 stock market crash in the original newspapers
 
-**Historic newspapers, page by page, with every story transcribed.**
-Live at **[buckbreaker.com](https://buckbreaker.com)**
+[![Front page of The New York Times, October 29, 1929: Stock Prices Slump $14,000,000,000](docs/social.jpg)](https://buckbreaker.com)
 
-![Scrolling the BuckBreaker home page: recent uploads, new transcriptions and the October 1929 front pages](docs/home-scroll.webp)
+**Read the Great Crash day by day, as it was printed: full page scans, every story typed out, and
+the New York Stock Exchange tables as data you can download.**
 
-BuckBreaker is an archive of original newspaper scans, from the Titanic in 1912 to Dallas in 1963.
-Each scanned page sits beside a full transcription that breaks out every story, table and notice as
-its own article. Names are linked, so a company or a person can be followed from one day to the next.
+### [Read it at buckbreaker.com →](https://buckbreaker.com)
 
-The featured event is the **American Great Crash**: October 1929 as *The New York Times* and other papers printed it, including
-the full New York Stock Exchange table for each trading day.
+## Start here
+
+| Day | What happened | Read |
+|---|---|---|
+| **October 24, 1929** | Black Thursday: 12,894,650 shares | [New York Times](https://buckbreaker.com/1929/10/25/nyt/) · [Los Angeles Times](https://buckbreaker.com/1929/10/25/los-angeles-times/) · [Atlanta Constitution](https://buckbreaker.com/1929/10/25/atlanta-constitution/) · [every stock](https://buckbreaker.com/1929/10/25/nyt/transactions-on-the-new-york-stock-exchange-thursday-october-24/) |
+| **October 28, 1929** | Black Monday: "Stock Prices Slump $14,000,000,000" | [New York Times](https://buckbreaker.com/1929/10/29/nyt/) · [every stock](https://buckbreaker.com/1929/10/29/nyt/transactions-on-the-new-york-stock-exchange-monday-october-28/) |
+| **October 29, 1929** | Black Tuesday | [New York Times](https://buckbreaker.com/1929/10/30/nyt/) |
+| **The whole story** | Bull market, crash, bank failures, New Deal | [The American Great Crash](https://buckbreaker.com/events/great-crash/) |
+
+Also in the archive: the [JFK assassination](https://buckbreaker.com/events/jfk-assassination/),
+[Pearl Harbor, D-Day and World War II](https://buckbreaker.com/events/world-war-ii/), the
+[Hindenburg disaster](https://buckbreaker.com/events/hindenburg-disaster/) and the
+[Leo Frank case](https://buckbreaker.com/events/leo-frank-case/).
+
+## What is in it
 
 | | |
 |---|---|
-| Page scans | 6,467, from 38 publications |
-| Transcribed articles | 677 |
-| NYSE daily stock tables, October 1929 | 10 trading days, 8,400+ quote rows, every row linked to its security |
-| People, companies and places | 840 |
+| Page scans | 10,086, in 291 issues of 42 publications |
+| Transcribed articles and tables | 2,702 |
+| Daily stock quotes | 100,000+ rows, each linked to its company |
+| Trading days of 1929 | 80 |
 | Years covered | 1912 – 1963 |
+
+*Figures of December 27, 2026.*
+
+## Who it is for
+
+- **Students and teachers:** primary sources on the crash and the Great Depression, in readable text beside the scan.
+- **Investors and economists:** daily high, low, close and volume for the stocks of 1929, as CSV files.
+- **Family historians and writers:** society pages, obituaries and small-town news, not only the headlines.
 
 ## On the site
 
 - **[Dates](https://buckbreaker.com/1929/)**: browse by day, with a calendar of every scanned issue.
-- **[Events](https://buckbreaker.com/events/)**: the American Great Crash, the JFK assassination,
-  and the Leo Frank case, told through the stories that covered them.
+- **[Events](https://buckbreaker.com/events/)**: the big stories, told through the reports that covered them.
 - **Stock tables** that you can filter, sort and resize, with the original page scan below.
   Each one can be downloaded as CSV.
 - **Names**: every printed spelling of a person or company points to one page.
@@ -44,7 +62,7 @@ the full New York Stock Exchange table for each trading day.
 ## Help proofread
 
 Every transcription starts as an AI reading of the scan, and every one needs a human eye. So far
-**4 of 677 articles** have been corrected by a person, and **2,793 cells** across 71 articles are
+**4 of 2,702 articles** have been marked corrected by a person, and **4,809 table cells** are
 marked `[?]`: figures the machine couldn't settle from the print.
 
 ![The October 28, 1929 NYSE table, row by row, with its unsettled cells marked [?]](docs/nyse-scroll.webp)
@@ -87,3 +105,5 @@ python3 -m http.server 8765 -d build/site        # preview at http://localhost:8
 ```
 
 The scans are kept outside git. The full design is in [DESIGN.md](DESIGN.md).
+
+If the archive is useful to you, a star helps other people find it.
