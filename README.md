@@ -14,6 +14,7 @@ the New York Stock Exchange tables as data you can download.**
 | **October 24, 1929** | Black Thursday: 12,894,650 shares | [New York Times](https://buckbreaker.com/1929/10/25/nyt/) · [Los Angeles Times](https://buckbreaker.com/1929/10/25/los-angeles-times/) · [Atlanta Constitution](https://buckbreaker.com/1929/10/25/atlanta-constitution/) · [every stock](https://buckbreaker.com/1929/10/25/nyt/transactions-on-the-new-york-stock-exchange-thursday-october-24/) |
 | **October 28, 1929** | Black Monday: "Stock Prices Slump $14,000,000,000" | [New York Times](https://buckbreaker.com/1929/10/29/nyt/) · [every stock](https://buckbreaker.com/1929/10/29/nyt/transactions-on-the-new-york-stock-exchange-monday-october-28/) |
 | **October 29, 1929** | Black Tuesday | [New York Times](https://buckbreaker.com/1929/10/30/nyt/) |
+| **All of 1929** | Every NYSE stock on 81 trading days, with a CSV | [1929 stock prices](https://buckbreaker.com/1929-stock-prices/) |
 | **The whole story** | Bull market, crash, bank failures, New Deal | [The American Great Crash](https://buckbreaker.com/events/great-crash/) |
 
 Also in the archive: the [JFK assassination](https://buckbreaker.com/events/jfk-assassination/),
@@ -28,7 +29,7 @@ Also in the archive: the [JFK assassination](https://buckbreaker.com/events/jfk-
 | Page scans | 10,086, in 291 issues of 42 publications |
 | Transcribed articles and tables | 2,702 |
 | Daily stock quotes | 100,000+ rows, each linked to its company |
-| Trading days of 1929 | 80 |
+| Trading days of 1929 | 81 |
 | Years covered | 1912 – 1963 |
 
 *Figures of December 27, 2026.*

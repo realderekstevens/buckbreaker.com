@@ -50,6 +50,7 @@ write_securities :: proc(s: ^Site, quotes: []Quote) -> bool {
 	open_page(s, &b, {title = "Securities", url = "/securities/", description = "Stock prices as the papers printed them, one page per security.", crumbs = {{"Home", "/"}, {"Securities", ""}}})
 	fmt.sbprintln(&b, `<h1>Securities</h1>`)
 	fmt.sbprintln(&b, `<p class="lede">Stock prices from the transcribed quotation tables, one page per security. All rows, mapped or not, are in <a href="/data/quotes.csv">quotes.csv</a>.</p>`)
+	if has_price_year(quotes) do fmt.sbprintfln(&b, `<p><a href="%s">%d stock prices: every NYSE stock, day by day</a></p>`, PRICE_YEAR_URL, PRICE_YEAR)
 	if len(ids) == 0 do fmt.sbprintln(&b, `<p class="note">None yet.</p>`)
 	fmt.sbprintln(&b, `<ul class="articles">`)
 	for id in ids {
@@ -341,7 +342,7 @@ security_head :: proc(s: ^Site, sec: ^Security, title, url: string, quotes, dail
 		h.description = fmt.aprintf("%s %s in %s as the newspapers printed it: %s trading days from %s to %s, last close %s on %s. Daily prices, chart and the same in today's dollars.", sec.name, kind, year, thousands(len(daily)), first, iso_date(q.trade_date), q.cells[.Last].text, iso_date(q.trade_date))
 		// The scan of the page that printed the last quote.
 		if day := find_day(s, q.pub_date); day != nil {
-			for iss in day.issues do if iss.code == q.paper do for p in iss.pages do if p.page == q.page do h.image = publish_image(s, p.stem, "t300.webp")
+			for iss in day.issues do if iss.code == q.paper do for p in iss.pages do if p.page == q.page do h.image = share_image(s, p.stem)
 		}
 	}
 	span := ""

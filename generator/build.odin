@@ -49,6 +49,7 @@ Site :: struct {
 	securities: Securities, // securities.toml
 	events:    [dynamic]^Event, // events.toml
 	urls:      [dynamic]string, // for the sitemap
+	unlisted:  map[string]bool, // urls kept out of search engines and the sitemap (Page_Head.noindex)
 	written:   int,
 	no_images: int,
 	cpi:       Cpi, // market-data/cpi-u.csv, for prices in today's dollars
@@ -101,6 +102,7 @@ build_site :: proc(cfg: archive.Config) -> bool {
 	write_search(&s) or_return
 	write_quotes(&s, quotes) or_return
 	write_securities(&s, quotes) or_return
+	write_price_year(&s, quotes) or_return
 	write_sitemap(&s) or_return // last, so it lists every page
 
 	fmt.printfln("wrote %d pages to %s", s.written, cfg.out)
@@ -347,6 +349,7 @@ Page_Head :: struct {
 	tape:        string, // the day's stock tape under the header (issue_tape), optional
 	full_title:  string, // the whole <title>, instead of "<title> — <site title>"; optional
 	jsonld:      string, // a schema.org JSON-LD object for the head, optional
+	noindex:     bool, // keep the page out of search results and the sitemap
 	nameplate:   bool, // the front page: the site's name large over the menu bar
 }
 
@@ -366,6 +369,10 @@ open_page :: proc(s: ^Site, b: ^strings.Builder, h: Page_Head) {
 	fmt.sbprintln(b, `<meta name="viewport" content="width=device-width, initial-scale=1">`)
 	fmt.sbprintfln(b, `<title>%s</title>`, esc(full_title))
 	if h.description != "" do fmt.sbprintfln(b, `<meta name="description" content="%s">`, esc(h.description))
+	if h.noindex {
+		fmt.sbprintln(b, `<meta name="robots" content="noindex, follow">`)
+		s.unlisted[h.url] = true
+	}
 	fmt.sbprintfln(b, `<link rel="canonical" href="%s%s">`, s.cfg.base_url, h.url)
 	fmt.sbprintfln(b, `<meta property="og:title" content="%s">`, esc(h.title))
 	fmt.sbprintfln(b, `<meta property="og:url" content="%s%s">`, s.cfg.base_url, h.url)
@@ -579,7 +586,7 @@ write_issue :: proc(s: ^Site, iss: ^Issue, markets: ^Issue_Markets = nil) -> boo
 	name := paper_name(s, iss.code)
 	title := fmt.aprintf("%s, %s", name, short_date(iss.date))
 	og := ""
-	if len(iss.pages) > 0 do og = publish_image(s, iss.pages[0].stem, "t300.webp")
+	if len(iss.pages) > 0 do og = share_image(s, iss.pages[0].stem)
 	open_page(s, &b, {title = title, url = url, image = og, description = fmt.aprintf("%s, %s — %s.", name, long_date(iss.date), page_summary(iss)), crumbs = {{"Home", "/"}, {fmt.aprintf("%d", iss.date.year), fmt.aprintf("/%d/", iss.date.year)}, {short_date(iss.date), day_url(iss.date)}, {name, ""}}, tape = issue_tape(s, iss, markets) if markets != nil else ""})
 	fmt.sbprintfln(&b, `<h1>%s</h1>`, esc(name))
 	fmt.sbprintfln(&b, `<p class="meta">%s · %s</p>`, esc(long_date(iss.date)), page_summary(iss))
@@ -607,6 +614,7 @@ write_page :: proc(s: ^Site, iss: ^Issue, idx: int, tape := "") -> bool {
 	reading := publish_image(s, p.stem, "r1600.webp")
 	full := publish_image(s, p.stem, "full.jpg")
 	small := publish_image(s, p.stem, "t300.webp")
+	share := reading if reading != "" else small
 	if reading == "" do s.no_images += 1
 
 	ocr_text := ""
@@ -617,7 +625,7 @@ write_page :: proc(s: ^Site, iss: ^Issue, idx: int, tape := "") -> bool {
 	// the transcribed articles on it.
 	description := page_description(iss, name, p.page)
 
-	open_page(s, &b, {title = title, url = url, image = small, description = description, crumbs = {{"Home", "/"}, {fmt.aprintf("%d", iss.date.year), fmt.aprintf("/%d/", iss.date.year)}, {short_date(iss.date), day_url(iss.date)}, {name, issue_url(iss)}, {fmt.aprintf("Page %d", p.page), ""}}, tape = tape})
+	open_page(s, &b, {title = title, url = url, image = share, description = description, crumbs = {{"Home", "/"}, {fmt.aprintf("%d", iss.date.year), fmt.aprintf("/%d/", iss.date.year)}, {short_date(iss.date), day_url(iss.date)}, {name, issue_url(iss)}, {fmt.aprintf("Page %d", p.page), ""}}, tape = tape})
 
 	fmt.sbprintln(&b, `<div class="page-view">`)
 	fmt.sbprintln(&b, `<div>`)
@@ -695,9 +703,10 @@ write_article :: proc(s: ^Site, iss: ^Issue, a: ^archive.Article, tape := "") ->
 	name := paper_name(s, iss.code)
 	stem := ""
 	for p in iss.pages do if p.page == a.page do stem = p.stem
-	og := publish_image(s, stem, "t300.webp") if stem != "" else ""
+	og := share_image(s, stem)
 	desc := a.summary if a.summary != "" else fmt.aprintf("%s, %s, page %d.", name, long_date(iss.date), a.page)
-	open_page(s, &b, {title = a.title, url = url, image = og, description = desc, crumbs = {{"Home", "/"}, {fmt.aprintf("%d", iss.date.year), fmt.aprintf("/%d/", iss.date.year)}, {short_date(iss.date), day_url(iss.date)}, {name, issue_url(iss)}, {fmt.aprintf("Page %d", a.page), page_url(iss, a.page)}}, tape = tape})
+	// Search results show the paper and the date: many papers ran the same story.
+	open_page(s, &b, {title = a.title, full_title = fmt.aprintf("%s — %s, %s", a.title, name, short_date(iss.date)), url = url, image = og, description = desc, crumbs = {{"Home", "/"}, {fmt.aprintf("%d", iss.date.year), fmt.aprintf("/%d/", iss.date.year)}, {short_date(iss.date), day_url(iss.date)}, {name, issue_url(iss)}, {fmt.aprintf("Page %d", a.page), page_url(iss, a.page)}}, tape = tape})
 
 	// schema.org data for search engines
 	fmt.sbprintf(&b, `<script type="application/ld+json">{{"@context":"https://schema.org","@type":"NewsArticle","headline":%s,"datePublished":"%s","isPartOf":{{"@type":"PublicationIssue","datePublished":"%s","isPartOf":{{"@type":"Periodical","name":%s}}}}`, json_str(a.title), iss.date.raw, iss.date.raw, json_str(name))
@@ -881,11 +890,30 @@ write_not_found :: proc(s: ^Site) -> bool {
 	return write_text(join_path(s.cfg.out, "404.html"), strings.to_string(b))
 }
 
+// Last change of the article pages, and of the issue and day pages that list them.
+page_changes :: proc(s: ^Site) -> map[string]string {
+	out := make(map[string]string)
+	files := article_changes(s.cfg.root)
+	for d in s.days do for iss in d.issues do for a in iss.articles {
+		path := fmt.aprintf("%04d/%02d/%02d/%s/%s.md", iss.date.year, iss.date.month, iss.date.day, iss.code, a.slug)
+		date, has := files[path]
+		if !has do continue
+		for u in ([]string{article_url(iss, a), issue_url(iss), day_url(d.date)}) do if date > out[u] do out[u] = date
+	}
+	return out
+}
+
 write_sitemap :: proc(s: ^Site) -> bool {
 	b := strings.builder_make()
 	fmt.sbprintln(&b, `<?xml version="1.0" encoding="UTF-8"?>`)
 	fmt.sbprintln(&b, `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">`)
-	for u in s.urls do fmt.sbprintfln(&b, `<url><loc>%s%s</loc></url>`, s.cfg.base_url, u)
+	changed := page_changes(s)
+	for u in s.urls {
+		if s.unlisted[u] do continue
+		fmt.sbprintf(&b, `<url><loc>%s%s</loc>`, s.cfg.base_url, u)
+		if d, has := changed[u]; has do fmt.sbprintf(&b, `<lastmod>%s</lastmod>`, d)
+		fmt.sbprintln(&b, `</url>`)
+	}
 	fmt.sbprintln(&b, `</urlset>`)
 	write_text(join_path(s.cfg.out, "sitemap.xml"), strings.to_string(b)) or_return
 	robots := fmt.aprintf("User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n", s.cfg.base_url)

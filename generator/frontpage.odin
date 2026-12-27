@@ -208,7 +208,9 @@ write_stock_cards :: proc(s: ^Site, b: ^strings.Builder, quotes: []Quote) {
 		sparkline(b, daily)
 		fmt.sbprintfln(b, `<span class="fall"><span>%s → %s</span> <span class="down">%.0f%%</span></span><span class="meta">Last close %s, %s</span></a>`, esc(hi.text), esc(lo.text), (lo.value - hi.value) / hi.value * 100, esc(last.cells[.Last].text), short_iso(iso_date(last.trade_date)))
 	}
-	if open do fmt.sbprintln(b, `</div><p class="more-link"><a href="/securities/">Every stock and its prices →</a></p></section>`)
+	if !open do return
+	href := string(PRICE_YEAR_URL) if has_price_year(quotes) else "/securities/"
+	fmt.sbprintfln(b, `</div><p class="more-link"><a href="%s">Every stock and its prices →</a></p></section>`, href)
 }
 
 // The firm closes as one line, evenly spaced by trading day on file.

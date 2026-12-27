@@ -106,7 +106,7 @@ write_blog :: proc(s: ^Site) -> bool {
 	for p in posts {
 		pb := strings.builder_make()
 		url := fmt.aprintf("/GitHub/%s/", p.slug)
-		open_page(s, &pb, {title = p.title, url = url, description = p.summary, crumbs = {{"GitHub", "/GitHub/"}, {post_date(p.date), ""}}})
+		open_page(s, &pb, {title = p.title, url = url, description = p.summary, noindex = strings.has_prefix(p.slug, "update-"), crumbs = {{"GitHub", "/GitHub/"}, {post_date(p.date), ""}}})
 		fmt.sbprintfln(&pb, `<h1>%s</h1>`, esc(p.title))
 		fmt.sbprintfln(&pb, `<p class="meta">%s</p>`, esc(post_when(p)))
 		fmt.sbprintfln(&pb, `<div class="article-body">%s</div>`, p.html)

@@ -31,7 +31,7 @@ feature = "great-crash"
 # microfilm reader. hero_lede is the page's description in search results. Leave hero_title out for
 # the plain event page.
 hero_title = "Read the crash of 1929 the way it was printed"
-hero_lede = "Full page scans of The New York Times, with the articles transcribed and every day's stock table checked line by line."
+hero_lede = "Read the 1929 crash in the newspapers of the day: full page scans, stories typed out in full, and the price of every New York Stock Exchange stock, day by day."
 hero_issue = "1929-10-29"
 # securities.toml ids: the first one's figures and chart lead the page.
 featured_securities = ["hershey-chocolate"]

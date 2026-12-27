@@ -325,6 +325,9 @@ table.quotes td.num { text-align: right; font-variant-numeric: tabular-nums; }
 .market-table td.n { text-align: right; }
 .market-table .scroll > p, .market-table .scroll > h2, .market-table .scroll > h3 { padding: 0 12px; font-size: 14px; }
 .market-table tr[hidden] { display: none; }
+.price-year td:first-child { white-space: normal; min-width: 14ch; }
+.price-year th:not(:first-child) { text-align: right; }
+@media (max-width: 700px) { .price-year td, .price-year th { padding-left: 6px; padding-right: 6px; font-size: 12px; } }
 #news .summary { margin: 2px 0 0; font-size: 15px; color: var(--text); }
 
 /* ---- events */
