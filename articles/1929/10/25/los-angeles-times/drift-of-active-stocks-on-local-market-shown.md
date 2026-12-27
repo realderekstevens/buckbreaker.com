@@ -10,7 +10,7 @@ transcribed_by = "claude-opus-5-6"
 
 How the active Los Angeles stocks performed in yesterday's record-breaking decline is shown in the following table:
 
-| Stock | High | Low | Last | Net Loss |
+| Company | High | Low | Last | Net Loss |
 |---|---|---|---|---|
 | Douglas Aircraft | 20 | 16 | 17 | 5½ |
 | Pacific Finance | 137 | 112 | 125½ | 13½ |

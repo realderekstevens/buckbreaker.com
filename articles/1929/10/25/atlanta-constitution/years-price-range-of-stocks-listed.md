@@ -10,7 +10,7 @@ transcribed_by = "claude-opus-5-6"
 
 New York, October 24.—(AP)—The extent of the stock market movement during the last year is indicated by the following table of active stocks with closing prices one year ago as compared with today's close. In the cases of Radio, General Motors and American International, in which there have been increases in capitalization during the year, all prices are given on the basis of the amount of stock now outstanding.
 
-| Stock | Oct. 24, 1928 | Oct. 24, 1929 |
+| Company | Oct. 24, 1928 | Oct. 24, 1929 |
 |---|---|---|
 | All Chem & Dye | 235 | 284 |
 | American Can | 109¼ | 157½ |
