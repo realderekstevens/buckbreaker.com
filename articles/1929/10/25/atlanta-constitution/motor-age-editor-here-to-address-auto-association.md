@@ -1,6 +1,6 @@
 +++
 title          = "Motor Age Editor Here To Address Auto Association"
-summary        = "The subject, two days after the crash: \"The Automobile Dealer and His Job for 1930.\""
+summary        = "The subject, one day after Black Thursday: \"The Automobile Dealer and His Job for 1930.\""
 kind           = "story"
 tags           = ["automobiles", "don blanchard", "atlanta automobile association", "atlanta", "1929"]
 boxes          = [{page = 14, x = 0.065, y = 0.392, w = 0.119, h = 0.095}]
