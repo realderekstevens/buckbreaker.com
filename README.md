@@ -14,7 +14,7 @@ the New York Stock Exchange tables as data you can download.**
 | **October 24, 1929** | [Black Thursday](https://buckbreaker.com/events/great-crash/black-thursday/): 12,894,650 shares | [New York Times](https://buckbreaker.com/1929/10/25/nyt/) · [Los Angeles Times](https://buckbreaker.com/1929/10/25/los-angeles-times/) · [Atlanta Constitution](https://buckbreaker.com/1929/10/25/atlanta-constitution/) · [every stock](https://buckbreaker.com/1929/10/25/nyt/transactions-on-the-new-york-stock-exchange-thursday-october-24/) |
 | **October 28, 1929** | [Black Monday](https://buckbreaker.com/events/great-crash/black-monday/): "Stock Prices Slump $14,000,000,000" | [New York Times](https://buckbreaker.com/1929/10/29/nyt/) · [every stock](https://buckbreaker.com/1929/10/29/nyt/transactions-on-the-new-york-stock-exchange-monday-october-28/) |
 | **October 29, 1929** | [Black Tuesday](https://buckbreaker.com/events/great-crash/black-tuesday/): 16,410,030 shares | [New York Times](https://buckbreaker.com/1929/10/30/nyt/) |
-| **All of 1929** | Every NYSE stock on 81 trading days, with a CSV | [1929 stock prices](https://buckbreaker.com/1929-stock-prices/) · [dataset on Kaggle](https://www.kaggle.com/datasets/buckbreaker/1929-stock-market-crash-nyse-daily-prices) |
+| **All of 1929** | Every NYSE stock on 81 trading days, with a CSV | [1929 stock prices](https://buckbreaker.com/1929-stock-prices/) |
 | **The whole story** | Bull market, crash, bank failures, New Deal | [The American Great Crash](https://buckbreaker.com/events/great-crash/) |
 
 Also in the archive: the [JFK assassination](https://buckbreaker.com/events/jfk-assassination/),
