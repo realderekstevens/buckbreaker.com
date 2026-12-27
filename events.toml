@@ -18,6 +18,15 @@
 #   dates = [1929-10-24, 1929-10-25] # days to link (the event, and the papers that reported it)
 #   about = "…"
 #   also  = ["Black Thursday"]
+#
+# A tag with page_day also gets a page of its own, /events/<event>/<tag>/, for people who search
+# for that day: what happened, the front pages, stories to read, and the day's prices.
+#   page_day     = 1929-10-24        # the trading day
+#   page_title   = "…"               # the page's headline and its title in search results
+#   page_shares  = "12,894,650"      # shares traded, as a paper printed it
+#   page_text    = ["…", "…"]        # paragraphs, from the papers
+#   page_fronts  = ["1929-10-25 nyt The next morning"]   # front pages: date, paper, label
+#   page_stories = ["1929/10/25/nyt/slug"]               # in order; the first is the main account
 
 [[event]]
 id    = "great-crash"
@@ -44,6 +53,31 @@ label = "Black Thursday"
 dates = [1929-10-24, 1929-10-25]
 about = "Thursday, October 24: a record 12.9 million shares traded in a morning panic."
 also  = ["Black Thursday"]
+page_day    = 1929-10-24
+page_title  = "Black Thursday, October 24, 1929: the newspapers and the stock prices"
+page_shares = "12,894,650"
+page_text = [
+  "On Thursday, October 24, 1929, a flood of selling hit the New York Stock Exchange. The opening was fairly steady. By 11 o'clock it was “a wild scramble,” The New York Times reported, and the lowest prices came between 11:15 and 12:15.",
+  "Around noon leading bankers met at the offices of J. P. Morgan & Co. and said they believed the market was sound. Buying orders followed, among them Richard Whitney's bid of 205 for 25,000 shares of U. S. Steel, and most stocks won back part of what they had lost.",
+  "It was a record day: 12,894,650 shares, against the old record of about 8,246,000 set on March 26. The ticker fell so far behind that it printed the last sale at 7:08½ in the evening, more than four hours after the close. Prices broke again the next Monday.",
+]
+page_fronts = [
+  "1929-10-24 star That afternoon, in Washington",
+  "1929-10-25 nyt The next morning, in New York",
+  "1929-10-25 los-angeles-times In Los Angeles",
+  "1929-10-25 atlanta-constitution In Atlanta",
+  "1929-10-25 chicago-daily-tribune In Chicago",
+]
+page_stories = [
+  "1929/10/25/nyt/worst-stock-crash-stemmed-by-banks-12894650-share-day-swamps-market-leaders-confer-find-conditions-sound",
+  "1929/10/25/nyt/brokers-in-uproar-as-market-boils",
+  "1929/10/24/star/panic-is-averted-on-stock-market-as-bankers-act-to-halt-declines",
+  "1929/10/25/los-angeles-times/stock-market-madhouse-in-terrific-price-crash",
+  "1929/10/25/nyt/ticker-prints-last-quotation-4-hours-8-12-minutes-late",
+  "1929/10/25/atlanta-constitution/billions-in-stock-values-vanish-as-selling-panic-establishes-all-time-turnover-record",
+  "1929/10/25/los-angeles-times/leaders-view-mart-crash",
+  "1929/10/24/chicago-daily-tribune/billions-lost-in-wild-stock-market-crash",
+]
 
 [[event.tag]]
 id    = "bankers-pool"
@@ -58,6 +92,29 @@ label = "Black Monday"
 dates = [1929-10-28, 1929-10-29]
 about = "Monday, October 28: the support gave way and prices fell faster than before."
 also  = ["black monday"]
+page_day    = 1929-10-28
+page_title  = "Black Monday, October 28, 1929: the newspapers and the stock prices"
+page_shares = "9,212,800"
+page_text = [
+  "On Monday, October 28, 1929, after two calmer sessions and a Sunday to think it over, the selling came back harder. The New York Times called it “the second hurricane of liquidation within four days.”",
+  "Fewer shares changed hands than on Thursday, 9,212,800, but prices fell further. U. S. Steel opened at 202¼ and closed at 186, down 17½ points on the day. General Electric lost 47½. The Times put the loss on all exchanges at some $14,000,000,000, a figure it called “necessarily a rough one.”",
+  "The bankers met again that evening at J. P. Morgan & Co. They said their aim was to keep trading orderly, not to stop prices from falling. The next day was worse.",
+]
+page_fronts = [
+  "1929-10-28 st-louis-post-dispatch That afternoon, in St. Louis",
+  "1929-10-28 lincoln-star That afternoon, in Nebraska",
+  "1929-10-29 nyt The next morning, in New York",
+]
+page_stories = [
+  "1929/10/29/nyt/stock-prices-slump-14000000000-in-nation-wide-stampede-to-unload",
+  "1929/10/28/st-louis-post-dispatch/stock-prices-crash-again-bankers-aid-is-ineffective",
+  "1929/10/29/nyt/bankers-mobilize-for-buying-today",
+  "1929/10/28/st-louis-post-dispatch/fewer-speculators-in-local-brokerages",
+  "1929/10/29/nyt/curb-prices-melt-utilities-lead-crash",
+  "1929/10/29/nyt/bank-stocks-show-heavy-recessions",
+  "1929/10/28/lincoln-star/strong-banking-support-fails-to-halt-plunge",
+  "1929/10/28/nyt/wall-street-hums-on-the-day-of-rest",
+]
 
 [[event.tag]]
 id    = "black-tuesday"
@@ -65,6 +122,30 @@ label = "Black Tuesday"
 dates = [1929-10-29, 1929-10-30]
 about = "Tuesday, October 29: 16.4 million shares traded, the worst day of the crash."
 also  = ["black tuesday"]
+page_day    = 1929-10-29
+page_title  = "Black Tuesday, October 29, 1929: the newspapers and the stock prices"
+page_shares = "16,410,030"
+page_text = [
+  "Tuesday, October 29, 1929, was “the most disastrous trading day in the stock market's history,” The New York Times reported the next morning. A record 16,410,030 shares were traded on the New York Stock Exchange.",
+  "Huge blocks of stock were thrown on the market at the opening, and the bids that bankers and brokers placed to halt the fall were swept aside. Around midday the bankers' group cut the margin it asked on stock loans to 25 per cent, so that shaky accounts could be better protected.",
+  "Prices were at their weakest shortly before the end. Then, in the last fifteen minutes, leading stocks won back 4 to 14 points. The loss on New York Stock Exchange issues alone was estimated at $8,000,000,000 to $9,000,000,000.",
+]
+page_fronts = [
+  "1929-10-29 nyt That morning, in New York",
+  "1929-10-29 star That afternoon, in Washington",
+  "1929-10-30 nyt The next morning, in New York",
+  "1929-10-30 star The next day, in Washington",
+]
+page_stories = [
+  "1929/10/30/nyt/stocks-collapse-in-16410030-share-day-but-rally-at-close-cheers-brokers",
+  "1929/10/30/nyt/crowds-at-tickers-see-fortunes-wane",
+  "1929/10/29/star/stocks-in-rally-as-sales-mount-to-record-level",
+  "1929/10/30/nyt/women-traders-going-back-to-bridge-games",
+  "1929/10/30/nyt/falls-dead-at-ticker-as-stocks-decline",
+  "1929/10/30/nyt/margins-cut-to-25-on-loans-on-stock",
+  "1929/10/30/nyt/time-to-buy-stocks-says-raskob",
+  "1929/10/30/nyt/comment-of-press-on-crash-in-stocks",
+]
 
 [[event.tag]]
 id    = "margin-calls"

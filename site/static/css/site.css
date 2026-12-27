@@ -598,3 +598,5 @@ main > .welcome { margin-top: 36px; }
 	.shelf h2, .reel h2 { font-size: 26px; }
 	.shelf h2 span { display: block; margin: 4px 0 0; }
 }
+/* Five figures stay on one row on a wide screen. */
+@media (min-width: 900px) { .tiles:has(> .tile:nth-child(5):last-child) { grid-template-columns: repeat(5, minmax(0, 1fr)); } }

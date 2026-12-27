@@ -25,6 +25,8 @@ Event_Tag :: struct {
 	dates:            []archive.Date,
 	also:             []string,
 	hits:             [dynamic]Event_Hit,
+	page:             Event_Page, // the tag's own page (event_day.odin)
+	has_page:         bool,
 }
 
 Event_Hit :: struct {
@@ -37,7 +39,10 @@ Event_Link :: struct {
 }
 
 event_url :: proc(e: ^Event) -> string {return fmt.aprintf("/events/%s/", e.id)}
-event_tag_url :: proc(t: ^Event_Tag) -> string {return fmt.aprintf("/events/%s/#%s", t.event.id, t.id)}
+// The tag's own page, or its section of the event page.
+event_tag_url :: proc(t: ^Event_Tag) -> string {
+	return fmt.aprintf("/events/%s/%s/" if t.has_page else "/events/%s/#%s", t.event.id, t.id)
+}
 
 load_events :: proc(s: ^Site) -> bool {
 	path := join_path(s.cfg.root, "events.toml")
@@ -104,6 +109,7 @@ load_events :: proc(s: ^Site) -> bool {
 				}
 			}
 			tag.dates = dates[:]
+			tag.page, tag.has_page = load_event_page(tt)
 			append(&e.tags, tag)
 		}
 		append(&s.events, e)
@@ -182,7 +188,7 @@ find_day :: proc(s: ^Site, d: archive.Date) -> ^Day {
 	return nil
 }
 
-write_events :: proc(s: ^Site) -> bool {
+write_events :: proc(s: ^Site, quotes: []Quote = nil) -> bool {
 	b := strings.builder_make()
 	open_page(s, &b, {title = "Events", url = "/events/", description = "Events in the archive: the newspapers' reports, gathered by short tags.", crumbs = {{"Home", "/"}, {"Events", ""}}})
 	fmt.sbprintln(&b, `<h1>Events</h1>`)
@@ -202,7 +208,11 @@ write_events :: proc(s: ^Site) -> bool {
 	close_page(s, &b)
 	emit(s, "/events/", &b) or_return
 
-	for e in s.events do write_event(s, e) or_return
+	days := price_year_days(quotes, PRICE_YEAR)
+	for e in s.events {
+		write_event(s, e) or_return
+		for tag in e.tags do if tag.has_page do write_event_day(s, tag, days) or_return
+	}
 	return true
 }
 
@@ -233,6 +243,7 @@ write_event :: proc(s: ^Site, e: ^Event) -> bool {
 		fmt.sbprintfln(&b, `<section class="event-tag" id="%s">`, tag.id)
 		fmt.sbprintfln(&b, `<h2>%s <span class="tag-id">#%s</span></h2>`, esc(tag.label), tag.id)
 		if tag.about != "" do fmt.sbprintfln(&b, `<p>%s</p>`, esc(tag.about))
+		if tag.has_page do fmt.sbprintfln(&b, `<p><a href="%s">%s: the front pages, the stories and the prices →</a></p>`, event_tag_url(tag), esc(tag.label))
 		if len(tag.dates) > 0 {
 			fmt.sbprint(&b, `<p class="meta">Key dates: `)
 			for k, i in tag.dates {

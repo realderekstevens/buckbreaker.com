@@ -96,7 +96,7 @@ build_site :: proc(cfg: archive.Config) -> bool {
 	}
 	write_papers(&s) or_return
 	write_names(&s) or_return
-	write_events(&s) or_return
+	write_events(&s, quotes) or_return
 	write_not_found(&s) or_return
 	write_api(&s) or_return
 	write_search(&s) or_return

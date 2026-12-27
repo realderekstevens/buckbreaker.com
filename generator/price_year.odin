@@ -159,6 +159,9 @@ write_price_year :: proc(s: ^Site, quotes: []Quote) -> bool {
 		fmt.sbprintfln(&b, `<tr><td><a href="%s">%s</a></td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>`, quote_article_url(d.rows[0]), long_date(d.rows[0].trade_date), thousands(len(d.rows)), thousands(int(shares)), thousands(up), thousands(down), median)
 	}
 	fmt.sbprintln(&b, `</tbody></table></div></div>`)
+	fmt.sbprint(&b, `<p class="tags">`)
+	for e in s.events do for t in e.tags do if t.has_page && t.page.day.year == PRICE_YEAR do fmt.sbprintf(&b, `<a class="tag" href="%s">%s</a>`, event_tag_url(t), esc(t.label))
+	fmt.sbprintln(&b, `</p>`)
 	fmt.sbprintln(&b, `<p>Read the days themselves in the <a href="/events/">events</a>, or see every <a href="/securities/">security in the archive</a>.</p>`)
 	close_page(s, &b)
 	return emit(s, PRICE_YEAR_URL, &b)
