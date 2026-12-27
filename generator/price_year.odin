@@ -14,6 +14,8 @@ import "../archive"
 PRICE_YEAR :: 1929
 PRICE_YEAR_URL :: "/1929-stock-prices/"
 PRICE_YEAR_CSV :: "/data/1929-nyse-daily-prices.csv"
+PRICE_STOCKS_CSV :: "/data/1929-nyse-stocks.csv"
+PRICE_DAYS_CSV :: "/data/1929-nyse-trading-days.csv"
 
 // Closes shown for every stock, when the archive has that day.
 KEY_DAYS := [?]struct {
@@ -60,7 +62,7 @@ price_year_days :: proc(quotes: []Quote, year: int) -> []Price_Day_List {
 price_year_csv :: proc(s: ^Site, days: []Price_Day_List) -> string {
 	b := strings.builder_make()
 	cols := [?]Quote_Field{.Open, .High, .Low, .Last, .Net, .Sales, .Year_High, .Year_Low}
-	fmt.sbprint(&b, "date,stock,stock_id,as_printed,dividend,open,high,low,close,net_change,shares,year_high_to_date,year_low_to_date,unsure,paper,paper_date,page\n")
+	fmt.sbprint(&b, "date,stock,stock_id,as_printed,dividend,open,high,low,close,net_change,shares,year_high_to_date,year_low_to_date,unsure,paper,paper_date,page,stock_page,source_page\n")
 	for d in days do for q in d.rows {
 		q := q
 		name := q.resolved
@@ -76,7 +78,90 @@ price_year_csv :: proc(s: ^Site, days: []Price_Day_List) -> string {
 			fmt.sbprint(&b, ",")
 			if q.cells[f].unsure do append(&unsure, "close" if f == .Last else QUOTE_FIELD_NAMES[f])
 		}
-		fmt.sbprintf(&b, "%s,%s,%s,%d\n", strings.join(unsure[:], ";", context.temp_allocator), q.paper, iso_date(q.pub_date), q.page)
+		stock_page := fmt.tprintf("%s%s", s.cfg.base_url, security_url(q.security)) if q.security != "" else ""
+		fmt.sbprintf(&b, "%s,%s,%s,%d,%s,%s\n", strings.join(unsure[:], ";", context.temp_allocator), q.paper, iso_date(q.pub_date), q.page, stock_page, quote_scan_url(s, q))
+	}
+	return strings.to_string(b)
+}
+
+// The full address of the scanned page a row was printed on.
+quote_scan_url :: proc(s: ^Site, q: Quote) -> string {
+	return fmt.aprintf("%s%s%s/%d/", s.cfg.base_url, day_url(q.pub_date), q.paper, q.page)
+}
+
+// One row per stock, in the order of `ids`: its first and last close, and its highest and lowest
+// price on the days in the archive. A cell the scan left unsure is not counted.
+price_stocks_csv :: proc(s: ^Site, days: []Price_Day_List, ids: []string) -> string {
+	Span :: struct {
+		days:                                      int,
+		first_date, last_date, high_date, low_date: string,
+		first, last, high, low:                    f64,
+	}
+	spans := make(map[string]Span)
+	for d in days {
+		seen := make(map[string]bool, context.temp_allocator)
+		for q in d.rows {
+			if q.security == "" do continue
+			v := spans[q.security]
+			if !seen[q.security] do v.days += 1
+			if c := q.cells[.Last]; c.has && !seen[q.security] {
+				if v.first_date == "" do v.first_date, v.first = d.date, c.value
+				v.last_date, v.last = d.date, c.value
+			}
+			if c := q.cells[.High]; c.has && (v.high_date == "" || c.value > v.high) do v.high_date, v.high = d.date, c.value
+			if c := q.cells[.Low]; c.has && (v.low_date == "" || c.value < v.low) do v.low_date, v.low = d.date, c.value
+			seen[q.security] = true
+			spans[q.security] = v
+		}
+	}
+	b := strings.builder_make()
+	fmt.sbprint(&b, "stock_id,stock,days,first_date,first_close,last_date,last_close,highest_price,highest_date,lowest_price,lowest_date,stock_page\n")
+	for id in ids {
+		v := spans[id]
+		fmt.sbprintf(&b, "%s,", id)
+		csv_field(&b, security_title(s.securities.by_id[id]))
+		fmt.sbprintf(&b, ",%d", v.days)
+		dated :: proc(b: ^strings.Builder, date: string, value: f64, date_first: bool) {
+			num := quote_number(value) if date != "" else ""
+			if date_first do fmt.sbprintf(b, ",%s,%s", date, num)
+			else do fmt.sbprintf(b, ",%s,%s", num, date)
+		}
+		dated(&b, v.first_date, v.first, true)
+		dated(&b, v.last_date, v.last, true)
+		dated(&b, v.high_date, v.high, false)
+		dated(&b, v.low_date, v.low, false)
+		fmt.sbprintf(&b, ",%s%s\n", s.cfg.base_url, security_url(id))
+	}
+	return strings.to_string(b)
+}
+
+// One row per trading day, with the day's table, its scanned page and its event page if it has one.
+price_days_csv :: proc(s: ^Site, days: []Price_Day_List) -> string {
+	b := strings.builder_make()
+	fmt.sbprint(&b, "date,rows,shares,up,down,unchanged,event,event_page,table_page,source_page,paper,paper_date,page\n")
+	for d in days {
+		shares := 0.0
+		has_shares := false
+		up, down, flat := 0, 0, 0
+		for q in d.rows {
+			if c := q.cells[.Sales]; c.has {
+				shares += c.value
+				has_shares = true
+			}
+			if c := q.cells[.Net]; c.has {
+				if c.value > 0 do up += 1
+				else if c.value < 0 do down += 1
+				else do flat += 1
+			}
+		}
+		q := d.rows[0]
+		event, event_page := "", ""
+		for e in s.events do for t in e.tags do if t.has_page && iso_date(t.page.day) == d.date {
+			event, event_page = t.label, fmt.aprintf("%s%s", s.cfg.base_url, event_tag_url(t))
+		}
+		fmt.sbprintf(&b, "%s,%d,%s,%d,%d,%d,", d.date, len(d.rows), fmt.tprintf("%d", int(shares)) if has_shares else "", up, down, flat)
+		csv_field(&b, event)
+		fmt.sbprintf(&b, ",%s,%s%s,%s,%s,%s,%d\n", event_page, s.cfg.base_url, quote_article_url(q), quote_scan_url(s, q), q.paper, iso_date(q.pub_date), q.page)
 	}
 	return strings.to_string(b)
 }
@@ -112,6 +197,9 @@ write_price_year :: proc(s: ^Site, quotes: []Quote) -> bool {
 		return x < y if x != y else a < b
 	})
 
+	write_text(join_path(s.cfg.out, PRICE_STOCKS_CSV), price_stocks_csv(s, days, ids[:])) or_return
+	write_text(join_path(s.cfg.out, PRICE_DAYS_CSV), price_days_csv(s, days)) or_return
+
 	first, last := days[0].date, days[len(days) - 1].date
 	desc := fmt.aprintf("Daily high, low, close and shares traded for %s New York Stock Exchange stocks on %d trading days of %d, through the crash. Typed out from the newspapers' own tables, with a free CSV download.", thousands(len(ids)), len(days), PRICE_YEAR)
 	title := fmt.aprintf("%d stock prices: every NYSE stock, day by day", PRICE_YEAR)
@@ -123,7 +211,8 @@ write_price_year :: proc(s: ^Site, quotes: []Quote) -> bool {
 	open_page(s, &b, {title = title, url = PRICE_YEAR_URL, description = desc, image = image, jsonld = ld, crumbs = {{"Home", "/"}, {"Securities", "/securities/"}, {fmt.aprintf("%d stock prices", PRICE_YEAR), ""}}})
 	fmt.sbprintfln(&b, `<h1>%s</h1>`, esc(title))
 	fmt.sbprintfln(&b, `<p class="lede">What every stock on the New York Stock Exchange sold for on %d trading days of %d, from the boom through the crash, typed out from the tables the newspapers printed.</p>`, len(days), PRICE_YEAR)
-	fmt.sbprintfln(&b, `<p><a class="btn" href="%s" download>Download all prices (CSV)</a> <span class="note">%s rows: date, stock, open, high, low, close, net change, shares and the paper's page</span></p>`, PRICE_YEAR_CSV, thousands(total))
+	fmt.sbprintfln(&b, `<p><a class="btn" href="%s" download>Download all prices (CSV)</a> <span class="note">%s rows: date, stock, open, high, low, close, net change, shares, and links to the stock and the scanned page</span></p>`, PRICE_YEAR_CSV, thousands(total))
+	fmt.sbprintfln(&b, `<p class="note">Smaller files: <a href="%s" download>the %s stocks</a>, one row each, and <a href="%s" download>the %d trading days</a>, one row each.</p>`, PRICE_STOCKS_CSV, thousands(len(ids)), PRICE_DAYS_CSV, len(days))
 	fmt.sbprintfln(&b, `<p class="note">The archive does not have every trading day of the year yet; the days below are the ones it has, from %s to %s. The tables were read from the scans by machine and most have not been proofread. A figure marked [?] could not be settled from the print. Prices are as printed, not adjusted for stock splits.</p>`, first, last)
 
 	fmt.sbprintfln(&b, `<h2 id="stocks">Every stock, %s of them</h2>`, thousands(len(ids)))

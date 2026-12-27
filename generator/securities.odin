@@ -200,8 +200,13 @@ map_quote :: proc(secs: ^Securities, q: ^Quote) {
 	for name in names {
 		if name == "" do continue
 		if ids, has := secs.dated[name]; has && q.date_found {
+			// Two old stocks can share a form; the one that ends soonest is the one still trading.
+			best: ^Security
 			for id in ids do if sec := secs.by_id[id]; sec != nil && date <= sec.until {
-				q.security = id
+				if best == nil || sec.until < best.until do best = sec
+			}
+			if best != nil {
+				q.security = best.id
 				return
 			}
 		}
