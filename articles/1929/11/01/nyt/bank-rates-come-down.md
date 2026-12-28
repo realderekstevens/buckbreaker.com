@@ -1,0 +1,13 @@
++++
+title          = "Bank Rates Come Down"
+summary        = "The Times's editorial on the day after the rate cuts: \"a wild and abnormal chapter in financial history has been definitely closed and a new chapter of financial sanity opened.\""
+kind           = "story"
+tags           = ["editorial", "black-tuesday", "bank of england", "federal reserve", "discount rate", "brokers' loans", "call money", "speculation"]
+boxes          = [{page = 24, x = 0.275, y = 0.200, w = 0.114, h = 0.369}]
+status         = "ocr"
+transcribed_by = "claude-opus-5-6"
++++
+
+Three incidents in yesterday's financial markets, each in its own way, threw a vivid light on the causes and significance of the Stock Exchange collapse. The reduction of the Bank of England's official discount rate to 6 per cent, as against the abnormally high 6½ per cent rate fixed at the end of September, meant that the break-down of Wall Street speculation, the ending of its insatiable bidding-away of European money-market resources, have relieved financial Europe from its sense of impending trouble. The lowering of the New York Reserve Bank's rediscount rate to 5 per cent, instead of the 6 per cent rate established at the end of August, is recognition by the Reserve Board and the Reserve Bank managements that the peril which had so long overhung our own credit structure and business organism during speculative Wall Street's grasp at every facility of credit is now a matter of the past. The wholly unparalleled reduction of $1,060,000,000 in New York brokers' loans, reported yesterday for the week ending Wednesday, gives some idea of the magnitude to which the recent speculative use of credit had extended, and the thoroughness with which the loans piled up to support the speculative structure have been released by the downfall of the market.
+
+We shall hear no more of 10 and 20 per cent call-money rates on the Stock Exchange, or of 9½ per cent rates for thirty-day collateral loans. There will be no need hereafter to warn the banks against diversion into the speculative market of money needed for the legitimate use of trade. We have already seen the end of the crumbling-away of the Bank of England's gold reserve against its currency and its deposit liabilities to shore up the New York bank position while Wall Street was insisting that there could be no end to its own drafts on the country's credit resources. All of these facts are plainly recognized by yesterday's action of the two great central banks, as is the further fact that a wild and abnormal chapter in financial history has been definitely closed and a new chapter of financial sanity opened.
