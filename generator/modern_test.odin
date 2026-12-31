@@ -37,8 +37,8 @@ test_modern_prices :: proc(t: ^testing.T) {
 		testing.expect(t, days[0].date == "2016-12-21" && math.abs(days[0].close - 103.17) < 1e-9, "oldest row")
 		testing.expect(t, days[len(days) - 1].date == "2026-12-21" && math.abs(days[len(days) - 1].close - 167.93) < 1e-9, "newest row")
 	}
-	long, lok := load_price_csv("market-data/hsy-yahoo.csv")
-	testing.expect(t, lok && len(long) > 11000 && long[0].date == "1980-03-17", "hsy-yahoo.csv rows")
+	long, lok := load_price_csv("market-data/hsy-daily.csv")
+	testing.expect(t, lok && len(long) > 11000 && long[0].date == "1980-03-17", "hsy-daily.csv rows")
 	// Adjusted $0.84375 on the first day was $20.25 paid, for each share of the time.
 	if len(long) > 0 do testing.expect(t, math.abs(long[0].close * split_factor(splits, long[0].date, "2026-12-21") - 20.25) < 0.01, "price as paid")
 }

@@ -172,7 +172,7 @@ write_modern :: proc(s: ^Site, b: ^strings.Builder, sec: ^Security, daily: []Quo
 	}
 
 	fmt.sbprintfln(b, `<h2>Since %s</h2>`, days[0].date[:4])
-	fmt.sbprintfln(b, `<p>The same stock today trades as <strong>%s</strong>. Daily prices for %s to %s (<a href="/data/market/%s">%s</a>, from %s), one row per year. Prices and volumes are adjusted for share splits up to the last date.</p>`, esc(ticker), days[0].date, days[len(days) - 1].date, price_file, price_file, esc(sec.prices_source if sec.prices_source != "" else "Nasdaq"))
+	fmt.sbprintfln(b, `<p>The same stock today trades as <strong>%s</strong>. Daily prices for %s to %s (<a href="/data/market/%s">%s</a>), one row per year. Prices and volumes are adjusted for share splits up to the last date.</p>`, esc(ticker), days[0].date, days[len(days) - 1].date, price_file, price_file)
 	fmt.sbprintln(b, `<div class="table"><table class="quotes"><thead><tr><th>Year</th><th>Days</th><th>High</th><th>Low</th><th>Last close</th><th>Average volume</th></tr></thead><tbody>`)
 	for i := len(years) - 1; i >= 0; i -= 1 {
 		yr := years[i]

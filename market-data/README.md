@@ -7,7 +7,7 @@ downloaded; refresh them by downloading again over the same name.
 |---|---|---|
 | `cpi-u.csv` | Consumer Price Index for All Urban Consumers (CPI-U), U.S. city average, all items, 1982–84 = 100, monthly, not seasonally adjusted, 1913 to date. Series CPIAUCNS, published by the U.S. Bureau of Labor Statistics. | St. Louis Fed FRED: https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCNS |
 | `hsy-nasdaq.csv` | The Hershey Company (HSY) daily prices, 10 years to the download date (Date, Close/Last, Volume, Open, High, Low; dollars with `$`). Not adjusted for anything. | Nasdaq historical data: https://www.nasdaq.com/market-activity/stocks/hsy (downloaded 2026-12-21). No longer on the site; kept to check the longer file against. |
-| `hsy-yahoo.csv` | The Hershey Company (HSY) daily prices from 1980-03-17, same columns. Adjusted for splits, not dividends. Closes agree with `hsy-nasdaq.csv` on every shared day. | Yahoo Finance through yfinance, converted by `scripts/yahoo-prices.py` (downloaded 2026-12-31) |
+| `hsy-daily.csv` | The Hershey Company (HSY) daily prices from 1980-03-17, same columns. Adjusted for splits, not dividends. Closes agree with `hsy-nasdaq.csv` on every shared day. | Yahoo Finance through yfinance, converted by `scripts/yahoo-prices.py` (downloaded 2026-12-31) |
 
 A security in `securities.toml` uses a price file with `prices = "market-data/<file>.csv"`, and
 its share splits since 1929 with `splits = ["YYYY-MM-DD N:1", ...]` and `splits_source`.

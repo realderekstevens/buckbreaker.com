@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Turn a Yahoo Finance daily CSV (~/Work/stock-history/fetch-history.py) into a market-data price file.
 
-  scripts/yahoo-prices.py ~/Work/stock-history/HSY-daily.csv market-data/hsy-yahoo.csv
+  scripts/yahoo-prices.py ~/Work/stock-history/HSY-daily.csv market-data/hsy-daily.csv
 
 Keeps the split-adjusted prices (not "Adj Close"), newest first, in the columns the generator reads.
 Today's row is left out: the market may still be open.

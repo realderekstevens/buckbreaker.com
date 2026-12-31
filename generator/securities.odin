@@ -44,7 +44,6 @@ Security :: struct {
 	printed_by_paper:                   map[string][]string,
 	ticker, prices:                     string, // today's ticker; a market-data price file (X4)
 	splits:                             []Split, // share splits since 1929, oldest first
-	prices_source:                      string, // who the price file came from; "" = Nasdaq
 	splits_source:                      string,
 	splits_complete:                    bool, // false: only some splits are known
 	shares:                             i64, // shares outstanding in 1929 (X8); 0 = not known
@@ -105,7 +104,6 @@ load_securities :: proc(root: string, names: map[string]^Name = nil) -> (secs: S
 			until    = archive.toml_string(sub, "until"),
 			ticker   = archive.toml_string(sub, "ticker"),
 			prices   = archive.toml_string(sub, "prices"),
-			prices_source = archive.toml_string(sub, "prices_source"),
 			splits_source = archive.toml_string(sub, "splits_source"),
 			splits_complete = archive.toml_bool(sub, "splits_complete"),
 			shares = archive.toml_int(sub, "shares"),
