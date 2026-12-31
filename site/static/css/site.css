@@ -419,6 +419,11 @@ table.quotes td.num { text-align: right; font-variant-numeric: tabular-nums; }
 /* Company pages (/companies/<id>/) and the bar on their security pages. */
 .company-bar { font: 13px/1.6 var(--mono); color: var(--dim); margin: -4px 0 14px; }
 .company-bar strong { color: var(--head); font-weight: 500; }
+.security { scroll-margin-top: 12px; border-top: 3px solid var(--rule); margin-top: 56px; padding-top: 8px; }
+.security > h2 { font-size: 26px; border-bottom: 0; margin: 12px 0 8px; }
+.security h3 { font-size: 19px; letter-spacing: .08em; text-transform: uppercase; margin: 36px 0 12px; border-bottom: 1px solid var(--rule); padding-bottom: 6px; }
+.security h4 { color: var(--head); font: 700 16px/1.2 var(--serif); margin: 18px 0 6px; }
+.security .movers h4 { font: 500 13px var(--mono); letter-spacing: .14em; text-transform: uppercase; margin: 0 0 6px; }
 .company-securities { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; margin-bottom: 28px; }
 .company-securities .card { display: flex; flex-direction: column; gap: 4px; padding: 16px 18px; background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; }
 .company-securities .card:hover { border-color: var(--accent); }

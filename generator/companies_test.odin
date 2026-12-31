@@ -25,3 +25,22 @@ test_filings :: proc(t: ^testing.T) {
 	}
 	testing.expect(t, found, "Hershey 10-Q missing")
 }
+
+@(test)
+test_security_labels :: proc(t: ^testing.T) {
+	arena: virtual.Arena
+	if err := virtual.arena_init_growing(&arena); err != nil do testing.fail_now(t, "out of memory")
+	defer virtual.arena_destroy(&arena)
+	context.allocator = virtual.arena_allocator(&arena)
+
+	secs := []^Security {
+		new_clone(Security{id = "h", name = "Hershey Chocolate Corporation", class = "common", printed = {"Hershey Choc."}}),
+		new_clone(Security{id = "h-pf", name = "Hershey Chocolate Corporation", class = "preferred", printed = {"Hershey Choc. pf."}}),
+		new_clone(Security{id = "h-pf-7", name = "Hershey Chocolate Corporation Preferred, seller 7 days", class = "preferred", printed = {"H'hey Choc. pf."}}),
+		new_clone(Security{id = "p-5", name = "Philadelphia Company", class = "prior-preferred", printed = {"Phila. Co. 5% pf."}}),
+		new_clone(Security{id = "p-6", name = "Philadelphia Company", class = "prior-preferred", printed = {"Phila. Co. 6% pf."}}),
+	}
+	labels := security_labels(secs)
+	want := [?]string{"Common", "Preferred", "Preferred, seller 7 days", "Prior preferred (Phila. Co. 5% pf.)", "Prior preferred (Phila. Co. 6% pf.)"}
+	for w, i in want do testing.expect_value(t, labels[i], w)
+}

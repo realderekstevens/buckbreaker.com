@@ -1,7 +1,8 @@
 package generator
 
 // Security pages: /securities/ lists every security in securities.toml that has quotes;
-// /securities/<id>/ shows its prices: an SVG chart of the daily figures (weekly figures where
+// /securities/<id>/ shows its prices (for a company with several securities or a report, all of
+// them share the page /companies/<id>/, and the old addresses forward there): an SVG chart of the daily figures (weekly figures where
 // there are no daily ones), the daily table and the weekly table. When two papers printed the
 // same day, each gets a row and the cells where they disagree are marked.
 
@@ -13,7 +14,25 @@ import "core:strings"
 
 import "../archive"
 
-security_url :: proc(id: string) -> string {return fmt.aprintf("/securities/%s/", id)}
+// Security id -> company id, for the securities that live on their company's page. Set once by
+// build_site before any page is written.
+security_home: map[string]string
+
+security_url :: proc(id: string) -> string {
+	if company, has := security_home[id]; has do return fmt.aprintf("%s#%s", company_url(company), id)
+	return fmt.aprintf("/securities/%s/", id)
+}
+
+quotes_by_security :: proc(quotes: []Quote) -> map[string][dynamic]Quote {
+	by_sec := make(map[string][dynamic]Quote)
+	for q in quotes {
+		if q.security == "" do continue
+		list := by_sec[q.security]
+		append(&list, q)
+		by_sec[q.security] = list
+	}
+	return by_sec
+}
 
 quote_article_url :: proc(q: Quote) -> string {
 	slug := q.article[strings.last_index(q.article, "/") + 1:]
@@ -34,14 +53,7 @@ day_number :: proc(d: archive.Date) -> int {
 	return era * 146097 + doe - 719468
 }
 
-write_securities :: proc(s: ^Site, quotes: []Quote) -> bool {
-	by_sec := make(map[string][dynamic]Quote)
-	for q in quotes {
-		if q.security == "" do continue
-		list := by_sec[q.security]
-		append(&list, q)
-		by_sec[q.security] = list
-	}
+write_securities :: proc(s: ^Site, quotes: []Quote, by_sec: map[string][dynamic]Quote, companies: map[string]^Company) -> bool {
 	ids := make([dynamic]string)
 	for id in by_sec do append(&ids, id)
 	slice.sort_by(ids[:], proc(a, b: string) -> bool {return a < b})
@@ -49,7 +61,7 @@ write_securities :: proc(s: ^Site, quotes: []Quote) -> bool {
 	b := strings.builder_make()
 	open_page(s, &b, {title = "Securities", url = "/securities/", description = "Stock prices as the papers printed them, one page per security.", crumbs = {{"Home", "/"}, {"Securities", ""}}})
 	fmt.sbprintln(&b, `<h1>Securities</h1>`)
-	fmt.sbprintln(&b, `<p class="lede">Stock prices from the transcribed quotation tables, one page per security. All rows, mapped or not, are in <a href="/data/quotes.csv">quotes.csv</a>.</p>`)
+	fmt.sbprintln(&b, `<p class="lede">Stock prices from the transcribed quotation tables. A company's common, preferred and other stocks share one page. All rows, mapped or not, are in <a href="/data/quotes.csv">quotes.csv</a>.</p>`)
 	if has_price_year(quotes) do fmt.sbprintfln(&b, `<p><a href="%s">%d stock prices: every NYSE stock, day by day</a></p>`, PRICE_YEAR_URL, PRICE_YEAR)
 	if len(ids) == 0 do fmt.sbprintln(&b, `<p class="note">None yet.</p>`)
 	fmt.sbprintln(&b, `<ul class="articles">`)
@@ -68,13 +80,14 @@ write_securities :: proc(s: ^Site, quotes: []Quote) -> bool {
 		data, err := os.read_entire_file(join_path(s.cfg.root, CPI_FILE), context.allocator)
 		if err == nil do write_text(join_path(dir, "cpi-u.csv"), string(data)) or_return
 	}
-	companies, cok := gather_companies(s, by_sec)
-	if !cok do return false
-	for _, c in companies do write_company(s, c) or_return
 	market := market_days(quotes)
+	for _, c in companies do write_company(s, c, market) or_return
 	for id in ids {
-		sec := s.securities.by_id[id]
-		write_security(s, sec, by_sec[id][:], companies[sec.company] if sec.company != "" else nil, market) or_return
+		if id in security_home {
+			write_forward(s, fmt.aprintf("/securities/%s/", id), security_url(id)) or_return
+			continue
+		}
+		write_security(s, s.securities.by_id[id], by_sec[id][:], market) or_return
 	}
 	return true
 }
@@ -84,12 +97,51 @@ security_title :: proc(sec: ^Security) -> string {
 	return fmt.aprintf("%s, %s", sec.name, strings.join(strings.split(sec.class, "-"), " "))
 }
 
-write_security :: proc(s: ^Site, sec: ^Security, quotes: []Quote, company: ^Company = nil, market: map[string]Market_Day = nil) -> bool {
+// A page at an old address that sends readers and search engines on to the new one.
+write_forward :: proc(s: ^Site, from, to: string) -> bool {
+	page := to[:strings.index_byte(to, '#')] if strings.contains_rune(to, '#') else to
+	dir := join_path(s.cfg.out, from)
+	ensure_dir(dir) or_return
+	return write_text(join_path(dir, "index.html"), fmt.aprintf(`<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Moved</title>
+<link rel="canonical" href="%s%s"><meta http-equiv="refresh" content="0; url=%s">
+<style>body{{background:#10181d;color:#d8dee9;font-family:serif}}a{{color:#88c0d0}}</style></head>
+<body><p>This page has moved: <a href="%s">%s%s</a></p></body></html>
+`, s.cfg.base_url, page, to, to, s.cfg.base_url, to))
+}
+
+// Oldest first; the same day's papers by code.
+sort_quotes :: proc(quotes: []Quote) {
 	slice.stable_sort_by(quotes, proc(x, y: Quote) -> bool {
 		a, b := iso_date(x.trade_date), iso_date(y.trade_date)
 		if a != b do return a < b
 		return x.paper < y.paper
 	})
+}
+
+daily_quotes :: proc(quotes: []Quote) -> []Quote {
+	out := make([dynamic]Quote)
+	for q in quotes do if q.period == "day" do append(&out, q)
+	return out[:]
+}
+
+// The page of a security that has no company page.
+write_security :: proc(s: ^Site, sec: ^Security, quotes: []Quote, market: map[string]Market_Day = nil) -> bool {
+	sort_quotes(quotes)
+	title := security_title(sec)
+	url := security_url(sec.id)
+	b := strings.builder_make()
+	crumbs := []Crumb{{"Home", "/"}, {"Securities", "/securities/"}, {title, ""}}
+	open_page(s, &b, security_head(s, sec, title, url, quotes, daily_quotes(quotes), crumbs))
+	fmt.sbprintfln(&b, `<h1>%s</h1>`, esc(title))
+	security_body(s, &b, sec, quotes, market, false) or_return
+	close_page(s, &b)
+	return emit(s, url, &b)
+}
+
+// Everything about one security below its heading. `quotes` are sorted. On a company's page the
+// link to the company is left out: the page's heading has it.
+security_body :: proc(s: ^Site, b: ^strings.Builder, sec: ^Security, quotes: []Quote, market: map[string]Market_Day, on_company: bool) -> bool {
 	daily := make([dynamic]Quote)
 	weekly := make([dynamic]Quote)
 	yearly := make([dynamic]Quote)
@@ -103,14 +155,6 @@ write_security :: proc(s: ^Site, sec: ^Security, quotes: []Quote, company: ^Comp
 			append(&yearly, q)
 		}
 	}
-	title := security_title(sec)
-	url := security_url(sec.id)
-
-	b := strings.builder_make()
-	crumbs := []Crumb{{"Home", "/"}, {"Securities", "/securities/"}, {title, ""}}
-	open_page(s, &b, security_head(s, sec, title, url, quotes, daily[:], crumbs))
-	fmt.sbprintfln(&b, `<h1>%s</h1>`, esc(title))
-	if company != nil do company_bar(&b, company, sec.id)
 	div := ""
 	for q in quotes do if q.div != "" do div = q.div
 	meta := make([dynamic]string)
@@ -119,37 +163,35 @@ write_security :: proc(s: ^Site, sec: ^Security, quotes: []Quote, company: ^Comp
 	forms := make([dynamic]string)
 	for q in quotes do if !slice.contains(forms[:], q.printed) do append(&forms, q.printed)
 	append(&meta, fmt.aprintf("printed as %s", strings.join(forms[:], ", ")))
-	fmt.sbprintfln(&b, `<p class="meta">%s</p>`, esc(strings.join(meta[:], " · ")))
-	if sec.company != "" {
-		if n, has := s.names[sec.company]; has do fmt.sbprintfln(&b, `<p>Company: <a href="%s">%s</a></p>`, name_url(n), esc(n.name))
+	fmt.sbprintfln(b, `<p class="meta">%s</p>`, esc(strings.join(meta[:], " · ")))
+	if sec.company != "" && !on_company {
+		if n, has := s.names[sec.company]; has do fmt.sbprintfln(b, `<p>Company: <a href="%s">%s</a></p>`, name_url(n), esc(n.name))
 	}
-	if !sec.checked do fmt.sbprintln(&b, `<p class="note">Which security these printed names refer to has not been reviewed yet.</p>`)
+	if !sec.checked do fmt.sbprintln(b, `<p class="note">Which security these printed names refer to has not been reviewed yet.</p>`)
 
 	chart := main_year(daily[:]) if len(daily) > 0 else main_year(weekly[:])
 	if len(chart) > 0 && len(chart) < (len(daily) if len(daily) > 0 else len(weekly)) {
-		fmt.sbprintfln(&b, `<p class="note">The chart and the statistics cover %s, the year with the most days on file; the tables list every year. Prices of different years are not joined, because the stock may have been split in between.</p>`, quote_year(chart[0]))
+		fmt.sbprintfln(b, `<p class="note">The chart and the statistics cover %s, the year with the most days on file; the tables list every year. Prices of different years are not joined, because the stock may have been split in between.</p>`, quote_year(chart[0]))
 	}
-	security_chart(&b, chart, len(daily) == 0)
-	write_security_stats(&b, main_year(daily[:]), market)
-	write_market_value(s, &b, sec, daily[:])
+	security_chart(b, chart, len(daily) == 0)
+	write_security_stats(b, main_year(daily[:]), market)
+	write_market_value(s, b, sec, daily[:])
 
 	if len(daily) > 0 {
-		fmt.sbprintln(&b, `<h2>Daily</h2>`)
-		quote_table(&b, daily[:], "Date")
-		if s.has_cpi do quote_table_real(&b, daily[:], s.cpi)
+		fmt.sbprintln(b, `<h2>Daily</h2>`)
+		quote_table(b, daily[:], "Date")
+		if s.has_cpi do quote_table_real(b, daily[:], s.cpi)
 	}
 	if len(weekly) > 0 {
-		fmt.sbprintln(&b, `<h2>Weekly</h2>`)
-		quote_table(&b, weekly[:], "Week ended")
+		fmt.sbprintln(b, `<h2>Weekly</h2>`)
+		quote_table(b, weekly[:], "Week ended")
 	}
 	if len(yearly) > 0 {
-		fmt.sbprintln(&b, `<h2>Whole year</h2>`)
-		quote_table(&b, yearly[:], "Year ended")
+		fmt.sbprintln(b, `<h2>Whole year</h2>`)
+		quote_table(b, yearly[:], "Year ended")
 	}
-	fmt.sbprintln(&b, `<p class="note">Figures as printed. A cell marked [?] was hard to read on the scan; a highlighted cell differs from another paper's figure for the same day.</p>`)
-	write_modern(s, &b, sec, daily[:]) or_return
-	close_page(s, &b)
-	return emit(s, url, &b)
+	fmt.sbprintln(b, `<p class="note">Figures as printed. A cell marked [?] was hard to read on the scan; a highlighted cell differs from another paper's figure for the same day.</p>`)
+	return write_modern(s, b, sec, daily[:])
 }
 
 quote_table :: proc(b: ^strings.Builder, quotes: []Quote, date_head: string) {

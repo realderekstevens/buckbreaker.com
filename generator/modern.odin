@@ -379,7 +379,7 @@ write_featured_panel :: proc(s: ^Site, b: ^strings.Builder, sec: ^Security, dail
 		}
 	}
 	links := fmt.aprintf(`<a href="%s">Full page: every quote and the prices since 1929 →</a>`, security_url(sec.id))
-	if sec.company != "" do links = fmt.aprintf(`%s · <a href="%s">all %s securities</a>`, links, company_url(sec.company), esc(sec.name))
+	if sec.company != "" && !(sec.id in security_home) do links = fmt.aprintf(`%s · <a href="%s">all %s securities</a>`, links, company_url(sec.company), esc(sec.name))
 	fmt.sbprintfln(b, `<p class="fp-links">%s</p>`, links)
 	fmt.sbprintln(b, `</article>`)
 }

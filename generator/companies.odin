@@ -1,9 +1,10 @@
 package generator
 
 // Company pages (DESIGN.md, X6): /companies/<names.toml id>/ for a company with more than one
-// quoted security or with a filing in market-data/filings.toml. The page gathers its securities
-// (common, preferred, ...) in one place: a box per security, one table of their daily closes side
-// by side, and the company's reports. Each of its security pages gets a bar linking the others.
+// quoted security or with a filing in market-data/filings.toml. Everything about the company is on
+// this one page: a box per security (common, preferred, ...), then each security in full (chart,
+// statistics, tables), one table of their daily closes side by side, and the company's reports.
+// The securities' own addresses, /securities/<id>/, forward to their part of the page.
 
 import "core:fmt"
 import "core:os"
@@ -121,19 +122,44 @@ class_label :: proc(class: string) -> string {
 	return capitalize(strings.join(strings.split(class, "-", context.temp_allocator), " ", context.temp_allocator))
 }
 
-// The bar under a security page's heading: the company's other securities and its page.
-company_bar :: proc(b: ^strings.Builder, c: ^Company, current: string) {
-	name := c.name.name if c.name != nil else c.id
-	fmt.sbprintf(b, `<p class="company-bar"><a href="%s">%s</a>:`, company_url(c.id), esc(name))
-	for sec, i in c.securities {
-		fmt.sbprint(b, " · " if i > 0 else " ")
-		if sec.id == current {
-			fmt.sbprintf(b, `<strong>%s</strong>`, class_label(sec.class))
-		} else {
-			fmt.sbprintf(b, `<a href="%s">%s</a>`, security_url(sec.id), class_label(sec.class))
+// The securities' names on their company's page: the class, plus what sets apart two of the same
+// class: the delivery ("Preferred, seller 7 days") or, failing that, the name a paper printed.
+security_labels :: proc(secs: []^Security) -> []string {
+	out := make([]string, len(secs))
+	for sec, i in secs {
+		out[i] = class_label(sec.class) if sec.class != "" else "Stock"
+		if k := strings.last_index(sec.name, ", "); k >= 0 {
+			tail := sec.name[k + 2:]
+			if strings.has_prefix(tail, "seller ") || strings.has_prefix(tail, "cash delivery") do out[i] = fmt.aprintf("%s, %s", out[i], tail)
 		}
 	}
-	if len(c.filings) > 0 do fmt.sbprintf(b, ` · <a href="%s#reports">Reports</a>`, company_url(c.id))
+	plain := slice.clone(out)
+	for sec, i in secs {
+		printed := ""
+		if len(sec.printed) > 0 {
+			printed = sec.printed[0]
+		} else {
+			papers, _ := slice.map_keys(sec.printed_by_paper)
+			slice.sort(papers)
+			for p in papers do if forms := sec.printed_by_paper[p]; printed == "" && len(forms) > 0 do printed = forms[0]
+		}
+		for o, j in plain do if i != j && o == plain[i] && printed != "" {
+			out[i] = fmt.aprintf("%s (%s)", plain[i], printed)
+			break
+		}
+	}
+	return out
+}
+
+// The bar under the page's heading: jumps to each security and to the reports.
+company_bar :: proc(b: ^strings.Builder, c: ^Company, labels: []string) {
+	fmt.sbprint(b, `<p class="company-bar" id="contents">On this page:`)
+	for sec, i in c.securities {
+		fmt.sbprint(b, " · " if i > 0 else " ")
+		fmt.sbprintf(b, `<a href="#%s">%s</a>`, sec.id, esc(labels[i]))
+	}
+	if len(c.securities) > 1 do fmt.sbprint(b, ` · <a href="#closes">Closes side by side</a>`)
+	if len(c.filings) > 0 do fmt.sbprint(b, ` · <a href="#reports">Reports</a>`)
 	fmt.sbprintln(b, `</p>`)
 }
 
@@ -152,31 +178,40 @@ close_on :: proc(quotes: []Quote, date: string) -> (text: string, ok: bool) {
 	return
 }
 
-write_company :: proc(s: ^Site, c: ^Company) -> bool {
+write_company :: proc(s: ^Site, c: ^Company, market: map[string]Market_Day = nil) -> bool {
 	name := c.name.name if c.name != nil else c.id
 	url := company_url(c.id)
 	b := strings.builder_make()
-	labels := make([dynamic]string, context.temp_allocator)
-	for sec in c.securities do append(&labels, strings.to_lower(class_label(sec.class), context.temp_allocator))
-	desc := fmt.aprintf("%s in 1929: its %s stock side by side, day by day, as the newspapers printed them.", name, strings.join(labels[:], ", ", context.temp_allocator))
+	labels := security_labels(c.securities[:])
+	classes := make([dynamic]string, context.temp_allocator)
+	for sec in c.securities do if l := strings.to_lower(class_label(sec.class), context.temp_allocator); l != "" && !slice.contains(classes[:], l) do append(&classes, l)
+	desc := fmt.aprintf("%s in 1929: daily prices, charts and statistics of its %s stock on one page, as the newspapers printed them.", name, strings.join(classes[:], ", ", context.temp_allocator))
+	for sec in c.securities do sort_quotes(c.quotes[sec.id])
+	first := c.securities[0]
+	first_quotes := c.quotes[first.id]
+	head := security_head(s, first, security_title(first), url, first_quotes, daily_quotes(first_quotes), nil)
 	if len(c.filings) > 0 do desc = fmt.aprintf("%s Also its reports, with net sales, net income and earnings per share.", desc)
-	ld := fmt.aprintf(`{{"@context":"https://schema.org","@type":"Organization","name":%s,"url":"%s%s","description":%s}}`, json_str(name), s.cfg.base_url, url, json_str(desc))
-	open_page(s, &b, {title = name, full_title = fmt.aprintf("%s: all its stocks in 1929 and its reports — %s", name, s.cfg.site_title), url = url, description = desc, jsonld = ld, crumbs = {{"Home", "/"}, {"Securities", "/securities/"}, {name, ""}}})
+	ld := strings.builder_make()
+	fmt.sbprintf(&ld, `[{{"@context":"https://schema.org","@type":"Organization","name":%s,"url":"%s%s","description":%s}}`, json_str(name), s.cfg.base_url, url, json_str(desc))
+	for sec in c.securities do fmt.sbprintf(&ld, ",%s", security_head(s, sec, security_title(sec), security_url(sec.id), c.quotes[sec.id], daily_quotes(c.quotes[sec.id]), nil).jsonld)
+	fmt.sbprint(&ld, "]")
+	open_page(s, &b, {title = name, full_title = fmt.aprintf("%s stock in 1929: daily prices and charts — %s", name, s.cfg.site_title), url = url, description = desc, image = head.image, jsonld = strings.to_string(ld), crumbs = {{"Home", "/"}, {"Securities", "/securities/"}, {name, ""}}})
 	fmt.sbprintfln(&b, `<h1>%s</h1>`, esc(name))
 	if c.name != nil do fmt.sbprintfln(&b, `<p class="meta"><a href="%s">Every mention in the papers →</a></p>`, name_url(c.name))
 
+	company_bar(&b, c, labels)
+
 	// One box per security.
-	fmt.sbprintln(&b, `<h2>Securities</h2>`)
 	fmt.sbprintln(&b, `<div class="company-securities">`)
 	dates := make([dynamic]string)
-	for sec in c.securities {
+	for sec, i in c.securities {
 		quotes := c.quotes[sec.id]
 		daily := make([dynamic]Quote, context.temp_allocator)
 		for q in quotes do if q.period == "day" do append(&daily, q)
 		slice.stable_sort_by(daily[:], proc(x, y: Quote) -> bool {return iso_date(x.trade_date) < iso_date(y.trade_date)})
 		for q in daily do if d := iso_date(q.trade_date); !slice.contains(dates[:], d) do append(&dates, d)
-		fmt.sbprintfln(&b, `<a class="card" href="%s">`, security_url(sec.id))
-		fmt.sbprintfln(&b, `<span class="kicker">%s · %s</span>`, class_label(sec.class), esc(sec.exchange))
+		fmt.sbprintfln(&b, `<a class="card" href="#%s">`, sec.id)
+		fmt.sbprintfln(&b, `<span class="kicker">%s · %s</span>`, esc(labels[i]), esc(sec.exchange))
 		if q, ok := last_printed_close(daily[:]); ok {
 			fmt.sbprintfln(&b, `<span class="v">%s</span><span class="meta">last close, %s</span>`, esc(q.cells[.Last].text), iso_date(q.trade_date))
 			hi, lo := q.cells[.Year_High], q.cells[.Year_Low]
@@ -189,12 +224,23 @@ write_company :: proc(s: ^Site, c: ^Company) -> bool {
 	}
 	fmt.sbprintln(&b, `</div>`)
 
+	// Each security in full. Its headings go down one level, under the security's own.
+	for sec, i in c.securities {
+		part := strings.builder_make()
+		security_body(s, &part, sec, c.quotes[sec.id], market, true) or_return
+		text := strings.to_string(part)
+		for r in ([][2]string{{"<h3", "<h4"}, {"</h3>", "</h4>"}, {"<h2", "<h3"}, {"</h2>", "</h3>"}}) do text, _ = strings.replace_all(text, r[0], r[1])
+		fmt.sbprintfln(&b, `<section class="security" id="%s"><h2>%s</h2>`, sec.id, esc(labels[i]))
+		strings.write_string(&b, text)
+		fmt.sbprintln(&b, `<p class="company-bar"><a href="#contents">Back to the top</a></p></section>`)
+	}
+
 	// Closes side by side.
 	slice.sort(dates[:])
 	if len(dates) > 0 && len(c.securities) > 1 {
-		fmt.sbprintln(&b, `<h2>Daily closes</h2>`)
+		fmt.sbprintln(&b, `<h2 id="closes">Closes side by side</h2>`)
 		fmt.sbprintln(&b, `<div class="table"><table class="quotes"><thead><tr><th>Date</th>`)
-		for sec in c.securities do fmt.sbprintf(&b, `<th><a href="%s">%s</a></th>`, security_url(sec.id), class_label(sec.class))
+		for sec, i in c.securities do fmt.sbprintf(&b, `<th><a href="#%s">%s</a></th>`, sec.id, esc(labels[i]))
 		fmt.sbprintln(&b, `</tr></thead><tbody>`)
 		for d in dates {
 			fmt.sbprintf(&b, `<tr><td>%s</td>`, d)

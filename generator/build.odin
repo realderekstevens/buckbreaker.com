@@ -79,6 +79,10 @@ build_site :: proc(cfg: archive.Config) -> bool {
 	copy_tree(join_path(cfg.root, "site", "static"), cfg.out) or_return
 
 	quotes := site_quotes(&s)
+	by_sec := quotes_by_security(quotes)
+	companies := gather_companies(&s, by_sec) or_return
+	security_home = make(map[string]string)
+	for id, c in companies do for sec in c.securities do security_home[sec.id] = id
 	write_home(&s, quotes) or_return
 	write_blog(&s) or_return
 	write_about(&s) or_return
@@ -101,7 +105,7 @@ build_site :: proc(cfg: archive.Config) -> bool {
 	write_api(&s) or_return
 	write_search(&s) or_return
 	write_quotes(&s, quotes) or_return
-	write_securities(&s, quotes) or_return
+	write_securities(&s, quotes, by_sec, companies) or_return
 	write_price_year(&s, quotes) or_return
 	write_sitemap(&s) or_return // last, so it lists every page
 
