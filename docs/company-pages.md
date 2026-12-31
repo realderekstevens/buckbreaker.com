@@ -12,7 +12,8 @@ from is in DESIGN.md, X6 to X9.
    beside the chart, statistics, market value, daily tables.
 4. **Yearly accounts**: 1928 and 1929 side by side, then the price against the profit.
 5. **Closes side by side**, when there is more than one stock.
-6. **Reports**: filings of today's company, if it still exists.
+6. **Annual reports**: the company's own reports as PDF files, by year; then **Recent filings** of
+   today's company, if it still exists.
 7. **How to read this page**: the same definitions everywhere.
 8. **Sources**, numbered.
 
@@ -68,6 +69,14 @@ fit and say so in `note`.
 
 Plain words and short sentences. Large sums as "$38.1 million". No praise, no advice, and no claim
 about why a price moved unless a paper of the time made it, and then say which.
+
+## Report files
+
+Put the PDFs in `~/newsarchive-data/reports/<company id>/<year>.pdf`, outside git, and never change
+them. List each in `market-data/report-files.toml` and its checksum in `report-files.sha256`. Mark a
+file `site` only when it is free to publish: published before 1931 (move the year up each January),
+or before 1978 with no copyright notice anywhere in it. Otherwise mark it `link`, and the page links
+to the source. Figures typed out from a report go in `annual-reports.toml`.
 
 ## Checking a page
 

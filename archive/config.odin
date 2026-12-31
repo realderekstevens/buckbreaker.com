@@ -13,6 +13,7 @@ Config :: struct {
 	originals: string, // old Hugo-era PDFs, never modified
 	scans:     string, // canonical single-page PDFs (+ issues/)
 	cache:     string, // derived images and OCR text
+	reports:   string, // companies' yearly reports as PDF, <company id>/<file>; "" for none
 	jobs:      int,
 	offline_years: []string, // years kept on this computer but off the site: "1865" or "1851-1865"
 	site_title: string,
@@ -68,6 +69,7 @@ config_load :: proc(allocator := context.allocator) -> (cfg: Config, ok: bool) {
 			cfg.originals = expand_home(toml_string(t, "paths.originals"))
 			cfg.scans = expand_home(toml_string(t, "paths.scans"))
 			cfg.cache = expand_home(toml_string(t, "paths.cache"))
+			if r := toml_string(t, "paths.reports"); r != "" do cfg.reports = expand_home(r)
 			cfg.jobs = int(toml_int(t, "jobs", 0))
 			cfg.site_title = toml_string(t, "site.title", "BuckBreaker")
 			cfg.base_url = strings.trim_right(toml_string(t, "site.base_url", "https://buckbreaker.com"), "/")

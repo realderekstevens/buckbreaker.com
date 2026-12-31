@@ -35,3 +35,18 @@ test_company_profiles :: proc(t: ^testing.T) {
 
 	testing.expect_value(t, cited("A & B [2]"), `A &amp; B<sup><a href="#source-2">2</a></sup>`)
 }
+
+@(test)
+test_report_files :: proc(t: ^testing.T) {
+	arena: virtual.Arena
+	if err := virtual.arena_init_growing(&arena); err != nil do testing.fail_now(t, "out of memory")
+	defer virtual.arena_destroy(&arena)
+	context.allocator = virtual.arena_allocator(&arena)
+
+	lists, ok := load_report_files(".")
+	testing.expect(t, ok && lists["hershey-chocolate"] != nil && len(lists["hershey-chocolate"].files) == 88, "report-files.toml")
+	_, bad := parse_report_line("1929 | | ../1929.pdf | 4 | 100 | site | x.pdf")
+	testing.expect(t, !bad, "a file outside the company's folder")
+	testing.expect_value(t, file_size(2554716), "2.6 MB")
+	testing.expect_value(t, file_size(73452), "73 KB")
+}

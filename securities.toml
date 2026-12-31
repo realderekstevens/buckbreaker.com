@@ -1627,11 +1627,12 @@ printed_star = ["Hershey Choc", "Hershey Corp", "HershCh"]
 checked  = false
 ticker   = "HSY"
 prices   = "market-data/hsy-daily.csv"
-# Splits from 1983 on only: Hershey's 2019 investor fact book. Splits or recapitalisations between
-# 1929 and 1983 are not yet known, so splits_complete stays false.
-splits   = ["1983-09-15 2:1", "1986-09-15 3:1", "1996-09-13 2:1", "2004-06-15 2:1"]
-splits_source = "The Hershey Company, 2019 Fact Book (investors.thehersheycompany.com)"
-splits_complete = false
+# 1947 and 1962: Hershey's annual reports for 1947 (page 7 of the PDF) and 1962 (page 7), the 1949
+# letter to holders of the preference stock (exact date). The reports to 1983 mention no other.
+# From 1983 on: Hershey's 2019 investor fact book.
+splits   = ["1947-09-16 3:1", "1962-03-27 5:1", "1983-09-15 2:1", "1986-09-15 3:1", "1996-09-13 2:1", "2004-06-15 2:1"]
+splits_source = "Hershey's annual reports for 1947 and 1962 and its 2019 Fact Book"
+splits_complete = true
 shares   = 678213
 shares_date = "1929-12-31"
 shares_source = "the company's annual report for 1929"

@@ -10,6 +10,8 @@ originals = "~/newsarchive-data/originals"
 scans = "~/newsarchive-data/scans"
 # Derived images (full.jpg, r1600.webp, t300.webp) and OCR text, one folder per page.
 cache = "~/newsarchive-data/cache"
+# Companies' yearly reports as PDF, <company id>/<file>. Never modified; listed in market-data/report-files.toml.
+reports = "~/newsarchive-data/reports"
 
 [site]
 title = "BuckBreaker"

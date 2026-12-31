@@ -27,6 +27,7 @@ Company :: struct {
 	quotes:     map[string][]Quote, // security id -> its quotes
 	filings:    [dynamic]Filing, // newest first
 	profile:    ^Profile, // market-data/companies.toml; nil when not written yet
+	reports:    ^Report_List, // market-data/report-files.toml; nil when there are none
 	annuals:    [dynamic]Annual, // market-data/annual-reports.toml, oldest first
 }
 
@@ -91,7 +92,8 @@ gather_companies :: proc(s: ^Site, by_sec: map[string][dynamic]Quote) -> (map[st
 	filings, ok := load_filings(s.cfg.root)
 	profiles, profiles_ok := load_profiles(s.cfg.root)
 	annuals, annuals_ok := load_annuals(s.cfg.root)
-	ok = ok && profiles_ok && annuals_ok
+	reports, reports_ok := load_report_files(s.cfg.root)
+	ok = ok && profiles_ok && annuals_ok && reports_ok
 	for id, list in by_sec {
 		sec := s.securities.by_id[id]
 		if sec == nil || sec.company == "" do continue
@@ -118,9 +120,10 @@ gather_companies :: proc(s: ^Site, by_sec: map[string][dynamic]Quote) -> (map[st
 			ok = false
 		}
 	}
+	for id, l in reports do if c := out[id]; c != nil do c.reports = l
 	for a in annuals do if c := out[a.company]; c != nil do append(&c.annuals, a)
 	for id, c in out {
-		if len(c.securities) < 2 && len(c.filings) == 0 && c.profile == nil && len(c.annuals) == 0 {
+		if len(c.securities) < 2 && len(c.filings) == 0 && c.profile == nil && len(c.annuals) == 0 && c.reports == nil {
 			delete_key(&out, id)
 			continue
 		}
@@ -175,7 +178,8 @@ company_bar :: proc(b: ^strings.Builder, c: ^Company, labels: []string) {
 	}
 	if len(c.annuals) > 0 do fmt.sbprint(b, `<a href="#accounts">Yearly accounts</a>`)
 	if len(c.securities) > 1 do fmt.sbprint(b, `<a href="#closes">Closes side by side</a>`)
-	if len(c.filings) > 0 do fmt.sbprint(b, `<a href="#reports">Reports</a>`)
+	if c.reports != nil do fmt.sbprint(b, `<a href="#annual-reports">Annual reports</a>`)
+	if len(c.filings) > 0 do fmt.sbprint(b, `<a href="#reports">Recent filings</a>`)
 	fmt.sbprint(b, `<a href="#how-to-read">How to read</a>`)
 	fmt.sbprintln(b, `</nav>`)
 }
@@ -275,8 +279,10 @@ write_company :: proc(s: ^Site, c: ^Company, market: map[string]Market_Day = nil
 		fmt.sbprintln(&b, `<p class="note">Last price as printed; a blank cell: no sale that day, or not transcribed.</p>`)
 	}
 
+	write_report_files(s, &b, c) or_return
+
 	if len(c.filings) > 0 {
-		fmt.sbprintln(&b, `<h2 id="reports">Reports</h2>`)
+		fmt.sbprintln(&b, `<h2 id="reports">Recent filings</h2>`)
 		fmt.sbprintln(&b, `<div class="table"><table class="quotes"><thead><tr><th>Filed</th><th>Form</th><th>Period</th><th>Net sales</th><th>Gross profit</th><th>Operating profit</th><th>Net income</th><th>EPS, diluted</th></tr></thead><tbody>`)
 		for f in c.filings {
 			eps := fmt.aprintf("$%s", f.eps_diluted) if f.eps_diluted != "" else ""
