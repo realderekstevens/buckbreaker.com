@@ -203,7 +203,7 @@ write_price_year :: proc(s: ^Site, quotes: []Quote) -> bool {
 	first, last := days[0].date, days[len(days) - 1].date
 	desc := fmt.aprintf("Daily high, low, close and shares traded for %s New York Stock Exchange stocks on %d trading days of %d, through the crash. Typed out from the newspapers' own tables, with a free CSV download.", thousands(len(ids)), len(days), PRICE_YEAR)
 	title := fmt.aprintf("%d stock prices: every NYSE stock, day by day", PRICE_YEAR)
-	ld := fmt.aprintf(`{{"@context":"https://schema.org","@type":"Dataset","name":%s,"description":%s,"url":"%s%s","temporalCoverage":"%s/%s","creator":{{"@type":"Organization","name":%s,"url":"%s/"}},"isAccessibleForFree":true,"distribution":{{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"%s%s"}}}}`, json_str(title), json_str(desc), s.cfg.base_url, PRICE_YEAR_URL, first, last, json_str(s.cfg.site_title), s.cfg.base_url, s.cfg.base_url, PRICE_YEAR_CSV)
+	ld := fmt.aprintf(`{{"@context":"https://schema.org","@type":"Dataset","name":%s,"description":%s,"url":"%s%s","temporalCoverage":"%s/%s","creator":{{"@type":"Organization","name":%s,"url":"%s/"}},"license":"https://creativecommons.org/licenses/by-nc/4.0/","isAccessibleForFree":true,"distribution":{{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"%s%s"}}}}`, json_str(title), json_str(desc), s.cfg.base_url, PRICE_YEAR_URL, first, last, json_str(s.cfg.site_title), s.cfg.base_url, s.cfg.base_url, PRICE_YEAR_CSV)
 	image := ""
 	if iss := issue_on(s, "1929-10-29", ""); iss != nil do image = share_image(s, front_stem(iss))
 

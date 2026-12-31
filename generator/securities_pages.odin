@@ -347,6 +347,6 @@ security_head :: proc(s: ^Site, sec: ^Security, title, url: string, quotes, dail
 	}
 	span := ""
 	if len(quotes) > 0 do span = fmt.aprintf(`,"temporalCoverage":"%s/%s"`, iso_date(quotes[0].trade_date), iso_date(quotes[len(quotes) - 1].trade_date))
-	h.jsonld = fmt.aprintf(`{{"@context":"https://schema.org","@type":"Dataset","name":%s,"description":%s,"url":"%s%s"%s,"creator":{{"@type":"Organization","name":%s,"url":"%s/"}},"isAccessibleForFree":true,"distribution":{{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"%s/data/quotes.csv"}}}}`, json_str(h.full_title), json_str(h.description), s.cfg.base_url, url, span, json_str(s.cfg.site_title), s.cfg.base_url, s.cfg.base_url)
+	h.jsonld = fmt.aprintf(`{{"@context":"https://schema.org","@type":"Dataset","name":%s,"description":%s,"url":"%s%s"%s,"creator":{{"@type":"Organization","name":%s,"url":"%s/"}},"license":"https://creativecommons.org/licenses/by-nc/4.0/","isAccessibleForFree":true,"distribution":{{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"%s/data/quotes.csv"}}}}`, json_str(h.full_title), json_str(h.description), s.cfg.base_url, url, span, json_str(s.cfg.site_title), s.cfg.base_url, s.cfg.base_url)
 	return h
 }

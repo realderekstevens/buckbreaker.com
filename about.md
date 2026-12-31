@@ -22,6 +22,13 @@ Transcriptions are typed from the page images and marked with how far they have 
 not agree with the rest of the table, and should be checked against the scan. Each article has
 an "Edit this page" link for corrections.
 
+## Using the price data
+
+The stock price figures and their CSV downloads are free to reuse, with credit to BuckBreaker, for
+non-commercial purposes, under the
+[Creative Commons BY-NC 4.0 license](https://creativecommons.org/licenses/by-nc/4.0/). The license covers the
+price data only, not the page scans.
+
 ## The site
 
 No ads, no trackers, no cookies. News about what has been added is on the [GitHub page](/GitHub/).
