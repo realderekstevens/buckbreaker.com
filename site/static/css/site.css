@@ -419,11 +419,64 @@ table.quotes td.num { text-align: right; font-variant-numeric: tabular-nums; }
 /* Company pages (/companies/<id>/) and the bar on their security pages. */
 .company-bar { font: 13px/1.6 var(--mono); color: var(--dim); margin: -4px 0 14px; }
 .company-bar strong { color: var(--head); font-weight: 500; }
-.security { scroll-margin-top: 12px; border-top: 3px solid var(--rule); margin-top: 56px; padding-top: 8px; }
+.security, #closes, #reports { scroll-margin-top: 64px; }
+.security { border-top: 3px solid var(--rule); margin-top: 56px; padding-top: 8px; }
 .security > h2 { font-size: 26px; border-bottom: 0; margin: 12px 0 8px; }
 .security h3 { font-size: 19px; letter-spacing: .08em; text-transform: uppercase; margin: 36px 0 12px; border-bottom: 1px solid var(--rule); padding-bottom: 6px; }
 .security h4 { color: var(--head); font: 700 16px/1.2 var(--serif); margin: 18px 0 6px; }
 .security .movers h4 { font: 500 13px var(--mono); letter-spacing: .14em; text-transform: uppercase; margin: 0 0 6px; }
+/* The jump bar: one row of buttons that stays at the top of the window. */
+.company-bar.jump { position: sticky; top: 0; z-index: 3; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 6px 0 20px; padding: 10px 0; background: var(--bg); border-bottom: 1px solid var(--rule); }
+.company-bar.jump::-webkit-scrollbar { display: none; }
+.company-bar.jump a { flex: none; padding: 5px 12px; border: 1px solid var(--rule); border-radius: var(--radius-s); background: var(--panel); }
+.company-bar.jump a:hover { border-color: var(--accent); text-decoration: none; }
+
+/* A security in full: the chart with the crash beside it, then figures and tables. */
+.chart-row { display: grid; gap: 20px; margin: 18px 0 14px; }
+.chart-row:not(:has(*)) { display: none; }
+.chart-row .chart { margin: 0; max-width: 760px; min-width: 0; }
+.chart-row .chart svg { border-radius: var(--radius); }
+.crash-days { background: var(--panel); border: 1px solid var(--rule); border-radius: var(--radius); padding: 16px 18px 10px; min-width: 0; align-self: start; }
+.security-body .crash-days > h2, .security-body .crash-days > h3 { font-size: 17px; margin: 0 0 8px; padding: 0; border: 0; }
+.crash-days table.quotes.compact { font-size: 13.5px; }
+.crash-days table.quotes.compact th, .crash-days table.quotes.compact td { padding: 5px 0 5px 9px; text-align: right; }
+.crash-days table.quotes.compact th { white-space: normal; vertical-align: bottom; }
+.crash-days table.quotes.compact th:first-child, .crash-days table.quotes.compact td:first-child { text-align: left; padding-left: 0; }
+.crash-days th { font-size: 12px; font-weight: 400; color: var(--dim); }
+.crash-days tr:last-child td { border-bottom: 0; }
+.crash-days small { display: block; white-space: normal; font: 13px/1.3 var(--serif); color: var(--text); }
+.crash-days .move { font-weight: 500; }
+.crash-days .nb { white-space: nowrap; }
+.crash-days .note { margin: 6px 0 0; }
+@media (min-width: 1100px) {
+	.chart-row:has(.crash-days) { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+	.chart-row .crash-days { order: 2; }
+}
+/* Label-and-value lists use the whole width, in two columns where they fit. */
+.security-body .table:has(> table.stats) { overflow: visible; }
+.security-body table.stats, .security-body table.stats tbody { display: block; width: 100%; }
+.security-body table.stats tbody { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr)); column-gap: 44px; }
+.security-body table.stats tr { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--rule); }
+.security-body table.stats tr > * { border: 0; padding: 5px 0; }
+.security-body table.quotes.stats td { white-space: normal; text-align: right; }
+/* Long tables scroll in their own box, with the headings in view. Every row is there. */
+.security-body .table:has(tbody > tr:nth-child(16)):not(:has(> table.stats)), #closes + .table:has(tbody > tr:nth-child(16)) { max-height: 520px; overflow: auto; border: 1px solid var(--rule); border-radius: var(--radius-s); width: fit-content; }
+.security-body .table thead th, #closes + .table thead th { position: sticky; top: 0; background: var(--panel); }
+.crash-days .table thead th { position: static; }
+.security-body .movers-grid { gap: 32px; }
+.security-body table.quotes.compact th:nth-child(2) { text-align: right; }
+@media (max-width: 600px) {
+	.crash-days { padding: 14px 14px 8px; }
+	.crash-days table.quotes.compact { font-size: 13px; }
+	.crash-days th:nth-child(3), .crash-days td:nth-child(3) { display: none; }
+	div.company-securities { grid-template-columns: 1fr 1fr; gap: 10px; }
+	div.company-securities .card { padding: 12px 13px; }
+	.security-body .tiles { grid-template-columns: 1fr 1fr; }
+	.security-body .tiles .tile { grid-column: auto; padding: 13px 14px; }
+}
+@media (max-width: 600px) { .security-body table.stats tr { gap: 14px; } .security-body table.stats th[scope="row"] { white-space: normal; padding-right: 0; } }
+@media print { .security-body .table, #closes + .table { max-height: none !important; } .company-bar.jump { position: static; } }
+
 .company-securities { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; margin-bottom: 28px; }
 .company-securities .card { display: flex; flex-direction: column; gap: 4px; padding: 16px 18px; background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; }
 .company-securities .card:hover { border-color: var(--accent); }

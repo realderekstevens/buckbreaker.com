@@ -151,16 +151,16 @@ security_labels :: proc(secs: []^Security) -> []string {
 	return out
 }
 
-// The bar under the page's heading: jumps to each security and to the reports.
+// The bar under the page's heading: jumps to each security and to the reports. It stays in
+// view while the page scrolls.
 company_bar :: proc(b: ^strings.Builder, c: ^Company, labels: []string) {
-	fmt.sbprint(b, `<p class="company-bar" id="contents">On this page:`)
+	fmt.sbprint(b, `<nav class="company-bar jump" aria-label="On this page">`)
 	for sec, i in c.securities {
-		fmt.sbprint(b, " · " if i > 0 else " ")
 		fmt.sbprintf(b, `<a href="#%s">%s</a>`, sec.id, esc(labels[i]))
 	}
-	if len(c.securities) > 1 do fmt.sbprint(b, ` · <a href="#closes">Closes side by side</a>`)
-	if len(c.filings) > 0 do fmt.sbprint(b, ` · <a href="#reports">Reports</a>`)
-	fmt.sbprintln(b, `</p>`)
+	if len(c.securities) > 1 do fmt.sbprint(b, `<a href="#closes">Closes side by side</a>`)
+	if len(c.filings) > 0 do fmt.sbprint(b, `<a href="#reports">Reports</a>`)
+	fmt.sbprintln(b, `</nav>`)
 }
 
 millions :: proc(thousands_of_dollars: i64) -> string {
@@ -196,7 +196,7 @@ write_company :: proc(s: ^Site, c: ^Company, market: map[string]Market_Day = nil
 	for sec in c.securities do fmt.sbprintf(&ld, ",%s", security_head(s, sec, security_title(sec), security_url(sec.id), c.quotes[sec.id], daily_quotes(c.quotes[sec.id]), nil).jsonld)
 	fmt.sbprint(&ld, "]")
 	open_page(s, &b, {title = name, full_title = fmt.aprintf("%s stock in 1929: daily prices and charts — %s", name, s.cfg.site_title), url = url, description = desc, image = head.image, jsonld = strings.to_string(ld), crumbs = {{"Home", "/"}, {"Securities", "/securities/"}, {name, ""}}})
-	fmt.sbprintfln(&b, `<h1>%s</h1>`, esc(name))
+	fmt.sbprintfln(&b, `<h1 id="contents">%s</h1>`, esc(name))
 	if c.name != nil do fmt.sbprintfln(&b, `<p class="meta"><a href="%s">Every mention in the papers →</a></p>`, name_url(c.name))
 
 	company_bar(&b, c, labels)
@@ -212,7 +212,7 @@ write_company :: proc(s: ^Site, c: ^Company, market: map[string]Market_Day = nil
 		for q in daily do if d := iso_date(q.trade_date); !slice.contains(dates[:], d) do append(&dates, d)
 		fmt.sbprintfln(&b, `<a class="card" href="#%s">`, sec.id)
 		fmt.sbprintfln(&b, `<span class="kicker">%s · %s</span>`, esc(labels[i]), esc(sec.exchange))
-		if q, ok := last_printed_close(daily[:]); ok {
+		if q, ok := last_printed_close(main_year(daily[:])); ok {
 			fmt.sbprintfln(&b, `<span class="v">%s</span><span class="meta">last close, %s</span>`, esc(q.cells[.Last].text), iso_date(q.trade_date))
 			hi, lo := q.cells[.Year_High], q.cells[.Year_Low]
 			if hi.text != "" && lo.text != "" do fmt.sbprintfln(&b, `<span class="meta">%s range %s – %s</span>`, quote_year(q), esc(lo.text), esc(hi.text))

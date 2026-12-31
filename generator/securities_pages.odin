@@ -163,17 +163,21 @@ security_body :: proc(s: ^Site, b: ^strings.Builder, sec: ^Security, quotes: []Q
 	forms := make([dynamic]string)
 	for q in quotes do if !slice.contains(forms[:], q.printed) do append(&forms, q.printed)
 	append(&meta, fmt.aprintf("printed as %s", strings.join(forms[:], ", ")))
+	fmt.sbprintln(b, `<div class="security-body">`)
 	fmt.sbprintfln(b, `<p class="meta">%s</p>`, esc(strings.join(meta[:], " · ")))
 	if sec.company != "" && !on_company {
 		if n, has := s.names[sec.company]; has do fmt.sbprintfln(b, `<p>Company: <a href="%s">%s</a></p>`, name_url(n), esc(n.name))
 	}
-	if !sec.checked do fmt.sbprintln(b, `<p class="note">Which security these printed names refer to has not been reviewed yet.</p>`)
-
+	// The chart, with the crash day by day beside it (above it on a narrow screen).
 	chart := main_year(daily[:]) if len(daily) > 0 else main_year(weekly[:])
+	fmt.sbprintln(b, `<div class="chart-row">`)
+	write_crash_days(b, main_year(daily[:]), market)
+	security_chart(b, chart, len(daily) == 0)
+	fmt.sbprintln(b, `</div>`)
 	if len(chart) > 0 && len(chart) < (len(daily) if len(daily) > 0 else len(weekly)) {
 		fmt.sbprintfln(b, `<p class="note">The chart and the statistics cover %s, the year with the most days on file; the tables list every year. Prices of different years are not joined, because the stock may have been split in between.</p>`, quote_year(chart[0]))
 	}
-	security_chart(b, chart, len(daily) == 0)
+	if !sec.checked do fmt.sbprintln(b, `<p class="note">Which security these printed names refer to has not been reviewed yet.</p>`)
 	write_security_stats(b, main_year(daily[:]), market)
 	write_market_value(s, b, sec, daily[:])
 
@@ -191,7 +195,9 @@ security_body :: proc(s: ^Site, b: ^strings.Builder, sec: ^Security, quotes: []Q
 		quote_table(b, yearly[:], "Year ended")
 	}
 	fmt.sbprintln(b, `<p class="note">Figures as printed. A cell marked [?] was hard to read on the scan; a highlighted cell differs from another paper's figure for the same day.</p>`)
-	return write_modern(s, b, sec, daily[:])
+	write_modern(s, b, sec, daily[:]) or_return
+	fmt.sbprintln(b, `</div>`)
+	return true
 }
 
 quote_table :: proc(b: ^strings.Builder, quotes: []Quote, date_head: string) {

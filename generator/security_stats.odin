@@ -117,6 +117,37 @@ CRASH_DAYS := [?][2]string {
 	{"1929-11-13", "The 1929 low"},
 }
 
+// How the stock did on the key days of 1929: a panel beside the chart, at the top of the page.
+write_crash_days :: proc(b: ^strings.Builder, daily: []Quote, market: map[string]Market_Day) {
+	days := one_per_day(daily)
+	first: Quote
+	have_first, have_crash := false, false
+	for q in days {
+		if !have_first && q.cells[.Last].has do first, have_first = q, true
+		for c in CRASH_DAYS do if iso_date(q.trade_date) == c[0] do have_crash = true
+	}
+	if !have_first || !have_crash do return
+	fmt.sbprintln(b, `<div class="crash-days"><h2>The crash, day by day</h2>`)
+	fmt.sbprintfln(b, `<div class="table"><table class="quotes compact"><thead><tr><th>Day</th><th>Close</th><th>Net</th><th>Move</th><th>Market</th><th>Since <span class="nb">%s</span></th></tr></thead><tbody>`, short_iso(iso_date(first.trade_date)))
+	for c in CRASH_DAYS {
+		for q in days {
+			if iso_date(q.trade_date) != c[0] do continue
+			pct, since := "–", "–"
+			cls, scls := "", ""
+			if p, ok := pct_change(q); ok do pct, cls = pct_text(p), up_down(p)
+			if q.cells[.Last].has {
+				v := 100 * (q.cells[.Last].value / first.cells[.Last].value - 1)
+				since, scls = pct_text(v), up_down(v)
+			}
+			m := "–"
+			if md, has := market[c[0]]; has do m = fmt.aprintf(`<span class="%s">%s</span>`, up_down(md.median), pct_text(md.median))
+			fmt.sbprintfln(b, `<tr><td><a href="%s">%s</a><small>%s</small></td><td class="num">%s</td>%s<td class="num move %s">%s</td><td class="num">%s</td><td class="num %s">%s</td></tr>`, quote_article_url(q), short_iso(c[0]), c[1], esc(q.cells[.Last].text), net_cell(q), cls, pct, m, scls, since)
+		}
+	}
+	fmt.sbprintln(b, `</tbody></table></div>`)
+	fmt.sbprintln(b, `<p class="note">Market: the median move of every NYSE stock that day.</p></div>`)
+}
+
 write_security_stats :: proc(b: ^strings.Builder, daily: []Quote, market: map[string]Market_Day) {
 	days := one_per_day(daily)
 	closes := make([dynamic]Quote) // days with a firm close
@@ -363,30 +394,6 @@ write_security_stats :: proc(b: ^strings.Builder, daily: []Quote, market: map[st
 		if sxx > 0 && syy > 0 do row(b, "Correlation with the median", fmt.aprintf("%.2f", sxy / math.sqrt(sxx * syy)))
 		fmt.sbprintln(b, `</tbody></table></div>`)
 		fmt.sbprintln(b, `<p class="note">The median stock is not an index: every stock in the table counts once, whatever its price or size. Days missing from the archive are not counted, so the compounded figures cover only the days on file.</p>`)
-	}
-
-	// The crash.
-	have_crash := false
-	for c in CRASH_DAYS do for q in days do if iso_date(q.trade_date) == c[0] do have_crash = true
-	if have_crash {
-		fmt.sbprintln(b, `<h3>The crash, day by day</h3>`)
-		fmt.sbprintfln(b, `<div class="table"><table class="quotes compact"><thead><tr><th>Date</th><th></th><th>Last</th><th>Net</th><th>%%</th><th>Market</th><th>Since %s</th></tr></thead><tbody>`, iso_date(first.trade_date))
-		for c in CRASH_DAYS {
-			for q in days {
-				if iso_date(q.trade_date) != c[0] do continue
-				pct, since := "–", "–"
-				cls, scls := "", ""
-				if p, ok := pct_change(q); ok do pct, cls = pct_text(p), up_down(p)
-				if q.cells[.Last].has {
-					v := 100 * (q.cells[.Last].value / first.cells[.Last].value - 1)
-					since, scls = pct_text(v), up_down(v)
-				}
-				m := "–"
-				if md, has := market[c[0]]; has do m = fmt.aprintf(`<span class="%s">%s</span>`, up_down(md.median), pct_text(md.median))
-				fmt.sbprintfln(b, `<tr><td>%s</td><td>%s</td><td class="num">%s</td>%s<td class="num %s">%s</td><td class="num">%s</td><td class="num %s">%s</td></tr>`, day_link(q), c[1], esc(q.cells[.Last].text), net_cell(q), cls, pct, m, scls, since)
-			}
-		}
-		fmt.sbprintln(b, `</tbody></table></div>`)
 	}
 
 	// Month by month.
