@@ -4,9 +4,8 @@ package generator
 // A security with `prices = "market-data/<file>.csv"` (Nasdaq's historical-data columns, prices adjusted for splits) gets
 // "Since <first year>": a yearly summary of today's prices under its ticker, and a table of real values,
 // each price times CPI-U(latest month) / CPI-U(month of the price), so 1929 and today are in the
-// same dollars. Per-share prices are only comparable through the share splits in between
-// (`splits`), so the table also gives what one 1929 share became, and says when the splits
-// recorded are not all of them.
+// same dollars. The table shows the price paid on the day, before later splits (`splits`), and the
+// note under it lists the splits and says when the ones recorded are not all of them.
 
 import "core:fmt"
 import "core:os"
@@ -186,34 +185,33 @@ write_modern :: proc(s: ^Site, b: ^strings.Builder, sec: ^Security, daily: []Quo
 	base_month := cpi.last_month
 	q29, has29 := last_printed_close(main_year(daily))
 	date29 := iso_date(q29.trade_date) if has29 else "1929-12-31"
-	then := date29[:4]
 	fmt.sbprintfln(b, `<h3>In %s dollars</h3>`, base_month[:4])
 	fmt.sbprintfln(b, `<p>Each price as paid on the day, before any later split, times the rise in consumer prices since its month: CPI-U for %s divided by CPI-U for the month of the price (U.S. Bureau of Labor Statistics, all items, not seasonally adjusted; <a href="/data/market/cpi-u.csv">cpi-u.csv</a>, from the St. Louis Fed's FRED).</p>`, base_month)
-	fmt.sbprintfln(b, `<div class="table"><table class="quotes"><thead><tr><th>Date</th><th>Price</th><th>CPI-U</th><th>Multiplier</th><th>Price in %s dollars</th><th>Shares per %s share</th><th>One %s share, %s dollars</th></tr></thead><tbody>`, base_month[:4], then, then, base_month[:4])
-	row :: proc(b: ^strings.Builder, cpi: Cpi, base_month, label, date: string, price, shares: f64) {
+	fmt.sbprintfln(b, `<div class="table"><table class="quotes"><thead><tr><th>Date</th><th>Price</th><th>CPI-U</th><th>Multiplier</th><th>Price in %s dollars</th></tr></thead><tbody>`, base_month[:4])
+	row :: proc(b: ^strings.Builder, cpi: Cpi, base_month, label, date: string, price: f64) {
 		c, month := cpi_at(cpi, date)
 		mult := cpi.by_month[base_month] / c
 		note := "" if month == date[:7] else fmt.aprintf(" (CPI of %s)", month)
-		fmt.sbprintfln(b, `<tr><td>%s</td><td>%s</td><td>%.3f%s</td><td>× %.2f</td><td>%s</td><td>%s</td><td>%s</td></tr>`, label, dollars(price), c, note, mult, dollars(price * mult), quote_number(shares), dollars(price * mult * shares))
+		fmt.sbprintfln(b, `<tr><td>%s</td><td>%s</td><td>%.3f%s</td><td>× %.2f</td><td>%s</td></tr>`, label, dollars(price), c, note, mult, dollars(price * mult))
 	}
-	if has29 do row(b, cpi, base_month, fmt.aprintf(`<a href="%s">%s</a> (printed %s)`, quote_article_url(q29), date29, esc(q29.cells[.Last].text)), date29, q29.cells[.Last].value, 1)
+	if has29 do row(b, cpi, base_month, fmt.aprintf(`<a href="%s">%s</a> (printed %s)`, quote_article_url(q29), date29, esc(q29.cells[.Last].text)), date29, q29.cells[.Last].value)
 	for i in 0 ..< len(years) {
 		yr := years[i]
 		// The file's prices are adjusted for later splits; undo that, so the price is the one paid
-		// that day and matches the shares held that day.
+		// that day.
 		paid := yr.last.close * split_factor(sec.splits, yr.last.date, days[len(days) - 1].date)
-		row(b, cpi, base_month, yr.last.date, yr.last.date, paid, split_factor(sec.splits, date29, yr.last.date))
+		row(b, cpi, base_month, yr.last.date, yr.last.date, paid)
 	}
 	fmt.sbprintln(b, `</tbody></table></div>`)
 
 	sp_text := make([dynamic]string)
 	for sp in sec.splits do append(&sp_text, fmt.aprintf("%s %s-for-1", sp.date, quote_number(sp.ratio)))
 	if len(sp_text) > 0 {
-		fmt.sbprintfln(b, `<p class="note">Splits counted: %s (%s).`, strings.join(sp_text[:], ", "), esc(sec.splits_source))
+		fmt.sbprintfln(b, `<p class="note">Each split cuts the price of a share, because every share becomes several. Splits on record: %s (%s).`, strings.join(sp_text[:], ", "), esc(sec.splits_source))
 	} else {
 		fmt.sbprint(b, `<p class="note">No share splits are recorded for this stock.`)
 	}
-	if !sec.splits_complete do fmt.sbprintf(b, ` Splits and recapitalisations before the first of these are not yet known, so a %s share may have become more shares than shown, and the last column is a lower bound.`, then)
+	if !sec.splits_complete do fmt.sbprintf(b, ` Splits and recapitalisations before the first of these are not yet known.`)
 	fmt.sbprintln(b, ` Dividends are not counted. Real values use consumer prices only; other measures of inflation give other numbers.</p>`)
 	return true
 }
