@@ -1,8 +1,8 @@
 package generator
 
 // Modern prices and real values on a security page (DESIGN.md, X4 and X5).
-// A security with `prices = "market-data/<file>.csv"` (a Nasdaq historical-data download) gets
-// "Since 1929": a yearly summary of today's prices under its ticker, and a table of real values,
+// A security with `prices = "market-data/<file>.csv"` (Nasdaq's historical-data columns, prices adjusted for splits) gets
+// "Since <first year>": a yearly summary of today's prices under its ticker, and a table of real values,
 // each price times CPI-U(latest month) / CPI-U(month of the price), so 1929 and today are in the
 // same dollars. Per-share prices are only comparable through the share splits in between
 // (`splits`), so the table also gives what one 1929 share became, and says when the splits
@@ -171,8 +171,8 @@ write_modern :: proc(s: ^Site, b: ^strings.Builder, sec: ^Security, daily: []Quo
 		yr.n += 1
 	}
 
-	fmt.sbprintfln(b, `<h2>Since %s</h2>`, quote_year(daily[0]) if len(daily) > 0 else "1929")
-	fmt.sbprintfln(b, `<p>The same stock today trades as <strong>%s</strong>. Daily prices for %s to %s (<a href="/data/market/%s">%s</a>, from Nasdaq), one row per year.</p>`, esc(ticker), days[0].date, days[len(days) - 1].date, price_file, price_file)
+	fmt.sbprintfln(b, `<h2>Since %s</h2>`, days[0].date[:4])
+	fmt.sbprintfln(b, `<p>The same stock today trades as <strong>%s</strong>. Daily prices for %s to %s (<a href="/data/market/%s">%s</a>, from %s), one row per year. Prices and volumes are adjusted for share splits up to the last date.</p>`, esc(ticker), days[0].date, days[len(days) - 1].date, price_file, price_file, esc(sec.prices_source if sec.prices_source != "" else "Nasdaq"))
 	fmt.sbprintln(b, `<div class="table"><table class="quotes"><thead><tr><th>Year</th><th>Days</th><th>High</th><th>Low</th><th>Last close</th><th>Average volume</th></tr></thead><tbody>`)
 	for i := len(years) - 1; i >= 0; i -= 1 {
 		yr := years[i]
@@ -188,7 +188,7 @@ write_modern :: proc(s: ^Site, b: ^strings.Builder, sec: ^Security, daily: []Quo
 	date29 := iso_date(q29.trade_date) if has29 else "1929-12-31"
 	then := date29[:4]
 	fmt.sbprintfln(b, `<h3>In %s dollars</h3>`, base_month[:4])
-	fmt.sbprintfln(b, `<p>Each price times the rise in consumer prices since its month: CPI-U for %s divided by CPI-U for the month of the price (U.S. Bureau of Labor Statistics, all items, not seasonally adjusted; <a href="/data/market/cpi-u.csv">cpi-u.csv</a>, from the St. Louis Fed's FRED).</p>`, base_month)
+	fmt.sbprintfln(b, `<p>Each price as paid on the day, before any later split, times the rise in consumer prices since its month: CPI-U for %s divided by CPI-U for the month of the price (U.S. Bureau of Labor Statistics, all items, not seasonally adjusted; <a href="/data/market/cpi-u.csv">cpi-u.csv</a>, from the St. Louis Fed's FRED).</p>`, base_month)
 	fmt.sbprintfln(b, `<div class="table"><table class="quotes"><thead><tr><th>Date</th><th>Price</th><th>CPI-U</th><th>Multiplier</th><th>Price in %s dollars</th><th>Shares per %s share</th><th>One %s share, %s dollars</th></tr></thead><tbody>`, base_month[:4], then, then, base_month[:4])
 	row :: proc(b: ^strings.Builder, cpi: Cpi, base_month, label, date: string, price, shares: f64) {
 		c, month := cpi_at(cpi, date)
@@ -199,7 +199,10 @@ write_modern :: proc(s: ^Site, b: ^strings.Builder, sec: ^Security, daily: []Quo
 	if has29 do row(b, cpi, base_month, fmt.aprintf(`<a href="%s">%s</a> (printed %s)`, quote_article_url(q29), date29, esc(q29.cells[.Last].text)), date29, q29.cells[.Last].value, 1)
 	for i in 0 ..< len(years) {
 		yr := years[i]
-		row(b, cpi, base_month, yr.last.date, yr.last.date, yr.last.close, split_factor(sec.splits, date29, yr.last.date))
+		// The file's prices are adjusted for later splits; undo that, so the price is the one paid
+		// that day and matches the shares held that day.
+		paid := yr.last.close * split_factor(sec.splits, yr.last.date, days[len(days) - 1].date)
+		row(b, cpi, base_month, yr.last.date, yr.last.date, paid, split_factor(sec.splits, date29, yr.last.date))
 	}
 	fmt.sbprintln(b, `</tbody></table></div>`)
 

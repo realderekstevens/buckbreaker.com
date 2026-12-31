@@ -24,10 +24,11 @@ an "Edit this page" link for corrections.
 
 ## Using the price data
 
-The stock price figures and their CSV downloads are free to reuse, with credit to BuckBreaker, for
+The 1929-era stock prices typed from the newspapers, and their CSV downloads, are free to reuse, with credit to BuckBreaker, for
 non-commercial purposes, under the
 [Creative Commons BY-NC 4.0 license](https://creativecommons.org/licenses/by-nc/4.0/). The license covers the
-price data only, not the page scans.
+newspaper price data only: not the page scans, and not the modern prices on some stock pages, which
+come from the sources named there.
 
 ## The site
 
