@@ -3,7 +3,7 @@ title          = "Victory for Walker by Record Plurality Predicted by Curry"
 summary        = "Tammany's leader says the city ticket will win by more than any candidate ever has in New York, and concedes La Guardia not one of Manhattan's 23 Assembly districts."
 kind           = "story"
 tags           = ["jimmy walker", "new york city", "elections", "tammany", "fiorello la guardia", "john curry"]
-boxes          = [{page = 1, x = 0.490, y = 0.192, w = 0.115, h = 0.614}, {page = 5, x = 0.490, y = 0.061, w = 0.115, h = 0.125}]
+boxes          = [{page = 1, x = 0.490, y = 0.296, w = 0.115, h = 0.510}, {page = 5, x = 0.490, y = 0.061, w = 0.115, h = 0.125}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-6"
 +++

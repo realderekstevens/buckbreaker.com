@@ -3,7 +3,7 @@ title          = "Tardieu Takes Task of Forming Cabinet as Clementel Fails"
 summary        = "France's third choice for Premier in ten days sets out to form a ministry, with Briand's help on condition that it not lean to the Right."
 kind           = "story"
 tags           = ["france", "andre tardieu", "aristide briand", "paris", "young plan", "politics"]
-boxes          = [{page = 1, x = 0.376, y = 0.192, w = 0.114, h = 0.762}, {page = 8, x = 0.277, y = 0.058, w = 0.115, h = 0.393}, {page = 8, x = 0.392, y = 0.224, w = 0.115, h = 0.074}]
+boxes          = [{page = 1, x = 0.376, y = 0.296, w = 0.114, h = 0.658}, {page = 8, x = 0.277, y = 0.058, w = 0.115, h = 0.393}, {page = 8, x = 0.392, y = 0.224, w = 0.115, h = 0.074}]
 status         = "ocr"
 transcribed_by = "claude-opus-5-6"
 +++
