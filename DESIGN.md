@@ -129,7 +129,7 @@ that day. Code: `generator/events.odin`.
 
 ## SEO
 
-`sitemap.xml` (with each article's last change from git; the "update-" posts are left out and marked noindex), `robots.txt`, canonical URLs, schema.org `NewsArticle` / `PublicationIssue` JSON-LD,
+`sitemap.xml` (with each article's last change from git; the "update-" posts and the search page are left out and marked noindex), `robots.txt`, canonical URLs, schema.org `NewsArticle` / `PublicationIssue` JSON-LD,
 Open Graph images from thumbnails, descriptive alt text on scans.
 
 ## Look — Omarchy "Lumon"

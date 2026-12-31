@@ -15,7 +15,7 @@ SEARCH_BOX :: `<form class="search" action="/search/" role="search"><input type=
 
 write_search :: proc(s: ^Site) -> bool {
 	b := strings.builder_make()
-	open_page(s, &b, {title = "Search", url = "/search/", description = "Search the archive's headlines, names, companies and dates."})
+	open_page(s, &b, {title = "Search", url = "/search/", description = "Search the archive's headlines, names, companies and dates.", noindex = true}) // empty until someone types: search engines call it a soft 404
 	fmt.sbprintln(&b, `<h1>Search</h1>`)
 	fmt.sbprintln(&b, `<p class="lede" id="search-note">Type a name, a company or a date, like <a href="/search/?q=Hershey">Hershey</a> or <a href="/search/?q=October+29%2C+1929">October 29, 1929</a>.</p>`)
 	fmt.sbprintln(&b, `<noscript><p class="note">Search needs JavaScript. Without it, try the <a href="/names/">list of names</a> or <a href="/#dates">browse by date</a>.</p></noscript>`)
