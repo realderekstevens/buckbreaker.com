@@ -1632,6 +1632,10 @@ prices   = "market-data/hsy-daily.csv"
 splits   = ["1983-09-15 2:1", "1986-09-15 3:1", "1996-09-13 2:1", "2004-06-15 2:1"]
 splits_source = "The Hershey Company, 2019 Fact Book (investors.thehersheycompany.com)"
 splits_complete = false
+shares   = 678213
+shares_date = "1929-12-31"
+shares_source = "the company's annual report for 1929"
+terms    = "The owners' shares: they get what is left after both preferred stocks are paid. No dividend was paid on them in 1928 or 1929."
 
 [hershey-chocolate-pf]
 name     = "Hershey Chocolate Corporation"
@@ -1641,6 +1645,10 @@ exchange = "NYSE"
 printed  = ["Hershey Choc. pf.", "Hershey Chocolate pf", "Hersh. Ch. pf. ex d.", "Hersh. Ch. pf. s. 15 d.", "Hershey Choc. pf", "Hershey Choco. pf."]
 printed_star = ["Hershey Choc pf", "Hershey cvt pf", "Hershey Ch pf", "Hershey C pf", "Hershey cv pf", "Hershey pf", "Hershey cvpf", "Hershy cvpf"]
 checked  = false
+shares   = 321787
+shares_date = "1929-12-31"
+shares_source = "the company's annual report for 1929"
+terms    = "Convertible preference stock: $4 a year, plus $1 extra in any year the common gets a dividend. Each share could be exchanged for one share of common, so its price followed the common's."
 
 [hershey-chocolate-prior-pf]
 name     = "Hershey Chocolate Corporation"
@@ -1650,6 +1658,10 @@ exchange = "NYSE"
 printed  = ["Hershey Ch. pr. pf.", "Hershey Chocolate pr pf", "Hershey Choc. pr. pf.", "Hershey C. pr. pf.", "Hersh. C. pr. pf. ex d.", "Hershey Choc. pr.pf.", "Hersh. Choc. pr. pf."]
 printed_star = ["Hershey pr pf", "Hershey Ch pr pf"]
 checked  = false
+shares   = 86925
+shares_date = "1929-12-31"
+shares_source = "the company's annual report for 1929"
+terms    = "Paid first, ahead of the other two stocks: 6% a year on $100, or $6. The company could buy it back at $107.50, so the price hardly moved."
 
 [houdaille-hershey-b]
 name     = "Houdaille-Hershey Corporation"

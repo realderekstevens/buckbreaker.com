@@ -26,6 +26,8 @@ Company :: struct {
 	securities: [dynamic]^Security, // common first
 	quotes:     map[string][]Quote, // security id -> its quotes
 	filings:    [dynamic]Filing, // newest first
+	profile:    ^Profile, // market-data/companies.toml; nil when not written yet
+	annuals:    [dynamic]Annual, // market-data/annual-reports.toml, oldest first
 }
 
 company_url :: proc(id: string) -> string {return fmt.aprintf("/companies/%s/", id)}
@@ -87,6 +89,9 @@ class_rank :: proc(class: string) -> int {
 gather_companies :: proc(s: ^Site, by_sec: map[string][dynamic]Quote) -> (map[string]^Company, bool) {
 	out := make(map[string]^Company)
 	filings, ok := load_filings(s.cfg.root)
+	profiles, profiles_ok := load_profiles(s.cfg.root)
+	annuals, annuals_ok := load_annuals(s.cfg.root)
+	ok = ok && profiles_ok && annuals_ok
 	for id, list in by_sec {
 		sec := s.securities.by_id[id]
 		if sec == nil || sec.company == "" do continue
@@ -105,8 +110,17 @@ gather_companies :: proc(s: ^Site, by_sec: map[string][dynamic]Quote) -> (map[st
 		if c == nil do continue
 		append(&c.filings, f)
 	}
+	for id, p in profiles {
+		if c := out[id]; c != nil {
+			c.profile = p
+		} else {
+			fmt.eprintfln("%s: [%s] has no quoted security", PROFILES_FILE, id)
+			ok = false
+		}
+	}
+	for a in annuals do if c := out[a.company]; c != nil do append(&c.annuals, a)
 	for id, c in out {
-		if len(c.securities) < 2 && len(c.filings) == 0 {
+		if len(c.securities) < 2 && len(c.filings) == 0 && c.profile == nil && len(c.annuals) == 0 {
 			delete_key(&out, id)
 			continue
 		}
@@ -155,11 +169,14 @@ security_labels :: proc(secs: []^Security) -> []string {
 // view while the page scrolls.
 company_bar :: proc(b: ^strings.Builder, c: ^Company, labels: []string) {
 	fmt.sbprint(b, `<nav class="company-bar jump" aria-label="On this page">`)
+	if c.profile != nil do fmt.sbprint(b, `<a href="#company">The company</a>`)
 	for sec, i in c.securities {
 		fmt.sbprintf(b, `<a href="#%s">%s</a>`, sec.id, esc(labels[i]))
 	}
+	if len(c.annuals) > 0 do fmt.sbprint(b, `<a href="#accounts">Yearly accounts</a>`)
 	if len(c.securities) > 1 do fmt.sbprint(b, `<a href="#closes">Closes side by side</a>`)
 	if len(c.filings) > 0 do fmt.sbprint(b, `<a href="#reports">Reports</a>`)
+	fmt.sbprint(b, `<a href="#how-to-read">How to read</a>`)
 	fmt.sbprintln(b, `</nav>`)
 }
 
@@ -201,6 +218,8 @@ write_company :: proc(s: ^Site, c: ^Company, market: map[string]Market_Day = nil
 
 	company_bar(&b, c, labels)
 
+	write_profile(&b, c)
+
 	// One box per security.
 	fmt.sbprintln(&b, `<div class="company-securities">`)
 	dates := make([dynamic]string)
@@ -234,6 +253,8 @@ write_company :: proc(s: ^Site, c: ^Company, market: map[string]Market_Day = nil
 		strings.write_string(&b, text)
 		fmt.sbprintln(&b, `<p class="company-bar"><a href="#contents">Back to the top</a></p></section>`)
 	}
+
+	write_accounts(s, &b, c)
 
 	// Closes side by side.
 	slice.sort(dates[:])
@@ -275,6 +296,8 @@ write_company :: proc(s: ^Site, c: ^Company, market: map[string]Market_Day = nil
 		fmt.sbprintln(&b, `</tbody></table></div>`)
 		fmt.sbprintln(&b, `<p class="note">Figures from each filing's consolidated statement of income, for the period named. The filings are public documents of the U.S. Securities and Exchange Commission.</p>`)
 	}
+	write_how_to_read(&b)
+	write_sources(&b, c)
 	close_page(s, &b)
 	return emit(s, url, &b)
 }

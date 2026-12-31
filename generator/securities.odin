@@ -48,6 +48,7 @@ Security :: struct {
 	splits_complete:                    bool, // false: only some splits are known
 	shares:                             i64, // shares outstanding in 1929 (X8); 0 = not known
 	shares_date, shares_source:         string,
+	terms:                              string, // what the holder is entitled to, in a sentence or two (X9)
 }
 
 // "1983-09-15 2:1": from that day one old share was `ratio` new shares.
@@ -109,6 +110,7 @@ load_securities :: proc(root: string, names: map[string]^Name = nil) -> (secs: S
 			shares = archive.toml_int(sub, "shares"),
 			shares_date = archive.toml_string(sub, "shares_date"),
 			shares_source = archive.toml_string(sub, "shares_source"),
+			terms = archive.toml_string(sub, "terms"),
 		}
 		if sec.shares < 0 || (sec.shares > 0) != (sec.shares_source != "") || (sec.shares > 0) != (len(sec.shares_date) == 10) {
 			fmt.eprintfln("securities.toml: [%s]: shares needs a positive number, shares_date and shares_source together", id)

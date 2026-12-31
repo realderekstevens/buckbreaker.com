@@ -1,0 +1,23 @@
+# Company profiles (DESIGN.md, X9; how to write one: docs/company-pages.md). One entry per company,
+# under its names.toml id. Every field but `head`, `control` and `today` is required; the generator
+# stops on a missing one. "[1]" in a text points to the first line of `sources`, which are
+# "what it is | address". Every statement needs a source; what could not be found is left out.
+
+[hershey-chocolate]
+business     = "Chocolate and cocoa products [3]"
+founded      = "1894, in Lancaster, Pennsylvania; incorporated in its 1929 form in October 1927 [4][5]"
+headquarters = "Hershey, Pennsylvania"
+operations   = "A large plant at Hershey [3]. The Cuban sugar plantations were a separate company from 1927 [4]"
+head         = "William F. R. Murrie, president 1908–1947 [6]"
+control      = "Milton S. Hershey's trust for his orphans' school; an unconfirmed report had National City interests buying a large block [3]"
+today        = "The Hershey Company, still in Hershey, Pennsylvania; NYSE: HSY"
+about        = "Hershey made chocolate and cocoa in Hershey, Pennsylvania, a town its founder, Milton S. Hershey, built around the factory. He began with caramels and made his name with the 5-cent chocolate bar [3]. In 1927 the business was split in three: this company kept the chocolate and sold shares to the public, while the town's properties and the Cuban sugar business went to two others [4]."
+october_1929 = "Hershey went into October 1929 profitable and without bonds or bank loans. Its latest yearly accounts, for 1928, showed sales of $38.1 million, a net profit of $6.5 million and $6.9 million in cash, with current assets five times current liabilities [2]. The common stock had paid no dividend in 1928 or 1929 [1][2]. On October 26 the Times reported that the National City Company was joining Hershey with Kraft-Phenix Cheese and Colgate-Palmolive-Peet [3]; after the crash the money could not be raised and the deal fell through [4]. The business itself kept growing, as its report showed the next spring: 1929 closed with sales of $41.4 million and a net profit of $7.4 million, though cash was down to $1.7 million as stocks of materials and goods rose to $12.2 million [1]."
+sources      = [
+  "Hershey Chocolate Corporation, annual report for 1929 (Internet Archive) | https://archive.org/details/hersheycompanyannualreports",
+  "Hershey Chocolate Corporation, annual report for 1928 (Internet Archive) | https://archive.org/details/hersheycompanyannualreports",
+  "The New York Times, October 26, 1929, page 1: Food Concerns Unite in $125,000,000 Deal. It gives 1893 as the founding year | /1929/10/26/nyt/food-concerns-unite-in-125000000-deal/",
+  "American Business History Center, Milton Hershey: Chocolate King, Confectioner, and Creator | https://americanbusinesshistory.org/milton-hershey-chocolate-king-confectioner-and-creator/",
+  "Wikipedia, The Hershey Company | https://en.wikipedia.org/wiki/The_Hershey_Company",
+  "Hershey Community Archives, All You Need Are a Few Good Men | https://hersheyarchives.org/encyclopedia/all-you-need-are-a-few-good-men/",
+]

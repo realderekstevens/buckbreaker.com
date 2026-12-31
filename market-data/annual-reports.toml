@@ -1,0 +1,51 @@
+# Yearly accounts around the crash (DESIGN.md, X9; docs/company-pages.md), one entry per company and
+# year, copied from the company's own report or from Poor's or Moody's. Whole dollars. The generator
+# checks that the lines add up (within $3 of rounding) and stops if they do not. A line the source
+# does not give is left out, never guessed; `funded_debt = 0` means the balance sheet has none.
+
+[hershey-chocolate-1928]
+company             = "hershey-chocolate"
+year_end            = "1928-12-31"
+net_sales           = 38130511
+cost_of_sales       = 28792674
+expenses            = 2715589
+other_income        = 480329
+income_tax          = 646190
+net_income          = 6456388
+preferred_dividends = 2169694
+common_dividends    = 0
+common_shares       = 650000
+cash                = 6913117
+receivables         = 1688587
+inventories         = 4612210
+other_assets        = 3608123
+plant               = 8475458
+total_assets        = 25297495
+current_liabilities = 2621856
+funded_debt         = 0
+capital_and_surplus = 22675640
+source              = "Annual report for 1928, certified by Arthur Andersen & Co. | https://archive.org/details/hersheycompanyannualreports"
+note                = "Other assets in 1928 include $3,212,951 of the company's own prior preferred stock, bought back."
+
+[hershey-chocolate-1929]
+company             = "hershey-chocolate"
+year_end            = "1929-12-31"
+net_sales           = 41371913
+cost_of_sales       = 30812829
+expenses            = 2681553
+other_income        = 471858
+income_tax          = 913609
+net_income          = 7435780
+preferred_dividends = 1920332
+common_dividends    = 0
+common_shares       = 678213
+cash                = 1664846
+receivables         = 1914325
+inventories         = 12172261
+other_assets        = 315131
+plant               = 8855596
+total_assets        = 24922159
+current_liabilities = 2841586
+funded_debt         = 0
+capital_and_surplus = 22080573
+source              = "Annual report for 1929, certified by Arthur Andersen & Co. | https://archive.org/details/hersheycompanyannualreports"

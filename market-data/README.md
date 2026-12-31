@@ -15,3 +15,6 @@ its share splits since 1929 with `splits = ["YYYY-MM-DD N:1", ...]` and `splits_
 Company filings (10-Q, 10-K) go in `filings/<ticker>/YYYY-MM-DD-<form>.pdf` (filing date), with an
 entry in `filings.toml` holding the headline figures copied from the income statement. They are
 published under `/data/filings/` and listed on the company page (`/companies/<id>/`).
+
+`companies.toml` (what each company was, with sources) and `annual-reports.toml` (its 1928 and 1929
+accounts) feed the company pages; the standard for both is `docs/company-pages.md`.

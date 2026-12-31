@@ -156,7 +156,7 @@ security_body :: proc(s: ^Site, b: ^strings.Builder, sec: ^Security, quotes: []Q
 		}
 	}
 	div := ""
-	for q in quotes do if q.div != "" do div = q.div
+	for q in (main_year(daily[:]) if len(daily) > 0 else quotes) do if q.div != "" do div = q.div // of the year the page is about
 	meta := make([dynamic]string)
 	if sec.exchange != "" do append(&meta, sec.exchange)
 	if div != "" do append(&meta, fmt.aprintf("dividend %s", div))
@@ -165,6 +165,7 @@ security_body :: proc(s: ^Site, b: ^strings.Builder, sec: ^Security, quotes: []Q
 	append(&meta, fmt.aprintf("printed as %s", strings.join(forms[:], ", ")))
 	fmt.sbprintln(b, `<div class="security-body">`)
 	fmt.sbprintfln(b, `<p class="meta">%s</p>`, esc(strings.join(meta[:], " · ")))
+	if terms := sec.terms if sec.terms != "" else class_terms(sec.class); terms != "" do fmt.sbprintfln(b, `<p class="terms">%s</p>`, esc(terms))
 	if sec.company != "" && !on_company {
 		if n, has := s.names[sec.company]; has do fmt.sbprintfln(b, `<p>Company: <a href="%s">%s</a></p>`, name_url(n), esc(n.name))
 	}
