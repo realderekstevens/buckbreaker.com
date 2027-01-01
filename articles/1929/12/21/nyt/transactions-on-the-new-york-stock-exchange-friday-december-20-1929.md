@@ -1,6 +1,6 @@
 +++
 title          = "Transactions on the New York Stock Exchange, Friday, December 20, 1929"
-summary        = "The full stock table for Friday, December 20, Abitibi to Zenith Radio, and 10 rights: 5,545,650 shares traded as the break widened. Montgomery Ward fell 9½ to 45½ on 323,600 shares, Radio 4½ to 38½, U. S. Steel 5¾ to 162 and Simmons 11½ to 79."
+summary        = "The full stock table for Friday, December 20, Abitibi to Zenith Radio, and 10 rights: 5,545,650 shares traded as the break widened. Montgomery Ward fell 8⅛ to 45½ on 323,600 shares, Radio 4⅛ to 38½, U. S. Steel 5¾ to 162 and Simmons 11¼ to 79."
 kind           = "table"
 tags           = ["crash of 1929", "new york stock exchange", "stock quotations", "trading volume"]
 boxes          = [{page = 27, x = 0.142, y = 0.059, w = 0.234, h = 0.911}, {page = 27, x = 0.366, y = 0.059, w = 0.234, h = 0.911}, {page = 27, x = 0.591, y = 0.060, w = 0.234, h = 0.896}, {page = 29, x = 0.145, y = 0.590, w = 0.228, h = 0.360}, {page = 29, x = 0.369, y = 0.590, w = 0.228, h = 0.380}]
