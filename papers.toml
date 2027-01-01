@@ -224,6 +224,18 @@ kind = "newspaper"
 place = "Atlanta"
 ocr_lang = "eng"
 
+[papers.atlanta-georgian-extra]
+name = "The Atlanta Georgian (extra edition)"
+kind = "newspaper"
+place = "Atlanta"
+ocr_lang = "eng"
+
+[papers.atlanta-georgian-frank]
+name = "The Atlanta Georgian (Leo Frank case pages, several editions)"
+kind = "newspaper"
+place = "Atlanta"
+ocr_lang = "eng"
+
 [papers.atlanta-journal]
 name = "The Atlanta Journal"
 kind = "newspaper"

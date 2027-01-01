@@ -46,6 +46,7 @@ paper_code() {
 		atlanta-constitution) echo atlanta-constitution ;;
 		chicago-daily-tribune) echo chicago-daily-tribune ;;
 		united-states-daily) echo united-states-daily ;;
+		st-louis-post-dispatch) echo st-louis-post-dispatch ;;
 		*) echo "" ;;
 	esac
 }
