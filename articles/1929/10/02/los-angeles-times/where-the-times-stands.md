@@ -1,0 +1,29 @@
++++
+title          = "Where \"The Times\" Stands"
+summary        = "The general had been dead for years, so they ran what he wrote in 1914. He wanted it understood that he was not against unions, only the kind there were."
+kind           = "story"
+tags           = ["harrison gray otis", "los angeles times", "open shop", "labor unions", "editorials", "los angeles", "california", "photographs"]
+boxes          = [{page = 3, x = 0.418, y = 0.056, w = 0.202, h = 0.335}, {page = 3, x = 0.418, y = 0.392, w = 0.100, h = 0.303}, {page = 3, x = 0.519, y = 0.392, w = 0.101, h = 0.303}]
+status         = "ocr"
+transcribed_by = "claude-opus-5-6"
++++
+
+*Photograph of Gen. Harrison Gray Otis, headed "A National Champion of the Open Shop."*
+
+*The subjoined editorial, published in The Times, September 19, 1914, under the caption "Fixed Attitude of The Times on Labor," was written by the late Gen. Harrison Gray Otis, publisher of The Times and in his lifetime a national leader in the open-shop movement. It was published on the occasion of the hearings conducted here by the United States Commission on Industrial Relations. An account of this hearing and of the commission's report upholding the open shop will be the subject of a later article in the present series.*
+
+We support the vital principle of liberty under law. We champion freedom of action and free conditions in the industries, always within the limitations of right and reason. We believe that workmen should be at liberty to join, or to refuse to join, labor unions, according to the personal choice of each workman. We hold that they should not be subjected to coercion under any circumstances or from any source.
+
+The Times has never assailed law-abiding organized labor as such, or merely because it was organized. But we have opposed lawless labor, whether organized or unorganized, wherever it has shown itself to be so, or has tolerated lawless members within its ranks, or justified lawless acts done by its members, or persecuted independent workmen exercising their indefeasible right to work freely, according to the individual choice of each, and to receive the full protection of the law in the exercise of that right—a right constitutional, industrial and personal in its very nature. In other words, we have stood for the just right of independent, nonunion workmen to demand protection in the performance of any act of employment in itself lawful.
+
+The workman has a right to reach out for improved conditions, and he is not to be condemned for thus reaching out; and the employer will naturally protect his own, according to his own lights. The essential thing is for both sides to "play fair."
+
+We candidly declare that we doubt the wisdom of, and dispute any controlling necessity for "organized" labor in the industries in the form which such organization has assumed in recent years. We oppose its dictatorial conduct. We believe that better results are attainable through direct and open relations between employer and workman for the adjustment of all questions of employment, wages, hours, shop conditions and rules in each establishment or employment by itself, since working conditions cannot be the same under different circumstances and varying conditions. Yet despite these views and convictions, we do not dispute, and never have disputed, the right of labor to organize in its own way, lawfully. But if that organization be unwise, so much the worse for the organizers and their mistaken followers. They suffer and suffer needlessly.
+
+An honest, faithful and continuous obedience to law is the great remedy for industrial warfare, with its strikes, picketings, violence, crime and attendant though unavoidable suffering. With the law rigidly enforced and honestly obeyed, such conditions as these will come to an end, substantial industrial peace will ensue, "industrial unrest" will disappear, and corresponding blessings come to all.
+
+The real, not the falsely-supposed, stand on the question of labor and labor-unionism held by us for so many years is thus shown to have been fair, reasonable, practical and just. We want to see honest, law-observing labor secure and enjoy all its rights, in reason and justice, under the actual and varying conditions of business and employment. But we are unalterably opposed, now as heretofore, and will continue to be opposed, to monopoly, proscription and violence in the broad, free field of the industries and elsewhere, no matter who may be the authors of such wrongs—whether they be labor-union men, independent workers, skilled or unskilled, or whether they be employers, big or little. We oppose industrial monopoly and the "closed shop;" the strike, the boycott, the lockout when unprovoked, and lawless picketing; likewise the blow, the bludgeon and the private gun as "persuaders."
+
+In brief, we stand undeviatingly, as heretofore, for Industrial Freedom, obedience to law, fair wages, fair treatment, protection to independent workmen and employers, and reasonable guarantees of even chances before the law for all who seek to work honestly and at the same time with just consideration for "the other fellow."
+
+"Organized" enemies of freedom in the industries struck against The Times in 1890, and struck hard to destroy it; they dynamited the Times Building in 1910, killed twenty of its faithful phalanx, and desperately sought to extinguish the life of the journal itself. Yet, despite all our sad losses in the long conflict, from which we have emerged with honor untarnished, we stand fast and endure. The Times is not implacable, nor yet impeccable. We seek not vengeance, nor do we expect recompense. We do seek justice. So long as the high cause of Industrial Freedom finds itself in peril and needs defenders the Los Angeles Times will be found at its post of duty.
